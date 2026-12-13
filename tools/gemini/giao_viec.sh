@@ -9,7 +9,7 @@ de_bai="${1:?Thiếu file đề bài}"
 model="${2:-gemini-4-neon-high}"
 mode="${3:-accept-edits}"
 mkdir -p tools/gemini/log
-log="tools/gemini/log/$(date +%Y%m%d_%H%M%S).txt"
+log="tools/gemini/log/$(date +%Y%m%d_%H%M%S)_$(basename "$de_bai" .md).txt"
 prompt="$(cat tools/gemini/LUAT.md)
 
 # Việc được giao
