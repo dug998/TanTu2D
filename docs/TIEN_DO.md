@@ -7,18 +7,20 @@
 - Unity: 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` (ổ C đầy) · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
 
 ## 2. Mốc
-- Mốc hiện tại: M0 gần xong – server + bot đạt; client Unity chạy trong Editor: đăng nhập, tạo nhân vật, thấy 2 bot đi lại, tự nối lại khi server khởi động lại
+- Mốc hiện tại: **M0 XONG (13/12/2026)**. Mốc kế: A0 (ghép xương) song song M1.
 
 ## 3. Đã xong
 - Nhận tài liệu v12, kiểm dữ liệu đạt (xem `docs/NHAT_KY.md`).
+- M0 Nền móng online: server .NET 8 + MySQL, giao thức TCP, đăng nhập/tạo nhân vật (lưu DB), GM, log, RNG seed, tự nối lại. Chấp nhận: 2 client Windows trên 1 máy đăng nhập, tạo nhân vật, thấy nhau đi lại ở Vương Gia Thôn (người dùng thử bằng phím thật 13/12).
 - T0: `docs/PHAN_TICH_HIEN_TRANG.md` (10 mục, phân loại nguồn, danh sách dùng lại), `docs/BANG_DOI_TEN.md`. Dự án cũ: `D:\GameGiaitri\nso_clone` (chỉ đọc).
 
 ## 4. Bước tiếp theo
-1. Thử 2 client Unity thật trên 1 máy (Editor + bản build Windows) bằng phím, quay 10–20 giây → đánh dấu M0 xong (tt-xong-viec, CAM_GIAC_LOP1).
-3. Sau đó A0 (ghép xương) song song M1.
+1. A0: bộ xương + 8 hoạt ảnh + khuôn bộ phận (skill tt-nhan-vat-ghep-xuong), thay khối màu tạm.
+2. M1 song song.
 
 ## 5. Việc dở dang
-- M0: chưa thử 2 client Unity cùng lúc (mới có Editor + bot) và chưa đi bằng phím thật (điều khiển qua MCP).
+- Không có. (Tạm ở M0, thay ở mốc sau: màn đăng nhập IMGUI → M5; nhân vật khối màu → A0; chưa va chạm map → M4.)
+- M0 không có clip quay: người dùng tự thử 2 client và xác nhận; checklist CAM_GIAC_LOP1 chỉ có mục từ M1 trở đi.
 
 ## 6. Lỗi đang biết
 - Script Python cần `PYTHONUTF8=1` trên Windows.
@@ -31,4 +33,5 @@
 ## 8. Cách chạy
 - MySQL (không tự chạy khi khởi động máy): `D:\mysql8\bin\mysqld.exe --defaults-file=D:\mysql8\my.ini --console`. Mật khẩu root ở `server/appsettings.Local.json` (không lên git).
 - Server: `server\chay_server.cmd` (tự bật MySQL). Bot thử: `server\chay_bot.cmd`. Tài khoản GM: tên `gm` (danh sách ở `appsettings.json`).
+- 2 client Windows: build Windows 64-bit ra `D:\_build\TanTu_win\` (ngoài repo, không commit), rồi chạy `server\chay_2_client.cmd` (2 cửa sổ 1280×720, xếp chồng nhau — kéo tách ra). Build 13/12: 0 lỗi, 99 MB.
 - Nạp lại DB: chạy `docs/gdd/sql/schema.sql` → `python tools/load_sql.py --password <...>` → `docs/gdd/sql/player_schema.sql` → `server/sql/*.sql`.

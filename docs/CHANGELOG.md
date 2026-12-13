@@ -9,3 +9,4 @@
   - Game.Bot: bot thử + `--kiem-loi` (34 ca giao thức). Game.Tests: 29 unit test.
   - Client Unity (`Assets/_MainProject/Scripts/Client`): NetClient (luồng riêng, ping, hết giờ), GameSession (tự nối lại, vào lại đúng nhân vật), WorldView (dự đoán di chuyển, nội suy người khác, camera 1280×720 PPU 64), màn đăng nhập TẠM (IMGUI).
   - `error_code.csv` thêm `KHONG_HOP_LE` (file 21 §2). `server/sql/01_player_bo_sung.sql` thêm cột `player.toc_mau`.
+- M0 XONG: build Windows thử 2 client trên 1 máy (`server/chay_2_client.cmd`); người dùng xác nhận 2 client đăng nhập, tạo nhân vật, thấy nhau đi lại bằng phím.
