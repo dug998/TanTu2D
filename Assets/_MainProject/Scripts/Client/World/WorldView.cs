@@ -2,11 +2,13 @@ using System.Collections.Generic;
 using Game.Client.Data;
 using Game.Client.Input;
 using Game.Client.Net;
+using Game.Client.Rig;
 using Game.Client.Session;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 using Game.Shared.Serialization;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Game.Client.World
 {
@@ -17,7 +19,9 @@ namespace Game.Client.World
     public sealed class WorldView : MonoBehaviour
     {
         /// <summary>Khung 1280×720 (Q102) với PPU 64: nửa chiều cao = 720 / 2 / 64.</summary>
-        private const float CameraOrthoSize = 720f / 2f / PlaceholderSprites.PixelsPerUnit;
+        private const int RefWidth = 1280;
+        private const int RefHeight = 720;
+        private const float CameraOrthoSize = RefHeight / 2f / PlaceholderSprites.PixelsPerUnit;
 
         private static readonly Color GroundColor = new Color(0.42f, 0.56f, 0.31f);
 
@@ -114,13 +118,48 @@ namespace Game.Client.World
         {
             ClearEntities();
             ApplyMap(mapId);
-            _camera = Camera.main;
+            SetupCamera();
+        }
+
+        /// <summary>Màn xem ghép xương A0 (3 nhân vật xám), mở từ màn đăng nhập tạm; camera đặt giữa nhóm nhân vật.</summary>
+        public RigShowcase CreateRigShowcase()
+        {
+            SetupCamera();
             if (_camera != null)
             {
-                _camera.orthographic = true;
-                _camera.orthographicSize = CameraOrthoSize;
-                _camera.backgroundColor = new Color(0.1f, 0.12f, 0.1f);
+                _camera.transform.position = new Vector3(0f, 0.75f, -10f);
             }
+
+            return RigShowcase.Create(transform);
+        }
+
+        private void SetupCamera()
+        {
+            _camera = Camera.main;
+            if (_camera == null)
+            {
+                return;
+            }
+
+            _camera.orthographic = true;
+            _camera.orthographicSize = CameraOrthoSize;
+            _camera.backgroundColor = new Color(0.1f, 0.12f, 0.1f);
+            EnsurePixelPerfect(_camera);
+        }
+
+        /// <summary>Pixel Perfect Camera (TU_QUYET A0): ref 1280×720, PPU 64, Upscale Render Texture để xoay bộ phận không vỡ lưới pixel.</summary>
+        private static void EnsurePixelPerfect(Camera camera)
+        {
+            if (camera.TryGetComponent(out PixelPerfectCamera pixelPerfect))
+            {
+                return;
+            }
+
+            pixelPerfect = camera.gameObject.AddComponent<PixelPerfectCamera>();
+            pixelPerfect.assetsPPU = PlaceholderSprites.PixelsPerUnit;
+            pixelPerfect.refResolutionX = RefWidth;
+            pixelPerfect.refResolutionY = RefHeight;
+            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
         }
 
         private void ApplyMap(string mapId)

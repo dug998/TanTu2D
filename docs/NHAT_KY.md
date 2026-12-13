@@ -6,3 +6,5 @@
 - 13/12/2026 · M0 phần 1: server .NET + client Unity (code) · unit 29/29 · giao thức 34/34 · 2 bot thấy nhau · bộ kiểm dữ liệu 7/7 sau khi thêm KHONG_HOP_LE · chưa chạy trong Unity Editor
 - 13/12/2026 · M0: client Unity chạy trong Editor (MCP): đăng nhập, tạo nhân vật ThửUnity, thấy Bot1/Bot2 đi lại, ping 16–18 ms; tắt/bật server → tự nối lại vào đúng nhân vật; console 0 lỗi
 - 13/12/2026 · M0 xong · build Windows 64-bit 0 lỗi (D:\_build\TanTu_win) · 2 client + server trên 1 máy: người dùng xác nhận đi lại thấy nhau.
+- 13/12/2026 · Gemini (agy) · A0: ve_khuon.py, 5 khuôn quái, runtime Rig Unity, anim_nv.json, cat_bo_phan.py · Claude soát: biên dịch 0 lỗi/0 cảnh báo, test cắt 5/5, cắt khuôn thật 16/16, 7/7 khuôn đạt
+- 13/12/2026 · Claude · A0 gắn vào thế giới + Pixel Perfect Camera + nút xem · Play Mode: 3 nhân vật xám chạy/chém, +8 đúng tay, không trôi pixel; vào thế giới với server + bot: bot phát run, mình idle, 17 renderer/nhân vật · console 0 lỗi

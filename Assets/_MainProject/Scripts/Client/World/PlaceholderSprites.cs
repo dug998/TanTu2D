@@ -3,38 +3,20 @@ using UnityEngine;
 namespace Game.Client.World
 {
     /// <summary>
-    /// Ảnh tạm sinh bằng code cho tới khi có asset thật (A0 ghép xương, M4 tileset). Kích thước theo art bible:
+    /// Ảnh tạm sinh bằng code cho tới khi có asset thật (M4 tileset). Kích thước theo art bible:
     /// nhân vật cao 64 px (60–68), PPU 64 → 1 unit; pivot ở giữa chân.
     /// </summary>
     public static class PlaceholderSprites
     {
         public const int PixelsPerUnit = 64;
 
-        private static Sprite _body;
         private static Sprite _tile;
         private static Sprite _shadow;
-
-        /// <summary>Khối 40×64 px trắng, pivot giữa chân; tô màu bằng SpriteRenderer.color.</summary>
-        public static Sprite Body => _body ? _body : _body = MakeRect(40, 64, new Vector2(0.5f, 0f));
 
         /// <summary>Ô 64×64 px trắng có viền mờ để thấy lưới ô.</summary>
         public static Sprite Tile => _tile ? _tile : _tile = MakeTile();
 
         public static Sprite Shadow => _shadow ? _shadow : _shadow = MakeEllipse(40, 14);
-
-        private static Sprite MakeRect(int width, int height, Vector2 pivot)
-        {
-            var texture = NewTexture(width, height);
-            var pixels = new Color32[width * height];
-            for (int i = 0; i < pixels.Length; i++)
-            {
-                pixels[i] = new Color32(255, 255, 255, 255);
-            }
-
-            texture.SetPixels32(pixels);
-            texture.Apply();
-            return Sprite.Create(texture, new Rect(0, 0, width, height), pivot, PixelsPerUnit);
-        }
 
         private static Sprite MakeTile()
         {

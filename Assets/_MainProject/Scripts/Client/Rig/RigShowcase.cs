@@ -1,5 +1,4 @@
 using System;
-using GameUp.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,10 +10,6 @@ namespace Game.Client.Rig
     /// </summary>
     public sealed class RigShowcase : MonoBehaviour
     {
-        private const string Tag = "Rig";
-        private const string RigFile = "nv";
-        private const string AnimFile = "anim_nv";
-        private const string GraySheetCode = "XAM_nv";
         private const int CharacterCount = 3;
         private const float Spacing = 1.5f;
         private const float RunDuration = 3f;
@@ -35,13 +30,6 @@ namespace Game.Client.Rig
             new Color(0.80f, 0.91f, 1.00f, 1f),
             new Color(1.00f, 0.95f, 0.82f, 1f),
             new Color(1.00f, 0.82f, 0.87f, 1f)
-        };
-
-        private static readonly string[] SpringBoneNames =
-        {
-            "toc_sau_1",
-            "vat_truoc_1",
-            "vat_sau_1"
         };
 
         private static readonly string[] CenterEffectIds =
@@ -107,21 +95,6 @@ namespace Game.Client.Rig
         {
             _built = true;
 
-            RigDef rigDef = RigDef.Load(RigFile);
-            RigAnimDef animDef = RigAnimDef.Load(AnimFile);
-            if (rigDef == null || animDef == null)
-            {
-                GULogger.Error(Tag, "Không thể khởi chạy RigShowcase do thiếu file khuôn hoặc hoạt ảnh");
-                return;
-            }
-
-            PartSheet sheet = PartSheet.Get(GraySheetCode, rigDef);
-            if (sheet == null)
-            {
-                GULogger.Error(Tag, $"Không thể nạp tờ bộ phận xám '{GraySheetCode}'");
-                return;
-            }
-
             _tempSwordSprite = CreateSwordSprite();
             _rigs = new CharacterRig[CharacterCount];
             _animators = new RigAnimator[CharacterCount];
@@ -132,21 +105,20 @@ namespace Game.Client.Rig
                 float x = (i - 1) * Spacing;
                 _baseX[i] = x;
 
-                var charGo = new GameObject($"NhanVat_{i + 1}");
-                charGo.transform.SetParent(transform, false);
-                charGo.transform.localPosition = new Vector3(x, 0f, 0f);
+                RigAnimator animator = RigBuilder.CreateCharacter(transform, $"NhanVat_{i + 1}", RigBuilder.RigHuman, RigBuilder.AnimHuman, RigBuilder.SheetGrayHuman);
+                if (animator == null)
+                {
+                    // RigBuilder đã ghi lỗi; bỏ trống để Update không chạy trên mảng dở.
+                    _animators = Array.Empty<RigAnimator>();
+                    return;
+                }
 
-                CharacterRig rig = charGo.AddComponent<CharacterRig>();
-                rig.Build(rigDef);
-                rig.SetSheet(sheet);
+                GameObject charGo = animator.gameObject;
+                charGo.transform.localPosition = new Vector3(x, 0f, 0f);
+                CharacterRig rig = animator.GetComponent<CharacterRig>();
                 rig.SetTint(CharacterTints[i]);
                 rig.SetSortingBase(i * 30);
-
-                AttachSpringBones(rig);
                 AttachTempSword(rig);
-
-                RigAnimator animator = charGo.AddComponent<RigAnimator>();
-                animator.Init(rig, animDef);
 
                 if (i == 1)
                 {
@@ -320,21 +292,6 @@ namespace Game.Client.Rig
         {
             RigAnimator first = _animators[0];
             return first == null || string.Equals(first.Current, RigClipNames.Idle, StringComparison.Ordinal);
-        }
-
-        private void AttachSpringBones(CharacterRig rig)
-        {
-            for (int i = 0; i < SpringBoneNames.Length; i++)
-            {
-                Transform bone = rig.GetBone(SpringBoneNames[i]);
-                if (bone == null)
-                {
-                    continue;
-                }
-
-                SpringBone spring = bone.gameObject.AddComponent<SpringBone>();
-                spring.Init(rig.transform);
-            }
         }
 
         private void AttachTempSword(CharacterRig rig)

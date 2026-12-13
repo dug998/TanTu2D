@@ -1,5 +1,6 @@
 using Game.Client.Data;
 using Game.Client.Net;
+using Game.Client.Rig;
 using Game.Client.Session;
 using Game.Client.World;
 using Game.Shared.Net;
@@ -24,6 +25,7 @@ namespace Game.Client.Ui
         private string _newName = "";
         private bool _female;
         private int _hair;
+        private RigShowcase _showcase;
 
         private void Start()
         {
@@ -66,6 +68,12 @@ namespace Game.Client.Ui
 
         private void DrawLogin(GameSession session)
         {
+            if (_showcase != null)
+            {
+                DrawShowcaseBar();
+                return;
+            }
+
             GUILayout.BeginArea(new Rect(RefWidth / 2f - 220f, 160f, 440f, 400f), GUI.skin.box);
             GUILayout.Label("TÁN TU – bản thử M0");
             GUILayout.Label("Máy chủ");
@@ -82,7 +90,25 @@ namespace Game.Client.Ui
                 session.Login(_host.Trim(), ProtocolInfo.DefaultPort, _user.Trim(), _password);
             }
 
+            if (_world != null && GUILayout.Button("Xem ghép xương (A0)"))
+            {
+                _showcase = _world.CreateRigShowcase();
+            }
+
             DrawMessage(session.Message);
+            GUILayout.EndArea();
+        }
+
+        private void DrawShowcaseBar()
+        {
+            GUILayout.BeginArea(new Rect(16f, 16f, 520f, 90f), GUI.skin.box);
+            GUILayout.Label("Phím 1–8: idle run attack cast hurt die meditate ride · 0 / Space: vòng tự động");
+            if (GUILayout.Button("Đóng"))
+            {
+                Destroy(_showcase.gameObject);
+                _showcase = null;
+            }
+
             GUILayout.EndArea();
         }
 

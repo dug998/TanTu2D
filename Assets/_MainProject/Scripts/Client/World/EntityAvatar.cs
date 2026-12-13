@@ -1,3 +1,4 @@
+using Game.Client.Rig;
 using Game.Shared.Model;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
@@ -8,14 +9,20 @@ namespace Game.Client.World
     /// <summary>
     /// Hình một thực thể. Người khác: đi tới vị trí server, ngoại suy theo hướng tối đa 0,2 giây để mượt giữa 2 gói ENTITY_MOVE.
     /// Chính mình: tự chạy theo phím (dự đoán), server lệch quá xa thì kéo về.
+    /// Hình là nhân vật ghép xương (A0): đứng yên phát idle, di chuyển phát run, quay mặt bằng scale.x.
     /// </summary>
     public sealed class EntityAvatar : MonoBehaviour
     {
         private const float MaxExtrapolateSeconds = 0.2f;
         private const float CorrectionPerSecond = 6f;
         private const int SortingScale = 100;
+        private const float RunThresholdTilesPerSec = 0.3f;
 
-        private SpriteRenderer _body;
+        private SpriteRenderer _shadow;
+        private CharacterRig _rig;
+        private RigAnimator _animator;
+        private Vector2 _animLastPos;
+        private int _sortingOrder = int.MinValue;
         private TextMesh _label;
         private Vector2 _serverPos;
         private byte _serverDir = MoveDir.Stop;
@@ -82,11 +89,16 @@ namespace Game.Client.World
 
         private void Update()
         {
-            if (IsLocal)
+            if (!IsLocal)
             {
-                return;
+                FollowServer();
             }
 
+            UpdateAnimation();
+        }
+
+        private void FollowServer()
+        {
             Vector2 target = _serverPos;
             if (_serverDir != MoveDir.Stop)
             {
@@ -108,14 +120,16 @@ namespace Game.Client.World
             IsLocal = isLocal;
             _mapSize = mapSize;
 
-            var shadow = new GameObject("bong").AddComponent<SpriteRenderer>();
-            shadow.transform.SetParent(transform, false);
-            shadow.sprite = PlaceholderSprites.Shadow;
+            _shadow = new GameObject("bong").AddComponent<SpriteRenderer>();
+            _shadow.transform.SetParent(transform, false);
+            _shadow.sprite = PlaceholderSprites.Shadow;
 
-            _body = new GameObject("than").AddComponent<SpriteRenderer>();
-            _body.transform.SetParent(transform, false);
-            _body.sprite = PlaceholderSprites.Body;
-            _body.color = ColorFor(view.Id, isLocal);
+            _animator = RigBuilder.CreateCharacter(transform, "than", RigBuilder.RigHuman, RigBuilder.AnimHuman, RigBuilder.SheetGrayHuman);
+            if (_animator != null)
+            {
+                _rig = _animator.GetComponent<CharacterRig>();
+                _rig.SetTint(ColorFor(view.Id, isLocal));
+            }
 
             _label = new GameObject("ten").AddComponent<TextMesh>();
             _label.transform.SetParent(transform, false);
@@ -130,6 +144,7 @@ namespace Game.Client.World
 
             Face(view.Dir);
             Snap(view.X, view.Y);
+            _animLastPos = Position;
         }
 
         private void SetPosition(Vector2 pos)
@@ -139,7 +154,18 @@ namespace Game.Client.World
             Position = pos;
             transform.localPosition = new Vector3(pos.x, pos.y, 0f);
             int order = -Mathf.RoundToInt(pos.y * SortingScale);
-            _body.sortingOrder = order;
+            if (order == _sortingOrder)
+            {
+                return;
+            }
+
+            // Bóng dưới mọi bộ phận (bộ phận = order + z, z ≥ 0).
+            _sortingOrder = order;
+            _shadow.sortingOrder = order - 1;
+            if (_rig != null)
+            {
+                _rig.SetSortingBase(order);
+            }
         }
 
         private void Face(byte dir)
@@ -150,7 +176,22 @@ namespace Game.Client.World
                 return;
             }
 
-            _body.flipX = dir >= 3 && dir <= 5;
+            if (_rig != null)
+            {
+                _rig.SetFacingRight(dir < 3 || dir > 5);
+            }
+        }
+
+        private void UpdateAnimation()
+        {
+            if (_animator == null || Time.deltaTime <= 0f)
+            {
+                return;
+            }
+
+            float speed = Vector2.Distance(Position, _animLastPos) / Time.deltaTime;
+            _animLastPos = Position;
+            _animator.Play(speed > RunThresholdTilesPerSec ? RigClipNames.Run : RigClipNames.Idle);
         }
 
         private static Color ColorFor(long id, bool isLocal)
