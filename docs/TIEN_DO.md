@@ -16,7 +16,12 @@
 - T0: `docs/PHAN_TICH_HIEN_TRANG.md` (10 mục, phân loại nguồn, danh sách dùng lại), `docs/BANG_DOI_TEN.md`. Dự án cũ: `D:\GameGiaitri\nso_clone` (chỉ đọc).
 
 ## 4. Bước tiếp theo
-1. M1 (theo `docs/gdd/GOI_LOP1/NHIEM_VU_LOP1.md`).
+1. M1 – chiến đấu + cảnh giới (`NHIEM_VU_LOP1.md` dòng M1; GDD 01, 02, 20, 33, 47; nghiệm thu CAM_GIAC A1–A5, A8, A9, D4). Chia bước:
+   - M1a công thức thuần `Shared/Combat/` + test (giao Gemini, đề `tools/de_bai/m1a_cong_thuc.md`) – ĐANG LÀM.
+   - M1b server: HP/MP thực thể, lệnh đánh thường (0,8 s, tầm 1,5/5 ô), quái cơ bản + AI (file 20), chết/hồi sinh (01 §4), hồi phục (01 §5).
+   - M1c client: nút đánh, vung tay ≤100 ms, khựng hình, giật lùi + chớp trắng, số bay, rung màn, âm tạm (A1–A5, A9).
+   - M1d cấp 1–10, tu vi từ quái, phá bình cảnh (file 02).
+   - M1e Thiên Kiếp 6 đợt + thẻ (`thien_kiep*.csv`), D4 độ kiếp Trúc Cơ quay clip.
 2. Ảnh bộ áo (không chặn): báo khách gửi `docs/gdd/gemini/lop1/1_nhan_vat/lan_01.md` cho Gemini, kèm `ref/khuon/khuon_nv_bo_phan.png` + `docs/gdd/mau_chuan/phong_cach_kim.png`; ảnh về qua "Cập nhật asset" → `python tools/cat_bo_phan.py <ảnh> --khuon tools/khuon_nv.json` → đặt vào `Resources/Rig/BoPhan/`.
 3. Soát tài liệu: Gemini đang viết `docs/SOAT_TAI_LIEU.md` (chỉ đọc GDD). Xong → kiểm vài mục, mục "chặn" thì tự quyết ghi TU_QUYET.
 
