@@ -1,0 +1,37 @@
+{
+  "ma": "KHUON_RAN",
+  "khung": [96, 96],
+  "o": [48, 48],
+  "luoi": [4, 4],
+  "xuong": [
+    {"ten": "goc", "cha": "", "x": 48, "y": 92},
+    {"ten": "dot_1", "cha": "goc", "x": 60, "y": 86},
+    {"ten": "co", "cha": "dot_1", "x": 65, "y": 76},
+    {"ten": "dau", "cha": "co", "x": 69, "y": 66},
+    {"ten": "ham", "cha": "dau", "x": 72, "y": 70},
+    {"ten": "dot_2", "cha": "dot_1", "x": 52, "y": 87},
+    {"ten": "dot_3", "cha": "dot_2", "x": 44, "y": 87},
+    {"ten": "dot_4", "cha": "dot_3", "x": 36, "y": 87},
+    {"ten": "dot_5", "cha": "dot_4", "x": 29, "y": 88},
+    {"ten": "dot_6", "cha": "dot_5", "x": 22, "y": 88},
+    {"ten": "duoi_1", "cha": "dot_6", "x": 16, "y": 89},
+    {"ten": "duoi_2", "cha": "duoi_1", "x": 10, "y": 86}
+  ],
+  "o_gan": [
+    {"ten": "O_DAU", "xuong": "dau", "x": 72, "y": 60},
+    {"ten": "O_THAN", "xuong": "dot_3", "x": 44, "y": 86},
+    {"ten": "O_CHAN", "xuong": "goc", "x": 48, "y": 92}
+  ],
+  "bo_phan": [
+    {"ten": "dau", "xuong": "dau", "z": 9, "mau": "#9BD45A", "hinh": {"loai": "da_giac", "diem": [[64, 61], [77, 62], [80, 66], [76, 69], [65, 69]]}},
+    {"ten": "ham", "xuong": "ham", "z": 8, "mau": "#FFE08A", "hinh": {"loai": "da_giac", "diem": [[67, 68], [78, 69], [76, 72], [68, 72]]}},
+    {"ten": "co", "xuong": "co", "z": 7, "mau": "#4CAF50", "hinh": {"loai": "doan", "tu": [61, 84], "den": [68, 67], "day": 9}},
+    {"ten": "dot_1", "xuong": "dot_1", "z": 6, "mau": "#2E7D32", "hinh": {"loai": "elip", "x": 54, "y": 80, "w": 13, "h": 13}},
+    {"ten": "dot_2", "xuong": "dot_2", "z": 5, "mau": "#6B8E4E", "hinh": {"loai": "elip", "x": 46, "y": 81, "w": 12, "h": 12}},
+    {"ten": "dot_3", "xuong": "dot_3", "z": 4, "mau": "#3FA9F5", "hinh": {"loai": "elip", "x": 38, "y": 81, "w": 12, "h": 12}},
+    {"ten": "dot_4", "xuong": "dot_4", "z": 3, "mau": "#1F6FB2", "hinh": {"loai": "elip", "x": 31, "y": 82, "w": 11, "h": 11}},
+    {"ten": "dot_5", "xuong": "dot_5", "z": 2, "mau": "#7A3FBF", "hinh": {"loai": "elip", "x": 24, "y": 83, "w": 10, "h": 10}},
+    {"ten": "dot_6", "xuong": "dot_6", "z": 1, "mau": "#B66BFF", "hinh": {"loai": "elip", "x": 18, "y": 84, "w": 9, "h": 9}},
+    {"ten": "duoi", "xuong": "duoi_1", "z": 0, "mau": "#E8C547", "hinh": {"loai": "doan", "tu": [19, 89], "den": [10, 86], "day": 5}}
+  ]
+}

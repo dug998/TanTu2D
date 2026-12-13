@@ -1,0 +1,30 @@
+{
+  "ma": "KHUON_KHOI",
+  "khung": [96, 96],
+  "o": [48, 48],
+  "luoi": [4, 4],
+  "xuong": [
+    {"ten": "goc", "cha": "", "x": 48, "y": 92},
+    {"ten": "day", "cha": "goc", "x": 48, "y": 86},
+    {"ten": "than", "cha": "day", "x": 48, "y": 70},
+    {"ten": "dinh", "cha": "than", "x": 48, "y": 53},
+    {"ten": "mat_T", "cha": "than", "x": 58, "y": 65},
+    {"ten": "mat_P", "cha": "than", "x": 50, "y": 66},
+    {"ten": "tay_T", "cha": "than", "x": 34, "y": 71},
+    {"ten": "tay_P", "cha": "than", "x": 62, "y": 71}
+  ],
+  "o_gan": [
+    {"ten": "O_DAU", "xuong": "dinh", "x": 48, "y": 46},
+    {"ten": "O_THAN", "xuong": "than", "x": 48, "y": 70},
+    {"ten": "O_CHAN", "xuong": "goc", "x": 48, "y": 92}
+  ],
+  "bo_phan": [
+    {"ten": "tay_T", "xuong": "tay_T", "z": 0, "mau": "#2E7D32", "hinh": {"loai": "doan", "tu": [34, 71], "den": [26, 76], "day": 6}},
+    {"ten": "day", "xuong": "day", "z": 1, "mau": "#6B8E4E", "hinh": {"loai": "da_giac", "diem": [[34, 81], [62, 81], [66, 92], [30, 92]]}},
+    {"ten": "than", "xuong": "than", "z": 2, "mau": "#4CAF50", "hinh": {"loai": "elip", "x": 31, "y": 54, "w": 34, "h": 32}},
+    {"ten": "dinh", "xuong": "dinh", "z": 3, "mau": "#9BD45A", "hinh": {"loai": "elip", "x": 38, "y": 47, "w": 20, "h": 11}},
+    {"ten": "mat_T", "xuong": "mat_T", "z": 4, "mau": "#FFE08A", "hinh": {"loai": "elip", "x": 56, "y": 62, "w": 5, "h": 6}},
+    {"ten": "mat_P", "xuong": "mat_P", "z": 5, "mau": "#FFF2B3", "hinh": {"loai": "elip", "x": 47, "y": 63, "w": 6, "h": 6}},
+    {"ten": "tay_P", "xuong": "tay_P", "z": 6, "mau": "#3FA9F5", "hinh": {"loai": "doan", "tu": [62, 71], "den": [70, 76], "day": 6}}
+  ]
+}

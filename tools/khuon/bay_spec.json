@@ -1,0 +1,39 @@
+{
+  "ma": "KHUON_BAY",
+  "khung": [96, 96],
+  "o": [48, 48],
+  "luoi": [4, 4],
+  "xuong": [
+    {"ten": "goc", "cha": "", "x": 48, "y": 92},
+    {"ten": "than", "cha": "goc", "x": 48, "y": 60},
+    {"ten": "co", "cha": "than", "x": 56, "y": 56},
+    {"ten": "dau", "cha": "co", "x": 60, "y": 52},
+    {"ten": "mo", "cha": "dau", "x": 66, "y": 53},
+    {"ten": "canh_trong_T", "cha": "than", "x": 47, "y": 54},
+    {"ten": "canh_ngoai_T", "cha": "canh_trong_T", "x": 38, "y": 43},
+    {"ten": "canh_trong_P", "cha": "than", "x": 44, "y": 57},
+    {"ten": "canh_ngoai_P", "cha": "canh_trong_P", "x": 32, "y": 48},
+    {"ten": "duoi_1", "cha": "than", "x": 37, "y": 63},
+    {"ten": "duoi_2", "cha": "duoi_1", "x": 26, "y": 66},
+    {"ten": "chan_T", "cha": "than", "x": 50, "y": 67},
+    {"ten": "chan_P", "cha": "than", "x": 46, "y": 68}
+  ],
+  "o_gan": [
+    {"ten": "O_DAU", "xuong": "dau", "x": 61, "y": 44},
+    {"ten": "O_THAN", "xuong": "than", "x": 48, "y": 60},
+    {"ten": "O_CHAN", "xuong": "goc", "x": 48, "y": 92},
+    {"ten": "O_LUNG", "xuong": "than", "x": 47, "y": 52}
+  ],
+  "bo_phan": [
+    {"ten": "than", "xuong": "than", "z": 5, "mau": "#C9C3B8", "hinh": {"loai": "elip", "x": 37, "y": 53, "w": 22, "h": 15}},
+    {"ten": "dau", "xuong": "dau", "z": 7, "mau": "#E6E6E6", "hinh": {"loai": "elip", "x": 55, "y": 45, "w": 13, "h": 12}},
+    {"ten": "mo", "xuong": "mo", "z": 6, "mau": "#E8C547", "hinh": {"loai": "da_giac", "diem": [[65, 50], [74, 53], [65, 55]]}},
+    {"ten": "canh_trong_T", "xuong": "canh_trong_T", "z": 0, "mau": "#5A6B7A", "hinh": {"loai": "da_giac", "diem": [[47, 56], [52, 52], [43, 41], [36, 44]]}},
+    {"ten": "canh_ngoai_T", "xuong": "canh_ngoai_T", "z": 1, "mau": "#3A3A4A", "hinh": {"loai": "da_giac", "diem": [[42, 42], [35, 45], [22, 36], [28, 31]]}},
+    {"ten": "canh_trong_P", "xuong": "canh_trong_P", "z": 8, "mau": "#3FA9F5", "hinh": {"loai": "da_giac", "diem": [[45, 59], [50, 55], [38, 45], [30, 50]]}},
+    {"ten": "canh_ngoai_P", "xuong": "canh_ngoai_P", "z": 9, "mau": "#BFE3F2", "hinh": {"loai": "da_giac", "diem": [[36, 47], [29, 51], [15, 43], [21, 37]]}},
+    {"ten": "duoi", "xuong": "duoi_1", "z": 2, "mau": "#7A3FBF", "hinh": {"loai": "da_giac", "diem": [[38, 61], [38, 66], [22, 69], [24, 62]]}},
+    {"ten": "chan_T", "xuong": "chan_T", "z": 3, "mau": "#8B5E34", "hinh": {"loai": "doan", "tu": [50, 67], "den": [49, 74], "day": 3}},
+    {"ten": "chan_P", "xuong": "chan_P", "z": 4, "mau": "#D9B26F", "hinh": {"loai": "doan", "tu": [46, 68], "den": [45, 75], "day": 3}}
+  ]
+}

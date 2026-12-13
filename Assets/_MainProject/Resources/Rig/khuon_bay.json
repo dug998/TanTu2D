@@ -1,0 +1,247 @@
+{
+  "ma": "KHUON_BAY",
+  "khungW": 96,
+  "khungH": 96,
+  "oW": 48,
+  "oH": 48,
+  "cot": 4,
+  "hang": 4,
+  "xuong": [
+    {
+      "ten": "goc",
+      "cha": "",
+      "x": 48,
+      "y": 92
+    },
+    {
+      "ten": "than",
+      "cha": "goc",
+      "x": 48,
+      "y": 60
+    },
+    {
+      "ten": "co",
+      "cha": "than",
+      "x": 56,
+      "y": 56
+    },
+    {
+      "ten": "dau",
+      "cha": "co",
+      "x": 60,
+      "y": 52
+    },
+    {
+      "ten": "mo",
+      "cha": "dau",
+      "x": 66,
+      "y": 53
+    },
+    {
+      "ten": "canh_trong_T",
+      "cha": "than",
+      "x": 47,
+      "y": 54
+    },
+    {
+      "ten": "canh_ngoai_T",
+      "cha": "canh_trong_T",
+      "x": 38,
+      "y": 43
+    },
+    {
+      "ten": "canh_trong_P",
+      "cha": "than",
+      "x": 44,
+      "y": 57
+    },
+    {
+      "ten": "canh_ngoai_P",
+      "cha": "canh_trong_P",
+      "x": 32,
+      "y": 48
+    },
+    {
+      "ten": "duoi_1",
+      "cha": "than",
+      "x": 37,
+      "y": 63
+    },
+    {
+      "ten": "duoi_2",
+      "cha": "duoi_1",
+      "x": 26,
+      "y": 66
+    },
+    {
+      "ten": "chan_T",
+      "cha": "than",
+      "x": 50,
+      "y": 67
+    },
+    {
+      "ten": "chan_P",
+      "cha": "than",
+      "x": 46,
+      "y": 68
+    }
+  ],
+  "oGan": [
+    {
+      "ten": "O_DAU",
+      "xuong": "dau",
+      "x": 61,
+      "y": 44
+    },
+    {
+      "ten": "O_THAN",
+      "xuong": "than",
+      "x": 48,
+      "y": 60
+    },
+    {
+      "ten": "O_CHAN",
+      "xuong": "goc",
+      "x": 48,
+      "y": 92
+    },
+    {
+      "ten": "O_LUNG",
+      "xuong": "than",
+      "x": 47,
+      "y": 52
+    }
+  ],
+  "boPhan": [
+    {
+      "ten": "than",
+      "xuong": "than",
+      "z": 5,
+      "oX": 0,
+      "oY": 0,
+      "khopX": 24,
+      "khopY": 23,
+      "khungX": 37,
+      "khungY": 53,
+      "rong": 22,
+      "cao": 15
+    },
+    {
+      "ten": "dau",
+      "xuong": "dau",
+      "z": 7,
+      "oX": 48,
+      "oY": 0,
+      "khopX": 22,
+      "khopY": 25,
+      "khungX": 55,
+      "khungY": 45,
+      "rong": 13,
+      "cao": 12
+    },
+    {
+      "ten": "mo",
+      "xuong": "mo",
+      "z": 6,
+      "oX": 96,
+      "oY": 0,
+      "khopX": 20,
+      "khopY": 24,
+      "khungX": 65,
+      "khungY": 50,
+      "rong": 10,
+      "cao": 6
+    },
+    {
+      "ten": "canh_trong_T",
+      "xuong": "canh_trong_T",
+      "z": 0,
+      "oX": 144,
+      "oY": 0,
+      "khopX": 26,
+      "khopY": 29,
+      "khungX": 36,
+      "khungY": 41,
+      "rong": 17,
+      "cao": 16
+    },
+    {
+      "ten": "canh_ngoai_T",
+      "xuong": "canh_ngoai_T",
+      "z": 1,
+      "oX": 0,
+      "oY": 48,
+      "khopX": 29,
+      "khopY": 28,
+      "khungX": 22,
+      "khungY": 31,
+      "rong": 21,
+      "cao": 15
+    },
+    {
+      "ten": "canh_trong_P",
+      "xuong": "canh_trong_P",
+      "z": 8,
+      "oX": 48,
+      "oY": 48,
+      "khopX": 27,
+      "khopY": 28,
+      "khungX": 30,
+      "khungY": 45,
+      "rong": 21,
+      "cao": 15
+    },
+    {
+      "ten": "canh_ngoai_P",
+      "xuong": "canh_ngoai_P",
+      "z": 9,
+      "oX": 96,
+      "oY": 48,
+      "khopX": 30,
+      "khopY": 27,
+      "khungX": 15,
+      "khungY": 37,
+      "rong": 22,
+      "cao": 15
+    },
+    {
+      "ten": "duoi",
+      "xuong": "duoi_1",
+      "z": 2,
+      "oX": 144,
+      "oY": 48,
+      "khopX": 30,
+      "khopY": 21,
+      "khungX": 22,
+      "khungY": 61,
+      "rong": 17,
+      "cao": 9
+    },
+    {
+      "ten": "chan_T",
+      "xuong": "chan_T",
+      "z": 3,
+      "oX": 0,
+      "oY": 96,
+      "khopX": 24,
+      "khopY": 20,
+      "khungX": 48,
+      "khungY": 66,
+      "rong": 4,
+      "cao": 10
+    },
+    {
+      "ten": "chan_P",
+      "xuong": "chan_P",
+      "z": 4,
+      "oX": 48,
+      "oY": 96,
+      "khopX": 24,
+      "khopY": 20,
+      "khungX": 44,
+      "khungY": 67,
+      "rong": 4,
+      "cao": 10
+    }
+  ]
+}
