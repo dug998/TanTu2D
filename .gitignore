@@ -25,3 +25,4 @@ __pycache__/
 # Mật khẩu DB trên máy, không đưa lên git
 server/appsettings.Local.json
 server/logs/
+tools/gemini/log/

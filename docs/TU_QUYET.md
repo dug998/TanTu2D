@@ -26,3 +26,4 @@
 | 13/12/2026 | M0 – MOVE_INPUT | Trả `MOVE_INPUT_OK` rỗng | File 27 §1: mỗi lệnh đúng một phản hồi; chỉ gửi khi đổi hướng nên ít gói | `GameWorld.cs` |
 | 13/12/2026 | M0 – màn đăng nhập | IMGUI tạm, chữ viết thẳng (chưa text ID); scene tự dựng bằng `ClientBootstrap` | text.csv chưa có khóa UI; màn thật làm ở M5 bằng UIScreen theo ui_lop1.md | `DevLoginGui.cs`, `ClientBootstrap.cs` |
 | 13/12/2026 | M0 – dữ liệu client | `tools/chep_du_lieu_client.py` chép `map/error_code/text.csv` vào `Resources/Data` | Client chỉ cần phần hiển thị (file 21 §3.1) | `tools/chep_du_lieu_client.py` |
+| 13/12/2026 | Giao việc cho Gemini | Claude Code giao việc máy móc cho Gemini 4 Neon qua `agy -p` (`tools/gemini/giao_viec.sh` + `LUAT.md`); Gemini chỉ đọc/ghi file, không chạy terminal; Claude build, test, soát rồi mới commit | Khách hàng yêu cầu tiết kiệm token; chế độ chạy nền của agy từ chối lệnh terminal | `tools/gemini/` |
