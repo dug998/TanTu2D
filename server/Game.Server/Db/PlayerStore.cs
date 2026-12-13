@@ -1,0 +1,199 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Game.Shared.Net;
+using MySqlConnector;
+
+namespace Game.Server.Db
+{
+    /// <summary>
+    /// Đọc/ghi bảng account, player (docs/gdd/sql/player_schema.sql). Server là nơi duy nhất ghi.
+    /// Mỗi lệnh mở kết nối từ pool; gọi được từ mọi luồng.
+    /// </summary>
+    public sealed class PlayerStore
+    {
+        private const int DuplicateKeyError = 1062;
+        private const string PlayerColumns = "player_id, account_id, ten, gioi, sect_id, level, tu_vi, map_id, x, y, hp, mp, online_cuoi, toc_mau";
+
+        private readonly string _connectionString;
+
+        public PlayerStore(string connectionString)
+        {
+            _connectionString = connectionString;
+        }
+
+        public async Task<AccountRecord> FindAccountAsync(string userName)
+        {
+            await using MySqlConnection connection = await OpenAsync();
+            await using var cmd = new MySqlCommand(
+                "SELECT account_id, ten_dang_nhap, mat_khau_hash, khoa_den FROM account WHERE ten_dang_nhap = @u", connection);
+            cmd.Parameters.AddWithValue("@u", userName);
+            await using MySqlDataReader reader = await cmd.ExecuteReaderAsync();
+            if (!await reader.ReadAsync())
+            {
+                return null;
+            }
+
+            return new AccountRecord
+            {
+                AccountId = reader.GetInt64(0),
+                UserName = reader.GetString(1),
+                PasswordHash = reader.GetString(2),
+                LockedUntil = reader.IsDBNull(3) ? (DateTime?)null : reader.GetDateTime(3)
+            };
+        }
+
+        /// <summary>Tạo tài khoản; trùng tên (hai máy tạo cùng lúc) trả null.</summary>
+        public async Task<AccountRecord> CreateAccountAsync(string userName, string passwordHash)
+        {
+            await using MySqlConnection connection = await OpenAsync();
+            await using var cmd = new MySqlCommand(
+                "INSERT INTO account (ten_dang_nhap, mat_khau_hash, tao_luc) VALUES (@u, @h, UTC_TIMESTAMP(3))", connection);
+            cmd.Parameters.AddWithValue("@u", userName);
+            cmd.Parameters.AddWithValue("@h", passwordHash);
+            try
+            {
+                await cmd.ExecuteNonQueryAsync();
+            }
+            catch (MySqlException ex) when (ex.Number == DuplicateKeyError)
+            {
+                return null;
+            }
+
+            return new AccountRecord { AccountId = cmd.LastInsertedId, UserName = userName, PasswordHash = passwordHash };
+        }
+
+        public async Task<List<PlayerRecord>> ListPlayersAsync(long accountId)
+        {
+            await using MySqlConnection connection = await OpenAsync();
+            await using var cmd = new MySqlCommand(
+                $"SELECT {PlayerColumns} FROM player WHERE account_id = @a ORDER BY player_id", connection);
+            cmd.Parameters.AddWithValue("@a", accountId);
+            var list = new List<PlayerRecord>();
+            await using MySqlDataReader reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                list.Add(ReadPlayer(reader));
+            }
+
+            return list;
+        }
+
+        public async Task<PlayerRecord> LoadPlayerAsync(long playerId)
+        {
+            await using MySqlConnection connection = await OpenAsync();
+            await using var cmd = new MySqlCommand($"SELECT {PlayerColumns} FROM player WHERE player_id = @p", connection);
+            cmd.Parameters.AddWithValue("@p", playerId);
+            await using MySqlDataReader reader = await cmd.ExecuteReaderAsync();
+            return await reader.ReadAsync() ? ReadPlayer(reader) : null;
+        }
+
+        /// <summary>Tạo nhân vật trong một giao dịch: đếm số nhân vật của tài khoản rồi chèn. Tên trùng → TEN_TRUNG.</summary>
+        public async Task<CreateCharResult> CreatePlayerAsync(PlayerRecord player, string realmId, int maxChars)
+        {
+            await using MySqlConnection connection = await OpenAsync();
+            await using MySqlTransaction tx = await connection.BeginTransactionAsync();
+
+            await using (var count = new MySqlCommand("SELECT COUNT(*) FROM player WHERE account_id = @a FOR UPDATE", connection, tx))
+            {
+                count.Parameters.AddWithValue("@a", player.AccountId);
+                if (Convert.ToInt32(await count.ExecuteScalarAsync()) >= maxChars)
+                {
+                    return new CreateCharResult { ErrorCode = ErrorCode.DuNhanVat };
+                }
+            }
+
+            await using var insert = new MySqlCommand(
+                "INSERT INTO player (account_id, ten, gioi, toc_mau, level, realm_id, tu_vi, map_id, x, y, hp, mp, tao_luc) " +
+                "VALUES (@a, @n, @g, @t, @l, @r, 0, @m, @x, @y, @hp, @mp, UTC_TIMESTAMP(3))", connection, tx);
+            insert.Parameters.AddWithValue("@a", player.AccountId);
+            insert.Parameters.AddWithValue("@n", player.Name);
+            insert.Parameters.AddWithValue("@g", player.Gender);
+            insert.Parameters.AddWithValue("@t", player.HairColor);
+            insert.Parameters.AddWithValue("@l", player.Level);
+            insert.Parameters.AddWithValue("@r", realmId);
+            insert.Parameters.AddWithValue("@m", player.MapId);
+            insert.Parameters.AddWithValue("@x", player.X);
+            insert.Parameters.AddWithValue("@y", player.Y);
+            insert.Parameters.AddWithValue("@hp", player.Hp);
+            insert.Parameters.AddWithValue("@mp", player.Mp);
+            try
+            {
+                await insert.ExecuteNonQueryAsync();
+            }
+            catch (MySqlException ex) when (ex.Number == DuplicateKeyError)
+            {
+                return new CreateCharResult { ErrorCode = ErrorCode.TenTrung };
+            }
+
+            await tx.CommitAsync();
+            player.PlayerId = insert.LastInsertedId;
+            return new CreateCharResult { Player = player };
+        }
+
+        public async Task SavePositionsAsync(IReadOnlyList<PositionSave> saves)
+        {
+            if (saves.Count == 0)
+            {
+                return;
+            }
+
+            await using MySqlConnection connection = await OpenAsync();
+            await using MySqlTransaction tx = await connection.BeginTransactionAsync();
+            await using var cmd = new MySqlCommand(
+                "UPDATE player SET map_id = @m, x = @x, y = @y, online_cuoi = UTC_TIMESTAMP(3) WHERE player_id = @p", connection, tx);
+            MySqlParameter map = cmd.Parameters.Add("@m", MySqlDbType.VarChar);
+            MySqlParameter x = cmd.Parameters.Add("@x", MySqlDbType.Int32);
+            MySqlParameter y = cmd.Parameters.Add("@y", MySqlDbType.Int32);
+            MySqlParameter id = cmd.Parameters.Add("@p", MySqlDbType.Int64);
+            foreach (PositionSave save in saves)
+            {
+                map.Value = save.MapId;
+                x.Value = save.X;
+                y.Value = save.Y;
+                id.Value = save.PlayerId;
+                await cmd.ExecuteNonQueryAsync();
+            }
+
+            await tx.CommitAsync();
+        }
+
+        public async Task SetLevelAsync(long playerId, int level, string realmId)
+        {
+            await using MySqlConnection connection = await OpenAsync();
+            await using var cmd = new MySqlCommand("UPDATE player SET level = @l, realm_id = @r WHERE player_id = @p", connection);
+            cmd.Parameters.AddWithValue("@l", level);
+            cmd.Parameters.AddWithValue("@r", realmId);
+            cmd.Parameters.AddWithValue("@p", playerId);
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        private async Task<MySqlConnection> OpenAsync()
+        {
+            var connection = new MySqlConnection(_connectionString);
+            await connection.OpenAsync();
+            return connection;
+        }
+
+        private static PlayerRecord ReadPlayer(MySqlDataReader reader)
+        {
+            return new PlayerRecord
+            {
+                PlayerId = reader.GetInt64(0),
+                AccountId = reader.GetInt64(1),
+                Name = reader.GetString(2),
+                Gender = reader.GetString(3),
+                SectId = reader.IsDBNull(4) ? null : reader.GetString(4),
+                Level = reader.GetInt32(5),
+                TuVi = reader.GetInt64(6),
+                MapId = reader.GetString(7),
+                X = reader.GetInt32(8),
+                Y = reader.GetInt32(9),
+                Hp = reader.GetInt32(10),
+                Mp = reader.GetInt32(11),
+                LastLoginUnixMs = reader.IsDBNull(12) ? 0 : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(12), DateTimeKind.Utc)).ToUnixTimeMilliseconds(),
+                HairColor = reader.GetInt32(13)
+            };
+        }
+    }
+}

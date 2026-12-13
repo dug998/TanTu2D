@@ -93,8 +93,8 @@ CREATE TABLE `art_ref` (
 CREATE TABLE `asset_list` (
   `asset_id` VARCHAR(64) NOT NULL,
   `nhom` VARCHAR(64),
-  `kich_thuoc` TEXT,
-  `frame` TEXT,
+  `kich_thuoc` VARCHAR(255),
+  `frame` VARCHAR(255),
   `mo_ta` TEXT,
   `prompt_pixellab` TEXT,
   `tham_chieu` VARCHAR(64),
@@ -177,7 +177,7 @@ CREATE TABLE `boss` (
 CREATE TABLE `boss_co_che` (
   `boss_id` VARCHAR(64) NOT NULL,
   `ma` VARCHAR(64) NOT NULL,
-  `tham_so` VARCHAR(64),
+  `tham_so` VARCHAR(255),
   `_mo_ta` TEXT,
   PRIMARY KEY (`boss_id`, `ma`),
   FOREIGN KEY (`boss_id`) REFERENCES `boss`(`boss_id`)
@@ -355,7 +355,7 @@ CREATE TABLE `sect` (
 ) ENGINE=InnoDB;
 
 CREATE TABLE `chieu_van_pvp_test` (
-  `level` VARCHAR(64) NOT NULL,
+  `level` INT NOT NULL,
   `sect_id` VARCHAR(64) NOT NULL,
   `khong_chieu_van` VARCHAR(64),
   `them_100` VARCHAR(64),
@@ -470,7 +470,7 @@ CREATE TABLE `content_pack` (
   `event_id` VARCHAR(64),
   `shop_id` VARCHAR(64),
   `set_id` VARCHAR(64),
-  `mon` VARCHAR(64),
+  `mon` TEXT,
   `trang_thai` VARCHAR(64),
   PRIMARY KEY (`pack_id`),
   FOREIGN KEY (`event_id`) REFERENCES `event`(`event_id`),
@@ -769,7 +769,7 @@ CREATE TABLE `drop_pool` (
 ) ENGINE=InnoDB;
 
 CREATE TABLE `econ_quai_nguy_hiem` (
-  `canh_gioi` TEXT NOT NULL,
+  `canh_gioi` VARCHAR(255) NOT NULL,
   `he_so_sat_thuong_quai_thuong` VARCHAR(64),
   `mat_mau_rong_pct_phut_tb` VARCHAR(64),
   `mat_mau_rong_pct_phut_can_chien_max` VARCHAR(64),
@@ -778,7 +778,7 @@ CREATE TABLE `econ_quai_nguy_hiem` (
 
 CREATE TABLE `econ_sim` (
   `arch` VARCHAR(64) NOT NULL,
-  `canh_gioi` TEXT NOT NULL,
+  `canh_gioi` VARCHAR(255) NOT NULL,
   `so_ngay` VARCHAR(64),
   `lt_vao` VARCHAR(64),
   `ty_le_ra_vao` VARCHAR(64),
@@ -802,7 +802,7 @@ CREATE TABLE `econ_sim_ngay` (
   `arch` VARCHAR(64) NOT NULL,
   `ngay` INT NOT NULL,
   `level` INT,
-  `canh_gioi` VARCHAR(64),
+  `canh_gioi` VARCHAR(255),
   `vao` INT,
   `ra` INT,
   `ton` INT,
@@ -815,7 +815,7 @@ CREATE TABLE `econ_sim_ngay` (
 ) ENGINE=InnoDB;
 
 CREATE TABLE `econ_thuoc` (
-  `canh_gioi` TEXT NOT NULL,
+  `canh_gioi` VARCHAR(255) NOT NULL,
   `thuoc_moi_gio` VARCHAR(64),
   `thu_nhap_gio` VARCHAR(64),
   `ty_le` VARCHAR(64),
@@ -825,7 +825,7 @@ CREATE TABLE `econ_thuoc` (
 
 CREATE TABLE `econ_truoc_chinh` (
   `arch` VARCHAR(64) NOT NULL,
-  `canh_gioi` VARCHAR(64) NOT NULL,
+  `canh_gioi` VARCHAR(255) NOT NULL,
   `so_ngay` INT,
   `lt_vao` INT,
   `ty_le_ra_vao` VARCHAR(64),
@@ -1028,7 +1028,7 @@ CREATE TABLE `gift_code_loai` (
   `han_ngay` INT,
   `tran_gio_thu_nhap` INT,
   `qua_mau` VARCHAR(64),
-  `khi_nao` VARCHAR(64),
+  `khi_nao` VARCHAR(255),
   PRIMARY KEY (`loai`)
 ) ENGINE=InnoDB;
 
@@ -1108,7 +1108,7 @@ CREATE TABLE `kiem_cheo` (
 
 CREATE TABLE `kiep_sim` (
   `den_realm` VARCHAR(64) NOT NULL,
-  `canh_gioi` TEXT,
+  `canh_gioi` VARCHAR(255),
   `k_R_bp` VARCHAR(64),
   `tam_ma_hs_bp` VARCHAR(64),
   `co_chuan_bi` VARCHAR(64),
@@ -1265,12 +1265,12 @@ CREATE TABLE `map_luat` (
 CREATE TABLE `map_thong_so_lop1` (
   `map_id` VARCHAR(64) NOT NULL,
   `ten` VARCHAR(64),
-  `goc` TEXT,
+  `goc` VARCHAR(255),
   `tileset` VARCHAR(64),
   `mau_chu_dao` VARCHAR(64),
   `lop_phu` VARCHAR(64),
-  `landmark` TEXT,
-  `tile_can_ve` TEXT,
+  `landmark` VARCHAR(255),
+  `tile_can_ve` VARCHAR(255),
   `khong_khi` VARCHAR(64),
   PRIMARY KEY (`map_id`)
 ) ENGINE=InnoDB;
@@ -1278,11 +1278,11 @@ CREATE TABLE `map_thong_so_lop1` (
 CREATE TABLE `map_thong_so_lop2` (
   `map_id` VARCHAR(64) NOT NULL,
   `ten` VARCHAR(64),
-  `goc` TEXT,
+  `goc` VARCHAR(255),
   `tileset` VARCHAR(64),
   `mau_chu_dao` VARCHAR(64),
   `lop_phu` VARCHAR(64),
-  `landmark` TEXT,
+  `landmark` VARCHAR(255),
   `tile_can_ve` VARCHAR(64),
   `khong_khi` VARCHAR(64),
   PRIMARY KEY (`map_id`)
@@ -1383,7 +1383,7 @@ CREATE TABLE `npc` (
   `sect_id` VARCHAR(64),
   `vai_tro` VARCHAR(64),
   `chuc_nang` TEXT,
-  `tham_chieu` VARCHAR(64),
+  `tham_chieu` VARCHAR(255),
   `hien_khi_quest` VARCHAR(64),
   `_ten` TEXT,
   `_ngoai_hinh` TEXT,
@@ -1396,8 +1396,8 @@ CREATE TABLE `npc` (
 CREATE TABLE `npc_dialogue` (
   `npc_id` VARCHAR(64) NOT NULL,
   `ten` VARCHAR(64),
-  `cau_1` TEXT,
-  `cau_2` TEXT,
+  `cau_1` VARCHAR(255),
+  `cau_2` VARCHAR(255),
   `cau_3` VARCHAR(64),
   PRIMARY KEY (`npc_id`)
 ) ENGINE=InnoDB;
@@ -1516,7 +1516,7 @@ CREATE TABLE `playtest_kinhte` (
   `_row` INT NOT NULL AUTO_INCREMENT,
   `arch` VARCHAR(64),
   `sect_id` VARCHAR(64),
-  `canh_gioi` TEXT,
+  `canh_gioi` VARCHAR(255),
   `so_ngay` INT,
   `tieu_tren_kiem` VARCHAR(64),
   `thuoc_pct` VARCHAR(64),
@@ -1930,7 +1930,7 @@ CREATE TABLE `tan_hon_loi` (
 
 CREATE TABLE `team_sim` (
   `level` INT NOT NULL,
-  `doi` TEXT NOT NULL,
+  `doi` VARCHAR(255) NOT NULL,
   `dps_boss` VARCHAR(64),
   `song_tuong_doi` VARCHAR(64),
   `dap_quai_phut` VARCHAR(64),
@@ -2102,7 +2102,7 @@ CREATE TABLE `unlock` (
 
 CREATE TABLE `vandap` (
   `cau_id` VARCHAR(64) NOT NULL,
-  `cau_hoi` TEXT,
+  `cau_hoi` VARCHAR(255),
   `A` VARCHAR(64),
   `B` VARCHAR(64),
   `C` VARCHAR(64),

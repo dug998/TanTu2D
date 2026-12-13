@@ -3,3 +3,9 @@
 ## 13/12/2026
 - Nhận tài liệu GDD v12.0 vào `docs/gdd/`; chép `tools/`, lệnh, skill `tt-*`, 5 subagent; gộp `CLAUDE.md`; `.gitignore`, `.gitattributes`.
 - T0: soát dự án cũ `nso_clone` (chỉ đọc) → `docs/PHAN_TICH_HIEN_TRANG.md`, `docs/BANG_DOI_TEN.md`; 5 dòng TU_QUYET.
+- M0 (phần 1): cài .NET 8 / MySQL 8 trên D:; nạp DB `tantu` (171 bảng); sửa `tools/gen_sql.py` cho MySQL thật.
+  - Game.Shared (`Assets/_MainProject/Scripts/Shared`, asmdef không Unity): 13 file dùng lại + giao thức file 27 phần M0 (vỏ gói, khung TCP, HELLO/LOGIN/CHAR_*/ENTER_OK/PING/MOVE_INPUT/ENTITY_*/MAP_CHANGE/NOTICE/ERROR/GM_COMMAND).
+  - Game.Server (`server/`, .NET 8): TCP, nhịp 20/giây, phát di chuyển 10/giây, MySQL (account/player), băm mật khẩu PBKDF2, đá phiên cũ, chống trùng seq 30 giây, giới hạn tần suất, RNG có seed + log, lệnh GM `/who /tp /setlevel /kick /seed`, log file, lưu vị trí 30 giây + khi rời.
+  - Game.Bot: bot thử + `--kiem-loi` (34 ca giao thức). Game.Tests: 29 unit test.
+  - Client Unity (`Assets/_MainProject/Scripts/Client`): NetClient (luồng riêng, ping, hết giờ), GameSession (tự nối lại, vào lại đúng nhân vật), WorldView (dự đoán di chuyển, nội suy người khác, camera 1280×720 PPU 64), màn đăng nhập TẠM (IMGUI).
+  - `error_code.csv` thêm `KHONG_HOP_LE` (file 21 §2). `server/sql/01_player_bo_sung.sql` thêm cột `player.toc_mau`.

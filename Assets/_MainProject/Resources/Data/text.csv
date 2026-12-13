@@ -1,0 +1,1573 @@
+key,vi
+desc.BUFF_BAY_MIEN,"Boss bay lên, miễn mọi sát thương"
+desc.BUFF_CANCO_BATON,−20% tu vi 60 phút
+desc.BUFF_CHAM,Giảm tốc chạy
+desc.BUFF_CHAYMAU,Mất % HP tối đa mỗi giây; không lên boss
+desc.BUFF_CHOANG,"Không di chuyển, không đánh, không dùng chiêu"
+desc.BUFF_CUONG_NO,Boss tăng sát thương / tốc đánh
+desc.BUFF_DOC_TANG,"Độc cộng tầng, tối đa 5 tầng; mỗi tầng gây % Công mỗi giây"
+desc.BUFF_DONGBANG,Như choáng; bị đánh vẫn giữ; hết thì vỡ vụn
+desc.BUFF_GIAM_HOI,Giảm hiệu quả hồi máu nhận
+desc.BUFF_HOATHAN,+Sát thương; đánh thường nổ lan
+desc.BUFF_HOI_XUAN,Hồi máu mỗi giây theo % Công người gắn
+desc.BUFF_KETGIOI,Giảm sát thương nhận khi đứng trong kết giới
+desc.BUFF_KHIEN,Hấp thụ sát thương; tổng khiên tối đa 50% HP
+desc.BUFF_KHIEN_BANG,Khiên; khi vỡ đóng băng kẻ địch quanh mình
+desc.BUFF_KHIEN_NGUHANH,Chỉ đòn hệ khắc với hệ của pha mới gây sát thương lên boss
+desc.BUFF_KHIEUKHICH,Quái buộc đánh người khiêu khích; không tác dụng lên người chơi
+desc.BUFF_KHIHUYET_SUY,Thọ nguyên 80–99%: giảm tu vi (config tho_nguyen)
+desc.BUFF_KIEMTAM,+Bạo kích; đánh thường chém thêm 1 nhát
+desc.BUFF_KIMCANG,Giảm mạnh sát thương nhận
+desc.BUFF_ME_HOAC,Điều khiển di chuyển bị đảo ngược
+desc.BUFF_MIEN_KC,Miễn khống chế
+desc.BUFF_NGUHANH_TRAN,Theo số hệ trong đội (file 19)
+desc.BUFF_PHAGIAP,Giảm Thủ
+desc.BUFF_TANG_THU,Tăng Thủ
+desc.BUFF_THIENAN,+5% tu vi cả server
+desc.BUFF_THIENDAO_APCHE,"Ép chỉ số, rơi đồ còn 10% ở map thấp"
+desc.BUFF_THIENUY,−5% tu vi cả server
+desc.BUFF_THIEU,Sát thương mỗi giây theo % Công người gắn
+desc.BUFF_THO_TAN,"Thọ nguyên ≥100%: giảm tu vi, phá chướng, kháng lôi; ±3% khi đánh người cùng đại cảnh giới (config)"
+desc.BUFF_TIEN_GIAP_BOSS,Boss giảm sát thương nhận
+desc.BUFF_TONG_THANG,+tu vi treo cả tuần
+desc.BUFF_TROI,"Không di chuyển, không lướt; vẫn đánh và dùng chiêu"
+desc.BUFF_TUKHI_X2,Tu vi nhận ×2
+desc.BUFF_TUKHI_X3,Tu vi nhận ×3
+desc.BUFF_UYAP,−10% tốc chạy và tốc thi triển mỗi mức chênh (tối đa −30%)
+desc.BUFF_XICHVIEM,+Công; kẻ đánh cận chiến vào mình bị thiêu
+desc.QST_MAIN_101,"Bái kiến chưởng môn, nhận áo đệ tử"
+desc.QST_MAIN_102,"Nhận lệnh bài, gặp Nhiệm Vụ Đường"
+desc.QST_MAIN_103,Học thần thông thứ 3 rồi ra Hằng Nhạc Trấn nhận lừa
+desc.QST_MAIN_104,Lập đội vào bí cảnh Linh Huyệt lần đầu
+desc.QST_MAIN_105,"Thu thập nguyên liệu, nhờ Đan Phòng luyện Trúc Cơ Đan"
+desc.QST_MAIN_201,"Nhận phi kiếm gỗ, bay qua cầu treo Quyết Minh Cốc"
+desc.QST_MAIN_202,Bắt linh thú đầu tiên bằng Ngự Thú Phù
+desc.QST_MAIN_203,Qua tầng 10 Thông Thiên Tháp
+desc.QST_MAIN_204,Mang Mảnh gương cổ tới Tàng Kinh Các
+desc.QST_MAIN_301,Đánh bại phân thân của trưởng lão rồi chọn hướng Chân Truyền
+desc.QST_MAIN_302,Lập hoặc gia nhập một gia tộc
+desc.QST_MAIN_303,Luyện viên đan đầu tiên trong động phủ
+desc.QST_MAIN_304,Tham gia boss thế giới lần đầu
+desc.QST_MAIN_305,Chuẩn bị Hóa Anh Đan
+desc.QST_MAIN_401,Đăng ký tông chiến
+desc.QST_MAIN_402,Qua phó bản tổ đội lần đầu
+desc.QST_MAIN_403,"Đêm giông, gương chiếu ra bóng một người lạ"
+desc.QST_MAIN_501,Bái kiến triều đình Thiên Đô
+desc.QST_MAIN_502,Giữ cứ điểm ở Chiến Vực 5 phút
+desc.QST_MAIN_503,Vào U Minh Quỷ Vực lần đầu
+desc.QST_MAIN_601,Đục lỗ khảm thứ 3
+desc.QST_MAIN_602,"Gương nứt thêm, hiện chữ ""Thiên…"""
+desc.QST_MAIN_701,Chuẩn bị đón Thiên Khiển
+desc.QST_MAIN_709,"Gương lơ lửng, nói ""Chưa đến lúc"""
+desc.QST_TT_01,"Tỉnh dậy ở Vương Gia Thôn, nói chuyện với Tiểu Mao"
+desc.QST_TT_02,Gặp trưởng thôn Lão Lâm
+desc.QST_TT_03,Mở túi và mặc 2 món đồ vừa nhận
+desc.QST_TT_04,Tới thợ rèn Thiết Ngưu lấy kiếm gỗ (miễn phí lần này)
+desc.QST_TT_05,Hạ 5 Thỏ hoang ở Ngoại Ô Vương Gia
+desc.QST_TT_06,Nhặt 5 Cỏ Thỏ Tai (rơi từ quái ở Ngoại Ô khi đang làm nhiệm vụ)
+desc.QST_TT_07,Bà Tư Dược nhờ thử Hồi Huyết Đan
+desc.QST_TT_08,Hạ 8 Sói xám con
+desc.QST_TT_09,Nghe sứ giả 5 tông giới thiệu và chọn 1 phái
+desc.QST_TT_10,Lão Lâm trao Mảnh gương cổ
+desc.QST_TT_11,Ngồi thiền 10 giây cạnh giếng cổ
+desc.QST_TT_12,Đột phá vào Ngưng Khí (100%) rồi truyền tống về tông
+desc.SKL_HOA_A01,115 → 160%
+desc.SKL_HOA_A02,140 → 195%. Thiêu đốt 20 → 35% Công mỗi giây trong 3 giây
+desc.SKL_HOA_A03,"—. Để lại vệt lửa 3 giây, mỗi giây 30 → 45%"
+desc.SKL_HOA_A04,170 → 240%
+desc.SKL_HOA_A05,—. 10 giây: +10 → +20% Công; kẻ địch đánh cận chiến vào mình bị thiêu 40 → 60% Công mỗi giây
+desc.SKL_HOA_A06a,—. 8 giây: +25 → +40% sát thương; đánh thường nổ bán kính 1
+desc.SKL_HOA_A06b,3 × (150 → 220%). Ba lá phù rơi ở 3 điểm quanh mục tiêu
+desc.SKL_HOA_A07,"8 × (50 → 70%). Lốc lửa 4 giây, mỗi 0,5 giây gây sát thương, kéo nhẹ kẻ địch vào tâm"
+desc.SKL_HOA_A08,350 → 500%. Nhảy vọt tới điểm; để lại biển lửa 4 giây (mỗi giây 40%)
+desc.SKL_HOA_P01,+2 → +12% Công
+desc.SKL_HOA_P02,Mục tiêu đang bị thiêu nhận thêm 5 → 15% sát thương từ mình
+desc.SKL_HOA_P03a,"+3 → +12% Bạo kích, +10 → +25% Bạo thương"
+desc.SKL_HOA_P03b,Kỹ năng tầm xa +1 ô; sát thương phù gây thiêu đốt 2 giây
+desc.SKL_HOA_P04,+2 → +6% Hút huyết
+desc.SKL_KIM_A01,120 → 165%
+desc.SKL_KIM_A02,140 → 200%. Xuyên qua mọi mục tiêu trên đường
+desc.SKL_KIM_A03,100 → 145%. Miễn khống chế khi lướt; gây sát thương mục tiêu đầu tiên chạm phải
+desc.SKL_KIM_A04,180 → 260%. Giảm Thủ mục tiêu 15% → 25% trong 6 giây
+desc.SKL_KIM_A05,5 × (40 → 58%). 5 thanh kiếm rơi lần lượt trong 1 giây
+desc.SKL_KIM_A06a,—. 8 giây: +20% bạo kích; đánh thường chém 2 lần (lần 2 gây 50 → 80%)
+desc.SKL_KIM_A06b,"6 × (60 → 90%). Trận tồn tại 6 giây, mỗi giây gây sát thương một lần"
+desc.SKL_KIM_A07,"350 → 500%. Vận chiêu 0,8 giây; bỏ qua thêm 30% Thủ"
+desc.SKL_KIM_A08,260 → 380%. Gây chảy máu 3% HP tối đa mỗi giây trong 5 giây (không áp lên boss)
+desc.SKL_KIM_P01,+2 → +12% Công
+desc.SKL_KIM_P02,+1 → +8% Bạo kích
+desc.SKL_KIM_P03a,+20 → +40% Bạo thương
+desc.SKL_KIM_P03b,Kỹ năng diện rộng +10 → +25% sát thương
+desc.SKL_KIM_P04,+3 → +15% Xuyên thủ
+desc.SKL_MOC_A01,110 → 155%
+desc.SKL_MOC_A02,Hồi 150 → 250% Công
+desc.SKL_MOC_A03,100 → 140%. Trói chân 2 → 3 giây
+desc.SKL_MOC_A04,6 × (35 → 55%). Vùng độc 6 giây
+desc.SKL_MOC_A05,Khiên = 200 → 320% Công. Khiên 8 giây
+desc.SKL_MOC_A06a,10 × (40 → 65% Công). Hồi mỗi giây trong 10 giây
+desc.SKL_MOC_A06b,"Mỗi tầng 20 → 30% mỗi giây. Gắn 1 tầng độc, tối đa 5 tầng, kéo dài 8 giây; đánh thường cũng cộng tầng"
+desc.SKL_MOC_A07,"—. Triệu hồi Mộc linh 15 giây, chỉ số bằng 40 → 60% của bản thân, biết đánh và chịu đòn"
+desc.SKL_MOC_A08,—. Hồi sinh 1 đồng đội đã ngã với 30 → 50% HP. Nếu không có ai ngã: hồi bản thân 30% HP
+desc.SKL_MOC_P01,+3 → +15% hiệu quả hồi máu
+desc.SKL_MOC_P02,"Hồi thêm 0,3 → 1,5% HP mỗi 5 giây trong chiến đấu"
+desc.SKL_MOC_P03a,+15 → +30% hiệu quả hồi máu
+desc.SKL_MOC_P03b,Sát thương độc +15 → +35%; mục tiêu trúng độc bị giảm 20% hồi máu
+desc.SKL_MOC_P04,+4 → +20% HP tối đa
+desc.SKL_THO_A01,110 → 150%. Khiêu khích quái 3 giây
+desc.SKL_THO_A02,130 → 180%. Làm chậm 30% trong 2 giây
+desc.SKL_THO_A03,"120 → 170%. Đẩy lùi 1 ô và choáng 1 → 1,5 giây"
+desc.SKL_THO_A04,—. +20 → +40% Thủ trong 8 giây
+desc.SKL_THO_A05,—. Kết giới 8 giây: đồng đội bên trong giảm 10 → 20% sát thương nhận
+desc.SKL_THO_A06a,—. 6 giây: giảm 40 → 60% sát thương nhận; khiêu khích mọi quái trong bán kính 4
+desc.SKL_THO_A06b,7 × (50 → 80%). Kẻ địch trong trận bị chậm 40%
+desc.SKL_THO_A07,280 → 400%. Choáng 1 giây
+desc.SKL_THO_A08,"320 → 450%. Nhảy tới điểm chọn; choáng 1,5 giây"
+desc.SKL_THO_P01,+3 → +15% Thủ
+desc.SKL_THO_P02,+2 → +10% HP tối đa
+desc.SKL_THO_P03a,+5 → +15% Giảm sát thương nhận
+desc.SKL_THO_P03b,"Thời gian khống chế +15 → +30%; trận +0,5 ô bán kính"
+desc.SKL_THO_P04,Phản lại 5 → 20% sát thương cận chiến nhận
+desc.SKL_THUY_A01,110 → 155%
+desc.SKL_THUY_A02,130 → 180%. Làm chậm 25% trong 2 giây
+desc.SKL_THUY_A03,—. Để lại vùng băng làm chậm 40% trong 3 giây
+desc.SKL_THUY_A04,"150 → 210%. Đóng băng 1,5 → 2,5 giây"
+desc.SKL_THUY_A05,"Khiên = 250 → 380% Công. Khiên 8 giây; khi vỡ, đóng băng kẻ địch trong 1,5 ô trong 1 giây"
+desc.SKL_THUY_A06a,5 × (70 → 105%). Mưa băng 5 giây
+desc.SKL_THUY_A06b,—. Tạo 2 ảo ảnh hút quái 4 giây; đồng đội trong 4 ô hồi 3% Linh lực mỗi giây
+desc.SKL_THUY_A07,300 → 430%. Làm chậm 50% trong 3 giây
+desc.SKL_THUY_A08,"280 → 400%. Đóng băng 1,5 giây"
+desc.SKL_THUY_P01,"+3 → +15% Linh lực tối đa, +1 → +5% hồi Linh lực"
+desc.SKL_THUY_P02,Mục tiêu đang bị chậm hoặc đóng băng nhận thêm 5 → 15% sát thương từ mình
+desc.SKL_THUY_P03a,Kỹ năng diện rộng +10 → +25% sát thương
+desc.SKL_THUY_P03b,Thời gian khống chế +15 → +30%; giảm 10% hồi chiêu
+desc.SKL_THUY_P04,"Khi HP dưới 30%, tự tạo khiên 15 → 30% HP tối đa (hồi 90 giây)"
+desc.TK_01,Hồi ngay 8% HP tối đa
+desc.TK_02,Chặn hoàn toàn 1 tia của đợt kế tiếp
+desc.TK_03,+4% Thủ đến hết kiếp
+desc.TK_04,2 đợt kế: mỗi người hộ pháp giảm 1.5% sát thương (tối đa 7.5%)
+desc.TK_05,Hồi 10% HP tối đa nếu HP dưới 50%; nếu không hồi 3%
+desc.TK_06,Lượt này không nhận gì; thẻ lượt sau hiệu quả x1.5
+desc.TK_07,Mất 3% HP tối đa để rút lại 4 thẻ
+desc.TK_08,Đợt kế +10% sát thương; vượt kiếp thì +1% HP tối đa vĩnh viễn
+desc.TK_09,Khi HP dưới 15% hồi ngay 20% HP tối đa; đợt kế +10% sát thương
+desc.TK_10,Mất 10% HP hiện tại; +8% Thủ đến hết kiếp
+desc.TK_11,50%: đợt kế -25% sát thương; 50%: +25%
+desc.TK_12,Đợt kế +15% sát thương; 2 đợt sau mỗi đợt -12%
+name.BOSS_001,Thạch Giáp Hùng Vương
+name.BOSS_002,Huyết Văn Mãng Hoàng
+name.BOSS_003,Cửu Vĩ Yêu Hồ
+name.BOSS_004,Lôi Dực Bằng Điểu
+name.BOSS_005,Thái Cổ Ma Viên
+name.BOSS_006,Thiên Khiển Sứ Giả
+name.BOSS_007,Cổ Thôn Thi Vương
+name.BOSS_008,U Minh Quỷ Vương
+name.BOSS_009,Linh Huyệt Thủ Hộ
+name.BOSS_010,Ngũ Hành Yêu Tướng
+name.BUFF_BAY_MIEN,Bay lên
+name.BUFF_CANCO_BATON,Căn cơ bất ổn
+name.BUFF_CHAM,Làm chậm
+name.BUFF_CHAYMAU,Chảy máu
+name.BUFF_CHOANG,Choáng
+name.BUFF_CUONG_NO,Cuồng nộ
+name.BUFF_DOC_TANG,Vạn Cổ
+name.BUFF_DONGBANG,Đóng băng
+name.BUFF_GIAM_HOI,Mục rữa
+name.BUFF_HOATHAN,Hỏa Thần Giáng Thế
+name.BUFF_HOI_XUAN,Sinh Sinh Bất Tức
+name.BUFF_KETGIOI,Hậu Thổ Kết Giới
+name.BUFF_KHIEN,Khiên
+name.BUFF_KHIEN_BANG,Huyền Băng Thuẫn
+name.BUFF_KHIEN_NGUHANH,Khiên ngũ hành
+name.BUFF_KHIEUKHICH,Khiêu khích
+name.BUFF_KHIHUYET_SUY,Khí huyết suy
+name.BUFF_KIEMTAM,Kiếm Tâm Thông Minh
+name.BUFF_KIMCANG,Kim Cang Bất Hoại
+name.BUFF_ME_HOAC,Mê hoặc
+name.BUFF_MIEN_KC,Miễn khống chế
+name.BUFF_NGUHANH_TRAN,Ngũ Hành Trận
+name.BUFF_PHAGIAP,Phá giáp
+name.BUFF_TANG_THU,Tăng Thủ
+name.BUFF_THIENAN,Thiên ân
+name.BUFF_THIENDAO_APCHE,Thiên Đạo áp chế
+name.BUFF_THIENUY,Thiên uy
+name.BUFF_THIEU,Thiêu đốt
+name.BUFF_THO_TAN,Thọ tận
+name.BUFF_TIEN_GIAP_BOSS,Giáp đá
+name.BUFF_TONG_THANG,Tông thắng
+name.BUFF_TROI,Trói chân
+name.BUFF_TUKHI_X2,Tụ Khí ×2
+name.BUFF_TUKHI_X3,Tụ Khí ×3
+name.BUFF_UYAP,Uy áp
+name.BUFF_XICHVIEM,Xích Viêm Hộ Thể
+name.FEAT_BEQUAN,Bế quan khi thoát game
+name.FEAT_BICANH,Bí cảnh Linh Huyệt
+name.FEAT_BOSS_TG,Boss thế giới
+name.FEAT_BOSS_THIENKHIEN,Boss Thiên Khiển
+name.FEAT_CHANTRUYEN,Chân Truyền
+name.FEAT_CHIENVUC,Huyết Hoang Chiến Vực
+name.FEAT_CHO,Chợ
+name.FEAT_CUONGHOA_8,Cường hóa trên +8
+name.FEAT_DONGPHU,Động phủ
+name.FEAT_GIAODICH,Giao dịch
+name.FEAT_GIATOC,Gia tộc
+name.FEAT_HUONGDAN_DOKIEP,Hướng dẫn độ kiếp
+name.FEAT_KHAM_3,Lỗ khảm thứ 3
+name.FEAT_KYNANG,Thần thông
+name.FEAT_LINHTHU,Linh thú
+name.FEAT_LUANKIEM,Luận Kiếm Đài
+name.FEAT_LUYENDAN_2,Luyện đan cấp 2
+name.FEAT_NGUHANH_PB,Ngũ Hành Huyễn Cảnh
+name.FEAT_NV_TODOI,Nhiệm vụ tổ đội
+name.FEAT_NV_TONG,Nhiệm vụ tông môn
+name.FEAT_PHIKIEM,Phi kiếm
+name.FEAT_PK,PK
+name.FEAT_THAP,Thông Thiên Tháp
+name.FEAT_THIENDO,Thiên Đô
+name.FEAT_THUOC_NHANH,Ô thuốc nhanh
+name.FEAT_TIEMNANG,Cộng tiềm năng
+name.FEAT_TIENDUYEN,Tiên Duyên
+name.FEAT_TOAKY,Tọa kỵ
+name.FEAT_TODOI,Tổ đội
+name.FEAT_TONGCHIEN,Tông chiến
+name.FEAT_TREO_MAY,Treo máy
+name.FEAT_TRUONGLAO_GT,Trưởng lão gia tộc
+name.FEAT_TRUYNA,Truy nã
+name.FEAT_TUI,Túi đồ
+name.FEAT_UMINH,U Minh Quỷ Vực
+name.FEAT_VANDAP,Vấn Đáp Tông Môn
+name.MAP_001,Vương Gia Thôn
+name.MAP_002,Hằng Nhạc Trấn
+name.MAP_003,Thiên Phong Kiếm Tông
+name.MAP_004,Hậu Thổ Tông
+name.MAP_005,Xích Viêm Môn
+name.MAP_006,Huyền Băng Cung
+name.MAP_007,Thanh Mộc Cốc
+name.MAP_008,Lạc Hà Thành
+name.MAP_009,Thiên Đô
+name.MAP_101,Ngoại Ô Vương Gia
+name.MAP_102,Hằng Nhạc Hậu Sơn
+name.MAP_103,Mê Vụ Lâm
+name.MAP_104,Hắc Phong Cốc
+name.MAP_201,Quyết Minh Cốc
+name.MAP_202,Thiên Thủy Cương
+name.MAP_203,Đằng Gia Hoang Nguyên
+name.MAP_204,Thi Âm Lĩnh
+name.MAP_301,Vạn Độc Đầm
+name.MAP_302,Thiên Xà Cốc
+name.MAP_303,Lưu Hỏa Nguyên
+name.MAP_304,Tu Ma Ngoại Hải
+name.MAP_401,Hàn Băng Nguyên
+name.MAP_402,U Lâm Cổ Mộ
+name.MAP_403,Lôi Minh Sơn
+name.MAP_404,Thiên Trì Cảnh
+name.MAP_501,Tử Vụ Sâm Lâm
+name.MAP_502,Toái Tinh Hạp
+name.MAP_503,Viêm Ma Hỏa Vực
+name.MAP_601,Thiên Thạch Hải
+name.MAP_602,Cửu U Hàn Uyên
+name.MAP_603,Cổ Thần Phế Tích
+name.MAP_701,Vân Đỉnh Thiên Lộ
+name.MAP_702,Hư Không Liệt Cốc
+name.MAP_703,Thái Cổ Chiến Trường
+name.MAP_801,Huyết Hoang Chiến Vực
+name.MAP_901,Luận Kiếm Đài
+name.MAP_902,Ngũ Hành Chiến Trường
+name.MAP_903,Bí Cảnh Linh Huyệt
+name.MAP_904,Thông Thiên Tháp
+name.MAP_905,Động Phủ
+name.MAP_906,Gia Tộc Lãnh Địa
+name.MAP_907,Ngũ Hành Huyễn Cảnh
+name.MAP_908,Map sự kiện
+name.MAP_V01,Cổ Thôn Hoang Phế
+name.MAP_V02,U Minh Quỷ Vực
+name.MAP_V03,Bách Thảo Cốc
+name.MOB_001,Thỏ hoang
+name.MOB_002,Sói xám con
+name.MOB_003,Linh Hầu
+name.MOB_004,Thanh Xà
+name.MOB_005,Mộc Tinh
+name.MOB_006,Vụ Phong
+name.MOB_007,Phong Lang
+name.MOB_008,Thạch Quỷ
+name.MOB_009,U Hồn
+name.MOB_010,Cốt Ưng
+name.MOB_011,Thanh Thạch Hầu
+name.MOB_012,Nham Thử
+name.MOB_013,Huyết Nha Ngưu
+name.MOB_014,Sa Mạc Yêu
+name.MOB_015,Khô Lâu Binh
+name.MOB_016,Thi Nha
+name.MOB_017,Độc Giải
+name.MOB_018,Yêu Xà
+name.MOB_019,Xà Nhân
+name.MOB_020,Thạch Mãng
+name.MOB_021,Hỏa Linh
+name.MOB_022,Nham Tương Thú
+name.MOB_023,Thủy Quái
+name.MOB_024,Long Quy
+name.MOB_025,Tuyết Lang
+name.MOB_026,Băng Tinh Nhân
+name.MOB_027,Cổ Mộ Thi
+name.MOB_028,U Linh Hồ
+name.MOB_029,Lôi Ưng
+name.MOB_030,Lôi Thú
+name.MOB_031,Vân Hạc
+name.MOB_032,Thiên Trì Ngư Yêu
+name.MOB_033,Tử Vụ Hồ Ly
+name.MOB_034,Huỳnh Quang Thụ Yêu
+name.MOB_035,Tinh Thể Ma Tượng
+name.MOB_036,Toái Tinh Bức
+name.MOB_037,Viêm Ma
+name.MOB_038,Hỏa Phượng Non
+name.MOB_039,Thiên Thạch Cự Nhân
+name.MOB_040,Hắc Sa Trùng
+name.MOB_041,Hàn Uyên Ma Long Non
+name.MOB_042,Cửu U Băng Hồn
+name.MOB_043,Cổ Thần Vệ
+name.MOB_044,Phế Tích Ma Linh
+name.MOB_045,Vân Đỉnh Kim Bằng
+name.MOB_046,Thiên Lộ Thủ Vệ
+name.MOB_047,Hư Không Ảnh Ma
+name.MOB_048,Liệt Cốc Cự Thú
+name.MOB_049,Thái Cổ Chiến Hồn
+name.MOB_050,Cự Cốt Ma
+name.MSK_B001_DAPDAT,Đập đất
+name.MSK_B001_NEMDA,Ném đá
+name.MSK_B002_CUONMINH,Cuộn mình
+name.MSK_B002_PHUNDOC,Phun độc
+name.MSK_B002_QUATDUOI,Quật đuôi
+name.MSK_B003_HOHOA,Hồ hỏa
+name.MSK_B003_MEHOAC,Mê hoặc
+name.MSK_B004_LAOBO,Lao bổ
+name.MSK_B004_LOIVU,Lôi vũ
+name.MSK_B005_DAMDAT,Đấm đất 3 lần
+name.MSK_B005_NHAYDE,Nhảy đè
+name.MSK_B006_THIENPHAT,Thiên phạt
+name.MSK_B007_HOITHO,Hơi thở mục rữa
+name.MSK_B008_HUTHON,Hút hồn
+name.MSK_B008_LUOIHAI,Lưỡi hái quét
+name.MSK_B008_MATROI,Ma trơi bao vây
+name.MSK_B009_RUNGHANG,Rung hang
+name.MSK_B009_RUNGHANG_NHANH,Rung hang dữ dội
+name.MSK_B010_CHEM,Ngũ hành trảm
+name.MSK_LAOTOI,Lao tới
+name.MSK_VUNG_THULINH,Đập vùng
+name.NPC_001,Lão Lâm
+name.NPC_002,Thiết Ngưu
+name.NPC_003,Bà Tư Dược
+name.NPC_004,Tiểu Mao
+name.NPC_005,Giếng cổ
+name.NPC_006,Sứ giả 5 tông
+name.NPC_010,Truyền Tống Sứ
+name.NPC_011,Chưởng quỹ Hồ
+name.NPC_012,Âu Lão
+name.NPC_013,Thủ Kho Lục
+name.NPC_014,Vạn Bảo Lâu
+name.NPC_015,Bảng Truy Nã
+name.NPC_016,Hàn Đội Trưởng
+name.NPC_017,Linh Huyệt Dẫn Lộ
+name.NPC_018,Tháp Thủ
+name.NPC_019,Thiên Cơ Sứ
+name.NPC_020,Tiếp dẫn 5 tông
+name.NPC_021,Trân Bảo Các
+name.NPC_040,Truyền Tống Sứ
+name.NPC_041,Gia Tộc Điện Quản Sự
+name.NPC_042,Luận Kiếm Đài Quản Sự
+name.NPC_043,Tạp hóa
+name.NPC_044,Luyện Khí Sư
+name.NPC_045,Thủ Kho
+name.NPC_046,Vạn Bảo Lâu
+name.NPC_047,Bảng Truy Nã
+name.NPC_048,Ngũ Hành Huyễn Cảnh Sứ
+name.NPC_049,Dược Sư Lạc Hà
+name.NPC_060,Truyền Tống Sứ
+name.NPC_061,Thừa Tướng Triều Đình
+name.NPC_062,Vạn Bảo Lâu Tổng Đà
+name.NPC_063,Thiên Cơ Các Chủ
+name.NPC_064,Chiến Vực Tướng Quân
+name.NPC_065,Âm Dương Sư
+name.NPC_066,Tông Chiến Lệnh Sứ
+name.NPC_080,Thuyền Phu Lão Hà
+name.NPC_COTRAN_002,Cổ Trận Thủ
+name.NPC_COTRAN_008,Cổ Trận Thủ
+name.NPC_COTRAN_009,Cổ Trận Thủ
+name.NPC_HOA_BANGVANG,Bảng vàng tông môn
+name.NPC_HOA_CHUONGMON,Liệt Dương Chân Nhân
+name.NPC_HOA_DANPHONG,Xích Chấp Sự
+name.NPC_HOA_NHIEMVUDUONG,Hồng sư tỷ
+name.NPC_HOA_TANGKINH,Tàng Kinh Các
+name.NPC_HOA_TRUYENCONG,Viêm Lão
+name.NPC_HOA_TRUYENTONG_TONG,Đệ tử gác cổng
+name.NPC_KIM_BANGVANG,Bảng vàng tông môn
+name.NPC_KIM_CHUONGMON,Kiếm Trần Chân Nhân
+name.NPC_KIM_DANPHONG,Lý Chấp Sự
+name.NPC_KIM_NHIEMVUDUONG,Tần sư huynh
+name.NPC_KIM_TANGKINH,Tàng Kinh Các
+name.NPC_KIM_TRUYENCONG,Phong Lão
+name.NPC_KIM_TRUYENTONG_TONG,Đệ tử gác cổng
+name.NPC_MOC_BANGVANG,Bảng vàng tông môn
+name.NPC_MOC_CHUONGMON,Thanh Mộc Lão Nhân
+name.NPC_MOC_DANPHONG,Lục Chấp Sự
+name.NPC_MOC_NHIEMVUDUONG,Diệp sư tỷ
+name.NPC_MOC_TANGKINH,Tàng Kinh Các
+name.NPC_MOC_TRUYENCONG,Mộc Lão
+name.NPC_MOC_TRUYENTONG_TONG,Đệ tử gác cổng
+name.NPC_THO_BANGVANG,Bảng vàng tông môn
+name.NPC_THO_CHUONGMON,Thạch Sơn Lão Tổ
+name.NPC_THO_DANPHONG,Đồng Chấp Sự
+name.NPC_THO_NHIEMVUDUONG,Khương sư huynh
+name.NPC_THO_TANGKINH,Tàng Kinh Các
+name.NPC_THO_TRUYENCONG,Nham Lão
+name.NPC_THO_TRUYENTONG_TONG,Đệ tử gác cổng
+name.NPC_THUY_BANGVANG,Bảng vàng tông môn
+name.NPC_THUY_CHUONGMON,Băng Tâm Tiên Tử
+name.NPC_THUY_DANPHONG,Lam Chấp Sự
+name.NPC_THUY_NHIEMVUDUONG,Tuyết sư tỷ
+name.NPC_THUY_TANGKINH,Tàng Kinh Các
+name.NPC_THUY_TRUYENCONG,Hàn Lão
+name.NPC_THUY_TRUYENTONG_TONG,Đệ tử gác cổng
+name.QST_MAIN_101,Bái kiến chưởng môn
+name.QST_MAIN_102,Lệnh bài đệ tử
+name.QST_MAIN_103,Thần thông thứ ba
+name.QST_MAIN_104,Linh Huyệt
+name.QST_MAIN_105,Trúc Cơ Đan
+name.QST_MAIN_201,Phi kiếm
+name.QST_MAIN_202,Linh thú đầu tiên
+name.QST_MAIN_203,Thông Thiên Tháp
+name.QST_MAIN_204,Tàng Kinh Các
+name.QST_MAIN_301,Khảo hạch Chân Truyền
+name.QST_MAIN_302,Gia tộc
+name.QST_MAIN_303,Lò đan đầu tiên
+name.QST_MAIN_304,Boss thế giới
+name.QST_MAIN_305,Hóa Anh Đan
+name.QST_MAIN_401,Tông chiến
+name.QST_MAIN_402,Ngũ Hành Huyễn Cảnh
+name.QST_MAIN_403,Bóng người trong gương
+name.QST_MAIN_501,Thiên Đô
+name.QST_MAIN_502,Chiến Vực
+name.QST_MAIN_503,U Minh Quỷ Vực
+name.QST_MAIN_601,Lỗ khảm thứ ba
+name.QST_MAIN_602,Chữ Thiên
+name.QST_MAIN_701,Thiên Khiển
+name.QST_MAIN_709,Chưa đến lúc
+name.QST_TT_01,Tỉnh giấc
+name.QST_TT_02,Trưởng thôn
+name.QST_TT_03,Áo vải dép cỏ
+name.QST_TT_04,Kiếm gỗ
+name.QST_TT_05,Thỏ phá vườn
+name.QST_TT_06,Cỏ Thỏ Tai
+name.QST_TT_07,Thử thuốc
+name.QST_TT_08,Sói quấy thôn
+name.QST_TT_09,Sứ giả năm tông
+name.QST_TT_10,Mảnh gương cổ
+name.QST_TT_11,Dẫn khí nhập thể
+name.QST_TT_12,Bước vào tiên đồ
+name.SKL_HOA_A01,Liệt Hỏa Quyền
+name.SKL_HOA_A02,Viêm Bạo
+name.SKL_HOA_A03,Hỏa Vân Bộ
+name.SKL_HOA_A04,Phần Thiên Chưởng
+name.SKL_HOA_A05,Xích Viêm Hộ Thể
+name.SKL_HOA_A06a,Hỏa Thần Giáng Thế
+name.SKL_HOA_A06b,Thiên Hỏa Phù Trận
+name.SKL_HOA_A07,Hỏa Long Quyển
+name.SKL_HOA_A08,Phần Thiên Diệt Địa
+name.SKL_HOA_P01,Xích Hỏa Căn
+name.SKL_HOA_P02,Viêm Tâm Quyết
+name.SKL_HOA_P03a,Liệt Diễm Quyết
+name.SKL_HOA_P03b,Phù Hỏa Quyết
+name.SKL_HOA_P04,Bất Diệt Hỏa
+name.SKL_KIM_A01,Phong Nhận Trảm
+name.SKL_KIM_A02,Kiếm Khí Tung Hoành
+name.SKL_KIM_A03,Lưu Quang Bộ
+name.SKL_KIM_A04,Phá Giáp Kiếm
+name.SKL_KIM_A05,Vạn Kiếm Quy Tông
+name.SKL_KIM_A06a,Kiếm Tâm Thông Minh
+name.SKL_KIM_A06b,Thiên Phong Kiếm Trận
+name.SKL_KIM_A07,Nhất Kiếm Phá Không
+name.SKL_KIM_A08,Kiếm Ý Thiên Phong
+name.SKL_KIM_P01,Kim Cốt Quyết
+name.SKL_KIM_P02,Phong Hành Quyết
+name.SKL_KIM_P03a,Kiếm Tâm Quyết
+name.SKL_KIM_P03b,Kiếm Trận Quyết
+name.SKL_KIM_P04,Phá Phong Quyết
+name.SKL_MOC_A01,Thanh Đằng Tiễn
+name.SKL_MOC_A02,Hồi Xuân Thuật
+name.SKL_MOC_A03,Triền Đằng
+name.SKL_MOC_A04,Vạn Độc Chướng
+name.SKL_MOC_A05,Thanh Mộc Hộ Thể
+name.SKL_MOC_A06a,Sinh Sinh Bất Tức
+name.SKL_MOC_A06b,Vạn Cổ Phệ Tâm
+name.SKL_MOC_A07,Mộc Linh Hóa Thân
+name.SKL_MOC_A08,Khô Mộc Phùng Xuân
+name.SKL_MOC_P01,Linh Căn Thanh Mộc
+name.SKL_MOC_P02,Sinh Cơ Quyết
+name.SKL_MOC_P03a,Dược Vương Quyết
+name.SKL_MOC_P03b,Độc Tôn Quyết
+name.SKL_MOC_P04,Trường Sinh Quyết
+name.SKL_THO_A01,Phá Sơn Chùy
+name.SKL_THO_A02,Địa Chấn
+name.SKL_THO_A03,Sơn Hà Xung
+name.SKL_THO_A04,Thạch Giáp Thuật
+name.SKL_THO_A05,Hậu Thổ Kết Giới
+name.SKL_THO_A06a,Kim Cang Bất Hoại
+name.SKL_THO_A06b,Bát Môn Thổ Trận
+name.SKL_THO_A07,Liệt Địa Quyết
+name.SKL_THO_A08,Thái Sơn Áp Đỉnh
+name.SKL_THO_P01,Hậu Thổ Thân
+name.SKL_THO_P02,Bàn Thạch Quyết
+name.SKL_THO_P03a,Kim Cang Quyết
+name.SKL_THO_P03b,Thạch Trận Quyết
+name.SKL_THO_P04,Phản Chấn Quyết
+name.SKL_THUY_A01,Băng Phách Châm
+name.SKL_THUY_A02,Hàn Băng Toàn
+name.SKL_THUY_A03,Thủy Ảnh Độn
+name.SKL_THUY_A04,Băng Phong
+name.SKL_THUY_A05,Huyền Băng Thuẫn
+name.SKL_THUY_A06a,Hàn Nguyệt Lưu Ly
+name.SKL_THUY_A06b,Kính Hoa Thủy Nguyệt
+name.SKL_THUY_A07,Băng Long Ngâm
+name.SKL_THUY_A08,Vạn Lý Băng Phong
+name.SKL_THUY_P01,Huyền Thủy Tâm
+name.SKL_THUY_P02,Hàn Khí Quyết
+name.SKL_THUY_P03a,Hàn Nguyệt Quyết
+name.SKL_THUY_P03b,Thủy Kính Quyết
+name.SKL_THUY_P04,Băng Tâm Quyết
+name.SUM_MOCLINH,Mộc linh
+name.SUM_THUYKINH,Ảo ảnh Thủy Kính
+name.TK_01,Hồi Nguyên
+name.TK_02,Kim Cang Tráo
+name.TK_03,Thạch Phu
+name.TK_04,Đồng Môn Hộ Pháp
+name.TK_05,Ngưng Thần
+name.TK_06,Tụ Khí
+name.TK_07,Chuyển Vận
+name.TK_08,Lôi Luyện
+name.TK_09,Tử Chiến
+name.TK_10,Huyết Tế
+name.TK_11,Thiên Cơ Cược
+name.TK_12,Nghịch Lôi
+obj.QST_MAIN_101.1,Bái kiến chưởng môn
+obj.QST_MAIN_102.1,Gặp Nhiệm Vụ Đường
+obj.QST_MAIN_103.1,Học thần thông A03
+obj.QST_MAIN_103.2,Gặp Tiếp dẫn ở Hằng Nhạc Trấn
+obj.QST_MAIN_104.1,Vào một tổ đội (tự ghép được)
+obj.QST_MAIN_104.2,Qua bí cảnh Linh Huyệt
+obj.QST_MAIN_105.1,Ngưng Lộ Thảo (0/10)
+obj.QST_MAIN_105.2,Hắc Phong Thạch (0/10)
+obj.QST_MAIN_105.3,Giao nguyên liệu cho Đan Phòng
+obj.QST_MAIN_201.1,Bay qua cầu treo Quyết Minh Cốc
+obj.QST_MAIN_202.1,Bắt 1 linh thú
+obj.QST_MAIN_203.1,Qua tầng 10
+obj.QST_MAIN_204.1,Mang gương tới Tàng Kinh Các
+obj.QST_MAIN_301.1,Thắng phân thân trưởng lão
+obj.QST_MAIN_301.2,Chọn Chân Truyền A hoặc B
+obj.QST_MAIN_302.1,Lập hoặc vào gia tộc
+obj.QST_MAIN_303.1,Luyện 1 viên đan bất kỳ
+obj.QST_MAIN_304.1,Gây ít nhất 1% HP boss
+obj.QST_MAIN_305.1,Hỏa Linh Tinh (0/15)
+obj.QST_MAIN_305.2,Long Quy Giáp (0/15)
+obj.QST_MAIN_305.3,Giao nguyên liệu cho Đan Phòng
+obj.QST_MAIN_401.1,Đăng ký tông chiến
+obj.QST_MAIN_402.1,Qua Ngũ Hành Huyễn Cảnh
+obj.QST_MAIN_501.1,Gặp Thừa Tướng
+obj.QST_MAIN_502.1,Giữ cứ điểm (0/300 giây)
+obj.QST_MAIN_503.1,Vào U Minh Quỷ Vực
+obj.QST_MAIN_601.1,Đục lỗ khảm thứ 3
+obj.QST_MAIN_701.1,Gặp Thiên Cơ Các Chủ
+obj.QST_TT_01.1,Nói chuyện với Tiểu Mao
+obj.QST_TT_02.1,Gặp Lão Lâm
+obj.QST_TT_03.1,Mặc trang bị (0/2)
+obj.QST_TT_04.1,Gặp Thiết Ngưu
+obj.QST_TT_05.1,Hạ Thỏ hoang (0/5)
+obj.QST_TT_06.1,Nhặt Cỏ Thỏ Tai (0/5)
+obj.QST_TT_07.1,Dùng Hồi Huyết Đan ở ô nhanh
+obj.QST_TT_08.1,Hạ Sói xám con (0/8)
+obj.QST_TT_09.1,Chọn tông phái
+obj.QST_TT_10.1,Gặp Lão Lâm
+obj.QST_TT_11.1,Ngồi thiền cạnh giếng cổ (0/10 giây)
+obj.QST_TT_12.1,Đột phá vào Ngưng Khí
+obj.QST_TT_12.2,Về tông môn của mình
+talk.NPC_001.1,"Trẻ con trong thôn ai cũng mơ được tu tiên, con thì sao?"
+talk.NPC_001.2,"Đường tu tiên dài lắm, đi từng bước thôi con."
+talk.NPC_001.3,"Có việc gì cứ nói, lão còn khỏe chán."
+talk.NPC_002.1,"Kiếm sắt gỉ thôi, nhưng chém thỏ thì đủ!"
+talk.NPC_002.2,"Đồ tốt phải rèn bằng mồ hôi, à, và linh thạch nữa."
+talk.NPC_002.3,Nghe tiếng búa chưa? Đó là tiếng của tiền đấy!
+talk.NPC_003.1,"Đánh nhau xong nhớ uống thuốc, đừng cậy khỏe."
+talk.NPC_003.2,"Thuốc đắng dã tật, mua vài lọ phòng thân đi."
+talk.NPC_003.3,"Cỏ Thỏ Tai ngoài đồng mang về đây, bà đổi cho."
+talk.NPC_004.1,"Anh chị ơi, bấm vào em để em chỉ cho!"
+talk.NPC_004.2,Em mà lớn là em cũng đi tu tiên!
+talk.NPC_004.3,"Bấm vào khung nhiệm vụ là tự đi tới đó, dễ lắm!"
+talk.NPC_006.1,"Năm tông năm con đường, chọn một và đi tới cùng."
+talk.NPC_006.2,"Không phái nào mạnh nhất, chỉ có người mạnh nhất."
+talk.NPC_006.3,"Nghe kỹ giới thiệu rồi hẵng chọn, không đổi được đâu."
+talk.NPC_010.1,"Trận pháp đã sẵn, ngươi muốn đi đâu?"
+talk.NPC_010.2,"Truyền tống nhanh hơn đi bộ, chỉ tốn chút linh thạch."
+talk.NPC_010.3,"Đứng vững, đừng để lạc giữa hư không."
+talk.NPC_011.1,"Hàng tốt giá mềm, khách quan xem thử!"
+talk.NPC_011.2,"Thuốc men, phù lục, cần gì có nấy."
+talk.NPC_011.3,"Mua nhiều có... cười thêm, haha!"
+talk.NPC_012.1,"Một tay vẫn rèn được thần binh, ngươi tin không?"
+talk.NPC_012.2,"Cường hóa là canh bạc, nhưng thợ giỏi giúp ngươi thắng nhiều hơn."
+talk.NPC_012.3,"Đá không đủ thì đem 4 viên nhỏ lại đây, ta luyện cho."
+talk.NPC_013.1,"Đồ gửi ở đây, mất một món lão đền mười."
+talk.NPC_013.2,Kho rộng hay hẹp tùy túi tiền của ngươi.
+talk.NPC_013.3,"Sổ sách rõ ràng, ngươi cứ yên tâm."
+talk.NPC_014.1,"Vạn Bảo Lâu, trên trời dưới đất có đủ."
+talk.NPC_014.2,"Muốn bán đồ? Bày lên đây, người mua tự đến."
+talk.NPC_014.3,"Giá cả do người chơi định, ta chỉ thu chút thuế."
+talk.NPC_015.1,"(Bảng gỗ dán đầy lệnh truy nã, giấy vàng bay phần phật.)"
+talk.NPC_015.2,(Một lệnh mới vừa được dán lên.)
+talk.NPC_015.3,"(Có ai đó đã viết thêm: ""Cẩn thận con sói đầu đàn!"")"
+talk.NPC_016.1,"Săn yêu một mình chán lắm, lập đội đi!"
+talk.NPC_016.2,Đội đủ năm hệ thì đến ma vương cũng phải sợ.
+talk.NPC_016.3,Cần người? Ta tìm đội cho.
+talk.NPC_017.1,"Linh Huyệt sâu thẳm, linh khí dồi dào, cũng đầy nguy hiểm."
+talk.NPC_017.2,"A Di Đà Phật, đi đông thì an toàn hơn."
+talk.NPC_017.3,"Mỗi ngày chỉ mở vài khung giờ, đừng lỡ."
+talk.NPC_018.1,"Thông Thiên Tháp trăm tầng, ngươi dám leo?"
+talk.NPC_018.2,"Tầng càng cao, quái càng mạnh, thưởng càng lớn."
+talk.NPC_018.3,"Thua thì xuống, mai lại leo tiếp."
+talk.NPC_019.1,Thiên cơ bất khả lộ… nhưng quà thì có.
+talk.NPC_019.2,"Sự kiện mới đã đến, ghé xem nhé!"
+talk.NPC_019.3,"Đổi quà ở đây, nhớ đừng để xu sự kiện hết hạn."
+talk.NPC_020.1,Năm tông chào đón người có duyên.
+talk.NPC_020.2,Muốn về tông? Ta đưa đi ngay.
+talk.NPC_020.3,"Mỗi tông một con đường, chọn rồi thì đi tới cùng."
+talk.NPC_021.1,"Bảo vật hiếm có, người có duyên mới gặp."
+talk.NPC_021.2,"Thời trang mới về, xem thử trên người cho đẹp."
+talk.NPC_021.3,Nhìn kính lúp này? Ta soi được giá trị mọi món.
+talk.NPC_040.1,"Lạc Hà rộng lớn, truyền tống cho nhanh."
+talk.NPC_040.2,Đi Thiên Đô? Đợi ngươi đủ Hóa Thần đã.
+talk.NPC_040.3,Trận pháp đã khởi động.
+talk.NPC_041.1,"Lập gia tộc là việc lớn, phải có Gia Tộc Lệnh."
+talk.NPC_041.2,Gia tộc mạnh thì cả quốc gia cũng nể.
+talk.NPC_041.3,Đăng ký gia tộc chiến trước 20h thứ Bảy nhé.
+talk.NPC_042.1,"Luận Kiếm Đài không phân sang hèn, chỉ phân mạnh yếu."
+talk.NPC_042.2,Mùa này ngươi định leo tới bậc nào?
+talk.NPC_042.3,"Thua không mất gì, chỉ mất mặt thôi, haha."
+talk.NPC_043.1,Tạp hóa xin chào.
+talk.NPC_043.2,Cần gì cứ nói.
+talk.NPC_043.3,Chúc đạo hữu thuận lợi.
+talk.NPC_044.1,Luyện Khí Sư xin chào.
+talk.NPC_044.2,Cần gì cứ nói.
+talk.NPC_044.3,Chúc đạo hữu thuận lợi.
+talk.NPC_045.1,Thủ Kho xin chào.
+talk.NPC_045.2,Cần gì cứ nói.
+talk.NPC_045.3,Chúc đạo hữu thuận lợi.
+talk.NPC_046.1,Vạn Bảo Lâu xin chào.
+talk.NPC_046.2,Cần gì cứ nói.
+talk.NPC_046.3,Chúc đạo hữu thuận lợi.
+talk.NPC_047.1,Bảng Truy Nã xin chào.
+talk.NPC_047.2,Cần gì cứ nói.
+talk.NPC_047.3,Chúc đạo hữu thuận lợi.
+talk.NPC_048.1,"Năm phòng năm hệ, đội đủ hệ mới dễ qua."
+talk.NPC_048.2,"Ngũ Hành Yêu Tướng đổi hệ liên tục, chuẩn bị kỹ vào."
+talk.NPC_048.3,"Mỗi ngày một lần, đừng phí."
+talk.NPC_049.1,Đan dược quyết định con đường đột phá.
+talk.NPC_049.2,"Luyện đan cần kiên nhẫn, hỏng một lò là chuyện thường."
+talk.NPC_049.3,Thiếu nguyên liệu phụ thì mua của ta.
+talk.NPC_060.1,Truyền Tống Sứ xin chào.
+talk.NPC_060.2,Cần gì cứ nói.
+talk.NPC_060.3,Chúc đạo hữu thuận lợi.
+talk.NPC_061.1,Triều đình ghi nhận công lao của các gia tộc.
+talk.NPC_061.2,"Vân Châu muốn lên cấp bốn, cần người tọa trấn."
+talk.NPC_061.3,Quốc khố luôn mở cửa cho người có lòng.
+talk.NPC_062.1,"Tổng đà Vạn Bảo Lâu, giao dịch lớn đều qua đây."
+talk.NPC_062.2,"Đấu giá mở cửa, ai trả cao thì được."
+talk.NPC_062.3,Hàng quý không chờ người do dự.
+talk.NPC_063.1,Thiên cơ… ngày Thiên Khiển giáng xuống đang tới gần.
+talk.NPC_063.2,Xếp hạng không nói dối.
+talk.NPC_063.3,Ngươi có tin trời có mắt không?
+talk.NPC_064.1,"Chiến Vực không có luật, chỉ có kẻ sống sót."
+talk.NPC_064.2,Giữ được cứ điểm thì cả gia tộc được nhờ.
+talk.NPC_064.3,"Đừng vào nếu chưa sẵn sàng đổ máu… à, đổ linh thạch."
+talk.NPC_065.1,"Âm dương cách biệt, cổ thôn và quỷ vực chờ người can đảm."
+talk.NPC_065.2,Vé đâu? Không vé không vào.
+talk.NPC_065.3,Ra khỏi đó trước khi hết giờ nhé.
+talk.NPC_066.1,"Tông chiến sắp mở, tông nào sẽ đứng đầu tuần này?"
+talk.NPC_066.2,"Đăng ký đi, vinh quang của tông trên vai các ngươi."
+talk.NPC_066.3,"Năm lá cờ, một ngôi sao, đi chiếm đi!"
+talk.NPC_080.1,Ra đảo không? Mười linh thạch một chuyến.
+talk.NPC_080.2,"Hồ này có rùa lớn lắm, cẩn thận."
+talk.NPC_080.3,"Ngồi yên, thuyền nhỏ dễ lật."
+talk.NPC_081.1,"Ở đây quái nhiều, cẩn thận."
+talk.NPC_081.2,Ta bán thuốc giá rẻ hơn trong trấn một chút.
+talk.NPC_081.3,Nghe nói góc kia có thứ lấp lánh…
+talk.NPC_HOA_CHUONGMON.1,"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông."
+talk.NPC_HOA_CHUONGMON.2,"Con đường phía trước còn dài, tông môn luôn ở sau lưng con."
+talk.NPC_HOA_CHUONGMON.3,Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+talk.NPC_HOA_DANPHONG.1,Cống hiến đủ thì đổi gì cũng có.
+talk.NPC_HOA_DANPHONG.2,"Phá Chướng Đan mỗi tuần có hạn, đến sớm."
+talk.NPC_HOA_DANPHONG.3,Đan tốt cho đệ tử chăm chỉ.
+talk.NPC_HOA_NHIEMVUDUONG.1,Hôm nay có việc cho sư đệ đây.
+talk.NPC_HOA_NHIEMVUDUONG.2,"Mười lượt mỗi ngày, xong lượt mười có quà."
+talk.NPC_HOA_NHIEMVUDUONG.3,Không thích việc này? Ta đổi việc khác.
+talk.NPC_HOA_TANGKINH.1,"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được."
+talk.NPC_HOA_TANGKINH.2,Đọc nhiều hiểu nhiều.
+talk.NPC_HOA_TANGKINH.3,Có những trang sách… tự mờ đi khi ta nhìn.
+talk.NPC_HOA_TRUYENCONG.1,Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.
+talk.NPC_HOA_TRUYENCONG.2,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn."
+talk.NPC_HOA_TRUYENCONG.3,"Điểm kỹ năng có hạn, chọn cho khéo."
+talk.NPC_KIM_CHUONGMON.1,"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông."
+talk.NPC_KIM_CHUONGMON.2,"Con đường phía trước còn dài, tông môn luôn ở sau lưng con."
+talk.NPC_KIM_CHUONGMON.3,Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+talk.NPC_KIM_DANPHONG.1,Cống hiến đủ thì đổi gì cũng có.
+talk.NPC_KIM_DANPHONG.2,"Phá Chướng Đan mỗi tuần có hạn, đến sớm."
+talk.NPC_KIM_DANPHONG.3,Đan tốt cho đệ tử chăm chỉ.
+talk.NPC_KIM_NHIEMVUDUONG.1,Hôm nay có việc cho sư đệ đây.
+talk.NPC_KIM_NHIEMVUDUONG.2,"Mười lượt mỗi ngày, xong lượt mười có quà."
+talk.NPC_KIM_NHIEMVUDUONG.3,Không thích việc này? Ta đổi việc khác.
+talk.NPC_KIM_TANGKINH.1,"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được."
+talk.NPC_KIM_TANGKINH.2,Đọc nhiều hiểu nhiều.
+talk.NPC_KIM_TANGKINH.3,Có những trang sách… tự mờ đi khi ta nhìn.
+talk.NPC_KIM_TRUYENCONG.1,Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.
+talk.NPC_KIM_TRUYENCONG.2,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn."
+talk.NPC_KIM_TRUYENCONG.3,"Điểm kỹ năng có hạn, chọn cho khéo."
+talk.NPC_MOC_CHUONGMON.1,"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông."
+talk.NPC_MOC_CHUONGMON.2,"Con đường phía trước còn dài, tông môn luôn ở sau lưng con."
+talk.NPC_MOC_CHUONGMON.3,Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+talk.NPC_MOC_DANPHONG.1,Cống hiến đủ thì đổi gì cũng có.
+talk.NPC_MOC_DANPHONG.2,"Phá Chướng Đan mỗi tuần có hạn, đến sớm."
+talk.NPC_MOC_DANPHONG.3,Đan tốt cho đệ tử chăm chỉ.
+talk.NPC_MOC_NHIEMVUDUONG.1,Hôm nay có việc cho sư đệ đây.
+talk.NPC_MOC_NHIEMVUDUONG.2,"Mười lượt mỗi ngày, xong lượt mười có quà."
+talk.NPC_MOC_NHIEMVUDUONG.3,Không thích việc này? Ta đổi việc khác.
+talk.NPC_MOC_TANGKINH.1,"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được."
+talk.NPC_MOC_TANGKINH.2,Đọc nhiều hiểu nhiều.
+talk.NPC_MOC_TANGKINH.3,Có những trang sách… tự mờ đi khi ta nhìn.
+talk.NPC_MOC_TRUYENCONG.1,Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.
+talk.NPC_MOC_TRUYENCONG.2,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn."
+talk.NPC_MOC_TRUYENCONG.3,"Điểm kỹ năng có hạn, chọn cho khéo."
+talk.NPC_THO_CHUONGMON.1,"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông."
+talk.NPC_THO_CHUONGMON.2,"Con đường phía trước còn dài, tông môn luôn ở sau lưng con."
+talk.NPC_THO_CHUONGMON.3,Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+talk.NPC_THO_DANPHONG.1,Cống hiến đủ thì đổi gì cũng có.
+talk.NPC_THO_DANPHONG.2,"Phá Chướng Đan mỗi tuần có hạn, đến sớm."
+talk.NPC_THO_DANPHONG.3,Đan tốt cho đệ tử chăm chỉ.
+talk.NPC_THO_NHIEMVUDUONG.1,Hôm nay có việc cho sư đệ đây.
+talk.NPC_THO_NHIEMVUDUONG.2,"Mười lượt mỗi ngày, xong lượt mười có quà."
+talk.NPC_THO_NHIEMVUDUONG.3,Không thích việc này? Ta đổi việc khác.
+talk.NPC_THO_TANGKINH.1,"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được."
+talk.NPC_THO_TANGKINH.2,Đọc nhiều hiểu nhiều.
+talk.NPC_THO_TANGKINH.3,Có những trang sách… tự mờ đi khi ta nhìn.
+talk.NPC_THO_TRUYENCONG.1,Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.
+talk.NPC_THO_TRUYENCONG.2,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn."
+talk.NPC_THO_TRUYENCONG.3,"Điểm kỹ năng có hạn, chọn cho khéo."
+talk.NPC_THUY_CHUONGMON.1,"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông."
+talk.NPC_THUY_CHUONGMON.2,"Con đường phía trước còn dài, tông môn luôn ở sau lưng con."
+talk.NPC_THUY_CHUONGMON.3,Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+talk.NPC_THUY_DANPHONG.1,Cống hiến đủ thì đổi gì cũng có.
+talk.NPC_THUY_DANPHONG.2,"Phá Chướng Đan mỗi tuần có hạn, đến sớm."
+talk.NPC_THUY_DANPHONG.3,Đan tốt cho đệ tử chăm chỉ.
+talk.NPC_THUY_NHIEMVUDUONG.1,Hôm nay có việc cho sư đệ đây.
+talk.NPC_THUY_NHIEMVUDUONG.2,"Mười lượt mỗi ngày, xong lượt mười có quà."
+talk.NPC_THUY_NHIEMVUDUONG.3,Không thích việc này? Ta đổi việc khác.
+talk.NPC_THUY_TANGKINH.1,"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được."
+talk.NPC_THUY_TANGKINH.2,Đọc nhiều hiểu nhiều.
+talk.NPC_THUY_TANGKINH.3,Có những trang sách… tự mờ đi khi ta nhìn.
+talk.NPC_THUY_TRUYENCONG.1,Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.
+talk.NPC_THUY_TRUYENCONG.2,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn."
+talk.NPC_THUY_TRUYENCONG.3,"Điểm kỹ năng có hạn, chọn cho khéo."
+tut.TUT_TT_01_1,Kéo cần điều khiển để đi
+tut.TUT_TT_01_2,Chạm vào Tiểu Mao để nói chuyện
+tut.TUT_TT_02_1,Chạm khung nhiệm vụ để tự đi tới
+tut.TUT_TT_03_1,Mở túi đồ
+tut.TUT_TT_03_2,Chạm món đồ rồi chọn Mặc
+tut.TUT_TT_04_1,Thợ rèn đang chờ
+tut.TUT_TT_05_1,Ra Ngoại Ô ở phía đông
+tut.TUT_TT_05_2,"Chạm quái để khóa, bấm nút Đánh"
+tut.TUT_TT_06_1,Đồ rơi tự bay vào túi khi đứng gần
+tut.TUT_TT_07_1,Bấm ô thuốc để hồi máu
+tut.TUT_TT_08_1,Máu thấp! Uống thuốc
+tut.TUT_TT_09_1,Năm sứ giả đã tới thôn
+tut.TUT_TT_09_2,Xem từng phái rồi chọn. Không đổi được về sau
+tut.TUT_TT_10_1,Bạn nhận được một vật lạ
+tut.TUT_TT_11_1,Giữ nút Thiền ngoài chiến đấu để hồi nhanh
+tut.TUT_TT_12_1,Thanh tu vi đã đầy. Bấm Đột phá
+tut.TUT_TT_12_2,Bấm Về tông môn (truyền tống miễn phí)
+name.PIL_HP_1,Hồi Huyết Đan cấp 1
+name.PIL_MP_1,Hồi Linh Đan cấp 1
+name.PIL_HP_2,Hồi Huyết Đan cấp 2
+name.PIL_MP_2,Hồi Linh Đan cấp 2
+name.PIL_HP_3,Hồi Huyết Đan cấp 3
+name.PIL_MP_3,Hồi Linh Đan cấp 3
+name.PIL_HP_4,Hồi Huyết Đan cấp 4
+name.PIL_MP_4,Hồi Linh Đan cấp 4
+name.PIL_HP_5,Hồi Huyết Đan cấp 5
+name.PIL_MP_5,Hồi Linh Đan cấp 5
+name.PIL_TUKHI,Tụ Khí Đan
+name.PIL_DAITUKHI,Đại Tụ Khí Đan
+name.PIL_TRUCCO,Trúc Cơ Đan
+name.PIL_NGUNGDAN,Ngưng Đan Hoàn
+name.PIL_HOAANH,Hóa Anh Đan
+name.PIL_HOATHAN,Hóa Thần Đan
+name.PIL_BIENANH,Biến Anh Đan
+name.PIL_VANDINH,Vấn Đỉnh Đan
+name.PIL_PHACHUONG_1,Phá Chướng Đan cấp 1
+name.PIL_PHACHUONG_2,Phá Chướng Đan cấp 2
+name.PIL_PHACHUONG_3,Phá Chướng Đan cấp 3
+name.PIL_PHACHUONG_4,Phá Chướng Đan cấp 4
+name.PIL_PHACHUONG_5,Phá Chướng Đan cấp 5
+name.PIL_PHACHUONG_6,Phá Chướng Đan cấp 6
+name.PIL_PHACHUONG_7,Phá Chướng Đan cấp 7
+name.PIL_NGUNGKHI,Ngưng Khí Đan
+name.PIL_HOMACH,Hộ Mạch Đan
+name.PIL_HOTAM,Hộ Tâm Đan
+name.PIL_DIENTHO_1,Diên Thọ Đan hạ phẩm
+name.PIL_DIENTHO_2,Diên Thọ Đan trung phẩm
+name.PIL_DIENTHO_3,Diên Thọ Đan thượng phẩm
+name.PIL_TAYTUY,Tẩy Tủy Đan
+name.STN_CH_01,Đá cường hóa cấp 1
+name.STN_CH_02,Đá cường hóa cấp 2
+name.STN_CH_03,Đá cường hóa cấp 3
+name.STN_CH_04,Đá cường hóa cấp 4
+name.STN_CH_05,Đá cường hóa cấp 5
+name.STN_CH_06,Đá cường hóa cấp 6
+name.STN_CH_07,Đá cường hóa cấp 7
+name.STN_CH_08,Đá cường hóa cấp 8
+name.STN_CH_09,Đá cường hóa cấp 9
+name.STN_CH_10,Đá cường hóa cấp 10
+name.STN_CH_11,Đá cường hóa cấp 11
+name.STN_CH_12,Đá cường hóa cấp 12
+name.STN_TINHLUYEN,Tinh Luyện Thạch
+name.MAT_CUCPHAM_LT,Cực phẩm linh thạch
+name.ITM_TANQUYEN_TRUNG_MANH,Mảnh tàn quyển trung
+name.ITM_TANQUYEN_TRUNG,Tàn quyển trung
+name.ITM_TANQUYEN_THUONG,Tàn quyển thượng
+name.ITM_HOISINH,Hoàn Hồn Phù
+name.ITM_TRUYENTONG,Truyền Tống Phù
+name.ITM_TRUVAT,Trữ Vật Phù
+name.ITM_TILOIPHU,Tị Lôi Phù
+name.ITM_NGUTHUPHU,Ngự Thú Phù
+name.ITM_CHUYENCHANTRUYEN,Chuyển Chân Truyền Lệnh
+name.ITM_DOITEN,Thẻ Đổi Tên
+name.ITM_MORONG_TUI,Càn Khôn Đại
+name.ITM_MORONG_KHO,Trữ Vật Rương
+name.ITM_MORONG_CHUONG,Linh Thú Lồng
+name.ITM_BUA_MAYMAN,Bùa May Mắn
+name.ITM_BUA_MAYMAN_CAO,Bùa May Mắn cao cấp
+name.ITM_BUA_BAOHO,Bùa Bảo Hộ
+name.ITM_BUA_BAOHO_CAO,Bùa Bảo Hộ cao cấp
+name.ITM_DUC_LO,Đục Lỗ Chùy
+name.ITM_THAO_VAN,Tháo Văn Phù
+name.ITM_TAYLUYEN,Tẩy Luyện Phù
+name.ITM_KHOA_DONG,Khóa Dòng Phù
+name.ITM_THUCAN_TK,Thức ăn tọa kỵ
+name.ITM_TIENHOA_LT,Tiến Hóa Đan linh thú
+name.ITM_GIAHAN_7,Thẻ gia hạn 7 ngày
+name.MNT_001,Lừa xám
+name.MNT_002,Ngựa nâu tông môn
+name.MNT_003,Phi kiếm gỗ
+name.MNT_004,Phi kiếm phái
+name.MNT_005,Bạch Hạc
+name.MNT_006,Hỏa Lân
+name.MNT_007,Mây Cân Đẩu
+name.MNT_008,Ngựa Sắt Phun Lửa
+name.PET_VIP_001,Kỳ Lân Con (7 ngày)
+name.HERB_LINHCHI,Linh Chi
+name.SEED_LINHCHI,Hạt giống Linh Chi
+name.HERB_TRUCLINH,Trúc Linh
+name.SEED_TRUCLINH,Hạt giống Trúc Linh
+name.HERB_HUYETSAM,Huyết Sâm
+name.SEED_HUYETSAM,Hạt giống Huyết Sâm
+name.HERB_TUYETLIEN,Tuyết Liên
+name.SEED_TUYETLIEN,Hạt giống Tuyết Liên
+name.HERB_TUTINH,Tử Tinh Thảo
+name.SEED_TUTINH,Hạt giống Tử Tinh Thảo
+name.HERB_THAICO,Thái Cổ Linh Quả
+name.SEED_THAICO,Hạt giống Thái Cổ Linh Quả
+name.MAT_HACH_1,Yêu hạch cấp 1
+name.MAT_HACH_2,Yêu hạch cấp 2
+name.MAT_HACH_3,Yêu hạch cấp 3
+name.MAT_HACH_4,Yêu hạch cấp 4
+name.MAT_HACH_5,Yêu hạch cấp 5
+name.MAT_HACH_6,Yêu hạch cấp 6
+name.MAT_HACH_7,Yêu hạch cấp 7
+name.ITM_DOINGHE,Thẻ Đổi Nghề
+name.ITM_DOITEN_GT,Thẻ Đổi Tên Gia Tộc
+name.ITM_GIATOCLENH,Gia Tộc Lệnh
+name.ITM_LOA,Truyền Âm Phù
+name.ITM_NHAN_DAOLU,Đồng Tâm Giới
+name.ITM_TRUYTUNG,Truy Tung Phù
+name.PIL_THANHTAM,Thanh Tâm Đan
+name.ITM_MANH_GUONG,Mảnh gương cổ
+name.ITM_VE_MAPVIP_V01_T1,Vé map VIP V01_T1
+name.ITM_VE_MAPVIP_V01_T2,Vé map VIP V01_T2
+name.ITM_VE_MAPVIP_V01_T3,Vé map VIP V01_T3
+name.ITM_VE_MAPVIP_V02_T1,Vé map VIP V02_T1
+name.ITM_VE_MAPVIP_V02_T2,Vé map VIP V02_T2
+name.ITM_VE_MAPVIP_V02_T3,Vé map VIP V02_T3
+name.LORE_01,Trang sách cháy dở
+name.LORE_02,Mảnh bia khắc sao
+name.LORE_03,Lông vũ trắng phát sáng
+name.ITM_TRUNG_LT_THUONG,Trứng linh thú
+name.ITM_BANVE_T0,Bản vẽ luyện khí bậc 0
+name.ITM_BANVE_T1,Bản vẽ luyện khí bậc 1
+name.ITM_BANVE_T2,Bản vẽ luyện khí bậc 2
+name.ITM_BANVE_T3,Bản vẽ luyện khí bậc 3
+name.ITM_BANVE_T4,Bản vẽ luyện khí bậc 4
+name.ITM_BANVE_T5,Bản vẽ luyện khí bậc 5
+name.ITM_BANVE_T6,Bản vẽ luyện khí bậc 6
+name.ITM_BANVE_T7,Bản vẽ luyện khí bậc 7
+name.PIL_DINHTHAN,Định Thần Đan
+name.MAT_DACH_DEM,Nguyệt Hoa Lộ
+name.ACC_LONGDEN,Lồng đèn ông sao
+name.ACC_LONGMATRANG,Lồng Mặt Trăng
+name.ACC_BANHCHUNG,Bánh chưng đeo lưng
+name.ACC_PHAOHOA,Que pháo hoa
+name.ACC_TRONGDONG,Trống đồng mini
+name.ACC_QUATGIAY,Quạt mo
+name.ACC_BINGO,Đèn bí ngô
+name.ACC_NGUOITUYET,Người tuyết nhỏ
+name.MAT_NUOC_LINHTUYEN,Nước linh tuyền
+name.MAT_GIAY_PHU,Giấy phù vàng
+name.MAT_MUC_CHUSA,Mực chu sa
+name.STN_VAN_KIM_01,Kim văn cấp 1
+name.STN_VAN_KIM_02,Kim văn cấp 2
+name.STN_VAN_KIM_03,Kim văn cấp 3
+name.STN_VAN_KIM_04,Kim văn cấp 4
+name.STN_VAN_KIM_05,Kim văn cấp 5
+name.STN_VAN_KIM_06,Kim văn cấp 6
+name.STN_VAN_KIM_07,Kim văn cấp 7
+name.STN_VAN_KIM_08,Kim văn cấp 8
+name.STN_VAN_KIM_09,Kim văn cấp 9
+name.STN_VAN_KIM_10,Kim văn cấp 10
+name.STN_VAN_MOC_01,Mộc văn cấp 1
+name.STN_VAN_MOC_02,Mộc văn cấp 2
+name.STN_VAN_MOC_03,Mộc văn cấp 3
+name.STN_VAN_MOC_04,Mộc văn cấp 4
+name.STN_VAN_MOC_05,Mộc văn cấp 5
+name.STN_VAN_MOC_06,Mộc văn cấp 6
+name.STN_VAN_MOC_07,Mộc văn cấp 7
+name.STN_VAN_MOC_08,Mộc văn cấp 8
+name.STN_VAN_MOC_09,Mộc văn cấp 9
+name.STN_VAN_MOC_10,Mộc văn cấp 10
+name.STN_VAN_THUY_01,Thủy văn cấp 1
+name.STN_VAN_THUY_02,Thủy văn cấp 2
+name.STN_VAN_THUY_03,Thủy văn cấp 3
+name.STN_VAN_THUY_04,Thủy văn cấp 4
+name.STN_VAN_THUY_05,Thủy văn cấp 5
+name.STN_VAN_THUY_06,Thủy văn cấp 6
+name.STN_VAN_THUY_07,Thủy văn cấp 7
+name.STN_VAN_THUY_08,Thủy văn cấp 8
+name.STN_VAN_THUY_09,Thủy văn cấp 9
+name.STN_VAN_THUY_10,Thủy văn cấp 10
+name.STN_VAN_HOA_01,Hỏa văn cấp 1
+name.STN_VAN_HOA_02,Hỏa văn cấp 2
+name.STN_VAN_HOA_03,Hỏa văn cấp 3
+name.STN_VAN_HOA_04,Hỏa văn cấp 4
+name.STN_VAN_HOA_05,Hỏa văn cấp 5
+name.STN_VAN_HOA_06,Hỏa văn cấp 6
+name.STN_VAN_HOA_07,Hỏa văn cấp 7
+name.STN_VAN_HOA_08,Hỏa văn cấp 8
+name.STN_VAN_HOA_09,Hỏa văn cấp 9
+name.STN_VAN_HOA_10,Hỏa văn cấp 10
+name.STN_VAN_THO_01,Thổ văn cấp 1
+name.STN_VAN_THO_02,Thổ văn cấp 2
+name.STN_VAN_THO_03,Thổ văn cấp 3
+name.STN_VAN_THO_04,Thổ văn cấp 4
+name.STN_VAN_THO_05,Thổ văn cấp 5
+name.STN_VAN_THO_06,Thổ văn cấp 6
+name.STN_VAN_THO_07,Thổ văn cấp 7
+name.STN_VAN_THO_08,Thổ văn cấp 8
+name.STN_VAN_THO_09,Thổ văn cấp 9
+name.STN_VAN_THO_10,Thổ văn cấp 10
+name.CHEST_TANTHU,Rương tân thủ
+name.CHEST_NGAY,Rương hoạt động ngày
+name.CHEST_TUAN,Rương hoạt động tuần
+name.CHEST_LINHHUYET,Rương Linh Huyệt
+name.CHEST_BOSS_DONG,Rương Boss Đồng
+name.CHEST_BOSS_BAC,Rương Boss Bạc
+name.CHEST_BOSS_VANG,Rương Boss Vàng
+name.CHEST_THAP,Rương mốc Thông Thiên Tháp
+name.EVT_TET_LA_DONG,Lá dong
+name.EVT_TET_GAO_NEP,Gạo nếp
+name.EVT_TET_DAU_XANH,Đậu xanh
+name.EVT_TET_DAY_LAT,Dây lạt
+name.EVT_TET_BANH_CHUNG,Bánh chưng
+name.EVT_TET_PHAO,Pháo đỏ
+name.EVT_TET_LIXI,Bao lì xì
+name.EVT_TET_XU,Xu Tết
+name.EVT_GT_BANH_GIAY,Bánh giầy
+name.EVT_GT_BANH_CHUNG,Bánh chưng nhỏ
+name.EVT_GT_MANH_TRONG,Mảnh trống đồng
+name.EVT_GT_TRONG_DONG,Trống đồng Lạc Hồng
+name.EVT_GT_XU,Xu Lạc Hồng
+name.FAS_THANHGIONG,Bộ Thánh Gióng
+name.EVT_TT_BOT_MI,Bột mì
+name.EVT_TT_NHAN_THAP_CAM,Nhân thập cẩm
+name.EVT_TT_NHAN_DAU,Nhân đậu
+name.EVT_TT_BANH_NUONG,Bánh nướng
+name.EVT_TT_BANH_DEO,Bánh dẻo
+name.EVT_TT_XU,Xu Trăng Rằm
+name.ITM_DUONGTHAN_HUONG,Dưỡng Thần Hương
+name.ITM_BANMENH_PHOI,Bản Mệnh Phôi
+name.ITM_DIAHOA_TINH,Địa Hỏa Tinh
+name.ITM_HONPHIEN,Hồn Phiên
+name.ITM_HONPHACH_1,Hồn phách hạ phẩm
+name.ITM_HONPHACH_2,Hồn phách trung phẩm
+name.ITM_HONPHACH_3,Hồn phách thượng phẩm
+name.ITM_NGODAO_TRA,Ngộ Đạo Trà
+name.ITM_TRANKY,Trận Kỳ
+name.ITM_CAMCHE_NGOCGIAN,Cấm Chế Ngọc Giản
+name.ITM_PHANTHAN_PHOI,Hóa Thân Mộc
+name.ITM_KHACHKHANH_LENH,Khách Khanh Lệnh
+name.LORE_KIM,Di cảo tổ sư Thiên Phong Kiếm Tông
+name.LORE_THO,Di cảo tổ sư Hậu Thổ Tông
+name.LORE_HOA,Di cảo tổ sư Xích Viêm Môn
+name.LORE_THUY,Di cảo tổ sư Huyền Băng Cung
+name.LORE_MOC,Di cảo tổ sư Thanh Mộc Cốc
+name.EVT_HE_XU,Vỏ Ốc Linh
+name.FAS_HAIDAO,Bộ Hải Đảo
+name.MNT_THUYENRONG,Thuyền Rồng Nhỏ
+name.COS_HQ_SONGBIEN,Hào quang Sóng Biển
+name.FAS_HANGNGA,Bộ Hằng Nga
+name.FAS_CHUCUOI,Bộ Chú Cuội
+name.MNT_THONGOC,Thỏ Ngọc
+name.COS_HQ_ANHTRANG,Hào quang Ánh Trăng
+name.EVT_HL_XU,Quỷ Hỏa Châu
+name.FAS_QUYMON,Bộ Quỷ Môn
+name.MNT_UHOA,U Hỏa Liên Đài
+name.COS_HQ_MATROI,Hào quang Ma Trơi
+name.EVT_NOEL_XU,Tuyết Tinh
+name.FAS_TUYETLINH,Bộ Tuyết Linh
+name.MNT_TUYETLOC,Tuyết Linh Lộc
+name.COS_HQ_TUYETROI,Hào quang Tuyết Rơi
+name.COS_VET_2,Vệt Hoa Đào
+name.ITM_KEOCUOI,Kẹo cưới
+name.MASK_LANSU,Mặt nạ Lân
+name.MASK_ONGDIA,Mặt nạ Ông Địa
+name.WSK_KIM_HOADAO,Kiếm Hoa Đào
+name.LUNG_CHUONGGIO,Chuông gió đeo lưng
+name.TOC_KHANDONG,Khăn đóng
+name.MASK_LACVIET,Mặt nạ Lạc Việt
+name.WSK_THO_TRONGDONG,Chùy Trống Đồng
+name.MASK_CA,Mặt nạ Cá Chép
+name.WSK_MOC_SEN,Trượng Sen
+name.LUNG_CANHBUOM,Cánh buồm nhỏ
+name.TOC_NONLA,Nón lá
+name.MASK_THO,Mặt nạ Thỏ
+name.WSK_THUY_TRANG,Quạt Trăng
+name.MASK_QUY,Mặt nạ Quỷ Đỏ
+name.WSK_HOA_QUYHOA,Găng Quỷ Hỏa
+name.LUNG_QUYHOA,Đèn quỷ hỏa
+name.MASK_TUYET,Mặt nạ Tuyết Hồ
+name.WSK_THUY_TUYET,Quạt Tuyết
+name.LUNG_TUYETTINH,Tuyết tinh đeo lưng
+name.TOC_MUTUYET,Mũ lông tuyết
+name.MASK_KIEMKHACH,Mặt nạ Kiếm Khách
+name.MASK_HOLY,Mặt nạ Tử Hồ
+name.WSK_KIM_LOI,Kiếm Lôi Vũ
+name.WSK_THO_THACHGIAP,Chùy Thạch Giáp
+name.WSK_MOC_COTHU,Trượng Cổ Thụ
+name.LUNG_KIEMHOP,Hộp kiếm
+name.WSK_HOA_VIEMLONG,Găng Viêm Long
+name.FAS_TANXUAN,Thời trang Tân Xuân
+name.MNT_LANSU,Lân Sư
+name.FAS_SONTINH,Bộ Sơn Tinh
+name.FAS_THUYTINH,Bộ Thủy Tinh
+name.CV_RONG,Chiêu Văn Khoáng
+name.CV_HOI,Chiêu Văn Tốc
+name.CV_KEODAI,Chiêu Văn Trường
+name.CV_TIA,Chiêu Văn Phân Quang
+name.CV_CHAM,Chiêu Văn Hàn
+name.CV_THIEU,Chiêu Văn Viêm
+name.CV_HUT,Chiêu Văn Huyết
+name.CV_PHA,Chiêu Văn Phá
+name.CV_TIET,Chiêu Văn Tiết
+name.CV_KHIEN,Chiêu Văn Thuẫn
+name.CV_CHIMANG,Chiêu Văn Nhuệ
+name.CV_NO,Chiêu Văn Bạo
+name.ITM_TANHON_TU,Tàn hồn tu sĩ
+name.COS_TT_1,Thiên tượng Nhất phẩm
+name.COS_TT_2,Thiên tượng Nhị phẩm
+name.COS_TT_3,Thiên tượng Tam phẩm
+name.NPC_KIM_THUSON,Thủ Sơn Đệ Tử
+name.NPC_KIM_HINHNHAN,Hình Nhân Luyện Công
+name.NPC_KIM_DAODIA,Thủ Đạo Trưởng Lão
+name.NPC_KIM_TOSU,Từ Đường Lão Bộc
+name.NPC_KIM_HOSON,Trận Nhãn Linh Thú
+name.NPC_KIM_TRUONGLAO,Đại Trưởng Lão
+name.NPC_THO_THUSON,Thủ Sơn Đệ Tử
+name.NPC_THO_HINHNHAN,Hình Nhân Luyện Công
+name.NPC_THO_DAODIA,Thủ Đạo Trưởng Lão
+name.NPC_THO_TOSU,Từ Đường Lão Bộc
+name.NPC_THO_HOSON,Trận Nhãn Linh Thú
+name.NPC_THO_TRUONGLAO,Đại Trưởng Lão
+name.NPC_HOA_THUSON,Thủ Sơn Đệ Tử
+name.NPC_HOA_HINHNHAN,Hình Nhân Luyện Công
+name.NPC_HOA_DAODIA,Thủ Đạo Trưởng Lão
+name.NPC_HOA_TOSU,Từ Đường Lão Bộc
+name.NPC_HOA_HOSON,Trận Nhãn Linh Thú
+name.NPC_HOA_TRUONGLAO,Đại Trưởng Lão
+name.NPC_THUY_THUSON,Thủ Sơn Đệ Tử
+name.NPC_THUY_HINHNHAN,Hình Nhân Luyện Công
+name.NPC_THUY_DAODIA,Thủ Đạo Trưởng Lão
+name.NPC_THUY_TOSU,Từ Đường Lão Bộc
+name.NPC_THUY_HOSON,Trận Nhãn Linh Thú
+name.NPC_THUY_TRUONGLAO,Đại Trưởng Lão
+name.NPC_MOC_THUSON,Thủ Sơn Đệ Tử
+name.NPC_MOC_HINHNHAN,Hình Nhân Luyện Công
+name.NPC_MOC_DAODIA,Thủ Đạo Trưởng Lão
+name.NPC_MOC_TOSU,Từ Đường Lão Bộc
+name.NPC_MOC_HOSON,Trận Nhãn Linh Thú
+name.NPC_MOC_TRUONGLAO,Đại Trưởng Lão
+name.NPC_TRAM_101,Lão Tiều Phu Vương
+name.NPC_TRAM_102,Trúc Nương
+name.NPC_TRAM_103,Mù Tiên Sinh
+name.NPC_TRAM_104,Hắc Phong Tiêu Sư
+name.NPC_TRAM_201,Cầu Lão Nhân
+name.NPC_TRAM_202,Thạch Đồng
+name.NPC_TRAM_203,Sa Mạc Lạc Đà Khách
+name.NPC_TRAM_204,Thu Cốt Bà
+name.NPC_TRAM_301,Độc Y Tán Nhân
+name.NPC_TRAM_302,Xà Mẫu Đệ Tử Phản Bội
+name.NPC_TRAM_303,Nham Thạch Lão Hán
+name.NPC_TRAM_304,Ngư Ông Long Hồ
+name.NPC_TRAM_401,Tuyết Sơn Hành Giả
+name.NPC_TRAM_402,Thủ Mộ Nhân
+name.NPC_TRAM_403,Lôi Sơn Đạo Sĩ
+name.NPC_TRAM_404,Thiên Trì Tiên Cô
+name.NPC_TRAM_501,Tử Vụ Hồ Ly Nữ
+name.NPC_TRAM_502,Tinh Thạch Thương Nhân
+name.NPC_TRAM_503,Viêm Ma Hàng Tướng
+name.NPC_TRAM_601,Thiên Thạch Khổ Tu
+name.NPC_TRAM_602,Hàn Uyên Long Nữ
+name.NPC_TRAM_603,Cổ Thần Thủ Vệ Hậu Duệ
+name.NPC_TRAM_701,Vân Du Tán Tiên
+name.NPC_TRAM_702,Hư Không Lữ Khách
+name.NPC_TRAM_703,Chiến Trường Thu Thi Nhân
+name.NPC_NGUYETLAO,Nguyệt Lão
+name.QST_SECT_KIM_1,Nhập Kiếm Trủng
+name.QST_SECT_KIM_2,Bí mật tổ sư
+name.QST_SECT_KIM_3,Di nguyện tổ sư
+name.QST_SECT_THO_1,Nhập Trận Đài Cửu Cung
+name.QST_SECT_THO_2,Bí mật tổ sư
+name.QST_SECT_THO_3,Di nguyện tổ sư
+name.QST_SECT_HOA_1,Nhập Địa Hỏa Lô
+name.QST_SECT_HOA_2,Bí mật tổ sư
+name.QST_SECT_HOA_3,Di nguyện tổ sư
+name.QST_SECT_THUY_1,Nhập Băng Kính Hồ
+name.QST_SECT_THUY_2,Bí mật tổ sư
+name.QST_SECT_THUY_3,Di nguyện tổ sư
+name.QST_SECT_MOC_1,Nhập Vạn Mộc Linh Thụ
+name.QST_SECT_MOC_2,Bí mật tổ sư
+name.QST_SECT_MOC_3,Di nguyện tổ sư
+name.QST_DAO_1,Thần thức sơ khai
+name.QST_DAO_2,Bản mệnh phôi
+name.QST_DAO_3,Hồn phiên
+name.QST_DAO_4,Ý cảnh
+name.QST_DAO_5,Trận nhãn
+name.QST_DAO_6,Thân ngoại hóa thân
+name.ACT_NV_TONGMON,Nhiệm vụ tông môn
+name.ACT_TRUYNA,Truy nã
+name.ACT_NV_TODOI,Nhiệm vụ tổ đội
+name.ACT_LINHHUYET,Bí cảnh Linh Huyệt
+name.ACT_THAP,Thông Thiên Tháp
+name.ACT_BOSS_TG,Boss thế giới
+name.ACT_VANDAP,Vấn Đáp Tông Môn
+name.ACT_LUANKIEM,Luận Kiếm Đài
+name.ACT_PHOBAN_NH,Ngũ Hành Huyễn Cảnh
+name.ACT_MAPVIP,Map VIP
+name.ACT_LINHMACH_BP,Linh mạch bạo phát
+name.ACT_TONGCHIEN,Tông chiến
+name.ACT_THUHO,Thủ hộ sơn môn
+name.ACT_GT_PHOBAN,Phó bản gia tộc
+name.ACT_GT_DAUGIA,Đấu giá gia tộc
+name.ACT_GT_CHIEN,Gia tộc chiến
+name.ACT_THIENKHIEN,Thiên Khiển
+name.ACT_NGODAO,Ngộ đạo ở đạo địa
+name.SZ_KIM_SONMON,Sơn Môn
+name.SZ_KIM_QUANGTRUONG,Quảng Trường Truyền Tống
+name.SZ_KIM_DIENVO,Sân Kiếm Bình
+name.SZ_KIM_TRUYENCONG,Truyền Công Điện
+name.SZ_KIM_CHINHDIEN,Chính Điện
+name.SZ_KIM_DANPHONG,Kiếm Lư
+name.SZ_KIM_TANGKINH,Tàng Kinh Các
+name.SZ_KIM_DONGPHU,Động Phủ Môn
+name.SZ_KIM_DAODIA,Kiếm Trủng
+name.SZ_KIM_TOSU,Tổ Sư Đường
+name.SZ_KIM_HOSON,Trận Nhãn Hộ Sơn
+name.SZ_KIM_TRUONGLAO,Trưởng Lão Viện
+name.SZ_KIM_HAUMON,Kiếm Lộ
+name.SZ_THO_SONMON,Sơn Môn
+name.SZ_THO_QUANGTRUONG,Quảng Trường Truyền Tống
+name.SZ_THO_DIENVO,Diễn Võ Hang
+name.SZ_THO_TRUYENCONG,Truyền Công Điện
+name.SZ_THO_CHINHDIEN,Chính Điện
+name.SZ_THO_DANPHONG,Thạch Phường
+name.SZ_THO_TANGKINH,Tàng Kinh Các
+name.SZ_THO_DONGPHU,Động Phủ Môn
+name.SZ_THO_DAODIA,Trận Đài Cửu Cung
+name.SZ_THO_TOSU,Tổ Sư Đường
+name.SZ_THO_HOSON,Trận Nhãn Hộ Sơn
+name.SZ_THO_TRUONGLAO,Trưởng Lão Viện
+name.SZ_THO_HAUMON,Thạch Đạo
+name.SZ_HOA_SONMON,Sơn Môn
+name.SZ_HOA_QUANGTRUONG,Quảng Trường Truyền Tống
+name.SZ_HOA_DIENVO,Diễn Võ Đài Than
+name.SZ_HOA_TRUYENCONG,Truyền Công Điện
+name.SZ_HOA_CHINHDIEN,Chính Điện
+name.SZ_HOA_DANPHONG,Đan Lô
+name.SZ_HOA_TANGKINH,Tàng Kinh Các
+name.SZ_HOA_DONGPHU,Động Phủ Môn
+name.SZ_HOA_DAODIA,Địa Hỏa Lô
+name.SZ_HOA_TOSU,Tổ Sư Đường
+name.SZ_HOA_HOSON,Trận Nhãn Hộ Sơn
+name.SZ_HOA_TRUONGLAO,Trưởng Lão Viện
+name.SZ_HOA_HAUMON,Cầu Đá Nham
+name.SZ_THUY_SONMON,Sơn Môn
+name.SZ_THUY_QUANGTRUONG,Quảng Trường Truyền Tống
+name.SZ_THUY_DIENVO,Băng Diễn Trường
+name.SZ_THUY_TRUYENCONG,Truyền Công Điện
+name.SZ_THUY_CHINHDIEN,Chính Điện
+name.SZ_THUY_DANPHONG,Băng Tuyền
+name.SZ_THUY_TANGKINH,Tàng Kinh Các
+name.SZ_THUY_DONGPHU,Động Phủ Môn
+name.SZ_THUY_DAODIA,Băng Kính Hồ
+name.SZ_THUY_TOSU,Tổ Sư Đường
+name.SZ_THUY_HOSON,Trận Nhãn Hộ Sơn
+name.SZ_THUY_TRUONGLAO,Trưởng Lão Viện
+name.SZ_THUY_HAUMON,Tuyết Kính Lộ
+name.SZ_MOC_SONMON,Sơn Môn
+name.SZ_MOC_QUANGTRUONG,Quảng Trường Truyền Tống
+name.SZ_MOC_DIENVO,Diễn Võ Thảo Trường
+name.SZ_MOC_TRUYENCONG,Truyền Công Điện
+name.SZ_MOC_CHINHDIEN,Chính Điện
+name.SZ_MOC_DANPHONG,Dược Viên
+name.SZ_MOC_TANGKINH,Tàng Kinh Các
+name.SZ_MOC_DONGPHU,Động Phủ Môn
+name.SZ_MOC_DAODIA,Vạn Mộc Linh Thụ
+name.SZ_MOC_TOSU,Tổ Sư Đường
+name.SZ_MOC_HOSON,Trận Nhãn Hộ Sơn
+name.SZ_MOC_TRUONGLAO,Trưởng Lão Viện
+name.SZ_MOC_HAUMON,Rễ Ẩn Lộ
+name.DAO_THANTHUC,Thần Thức
+name.DAO_PHAPBAO,Luyện Hóa Pháp Bảo
+name.DAO_LUYENHON,Luyện Hồn
+name.DAO_YCANH,Ý Cảnh
+name.DAO_CAMCHE,Cấm Chế & Trận Pháp
+name.DAO_PHANTHAN,Phân Thân
+name.COS_KT_1,Khung Thanh Vân
+name.COS_KT_2,Khung Lạc Hà
+name.COS_KT_3,Khung Thiên Đô
+name.COS_KT_4,Khung Thiên Kiêu
+name.COS_HT_1,Tên Lưu Quang
+name.COS_HT_2,Tên Chuyển Sắc
+name.COS_HT_3,Tên Lôi Văn
+name.COS_HC_1,Hào quang Thiết Cốt
+name.COS_HC_2,Hào quang Ngân Cốt
+name.COS_HC_3,Hào quang Kim Cốt
+name.COS_HC_4,Hào quang Ngọc Cốt
+name.COS_HC_5,Hào quang Tiên Cốt
+name.COS_HQT_HOSON,Hào quang Hộ Sơn
+name.COS_HQT_DAOLU,Hào quang Đồng Tâm
+name.COS_PT_1,Ý Cảnh Pháp Tướng
+name.COS_PT_2,Ngũ Hành Pháp Tướng
+name.COS_PT_3,Thủ Tịch Pháp Tướng
+name.COS_PT_4,Thiên Kiêu Dực
+name.COS_VET_1,Vệt Kiếm Quang
+name.COS_VET_3,Vệt Lôi Quang
+name.COS_KC_1,Khung chat Ngọc Bội
+name.COS_KC_2,Khung chat Đồng Tâm
+name.COS_KC_3,Khung chat Gia Tộc Đệ Nhất
+name.FEAT_NHAPMON_KIM,Kiếm Ý Sơ Ngộ
+name.FEAT_NHAPMON_THO,Trận Văn Sơ Thức
+name.FEAT_NHAPMON_HOA,Hỏa Luyện Sơ Pháp
+name.FEAT_NHAPMON_THUY,Băng Tâm Sơ Thức
+name.FEAT_NHAPMON_MOC,Mộc Linh Sơ Hóa
+name.FEAT_DIGUYEN_KIM,Di nguyện tổ sư Thiên Phong Kiếm Tông: +1 cấp DAO_YCANH
+name.FEAT_DIGUYEN_THO,Di nguyện tổ sư Hậu Thổ Tông: +1 cấp DAO_CAMCHE
+name.FEAT_DIGUYEN_HOA,Di nguyện tổ sư Xích Viêm Môn: +1 cấp DAO_PHAPBAO
+name.FEAT_DIGUYEN_THUY,Di nguyện tổ sư Huyền Băng Cung: +1 cấp DAO_THANTHUC
+name.FEAT_DIGUYEN_MOC,Di nguyện tổ sư Thanh Mộc Cốc: +1 cấp DAO_PHANTHAN
+name.FEAT_DAO_THANTHUC,Hệ Thần Thức
+name.FEAT_DAO_PHAPBAO,Hệ Luyện Hóa Pháp Bảo
+name.FEAT_DAO_LUYENHON,Hệ Luyện Hồn
+name.FEAT_DAO_YCANH,Hệ Ý Cảnh
+name.FEAT_DAO_CAMCHE,Hệ Cấm Chế & Trận Pháp
+name.FEAT_DAO_PHANTHAN,Hệ Phân Thân
+name.FEAT_DAOLU,Đạo lữ
+name.FEAT_PHODIEN,Tủ phô diễn
+desc.QST_SECT_KIM_1,Lần đầu được vào Kiếm Trủng khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Kiếm Ý Sơ Ngộ: +3% sát thương thần thông A01; vệt kiếm ý mờ sau mỗi đòn A01
+desc.QST_SECT_KIM_2,Từ Đường Lão Bộc kể về Phong Vô Trần; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Tổ sư từng chém đôi một đạo Thiên Kiếp rồi mất tích; Kiếm Trủng giữ nửa thanh kiếm gãy còn vết sét chưa tắt
+desc.QST_SECT_KIM_3,"Ngộ đạo dưới Kiếm Trủng khi đã mở DAO_YCANH, nhận di nguyện tổ sư. Mở mạch 'trời có thể bị chém' – người chơi Kim được dẫn tới Thiên Khiển sớm nhất (QST_SECT_KIM_3)"
+desc.QST_SECT_THO_1,"Lần đầu được vào Trận Đài Cửu Cung khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Trận Văn Sơ Thức: mở được rương cấm chế cấp 1 trong bí cảnh Linh Huyệt (rương phụ, +1 rương mỗi lượt)"
+desc.QST_SECT_THO_2,Từ Đường Lão Bộc kể về Thạch Kiên; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Tông giữ một góc Địa Mạch Đại Trận phong ấn cả Vân Châu; trong sổ tổ sư ghi: 'không rõ trận phong thứ bên ngoài hay giam thứ bên trong'
+desc.QST_SECT_THO_3,"Ngộ đạo dưới Trận Đài Cửu Cung khi đã mở DAO_CAMCHE, nhận di nguyện tổ sư. Gieo nghi vấn 'thế giới là cái lồng' (GĐ3) – lời giải nằm ở Cấm chế cấp 10"
+desc.QST_SECT_HOA_1,Lần đầu được vào Địa Hỏa Lô khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Hỏa Luyện Sơ Pháp: cường hóa vũ khí mức +1 tới +6 giảm 10% phí linh thạch
+desc.QST_SECT_HOA_2,Từ Đường Lão Bộc kể về Viêm Liệt Tử; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Lõi Địa Hỏa Lô là mảnh giáp trắng rơi từ trời 900 năm trước – cùng chất liệu với giáp Thiên Khiển Sứ Giả
+desc.QST_SECT_HOA_3,"Ngộ đạo dưới Địa Hỏa Lô khi đã mở DAO_PHAPBAO, nhận di nguyện tổ sư. Cho người chơi bằng chứng vật chất đầu tiên rằng Thiên Khiển là 'người', không phải thiên tai"
+desc.QST_SECT_THUY_1,Lần đầu được vào Băng Kính Hồ khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Băng Tâm Sơ Thức: +2 ô bán kính nhặt đồ tự động và thấy cấp của quái tinh anh từ xa 10 ô
+desc.QST_SECT_THUY_2,Từ Đường Lão Bộc kể về Băng Tâm Tiên Tử; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Mặt Băng Kính Hồ hiện bóng người áo trắng vào đêm giông – cùng bóng trong Mảnh gương cổ (ITM_MANH_GUONG)
+desc.QST_SECT_THUY_3,"Ngộ đạo dưới Băng Kính Hồ khi đã mở DAO_THANTHUC, nhận di nguyện tổ sư. Nối trực tiếp mạch Mảnh gương cổ: đệ tử Thủy là người đầu tiên thấy chủ cũ của gương"
+desc.QST_SECT_MOC_1,"Lần đầu được vào Vạn Mộc Linh Thụ khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Mộc Linh Sơ Hóa: triệu 1 Mộc Khôi 60 giây (HP 20% chủ, khiêu khích quái quanh 3 ô), hồi 5 phút"
+desc.QST_SECT_MOC_2,Từ Đường Lão Bộc kể về Mộc Linh Bà Bà; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Vạn Mộc Linh Thụ giữ hồn mọi đệ tử đã khuất; chi Độc Tôn từng bị cấm vì muốn luyện những hồn ấy
+desc.QST_SECT_MOC_3,"Ngộ đạo dưới Vạn Mộc Linh Thụ khi đã mở DAO_PHANTHAN, nhận di nguyện tổ sư. Đặt câu hỏi đạo đức cho hệ Luyện Hồn (Phiên Đạo hay Độ Đạo) và mở đường Phân Thân"
+desc.QST_DAO_1,Mở hệ Thần Thức. Mảnh gương cổ phản ứng với thần thức: trong gương còn một sợi thần thức của chủ cũ
+desc.QST_DAO_2,Mở hệ Luyện Hóa Pháp Bảo. Lõi lò Địa Hỏa của Xích Viêm Môn là giáp trời rơi xuống: pháp bảo luyện từ đó 'nhớ' chủ cũ của nó
+desc.QST_DAO_3,Mở hệ Luyện Hồn. Hồn phách boss thì thầm cùng một câu: 'chúng ta bị thu hoạch' – manh mối đầu tiên về Thiên Khiển
+desc.QST_DAO_4,Mở hệ Ý Cảnh. Kiếm ý của tổ sư Thiên Phong vẫn chém được sét: trời không phải bất khả xâm phạm
+desc.QST_DAO_5,"Mở hệ Cấm Chế & Trận Pháp. Học tới cấm chế cấp 10, người chơi nhận ra bầu trời Vân Châu có vân cấm chế: thế giới là một cái lồng (mở GĐ3)"
+desc.QST_DAO_6,Mở hệ Phân Thân. Gương nói 'Chưa đến lúc' – phân thân là thứ duy nhất đi được nửa bước vào Tinh Hải (mở GĐ2)
+name.MAP_802,Vực Ngoại Chiến Trường
+name.MAP_911,Đằng Gia Phục Kích
+name.MAP_912,Thi Âm Cổ Mộ
+name.MAP_913,Đấu Tà Ma Điện
+name.MAP_914,Kiếm Mộ Cốc
+name.MAP_920,Hỏa Phần Hỏa Sơn
+name.MAP_921,Thổ Hành Chi Địa
+name.MAP_922,Cấm Chế Sơn
+name.MAP_910,Đan Phòng Hậu Viện
+name.MOB_DUHON,Du Hồn
+name.MOB_HACPHONG,Hắc Phong Linh
+name.MOB_V01_A,Quỷ Thôn Dân
+name.MOB_V01_B,Quỷ Khuyển
+name.NPC_KHENUT_201,Khe Nứt Không Gian
+name.NPC_VUCNGOAI_002,Sứ Giả Chiến Trường
+name.NPC_PB_911,Vương gia thôn dân chạy nạn
+name.NPC_PB_912,Cửa Cổ Mộ Thi Âm
+name.NPC_PB_913,Ma tu canh cửa Đấu Tà
+name.NPC_PB_914,Thanh kiếm gãy biết nói
+name.NPC_HOAPHAN_002,Hỏa Phần Sứ
+name.NPC_HOAPHAN_008,Hỏa Phần Sứ
+name.NPC_COTHAN_304,Lão Quái Nội Hải
+name.NPC_GIATOC_002,Gia Tộc Điện Phân Đường
+name.NPC_PB_910,Đan Phòng Quản Sự
+name.NPC_TANHON_802,Tướng hồn Vực Ngoại
+name.QST_TAYDAN,Tẩy Đan
+name.QST_L1_01,Đan phòng mất trộm
+name.QST_L1_02,Trận danh dự
+name.QST_L2_01,Tin dữ trên đường Thiên Thủy
+name.QST_L2_02,Đằng gia
+name.QST_L2_03,Phục kích
+name.QST_L2_04,Huyết thù
+name.QST_L2_05,Thoát Quyết Minh
+name.QST_L2_06,Vực Ngoại Chiến Trường
+name.QST_L2_07,Thi Âm cổ mộ
+name.QST_L2_08,Hỏa Phần Hỏa Sơn
+name.QST_L2_09,Tỏa Quốc
+name.QST_L2_10,Bờ Tu Ma Hải
+name.QST_L2_11,Đấu Tà Phái
+name.QST_L2_12,Kiếm linh lắm mồm
+name.QST_L2_13,Vạn Ma truy sát lệnh
+name.QST_L2_14,Cổ Thần Chi Địa
+name.QST_L2_15,Cấm Chế Sơn
+name.QST_TH_2,Thân xác tướng hồn
+name.BOSS_B101,Sư huynh ký danh tham đan
+name.BOSS_B102,Yêu lang Hậu Sơn
+name.BOSS_B103,Đệ tử Huyền Đạo Tông
+name.BOSS_B201,Đằng Lệ (đích tôn Đằng gia)
+name.BOSS_B202,Thi vương Thi Âm Tông
+name.BOSS_B203,Du Hồn Vương
+name.BOSS_B204,Tướng quân Hỏa Phần / Tuyên Vũ
+name.BOSS_B205,Hỏa Thú lão tổ
+name.BOSS_B206,Mắt trận Tỏa Quốc Đại Trận
+name.BOSS_B207,Bóng lão tổ truy sát
+name.BOSS_B301,Chưởng môn Đấu Tà Phái
+name.BOSS_B302,Ma hồn kiếm linh
+name.BOSS_B303,Đảo chủ hải yêu
+name.BOSS_B304,Bát Cực Ma Quân (hình chiếu truy sát)
+name.BOSS_B305,Khôi lỗi Thổ Hành
+name.BOSS_B306,Trận linh Cấm Chế Sơn
+name.MSK_B101_CHEM,Chém ngang
+name.MSK_B101_NEMBINH,Ném bình đan nổ
+name.MSK_B101_UONGDAN,Uống trộm đan
+name.MSK_B102_VO,Vồ
+name.MSK_B102_HU,Hú gọi gió
+name.MSK_B103_KIEM,Huyền Đạo kiếm khí
+name.MSK_B103_LUOT,Lướt kiếm
+name.MSK_B103_KHIEN,Huyền Đạo hộ thể
+name.MSK_B201_QUAT,Thiết phiến quét
+name.MSK_B201_HOA,Đằng gia hỏa phù
+name.MSK_B202_VUOT,Vuốt thi độc
+name.MSK_B202_THIKHI,Thi khí bộc phát
+name.MSK_B203_HONTRAO,Hồn trào
+name.MSK_B203_HACPHONG,Hắc phong
+name.MSK_B204_TRAM,Trảm quân
+name.MSK_B204_HIEULENH,Hiệu lệnh
+name.MSK_B205_PHUN,Núi lửa phun
+name.MSK_B205_VUOT,Vuốt lửa
+name.MSK_B205_PHUN_NHANH,Núi lửa phun dữ dội
+name.MSK_B206_XUNG,Trận văn xung kích
+name.MSK_B207_VO,Bàn tay khói
+name.MSK_B301_HUYETTRAO,Huyết trảo
+name.MSK_B301_HUTDAY,Huyết tuyến
+name.MSK_B301_HUYETTRAN,Huyết trận
+name.MSK_B302_KIEMVU,Kiếm vũ
+name.MSK_B302_XUYEN,Kiếm xuyên tâm
+name.MSK_B302_CHUI,Mắng chửi (choáng)
+name.MSK_B303_DINHBA,Đinh ba xuyên
+name.MSK_B303_SONG,Sóng cuộn
+name.MSK_B304_MATHU,Bát cực ma thủ
+name.MSK_B305_DAM,Thạch quyền
+name.MSK_B305_NEM,Ném tảng đất
+name.MSK_B306_KIM,Trận kỳ phi kiếm
+name.MSK_B306_PHONG,Phong cấm
+name.FEAT_VUCNGOAI,Vực Ngoại Chiến Trường
+name.COS_TEST_HUYHIEU,Danh hiệu Người Mở Đường
+name.ITM_LENHBAI_LN,Lệnh bài Linh Ngọc
+name.ITM_SUCDIA_7,Lệnh Súc Địa 7 ngày
+name.ITM_SUCDIA_30,Lệnh Súc Địa 30 ngày
+name.ITM_NGUYENTHACH,Nguyên thạch (chưa cắt)
+name.ITM_TRUNG_HOAPHAN,Trứng Thú Hỏa Phần
+name.ITM_DUHON_TINH,Du Hồn Tinh
+name.ITM_XAC_PHAP_BAO,Xác pháp bảo vỡ
+name.ITM_BANGTINH_KYUC,Băng tinh ký ức
+name.ITM_CAMCHE_TANTHIEN,Cấm Chế Tàn Thiên
+name.ITM_KHILINH_AN,Khí Linh Ấn
+name.ITM_LENH_PHE,Lệnh bài phe
+desc.QST_TAYDAN,"Độ lại phẩm Kết Đan một lần: đan cũ tan, vào tâm cảnh độ đợt 4–6 của kiếp Kết Đan"
+desc.QST_L1_01,Quản sự đan phòng nhờ bắt sư huynh ký danh trộm đan ở hậu viện (truyện ch.1–71: đệ tử ký danh bị chèn ép)
+desc.QST_L1_02,Đệ tử Huyền Đạo Tông tới ép tông nhỏ sáp nhập; đấu 1:1 giữ danh dự ở sân đá Hắc Phong Cốc (truyện ch.58–68)
+desc.QST_L2_01,"Trên đường tới Thiên Thủy Thành, nghe tin Hằng Nhạc bị Huyền Đạo Tông thôn tính; dọn khỉ đá chặn đường (ch.73)"
+desc.QST_L2_02,Tới Đằng Gia Hoang Nguyên; gặp thôn dân Vương gia chạy nạn kể Đằng gia ức hiếp (ch.78)
+desc.QST_L2_03,"Nấp trong rừng đá chờ đoàn xe Đằng Lệ, ra tay trước (ch.103)"
+desc.QST_L2_04,"Đằng Hóa Nguyên trả thù, Vương gia thôn gặp nạn; người chơi bị truy, phải rời Triệu Quốc (ch.103–104)"
+desc.QST_L2_05,"Chạy qua hẻm Quyết Minh Cốc dưới bóng lão tổ truy sát, tới khe nứt không gian (B207)"
+desc.QST_L2_06,"Rơi vào Vực Ngoại; chọn phe Hỏa Phần hoặc Tuyên Vũ; diệt du hồn; gặp tướng hồn (ch.118, tàn hồn 2)"
+desc.QST_L2_07,"Thu Cốt Bà chỉ đường vào cổ mộ Thi Âm Tông; đốt quan tài, hạ thi vương (ch.92–94)"
+desc.QST_L2_08,"Theo sứ Hỏa Phần tới núi lửa, cùng cả server đánh Hỏa Thú lão tổ (ch.127–133)"
+desc.QST_L2_09,Đằng Hóa Nguyên dựng Tỏa Quốc Đại Trận khóa cả vùng; phải kết Đan để đủ sức qua truyền tống cổ (ch.137–140)
+desc.QST_L2_10,"Qua đèo Lạc Hà tới thành ven biển, nhận tin Tu Ma Hải đang loạn (ch.140–141)"
+desc.QST_L2_11,Độc Y Tán Nhân nhờ diệt chưởng môn Đấu Tà Phái hút máu tu sĩ qua đường (ch.141)
+desc.QST_L2_12,"Thanh kiếm gãy ở Thiên Xà Cốc biết nói; hạ rồi thu phục kiếm linh làm khí linh (kiểu Hứa Lập Quốc, ~ch.160 ⚠)"
+desc.QST_L2_13,Ra Tu Ma Ngoại Hải (vùng PK tự do); nghe về lệnh truy sát trăm ngày; dọn thủy quái quanh bến (ch.151)
+desc.QST_L2_14,Lão quái Nội Hải ép người chơi dẫn đường vào xác Cổ Thần; qua tầng Thổ Hành (ch.168–172)
+desc.QST_L2_15,"Phá mê cung cấm chế, nhận Cấm Chế Tàn Thiên (ch.178–179). Lão quái nhìn người chơi bằng ánh mắt lạ…"
+desc.QST_TH_2,Tướng hồn Vực Ngoại nhờ tìm thân xác chôn ở bờ Tu Ma Hải (tan_hon_loi THL_13)
+obj.QST_SECT_KIM_1.1,Gặp Thủ Đạo Trưởng Lão
+obj.QST_SECT_KIM_1.2,Ngồi thiền 5 phút trong Kiếm Trủng
+obj.QST_SECT_KIM_2.1,Nghe lão bộc kể chuyện tổ sư
+obj.QST_SECT_KIM_2.2,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+obj.QST_SECT_KIM_2.3,Đặt di cảo trước linh vị
+obj.QST_SECT_KIM_3.1,Ngộ đạo 10 phút
+obj.QST_SECT_KIM_3.2,Trình chưởng môn di nguyện
+obj.QST_SECT_THO_1.1,Gặp Thủ Đạo Trưởng Lão
+obj.QST_SECT_THO_1.2,Ngồi thiền 5 phút trong Trận Đài Cửu Cung
+obj.QST_SECT_THO_2.1,Nghe lão bộc kể chuyện tổ sư
+obj.QST_SECT_THO_2.2,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+obj.QST_SECT_THO_2.3,Đặt di cảo trước linh vị
+obj.QST_SECT_THO_3.1,Ngộ đạo 10 phút
+obj.QST_SECT_THO_3.2,Trình chưởng môn di nguyện
+obj.QST_SECT_HOA_1.1,Gặp Thủ Đạo Trưởng Lão
+obj.QST_SECT_HOA_1.2,Ngồi thiền 5 phút trong Địa Hỏa Lô
+obj.QST_SECT_HOA_2.1,Nghe lão bộc kể chuyện tổ sư
+obj.QST_SECT_HOA_2.2,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+obj.QST_SECT_HOA_2.3,Đặt di cảo trước linh vị
+obj.QST_SECT_HOA_3.1,Ngộ đạo 10 phút
+obj.QST_SECT_HOA_3.2,Trình chưởng môn di nguyện
+obj.QST_SECT_THUY_1.1,Gặp Thủ Đạo Trưởng Lão
+obj.QST_SECT_THUY_1.2,Ngồi thiền 5 phút trong Băng Kính Hồ
+obj.QST_SECT_THUY_2.1,Nghe lão bộc kể chuyện tổ sư
+obj.QST_SECT_THUY_2.2,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+obj.QST_SECT_THUY_2.3,Đặt di cảo trước linh vị
+obj.QST_SECT_THUY_3.1,Ngộ đạo 10 phút
+obj.QST_SECT_THUY_3.2,Trình chưởng môn di nguyện
+obj.QST_SECT_MOC_1.1,Gặp Thủ Đạo Trưởng Lão
+obj.QST_SECT_MOC_1.2,Ngồi thiền 5 phút trong Vạn Mộc Linh Thụ
+obj.QST_SECT_MOC_2.1,Nghe lão bộc kể chuyện tổ sư
+obj.QST_SECT_MOC_2.2,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+obj.QST_SECT_MOC_2.3,Đặt di cảo trước linh vị
+obj.QST_SECT_MOC_3.1,Ngộ đạo 10 phút
+obj.QST_SECT_MOC_3.2,Trình chưởng môn di nguyện
+obj.QST_DAO_1.1,Hỏi Tàng Kinh Các về cảm giác 'thấy mà không nhìn'
+obj.QST_DAO_1.2,Thiền 5 phút để thần thức mở
+obj.QST_DAO_2.1,Đan Phòng kể về bản mệnh pháp bảo
+obj.QST_DAO_2.2,Lấy 3 Địa Hỏa Tinh ở Lưu Hỏa Nguyên
+obj.QST_DAO_3.1,Lão bộc từ đường kể chuyện hồn trong Linh Thụ
+obj.QST_DAO_3.2,Thu 5 hồn phách ở U Lâm Cổ Mộ
+obj.QST_DAO_4.1,Thủ Đạo Trưởng Lão giảng về ý cảnh
+obj.QST_DAO_4.2,Ngộ đạo 10 phút ở đạo địa
+obj.QST_DAO_5.1,Đại Trưởng Lão đưa lên trận nhãn hộ sơn
+obj.QST_DAO_5.2,Lập đội 3 người
+obj.QST_DAO_5.3,Cả đội đứng trận nhãn 60 giây
+obj.QST_DAO_6.1,Đại Trưởng Lão nói về phân thân
+obj.QST_DAO_6.2,Lấy 1 hồn phách thượng ở Thái Cổ Chiến Trường
+obj.QST_TAYDAN.1,Nộp 1 Hộ Mạch Đan
+obj.QST_TAYDAN.2,Độ lại 3 đợt sét cuối của kiếp Kết Đan trong tâm cảnh – lấy phẩm cao hơn trong 2 lần (KET_DAN_PHAM)
+obj.QST_L1_01.1,Gặp Đan Phòng Quản Sự
+obj.QST_L1_01.2,Bắt sư huynh tham đan ở hậu viện
+obj.QST_L1_02.1,Tới sân đá đỉnh hẻm Hắc Phong Cốc
+obj.QST_L1_02.2,Thắng đệ tử Huyền Đạo Tông (1 đấu 1)
+obj.QST_L2_01.1,Nghe Thạch Đồng kể tin Hằng Nhạc
+obj.QST_L2_01.2,Dọn Thanh Thạch Hầu chặn đường (0/20)
+obj.QST_L2_02.1,Tới trạm gác Đằng gia bỏ hoang
+obj.QST_L2_02.2,Nói chuyện với thôn dân chạy nạn
+obj.QST_L2_03.1,Phục kích đoàn xe Đằng Lệ
+obj.QST_L2_04.1,Xem: Đằng gia báo thù
+obj.QST_L2_04.2,Về tông báo tin
+obj.QST_L2_05.1,Chạy tới khe nứt trong 90 giây (bóng lão tổ truy sát)
+obj.QST_L2_06.1,Xem: rơi vào Vực Ngoại
+obj.QST_L2_06.2,Chọn phe với Sứ Giả Chiến Trường (nhận lệnh bài phe)
+obj.QST_L2_06.3,Diệt Du Hồn (0/20)
+obj.QST_L2_06.4,Gặp tướng hồn dưới đài trung tâm
+obj.QST_L2_07.1,Hỏi Thu Cốt Bà đường vào cổ mộ
+obj.QST_L2_07.2,Hạ thi vương Thi Âm Tông
+obj.QST_L2_08.1,Đánh Hỏa Thú lão tổ (12h hoặc 20h)
+obj.QST_L2_09.1,Xem: Tỏa Quốc Đại Trận
+obj.QST_L2_09.2,Kết Đan
+obj.QST_L2_10.1,Qua đèo Lạc Hà tới thành ven biển
+obj.QST_L2_10.2,Hỏi Cổ Trận Thủ về Tu Ma Hải
+obj.QST_L2_11.1,Nghe Độc Y Tán Nhân
+obj.QST_L2_11.2,Diệt chưởng môn Đấu Tà Phái
+obj.QST_L2_12.1,Nghe thanh kiếm gãy… chửi
+obj.QST_L2_12.2,Hạ rồi thu phục kiếm linh
+obj.QST_L2_13.1,Tới bến thuyền Tu Ma Ngoại Hải
+obj.QST_L2_13.2,Ngư Ông kể về lệnh truy sát trăm ngày
+obj.QST_L2_13.3,Dọn Thủy Quái quanh bến (0/30)
+obj.QST_L2_14.1,"Bị lão quái Nội Hải ""mời"" dẫn đường"
+obj.QST_L2_14.2,Xem: xác Cổ Thần
+obj.QST_L2_14.3,Qua Thổ Hành Chi Địa
+obj.QST_L2_15.1,Phá mê cung Cấm Chế Sơn
+obj.QST_TH_2.1,Nghe tướng hồn nhờ
+obj.QST_TH_2.2,Tìm mộ tướng ở bờ Tây Tu Ma Ngoại Hải
+obj.QST_TH_2.3,Báo lại tướng hồn
+talk.NPC_KHENUT_201.1,(Khe nứt rung lên. Bên kia là gió đen và tiếng gào.)
+talk.NPC_KHENUT_201.2,(Chạm vào sẽ bị hút sang Vực Ngoại Chiến Trường.)
+talk.NPC_KHENUT_201.3,(Chỉ người từ Trúc Cơ 6 trở lên chịu nổi hắc phong.)
+talk.NPC_VUCNGOAI_002.1,"Hỏa Phần hay Tuyên Vũ? Chọn một, đừng hối hận trong tuần này."
+talk.NPC_VUCNGOAI_002.2,Du hồn tinh đổi được đồ ở chỗ ta.
+talk.NPC_VUCNGOAI_002.3,"Chủ nhật 8 giờ tối, hai tướng quân ra trận. Đừng vắng mặt."
+talk.NPC_PB_911.1,Đằng gia… chúng đốt cả kho thóc của thôn.
+talk.NPC_PB_911.2,Đoàn xe của cậu chủ Đằng Lệ hay đi qua rừng đá phía Đông.
+talk.NPC_PB_911.3,"Ngài nấp kỹ nhé, bọn hộ vệ tinh mắt lắm."
+talk.NPC_PB_912.1,(Mùi tử khí bốc ra từ khe đá.)
+talk.NPC_PB_912.2,(Có bốn bóng quan tài lờ mờ phía trong.)
+talk.NPC_PB_912.3,(Cần ít nhất 2 người để vào.)
+talk.NPC_PB_913.1,Muốn vào ma điện? Để lại máu của ngươi.
+talk.NPC_PB_913.2,"Chưởng môn đang luyện công, đừng làm phiền… à mà phiền cũng được."
+talk.NPC_PB_913.3,Bốn cột huyết trận kia đẹp không? Toàn máu người cả đấy.
+talk.NPC_PB_914.1,Nhìn cái gì? Chưa thấy kiếm đẹp trai bao giờ à?
+talk.NPC_PB_914.2,"Thả ta ra! À không, đừng thả, ta tự ra được!"
+talk.NPC_PB_914.3,Ngươi mà thắng được ta thì ta… ta theo hầu ngươi. Nói chơi thôi!
+talk.NPC_HOAPHAN_002.1,Hỏa Thú lão tổ tỉnh dậy vào 12 giờ trưa và 8 giờ tối.
+talk.NPC_HOAPHAN_002.2,"Học nhịp núi lửa, đừng đứng trong vòng đỏ."
+talk.NPC_HOAPHAN_002.3,May mắn thì nhặt được trứng Thú Hỏa Phần.
+talk.NPC_HOAPHAN_008.1,Hỏa Thú lão tổ tỉnh dậy vào 12 giờ trưa và 8 giờ tối.
+talk.NPC_HOAPHAN_008.2,"Học nhịp núi lửa, đừng đứng trong vòng đỏ."
+talk.NPC_HOAPHAN_008.3,May mắn thì nhặt được trứng Thú Hỏa Phần.
+talk.NPC_COTHAN_304.1,"Tiểu tử, dẫn đường cho lão phu. Không đi cũng phải đi."
+talk.NPC_COTHAN_304.2,Trong xác Cổ Thần có thứ lão phu cần. Ngươi chỉ cần… đi trước.
+talk.NPC_COTHAN_304.3,"Đừng sợ, lão phu sẽ ""bảo vệ"" ngươi."
+talk.NPC_GIATOC_002.1,"Trúc Cơ 5 trở lên là lập được gia tộc, cần Gia Tộc Lệnh và 50.000 linh thạch."
+talk.NPC_GIATOC_002.2,Chưa đủ người thì xin vào gia tộc có sẵn.
+talk.NPC_GIATOC_002.3,Gia tộc mạnh thì Thứ Bảy được tranh Chiến Vực.
+talk.NPC_PB_910.1,Lại mất đan! Chắc chắn là tên ký danh đó.
+talk.NPC_PB_910.2,"Hắn trốn ở hậu viện, ngươi đi bắt giúp ta."
+talk.NPC_PB_910.3,"Nhớ né bình đan hắn ném, nổ đau lắm."
+talk.NPC_TANHON_802.1,Ta đã chết ba trăm năm… vẫn chưa được về.
+talk.NPC_TANHON_802.2,Thân xác ta chôn ở bờ Tây Tu Ma Hải. Tìm giúp ta.
+talk.NPC_TANHON_802.3,Du hồn quanh đây là binh lính của ta năm xưa.
+name.QST_L2_00,Đạo tâm
+name.QST_NGHICH_1,Đoạt Cơ
+name.FEAT_DAOTAM,Đạo tâm Thuận / Nghịch Tu
+name.FEAT_HONGLOI,Hồng Lôi Cực Cảnh (chỉ Nghịch Tu)
+desc.QST_L2_00,"Truyền Công trưởng lão hỏi: thuận trời mà đi, hay nghịch thiên cầu đạo? Chọn Thuận Tu hoặc Nghịch Tu (đổi được 1 lần)"
+desc.QST_NGHICH_1,"Chỉ Nghịch Tu: lấy Trúc Cơ của thú hoang làm thuốc dẫn, cảm ngộ con đường nghịch thiên (truyện ch.81–85, Q34)"
+obj.QST_L2_00.1,Nghe Truyền Công trưởng lão
+obj.QST_L2_00.2,Chọn Thuận Tu hoặc Nghịch Tu
+obj.QST_NGHICH_1.1,Hạ Nham Thử lấy yêu khí (0/30)
+obj.QST_NGHICH_1.2,"Ngồi thiền ở tông, luyện hóa yêu khí"

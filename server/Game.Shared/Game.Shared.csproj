@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Mã nguồn Game.Shared nằm trong Unity (Assets/_MainProject/Scripts/Shared) để client và server dùng chung một bản.
+       netstandard2.1 + C# 9 để khớp trình biên dịch của Unity. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Game.Shared</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/_MainProject/Scripts/Shared/**/*.cs" />
+  </ItemGroup>
+</Project>

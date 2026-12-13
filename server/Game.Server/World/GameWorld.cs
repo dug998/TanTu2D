@@ -1,0 +1,328 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Threading;
+using System.Threading.Tasks;
+using Game.Server.Data;
+using Game.Server.Db;
+using Game.Server.Logging;
+using Game.Server.Net;
+using Game.Server.Rng;
+using Game.Shared.Net;
+using Game.Shared.Net.Messages;
+
+namespace Game.Server.World
+{
+    /// <summary>
+    /// Luồng game: nhịp 20 lần/giây (file 21 §1). Mọi thay đổi trạng thái thế giới chạy ở đây qua <see cref="Post"/>;
+    /// luồng mạng không chạm trực tiếp vào map/người chơi.
+    /// </summary>
+    public sealed class GameWorld
+    {
+        public const int TickHz = 20;
+        private const string Tag = "THE_GIOI";
+        private const byte DefaultChannel = 1;
+
+        private readonly ConcurrentQueue<Action> _inbox = new ConcurrentQueue<Action>();
+        private readonly Dictionary<string, MapInstance> _maps = new Dictionary<string, MapInstance>();
+        private readonly Dictionary<long, PlayerEntity> _players = new Dictionary<long, PlayerEntity>();
+
+        // Vị trí cuối của người vừa rời mà DB có thể chưa lưu xong: vào lại ngay (mất mạng, đăng nhập máy khác) thì dùng bản này.
+        private readonly Dictionary<long, PositionSave> _recentLeaves = new Dictionary<long, PositionSave>();
+        private readonly StaticData _data;
+        private readonly PlayerStore _store;
+        private readonly int _saveIntervalMs;
+
+        public GameWorld(StaticData data, PlayerStore store, RngService rng, int saveIntervalSeconds)
+        {
+            _data = data;
+            _store = store;
+            Rng = rng;
+            _saveIntervalMs = saveIntervalSeconds * 1000;
+        }
+
+        public RngService Rng { get; }
+        public StaticData Data => _data;
+        public PlayerStore Store => _store;
+        public int OnlineCount => _players.Count;
+        public IEnumerable<PlayerEntity> Players => _players.Values;
+
+        public void Post(Action action) => _inbox.Enqueue(action);
+
+        public void Run(CancellationToken token)
+        {
+            const int tickMs = 1000 / TickHz;
+            int broadcastEvery = TickHz / ProtocolInfo.MoveBroadcastHz;
+            var clock = Stopwatch.StartNew();
+            long nextTick = 0;
+            long nextSave = _saveIntervalMs;
+            long tickIndex = 0;
+            ServerLog.Info(Tag, $"chạy nhịp {TickHz}/giây, phát di chuyển {ProtocolInfo.MoveBroadcastHz}/giây");
+
+            while (!token.IsCancellationRequested)
+            {
+                DrainInbox();
+                foreach (MapInstance map in _maps.Values)
+                {
+                    map.Tick(tickMs / 1000f);
+                }
+
+                tickIndex++;
+                if (tickIndex % broadcastEvery == 0)
+                {
+                    long now = ClientSession.NowMs();
+                    foreach (MapInstance map in _maps.Values)
+                    {
+                        map.BroadcastMoves(now);
+                    }
+                }
+
+                if (clock.ElapsedMilliseconds >= nextSave)
+                {
+                    nextSave = clock.ElapsedMilliseconds + _saveIntervalMs;
+                    SaveDirtyPositions();
+                }
+
+                nextTick += tickMs;
+                long wait = nextTick - clock.ElapsedMilliseconds;
+                if (wait > 0)
+                {
+                    Thread.Sleep((int)wait);
+                }
+                else if (wait < -1000)
+                {
+                    ServerLog.Warn(Tag, $"chậm nhịp {-wait} ms, bỏ qua để bắt kịp");
+                    nextTick = clock.ElapsedMilliseconds;
+                }
+            }
+
+            DrainInbox();
+            SaveAllNow();
+        }
+
+        /// <summary>Đưa nhân vật vào thế giới, trả ENTER_OK. Gọi trên luồng game.</summary>
+        public void Join(ClientSession session, PlayerRecord record, int seq, string fallbackMap, int fallbackX, int fallbackY)
+        {
+            if (session.IsClosed)
+            {
+                return;
+            }
+
+            if (_players.ContainsKey(record.PlayerId))
+            {
+                // Phiên cũ chưa ra hết (mất mạng rồi vào lại ngay): cho phiên cũ ra trước.
+                Leave(_players[record.PlayerId].Session);
+            }
+
+            if (_recentLeaves.Remove(record.PlayerId, out PositionSave last))
+            {
+                record.MapId = last.MapId;
+                record.X = last.X;
+                record.Y = last.Y;
+            }
+
+            if (!_data.TryGetMap(record.MapId, out MapDef def))
+            {
+                ServerLog.Warn(Tag, $"nhân vật {record.PlayerId} ở map lạ {record.MapId}, đưa về {fallbackMap}");
+                _data.TryGetMap(fallbackMap, out def);
+                record.X = fallbackX;
+                record.Y = fallbackY;
+            }
+
+            long hpMax = _data.TryGetLevel(record.Level, out LevelStats stats) ? stats.Hp : record.Hp;
+            var player = new PlayerEntity(session, record, _data.SpeedForSect(record.SectId), hpMax);
+            _players[player.Id] = player;
+            session.PlayerId = player.Id;
+            session.State = SessionState.InWorld;
+
+            MapInstance map = GetOrCreateMap(def);
+            session.Send(Op.EnterOk, seq, BuildEnterOk(player, map));
+            map.Add(player);
+            ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) vào {def.Id} ({player.X:0.#},{player.Y:0.#}) · online {_players.Count}");
+        }
+
+        /// <summary>Đưa nhân vật của phiên ra khỏi thế giới và lưu vị trí. Gọi trên luồng game; gọi nhiều lần không sao.</summary>
+        public void Leave(ClientSession session)
+        {
+            if (session.PlayerId == 0 || !_players.TryGetValue(session.PlayerId, out PlayerEntity player) || player.Session != session)
+            {
+                return;
+            }
+
+            _players.Remove(player.Id);
+            PositionSave save = player.ToSave();
+            player.Map?.Remove(player, DespawnReason.Leave);
+            session.PlayerId = 0;
+            _recentLeaves[save.PlayerId] = save;
+            SaveAsync(new List<PositionSave> { save });
+            ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) rời game · online {_players.Count}");
+        }
+
+        public void MoveInput(ClientSession session, int seq, byte dir)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            if (MapInstance.SetInput(player, dir))
+            {
+                session.SendOk(Op.MoveInput, seq, null);
+            }
+            else
+            {
+                session.SendError(seq, ErrorCode.KhongHopLe);
+            }
+        }
+
+        public bool TryFindPlayer(string name, out PlayerEntity found)
+        {
+            foreach (PlayerEntity player in _players.Values)
+            {
+                if (string.Equals(player.Name, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    found = player;
+                    return true;
+                }
+            }
+
+            found = null;
+            return false;
+        }
+
+        public bool TryGetPlayer(long playerId, out PlayerEntity player) => _players.TryGetValue(playerId, out player);
+
+        /// <summary>Chuyển map (GM /tp, sau này: cổng). Gọi trên luồng game.</summary>
+        public void ChangeMap(PlayerEntity player, MapDef def, float x, float y)
+        {
+            if (player.Map != null && player.Map.Def.Id == def.Id)
+            {
+                player.Map.Teleport(player, x, y);
+                return;
+            }
+
+            player.Map?.Remove(player, DespawnReason.Leave);
+            player.X = x;
+            player.Y = y;
+            player.Dir = MoveDir.Stop;
+            player.SaveDirty = true;
+            MapInstance map = GetOrCreateMap(def);
+            player.Session.Send(Op.MapChange, 0, new MapEnter { MapId = def.Id, Channel = map.Channel, X = x, Y = y });
+            map.Add(player);
+        }
+
+        private MapInstance GetOrCreateMap(MapDef def)
+        {
+            if (!_maps.TryGetValue(def.Id, out MapInstance map))
+            {
+                map = new MapInstance(def, DefaultChannel);
+                _maps[def.Id] = map;
+                ServerLog.Info(Tag, $"mở map {def.Id} {def.Name} {def.Width}×{def.Height}");
+            }
+
+            return map;
+        }
+
+        private static EnterOk BuildEnterOk(PlayerEntity player, MapInstance map)
+        {
+            PlayerRecord r = player.Record;
+            return new EnterOk
+            {
+                Player = new PlayerInfo
+                {
+                    Id = r.PlayerId,
+                    Name = r.Name,
+                    Gender = r.Gender == "F" ? Gender.F : Gender.M,
+                    HairColor = (byte)r.HairColor,
+                    Sect = r.SectId,
+                    Level = (byte)r.Level,
+                    TuVi = r.TuVi,
+                    SpeedTilesPerSec = player.Speed
+                },
+                Map = new MapEnter { MapId = map.Def.Id, Channel = map.Channel, X = player.X, Y = player.Y }
+            };
+        }
+
+        private void DrainInbox()
+        {
+            while (_inbox.TryDequeue(out Action action))
+            {
+                try
+                {
+                    action();
+                }
+                catch (Exception ex)
+                {
+                    ServerLog.Error(Tag, "lỗi xử lý lệnh trên luồng game", ex);
+                }
+            }
+        }
+
+        private void SaveDirtyPositions()
+        {
+            var saves = new List<PositionSave>();
+            foreach (PlayerEntity player in _players.Values)
+            {
+                if (player.SaveDirty)
+                {
+                    player.SaveDirty = false;
+                    saves.Add(player.ToSave());
+                }
+            }
+
+            SaveAsync(saves);
+        }
+
+        private void ForgetSaved(List<PositionSave> saves)
+        {
+            foreach (PositionSave save in saves)
+            {
+                if (_recentLeaves.TryGetValue(save.PlayerId, out PositionSave pending) && pending.Equals(save))
+                {
+                    _recentLeaves.Remove(save.PlayerId);
+                }
+            }
+        }
+
+        private void SaveAllNow()
+        {
+            var saves = new List<PositionSave>(_recentLeaves.Values);
+            foreach (PlayerEntity player in _players.Values)
+            {
+                saves.Add(player.ToSave());
+            }
+
+            try
+            {
+                _store.SavePositionsAsync(saves).GetAwaiter().GetResult();
+                ServerLog.Info(Tag, $"tắt server: đã lưu {saves.Count} nhân vật");
+            }
+            catch (Exception ex)
+            {
+                ServerLog.Error(Tag, "lưu khi tắt server lỗi", ex);
+            }
+        }
+
+        private void SaveAsync(List<PositionSave> saves)
+        {
+            if (saves.Count == 0)
+            {
+                return;
+            }
+
+            Task.Run(async () =>
+            {
+                try
+                {
+                    await _store.SavePositionsAsync(saves);
+                    Post(() => ForgetSaved(saves));
+                }
+                catch (Exception ex)
+                {
+                    ServerLog.Error(Tag, $"lưu vị trí {saves.Count} nhân vật lỗi", ex);
+                }
+            });
+        }
+    }
+}

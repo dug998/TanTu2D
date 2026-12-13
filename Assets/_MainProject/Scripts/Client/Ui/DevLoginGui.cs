@@ -1,0 +1,151 @@
+using Game.Client.Data;
+using Game.Client.Net;
+using Game.Client.Session;
+using Game.Client.World;
+using Game.Shared.Net;
+using Game.Shared.Net.Messages;
+using UnityEngine;
+
+namespace Game.Client.Ui
+{
+    /// <summary>
+    /// Màn TẠM của M0 (IMGUI): đăng nhập, chọn / tạo nhân vật, dòng trạng thái khi chơi.
+    /// Thay ở M5 bằng UIScreen theo ui_lop1.md + ui_mockup (TU_QUYET 13/12). Chữ ở đây chưa qua text ID vì màn này sẽ bỏ.
+    /// </summary>
+    public sealed class DevLoginGui : MonoBehaviour
+    {
+        private const float RefWidth = 1280f;
+        private const float RefHeight = 720f;
+
+        private WorldView _world;
+        private string _host = "127.0.0.1";
+        private string _user = "";
+        private string _password = "";
+        private string _newName = "";
+        private bool _female;
+        private int _hair;
+
+        private void Start()
+        {
+            _world = FindFirstObjectByType<WorldView>();
+            _user = PlayerPrefs.GetString("tantu.user", "");
+            _host = PlayerPrefs.GetString("tantu.host", "127.0.0.1");
+        }
+
+        private void OnGUI()
+        {
+            float scale = Mathf.Min(Screen.width / RefWidth, Screen.height / RefHeight);
+            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+            GUI.skin.label.fontSize = 18;
+            GUI.skin.button.fontSize = 18;
+            GUI.skin.textField.fontSize = 18;
+
+            GameSession session = GameSession.Instance;
+            switch (session.Phase)
+            {
+                case SessionPhase.Offline:
+                    DrawLogin(session);
+                    break;
+                case SessionPhase.Connecting:
+                case SessionPhase.LoggingIn:
+                case SessionPhase.Entering:
+                    DrawPanel("Đang kết nối…", session.Message);
+                    break;
+                case SessionPhase.CharSelect:
+                    DrawCharSelect(session);
+                    break;
+                case SessionPhase.InWorld:
+                    DrawHud(session);
+                    break;
+                case SessionPhase.Reconnecting:
+                    DrawHud(session);
+                    GUI.Box(new Rect(RefWidth / 2f - 220f, 300f, 440f, 60f), $"Mất kết nối – đang nối lại sau {session.ReconnectIn:0} giây…");
+                    break;
+            }
+        }
+
+        private void DrawLogin(GameSession session)
+        {
+            GUILayout.BeginArea(new Rect(RefWidth / 2f - 220f, 160f, 440f, 400f), GUI.skin.box);
+            GUILayout.Label("TÁN TU – bản thử M0");
+            GUILayout.Label("Máy chủ");
+            _host = GUILayout.TextField(_host, 64);
+            GUILayout.Label("Tài khoản (chưa có thì tự tạo)");
+            _user = GUILayout.TextField(_user, 32);
+            GUILayout.Label("Mật khẩu (từ 4 ký tự)");
+            _password = GUILayout.PasswordField(_password, '*', 64);
+            GUILayout.Space(10f);
+            if (GUILayout.Button("Vào", GUILayout.Height(44f)))
+            {
+                PlayerPrefs.SetString("tantu.user", _user);
+                PlayerPrefs.SetString("tantu.host", _host);
+                session.Login(_host.Trim(), ProtocolInfo.DefaultPort, _user.Trim(), _password);
+            }
+
+            DrawMessage(session.Message);
+            GUILayout.EndArea();
+        }
+
+        private void DrawCharSelect(GameSession session)
+        {
+            GUILayout.BeginArea(new Rect(RefWidth / 2f - 260f, 100f, 520f, 520f), GUI.skin.box);
+            GUILayout.Label("Chọn nhân vật");
+            foreach (CharBrief brief in session.Chars)
+            {
+                if (GUILayout.Button($"{brief.Name} · cấp {brief.Level}", GUILayout.Height(40f)))
+                {
+                    session.EnterWorld(brief.Id);
+                }
+            }
+
+            GUILayout.Space(16f);
+            GUILayout.Label("Tạo nhân vật mới (2–12 chữ, không dấu cách)");
+            _newName = GUILayout.TextField(_newName, NameRules.MaxLength);
+            GUILayout.BeginHorizontal();
+            _female = GUILayout.Toggle(_female, _female ? "Nữ" : "Nam", GUI.skin.button, GUILayout.Width(100f));
+            GUILayout.Label($"Màu tóc {_hair}", GUILayout.Width(110f));
+            _hair = Mathf.RoundToInt(GUILayout.HorizontalSlider(_hair, 0, CharCreateReq.MaxHairColor, GUILayout.Width(200f)));
+            GUILayout.EndHorizontal();
+            if (GUILayout.Button("Tạo", GUILayout.Height(40f)))
+            {
+                session.CreateChar(_newName.Trim(), _female ? Gender.F : Gender.M, (byte)_hair);
+            }
+
+            if (GUILayout.Button("Thoát"))
+            {
+                session.Logout();
+            }
+
+            DrawMessage(session.Message);
+            GUILayout.EndArea();
+        }
+
+        private void DrawHud(GameSession session)
+        {
+            string map = _world != null ? ClientData.MapName(_world.MapId) : "";
+            int count = _world != null ? _world.EntityCount : 0;
+            int ping = NetClient.Instance.PingMs;
+            GUI.Label(new Rect(12f, 8f, 900f, 28f), $"{map} · {count} người · ping {(ping < 0 ? "-" : ping.ToString())} ms · WASD / mũi tên để đi");
+            if (!string.IsNullOrEmpty(session.Message))
+            {
+                GUI.Label(new Rect(12f, 36f, 900f, 28f), session.Message);
+            }
+        }
+
+        private static void DrawPanel(string title, string message)
+        {
+            GUILayout.BeginArea(new Rect(RefWidth / 2f - 200f, 300f, 400f, 120f), GUI.skin.box);
+            GUILayout.Label(title);
+            DrawMessage(message);
+            GUILayout.EndArea();
+        }
+
+        private static void DrawMessage(string message)
+        {
+            if (!string.IsNullOrEmpty(message))
+            {
+                GUILayout.Label(message);
+            }
+        }
+    }
+}

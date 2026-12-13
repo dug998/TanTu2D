@@ -30,3 +30,4 @@ CHAT_BI_CAM,CHAT,Bạn đang bị cấm chat,
 KIEP_DANG_DIEN,KIEP,Đang độ kiếp,Khóa thao tác khác trong kiếp
 NHIEM_VU_CHUA_XONG,NHIEM_VU,Chưa đủ điều kiện trả nhiệm vụ,
 LOI_MAY_CHU,CHUNG,Có lỗi máy chủ. Thử lại sau,Ghi log server kèm request_seq
+KHONG_HOP_LE,CHUNG,Thao tác không hợp lệ,Lỗi chung (file 21 §2); server ghi log chi tiết

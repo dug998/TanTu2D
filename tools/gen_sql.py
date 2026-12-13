@@ -52,10 +52,10 @@ def sqltype(n, c, ty):
     if b in ('int', 'bp', 'x100', 'ms'): return 'INT'
     if b == 'int64': return 'BIGINT'
     if b == 'bool': return 'TINYINT(1)'
-    if b: return 'VARCHAR(64)'
     vals = [r[c] for r in rows[n] if r[c] != '']
-    if vals and all(re.fullmatch(r'-?\d+', v) for v in vals): return 'BIGINT' if max(abs(int(v)) for v in vals) > 2**31 else 'INT'
-    return 'TEXT' if any(len(v) > 64 for v in vals) else 'VARCHAR(64)'
+    if not b and vals and all(re.fullmatch(r'-?\d+', v) for v in vals): return 'BIGINT' if max(abs(int(v)) for v in vals) > 2**31 else 'INT'
+    w = max((len(v) for v in vals), default=0)  # khai báo chuỗi nhưng dữ liệu dài hơn 64 (TU_QUYET 13/12)
+    return 'VARCHAR(64)' if w <= 64 else ('VARCHAR(255)' if w <= 255 or c in meta[n]['pk'] else 'TEXT')
 fk = collections.defaultdict(list)
 for n, m in meta.items():
     for c in m['cols']:
@@ -77,9 +77,13 @@ alters, nopk = [], []
 for n in order:
     m = meta[n]; body = []
     if not m['pk']: nopk.append(n); body.append('  `_row` INT NOT NULL AUTO_INCREMENT')
+    fkt = dict(fk[n])
     for c in m['cols']:
         nn = ' NOT NULL' if c in m['pk'] else ''
-        body.append(f"  `{c}` {sqltype(n, c, m['types'].get(c, ''))}{nn}")
+        t = fkt.get(c)  # cột khóa ngoại lấy đúng kiểu cột đích, MySQL không cho lệch kiểu (TU_QUYET 13/12)
+        ty = sqltype(t, single[t], meta[t]['types'].get(single[t], '')) if t else sqltype(n, c, m['types'].get(c, ''))
+        if ty == 'TEXT' and (c in m['pk'] or t): ty = 'VARCHAR(255)'  # MySQL không cho TEXT làm khóa
+        body.append(f"  `{c}` {ty}{nn}")
     body.append('  PRIMARY KEY (' + ', '.join(f'`{k}`' for k in (m['pk'] or ['_row'])) + ')')
     for c, t in fk[n]:
         stmt = f"FOREIGN KEY (`{c}`) REFERENCES `{t}`(`{single[t]}`)"

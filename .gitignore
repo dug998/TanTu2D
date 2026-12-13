@@ -7,9 +7,9 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
-*.csproj
-*.sln
-*.slnx
+/*.csproj
+/*.sln
+/*.slnx
 *.user
 .vs/
 .idea/
@@ -22,3 +22,6 @@ _nhan/
 _cu/
 ref/**/*.zip
 __pycache__/
+# Mật khẩu DB trên máy, không đưa lên git
+server/appsettings.Local.json
+server/logs/

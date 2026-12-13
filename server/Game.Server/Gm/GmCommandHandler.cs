@@ -1,0 +1,150 @@
+using System;
+using System.Globalization;
+using System.Text;
+using System.Threading.Tasks;
+using Game.Server.Data;
+using Game.Server.Logging;
+using Game.Server.Net;
+using Game.Server.World;
+using Game.Shared.Net;
+using Game.Shared.Net.Messages;
+
+namespace Game.Server.Gm
+{
+    /// <summary>
+    /// Lệnh GM (file 21 §7), phần có ở M0: /who, /tp, /setlevel, /kick, /seed. Chạy trên luồng game. Mọi lệnh ghi log.
+    /// Các lệnh /give, /currency, /mute, /ban, /event, /config, /mail, /rollback thêm khi có hệ thống tương ứng (M3, M6, M7).
+    /// </summary>
+    public sealed class GmCommandHandler
+    {
+        private const string Tag = "GM";
+        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /kick <tên> · /seed";
+
+        private readonly GameWorld _world;
+
+        public GmCommandHandler(GameWorld world)
+        {
+            _world = world;
+        }
+
+        public void Execute(ClientSession session, int seq, string line)
+        {
+            string output = Run(session, line ?? "");
+            ServerLog.Info(Tag, $"→ {output}");
+            session.SendOk(Op.GmCommand, seq, new GmCommandOk { Output = output });
+        }
+
+        /// <summary>Chạy một dòng lệnh, trả chữ kết quả. Tách riêng để test và cho console server dùng (session = null).</summary>
+        public string Run(ClientSession session, string line)
+        {
+            string[] args = line.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (args.Length == 0)
+            {
+                return Help;
+            }
+
+            switch (args[0].ToLowerInvariant())
+            {
+                case "/who":
+                    return Who();
+                case "/tp":
+                    return Teleport(session, args);
+                case "/setlevel":
+                    return SetLevel(args);
+                case "/kick":
+                    return Kick(args);
+                case "/seed":
+                    return $"seed gốc = {_world.Rng.MasterSeed}";
+                default:
+                    return $"Không rõ lệnh. {Help}";
+            }
+        }
+
+        private string Who()
+        {
+            var text = new StringBuilder($"online {_world.OnlineCount}:");
+            foreach (PlayerEntity player in _world.Players)
+            {
+                text.Append($" {player.Name}@{player.Map?.Def.Id}({player.X:0.#},{player.Y:0.#})");
+            }
+
+            return text.ToString();
+        }
+
+        private string Teleport(ClientSession session, string[] args)
+        {
+            if (args.Length < 4 || !TryParseFloat(args[2], out float x) || !TryParseFloat(args[3], out float y))
+            {
+                return "Dùng: /tp <map> <x> <y> [tên]";
+            }
+
+            if (!_world.Data.TryGetMap(args[1].ToUpperInvariant(), out MapDef def))
+            {
+                return $"Không có map {args[1]}";
+            }
+
+            PlayerEntity target;
+            if (args.Length >= 5)
+            {
+                if (!_world.TryFindPlayer(args[4], out target))
+                {
+                    return $"Không thấy {args[4]} online";
+                }
+            }
+            else if (session == null || !_world.TryGetPlayer(session.PlayerId, out target))
+            {
+                return "Thiếu tên người chơi";
+            }
+
+            _world.ChangeMap(target, def, x, y);
+            return $"{target.Name} → {def.Id} ({x:0.#},{y:0.#})";
+        }
+
+        private string SetLevel(string[] args)
+        {
+            if (args.Length < 3 || !int.TryParse(args[2], out int level))
+            {
+                return "Dùng: /setlevel <tên> <cấp>";
+            }
+
+            if (!_world.TryFindPlayer(args[1], out PlayerEntity target))
+            {
+                return $"Không thấy {args[1]} online";
+            }
+
+            if (!_world.Data.TryGetLevel(level, out LevelStats stats))
+            {
+                return $"Cấp {level} không có trong level_exp";
+            }
+
+            target.Record.Level = level;
+            long playerId = target.Id;
+            Task.Run(async () =>
+            {
+                try
+                {
+                    await _world.Store.SetLevelAsync(playerId, level, stats.RealmId);
+                }
+                catch (Exception ex)
+                {
+                    ServerLog.Error(Tag, $"lưu cấp cho #{playerId} lỗi", ex);
+                }
+            });
+            return $"{target.Name} → cấp {level} ({stats.RealmId})";
+        }
+
+        private string Kick(string[] args)
+        {
+            if (args.Length < 2 || !_world.TryFindPlayer(args[1], out PlayerEntity target))
+            {
+                return "Dùng: /kick <tên> (người đang online)";
+            }
+
+            target.Session.Close("GM kick");
+            return $"Đã đá {target.Name}";
+        }
+
+        private static bool TryParseFloat(string text, out float value) =>
+            float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+    }
+}

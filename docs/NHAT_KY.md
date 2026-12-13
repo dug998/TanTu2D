@@ -2,3 +2,6 @@
 
 - 13/12/2026 · Cập nhật tài liệu v12.0 (Q108) lần đầu · validate_data 0 lỗi (19 cảnh báo) · validate_v11 LỖI 0 · kiem_cheo_auto 50/50 · parity 15/15 · can_bang_map_lop1 mã 0 · test_khoa_style 10/10 · gen_sql 158 bảng/113 khóa ngoại · load_sql CHƯA CHẠY (máy chưa có MySQL) · 11809 dòng dữ liệu
 - 13/12/2026 · T0 xong: phân loại nguồn dự án cũ (git + so hash), danh sách dùng lại 13 file + font
+- 13/12/2026 · M0: cài .NET 8.0.428 (D:\dotnet8), MySQL 8.4.9 (D:\mysql8), pymysql · sửa gen_sql.py · schema.sql + load_sql + player_schema nạp đủ: 171 bảng · Game.Shared build 0 lỗi
+- 13/12/2026 · M0 phần 1: server .NET + client Unity (code) · unit 29/29 · giao thức 34/34 · 2 bot thấy nhau · bộ kiểm dữ liệu 7/7 sau khi thêm KHONG_HOP_LE · chưa chạy trong Unity Editor
+- 13/12/2026 · M0: client Unity chạy trong Editor (MCP): đăng nhập, tạo nhân vật ThửUnity, thấy Bot1/Bot2 đi lại, ping 16–18 ms; tắt/bật server → tự nối lại vào đúng nhân vật; console 0 lỗi
