@@ -11,3 +11,4 @@
   - `error_code.csv` thêm `KHONG_HOP_LE` (file 21 §2). `server/sql/01_player_bo_sung.sql` thêm cột `player.toc_mau`.
 - M0 XONG: build Windows thử 2 client trên 1 máy (`server/chay_2_client.cmd`); người dùng xác nhận 2 client đăng nhập, tạo nhân vật, thấy nhau đi lại bằng phím.
 - A0 ghép xương: runtime `Client/Rig/` (CharacterRig, RigAnimator 12 fps, SpringBone, PartSheet, AppearanceEffects, RigBuilder dùng chung), 8 hoạt ảnh `anim_nv.json`, 7 khuôn bộ phận (`ref/khuon/`), `tools/cat_bo_phan.py`. Nhân vật trong thế giới thay khối màu bằng người ghép xương xám (idle/run theo di chuyển, quay mặt). Pixel Perfect Camera (1280×720, PPU 64, Upscale RT). Màn đăng nhập tạm có nút "Xem ghép xương (A0)": 3 nhân vật chạy + chém, phím 1–8 thử 8 clip. Sửa lỗi RigShowcase nạp sai tên file khuôn.
+- A0 XONG: build Windows 0 lỗi; người dùng thử 2 client với nhân vật ghép xương, chạy ổn.

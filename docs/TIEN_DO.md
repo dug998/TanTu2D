@@ -7,18 +7,18 @@
 - Unity: 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` (ổ C đầy) · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
 
 ## 2. Mốc
-- Mốc hiện tại: **A0 xong phần code (13/12/2026)**, chờ ảnh bộ áo thật từ Gemini. Mốc kế: M1.
+- Mốc hiện tại: **A0 XONG (13/12/2026)**. Mốc kế: M1. Ảnh bộ áo thật từ Gemini thay người xám khi về (không chặn M1).
 
 ## 3. Đã xong
 - Nhận tài liệu v12, kiểm dữ liệu đạt (xem `docs/NHAT_KY.md`).
 - M0 Nền móng online: server .NET 8 + MySQL, giao thức TCP, đăng nhập/tạo nhân vật (lưu DB), GM, log, RNG seed, tự nối lại. Chấp nhận: 2 client Windows trên 1 máy đăng nhập, tạo nhân vật, thấy nhau đi lại ở Vương Gia Thôn (người dùng thử bằng phím thật 13/12).
-- A0 ghép xương (code): bộ xương 21 xương + 7 ổ, 8 hoạt ảnh, 7 khuôn, công cụ cắt, nhân vật trong thế giới là người ghép xương xám, Pixel Perfect Camera, nút "Xem ghép xương (A0)" ở màn đăng nhập. Ảnh: `docs/video/20261213_A0_*.png`.
+- A0 ghép xương: người dùng thử 2 client Windows 13/12, chạy ổn. bộ xương 21 xương + 7 ổ, 8 hoạt ảnh, 7 khuôn, công cụ cắt, nhân vật trong thế giới là người ghép xương xám, Pixel Perfect Camera, nút "Xem ghép xương (A0)" ở màn đăng nhập. Ảnh: `docs/video/20261213_A0_*.png`.
 - T0: `docs/PHAN_TICH_HIEN_TRANG.md` (10 mục, phân loại nguồn, danh sách dùng lại), `docs/BANG_DOI_TEN.md`. Dự án cũ: `D:\GameGiaitri\nso_clone` (chỉ đọc).
 
 ## 4. Bước tiếp theo
-1. A0 gần xong: còn chờ ảnh. Báo khách: gửi `docs/gdd/gemini/lop1/1_nhan_vat/lan_01.md` cho Gemini, kèm `ref/khuon/khuon_nv_bo_phan.png` + `docs/gdd/mau_chuan/phong_cach_kim.png`; ảnh về qua "Cập nhật asset" → `python tools/cat_bo_phan.py <ảnh> --khuon tools/khuon_nv.json` → đặt vào `Resources/Rig/BoPhan/`. Build Windows lại khi khách muốn thử 2 client (`server/chay_2_client.cmd`).
-2. Soát tài liệu: Gemini đang viết `docs/SOAT_TAI_LIEU.md` (chỉ đọc GDD). Xong → kiểm vài mục, mục "chặn" thì tự quyết ghi TU_QUYET.
-3. M1 song song.
+1. M1 (theo `docs/gdd/GOI_LOP1/NHIEM_VU_LOP1.md`).
+2. Ảnh bộ áo (không chặn): báo khách gửi `docs/gdd/gemini/lop1/1_nhan_vat/lan_01.md` cho Gemini, kèm `ref/khuon/khuon_nv_bo_phan.png` + `docs/gdd/mau_chuan/phong_cach_kim.png`; ảnh về qua "Cập nhật asset" → `python tools/cat_bo_phan.py <ảnh> --khuon tools/khuon_nv.json` → đặt vào `Resources/Rig/BoPhan/`.
+3. Soát tài liệu: Gemini đang viết `docs/SOAT_TAI_LIEU.md` (chỉ đọc GDD). Xong → kiểm vài mục, mục "chặn" thì tự quyết ghi TU_QUYET.
 
 ## 5. Việc dở dang
 - Không có. (Tạm ở M0, thay ở mốc sau: màn đăng nhập IMGUI → M5; chưa va chạm map → M4.)

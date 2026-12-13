@@ -8,3 +8,4 @@
 - 13/12/2026 · M0 xong · build Windows 64-bit 0 lỗi (D:\_build\TanTu_win) · 2 client + server trên 1 máy: người dùng xác nhận đi lại thấy nhau.
 - 13/12/2026 · Gemini (agy) · A0: ve_khuon.py, 5 khuôn quái, runtime Rig Unity, anim_nv.json, cat_bo_phan.py · Claude soát: biên dịch 0 lỗi/0 cảnh báo, test cắt 5/5, cắt khuôn thật 16/16, 7/7 khuôn đạt
 - 13/12/2026 · Claude · A0 gắn vào thế giới + Pixel Perfect Camera + nút xem · Play Mode: 3 nhân vật xám chạy/chém, +8 đúng tay, không trôi pixel; vào thế giới với server + bot: bot phát run, mình idle, 17 renderer/nhân vật · console 0 lỗi
+- 13/12/2026 · A0 xong · build Windows 0 lỗi/0 cảnh báo · 2 client + server trên 1 máy: người dùng xác nhận chạy ổn.
