@@ -42,3 +42,9 @@
 | 13/12/2026 | M1e – công thức sét Thiên Kiếp (soát #9) | Dùng v10: `k_R_bp`, HP gốc bản thân, xuyên thủ; thẻ `EF_TK_03_1`/`EF_TK_10_2` đổi sang giảm % sát thương sét | v10 mới nhất; thẻ +DEF vô dụng khi sét xuyên thủ | `thien_kiep.csv`, `effect.csv` |
 | 13/12/2026 | M1e – giây chọn thẻ (soát #10) | Đọc `giay_chon_the` từ `thien_kiep.csv` (15 giây), không dùng 5 giây ở `ui_lop1.md` | Số liệu lấy từ CSV; 15 giây đủ đọc 4 thẻ trên điện thoại | `thien_kiep.csv` |
 | 13/12/2026 | M1e – thẻ tâm ma (soát #11) | Thẻ có hiệu ứng `TAM_MA` chỉ vào bể rút khi `thien_kiep.tam_ma = 1` | Trúc Cơ/Kết Đan không có tâm ma, thẻ vô tác dụng | `thien_kiep_the.csv` |
+| 13/12/2026 | M1b – tọa độ CSV (soát #26) | Giữ tọa độ CSV gốc trên-trái; server đổi một chỗ `MapDef.CsvToWorldX/Y` (tâm ô, `y = cao − csvY − 0,5`) | Thế giới M0 đã dùng gốc dưới-trái; đổi một chỗ dễ sửa | `Data/MapDef.cs` |
+| 13/12/2026 | M1b – chỉ số quái | HP/Công/Thủ từ `mob.csv`; Chính xác/Né tránh = chỉ số gốc cùng cấp (file 01 §1.3); bạo kích mặc định 5%/+50% | `mob.csv` không có cột chính xác/né/bạo | `World/MobEntity.cs` |
+| 13/12/2026 | M1b – AI quái chưa tìm đường | Quái đi thẳng tới mục tiêu, chưa A* và chưa dàn quanh mục tiêu | Chưa có lưới va chạm (M4); thêm A* khi dựng map | `World/MobBrain.cs` |
+| 13/12/2026 | M1b – HP người chơi | HP giữ trong bộ nhớ, chưa lưu DB mỗi lần đổi; vào game với HP ≤ 0 thì đầy | Lưu HP/MP cùng túi đồ ở M3 | `World/GameWorld.cs` |
+| 13/12/2026 | M1b – hồi sinh | Chỉ có "về điểm hồi sinh" (NPC `RESPAWN_POINT` của map, 50% HP); "tại chỗ" trả lỗi tới khi có túi đồ (Hoàn Hồn Phù, M3). Mất 1% tu vi hiện có khi chết vì quái | file 01 §4 | `World/MapInstance.cs` |
+| 13/12/2026 | M1b – HP của chính mình | Server gửi `ENTITY_SPAWN` của chính người chơi cho họ sau khi vào map | `ENTER_OK` không có HP/HP tối đa; không đổi gói tin | `World/MapInstance.cs` |

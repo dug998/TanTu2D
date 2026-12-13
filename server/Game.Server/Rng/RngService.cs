@@ -39,6 +39,12 @@ namespace Game.Server.Rng
         /// <summary>Số nguyên trong [min, maxExclusive) từ luồng của hệ thống.</summary>
         public int Range(string system, int min, int maxExclusive) => Stream(system).NextInt(min, maxExclusive);
 
+        /// <summary>
+        /// Luồng số ngẫu nhiên riêng của một hệ thống, cho công thức cần nhiều lần rút liền nhau (chiến đấu: trúng, bạo, dao động).
+        /// Không ghi log từng lần rút (quá nhiều); hệ thống tự ghi kết quả nếu cần.
+        /// </summary>
+        public IRandom StreamFor(string system) => Stream(system);
+
         private XorShiftRandom Stream(string system)
         {
             if (!_streams.TryGetValue(system, out XorShiftRandom stream))

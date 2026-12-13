@@ -15,5 +15,14 @@ namespace Game.Server.Data
         public string Name { get; }
         public int Width { get; }
         public int Height { get; }
+
+        /// <summary>Tâm ô theo trục X từ tọa độ CSV (ô nguyên, gốc trên-trái).</summary>
+        public float CsvToWorldX(int csvX) => csvX + 0.5f;
+
+        /// <summary>
+        /// Tâm ô theo trục Y: CSV đặt gốc trên-trái, y tăng xuống (thiet_ke_map_lop1.md);
+        /// thế giới đặt gốc dưới-trái, y tăng lên (TU_QUYET M0). Chỉ quy đổi ở đây.
+        /// </summary>
+        public float CsvToWorldY(int csvY) => Height - csvY - 0.5f;
     }
 }

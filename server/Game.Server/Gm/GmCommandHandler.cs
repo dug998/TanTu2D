@@ -118,6 +118,7 @@ namespace Game.Server.Gm
             }
 
             target.Record.Level = level;
+            _world.ApplyLevelStats(target);
             long playerId = target.Id;
             Task.Run(async () =>
             {

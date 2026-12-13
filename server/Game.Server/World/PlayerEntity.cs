@@ -1,46 +1,45 @@
 using Game.Server.Db;
 using Game.Server.Net;
+using Game.Shared.Combat;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 
 namespace Game.Server.World
 {
     /// <summary>Nhân vật đang trong thế giới. Chỉ luồng game đọc/ghi.</summary>
-    public sealed class PlayerEntity
+    public sealed class PlayerEntity : Combatant
     {
-        public PlayerEntity(ClientSession session, PlayerRecord record, float speed, long hpMax)
+        /// <summary>Đánh thường 1 đòn mỗi 0,8 giây (file 01 §3).</summary>
+        public const int NormalAttackCooldownMs = 800;
+
+        public const float MeleeRange = 1.5f;
+        public const float RangedRange = 5f;
+
+        public PlayerEntity(ClientSession session, PlayerRecord record) : base(record.PlayerId)
         {
             Session = session;
             Record = record;
-            Speed = speed;
-            HpMax = hpMax;
             X = record.X;
             Y = record.Y;
-            Dir = MoveDir.Stop;
         }
 
         public ClientSession Session { get; }
         public PlayerRecord Record { get; }
-        public long Id => Record.PlayerId;
-        public string Name => Record.Name;
-        public MapInstance Map { get; set; }
-        public float X { get; set; }
-        public float Y { get; set; }
-        public byte Dir { get; set; }
+        public override EntityKind Kind => EntityKind.Player;
+        public override string Name => Record.Name;
 
-        /// <summary>Hướng nhìn cuối cùng (giữ khi dừng để client quay mặt đúng).</summary>
-        public byte FacingDir { get; set; }
+        /// <summary>Tầm đánh thường theo kiểu đánh của phái (chưa vào phái: cận chiến).</summary>
+        public float AttackRange { get; set; } = MeleeRange;
 
-        public float Speed { get; }
-        public long HpMax { get; }
+        /// <summary>Hệ số đánh thường của phái (sect.danh_thuong_bp).</summary>
+        public int NormalAttackBp { get; set; } = StatBlock.BaseBp;
 
-        /// <summary>Có đổi vị trí/hướng từ lần phát ENTITY_MOVE trước.</summary>
-        public bool MoveDirty { get; set; }
+        public long NextAttackMs { get; set; }
 
         /// <summary>Có đổi vị trí từ lần lưu DB trước.</summary>
         public bool SaveDirty { get; set; }
 
-        public EntityView ToView()
+        public override EntityView ToView()
         {
             return new EntityView
             {
@@ -51,15 +50,10 @@ namespace Game.Server.World
                 X = X,
                 Y = Y,
                 Dir = FacingDir,
-                Hp = Record.Hp,
+                Hp = Hp,
                 HpMax = HpMax,
                 Level = (byte)Record.Level
             };
-        }
-
-        public EntityMove ToMove(long nowMs)
-        {
-            return new EntityMove { EntityId = Id, X = X, Y = Y, Dir = Dir, Speed = Speed, T = nowMs };
         }
 
         public PositionSave ToSave()

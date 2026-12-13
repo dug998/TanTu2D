@@ -9,6 +9,7 @@ using Game.Server.Db;
 using Game.Server.Logging;
 using Game.Server.Net;
 using Game.Server.Rng;
+using Game.Shared.Combat;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 
@@ -23,6 +24,7 @@ namespace Game.Server.World
         public const int TickHz = 20;
         private const string Tag = "THE_GIOI";
         private const byte DefaultChannel = 1;
+        private const string CombatRngSystem = "CHIEN_DAU";
 
         private readonly ConcurrentQueue<Action> _inbox = new ConcurrentQueue<Action>();
         private readonly Dictionary<string, MapInstance> _maps = new Dictionary<string, MapInstance>();
@@ -63,9 +65,10 @@ namespace Game.Server.World
             while (!token.IsCancellationRequested)
             {
                 DrainInbox();
+                long tickNow = ClientSession.NowMs();
                 foreach (MapInstance map in _maps.Values)
                 {
-                    map.Tick(tickMs / 1000f);
+                    map.Tick(tickMs / 1000f, tickNow);
                 }
 
                 tickIndex++;
@@ -130,8 +133,7 @@ namespace Game.Server.World
                 record.Y = fallbackY;
             }
 
-            long hpMax = _data.TryGetLevel(record.Level, out LevelStats stats) ? stats.Hp : record.Hp;
-            var player = new PlayerEntity(session, record, _data.SpeedForSect(record.SectId), hpMax);
+            PlayerEntity player = CreatePlayer(session, record);
             _players[player.Id] = player;
             session.PlayerId = player.Id;
             session.State = SessionState.InWorld;
@@ -176,6 +178,59 @@ namespace Game.Server.World
             }
         }
 
+        /// <summary>Gói ATTACK: đánh thường mục tiêu.</summary>
+        public void Attack(ClientSession session, int seq, long targetId)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player) || player.Map == null)
+            {
+                return;
+            }
+
+            string error = player.Map.PlayerAttack(player, targetId, ClientSession.NowMs());
+            if (error == null)
+            {
+                session.SendOk(Op.Attack, seq, null);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói REVIVE: hồi sinh sau khi chết.</summary>
+        public void Revive(ClientSession session, int seq, ReviveMode mode)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player) || player.Map == null)
+            {
+                return;
+            }
+
+            string error = player.Map.Revive(player, mode);
+            if (error == null)
+            {
+                session.SendOk(Op.Revive, seq, null);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Đặt lại chỉ số theo cấp (vào game, GM đổi cấp). HP giữ tỉ lệ cũ, không quá HP tối đa.</summary>
+        public void ApplyLevelStats(PlayerEntity player)
+        {
+            PlayerRecord record = player.Record;
+            StatBlock stats = StatCalculator.CalculateBaseStats(record.Level);
+            player.Stats = stats;
+            player.Level = record.Level;
+            player.HpMax = stats.Hp;
+            player.RealmIndex = _data.TryGetLevel(record.Level, out LevelStats level) ? level.RealmIndex : 0;
+            if (player.Hp > player.HpMax)
+            {
+                player.Hp = player.HpMax;
+            }
+        }
+
         public bool TryFindPlayer(string name, out PlayerEntity found)
         {
             foreach (PlayerEntity player in _players.Values)
@@ -212,11 +267,33 @@ namespace Game.Server.World
             map.Add(player);
         }
 
+        private PlayerEntity CreatePlayer(ClientSession session, PlayerRecord record)
+        {
+            var player = new PlayerEntity(session, record) { Speed = _data.SpeedForSect(record.SectId) };
+            if (_data.TryGetSect(record.SectId, out SectDef sect))
+            {
+                player.Element = sect.Element;
+                player.AttackRange = sect.Ranged ? PlayerEntity.RangedRange : PlayerEntity.MeleeRange;
+                player.NormalAttackBp = sect.NormalAttackBp;
+            }
+
+            player.Hp = record.Hp;
+            ApplyLevelStats(player);
+
+            // HP chưa lưu DB (lưu cùng túi đồ ở M3); vào game với HP hỏng/0 thì cho đầy.
+            if (player.Hp <= 0)
+            {
+                player.Hp = player.HpMax;
+            }
+
+            return player;
+        }
+
         private MapInstance GetOrCreateMap(MapDef def)
         {
             if (!_maps.TryGetValue(def.Id, out MapInstance map))
             {
-                map = new MapInstance(def, DefaultChannel);
+                map = new MapInstance(def, DefaultChannel, _data, Rng.StreamFor(CombatRngSystem));
                 _maps[def.Id] = map;
                 ServerLog.Info(Tag, $"mở map {def.Id} {def.Name} {def.Width}×{def.Height}");
             }

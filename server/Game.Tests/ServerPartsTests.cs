@@ -5,6 +5,7 @@ using Game.Server.Net;
 using Game.Server.Rng;
 using Game.Server.World;
 using Game.Shared.Net;
+using Game.Shared.Random;
 using Xunit;
 
 namespace Game.Tests
@@ -72,13 +73,14 @@ namespace Game.Tests
         [Fact]
         public void MapInstance_MovesAtSpeed_ClampsToBounds()
         {
-            var map = new MapInstance(new MapDef("MAP_T", "thử", 40, 30), 1);
-            var player = new PlayerEntity(null, new PlayerRecord { PlayerId = 1, X = 20, Y = 8 }, 4f, 100);
+            var map = new MapInstance(new MapDef("MAP_T", "thử", 40, 30), 1, new StaticData(), new XorShiftRandom(1));
+            var session = new ClientSession(new System.Net.Sockets.TcpClient(), null);
+            var player = new PlayerEntity(session, new PlayerRecord { PlayerId = 1, X = 20, Y = 8 }) { Speed = 4f, HpMax = 100, Hp = 100 };
             map.Add(player);
             Assert.True(MapInstance.SetInput(player, 0));
             for (int i = 0; i < 20; i++)
             {
-                map.Tick(0.05f);
+                map.Tick(0.05f, 0);
             }
 
             Assert.Equal(24f, player.X, 3);
@@ -88,7 +90,7 @@ namespace Game.Tests
             MapInstance.SetInput(player, 4);
             for (int i = 0; i < 400; i++)
             {
-                map.Tick(0.05f);
+                map.Tick(0.05f, 0);
             }
 
             Assert.Equal(0f, player.X);

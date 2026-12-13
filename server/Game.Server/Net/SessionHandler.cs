@@ -129,6 +129,20 @@ namespace Game.Server.Net
                     _world.Post(() => _world.MoveInput(session, seq, dir));
                     return;
                 }
+                case Op.Attack:
+                {
+                    long targetId = PacketCodec.ReadBody<AttackReq>(body).TargetId;
+                    int seq = header.Seq;
+                    _world.Post(() => _world.Attack(session, seq, targetId));
+                    return;
+                }
+                case Op.Revive:
+                {
+                    ReviveMode mode = PacketCodec.ReadBody<ReviveReq>(body).Mode;
+                    int seq = header.Seq;
+                    _world.Post(() => _world.Revive(session, seq, mode));
+                    return;
+                }
                 case Op.GmCommand:
                 {
                     if (!session.IsGm)

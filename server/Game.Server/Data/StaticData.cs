@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Game.Shared.Combat;
 using Game.Shared.Net;
 using MySqlConnector;
 
@@ -13,7 +14,11 @@ namespace Game.Server.Data
     public sealed class StaticData
     {
         private readonly Dictionary<string, MapDef> _maps = new Dictionary<string, MapDef>();
-        private readonly Dictionary<string, int> _sectSpeedBp = new Dictionary<string, int>();
+        private readonly Dictionary<string, SectDef> _sects = new Dictionary<string, SectDef>();
+        private readonly Dictionary<string, AiProfileDef> _aiProfiles = new Dictionary<string, AiProfileDef>();
+
+        // Điểm hồi sinh của map: NPC có chức năng RESPAWN_POINT (tọa độ CSV).
+        private readonly Dictionary<string, (int X, int Y)> _respawnPoints = new Dictionary<string, (int X, int Y)>();
         private readonly Dictionary<int, LevelStats> _levels = new Dictionary<int, LevelStats>();
         private readonly Dictionary<string, MobDef> _mobs = new Dictionary<string, MobDef>();
         private readonly Dictionary<string, List<SpawnDef>> _spawnsByMap = new Dictionary<string, List<SpawnDef>>();
@@ -34,28 +39,74 @@ namespace Game.Server.Data
                 {
                     var def = new MapDef(reader.GetString(0), reader.IsDBNull(1) ? "" : reader.GetString(1),
                         Convert.ToInt32(reader.GetValue(2)), Convert.ToInt32(reader.GetValue(3)));
-                    data._maps[def.Id] = def;
+                    data.AddMap(def);
                 }
             }
 
-            await using (var cmd = new MySqlCommand("SELECT sect_id, toc_chay_bp FROM sect", connection))
+            const string sectSql = "SELECT sect_id, he, kieu_danh, danh_thuong_bp, toc_chay_bp FROM sect";
+            await using (var cmd = new MySqlCommand(sectSql, connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {
                 while (await reader.ReadAsync())
                 {
-                    data._sectSpeedBp[reader.GetString(0)] = reader.IsDBNull(1) ? MoveRules.BasisPoints : Convert.ToInt32(reader.GetValue(1));
+                    int attackBp = ReadIntOrZero(reader, 3);
+                    int speedBp = ReadIntOrZero(reader, 4);
+                    var def = new SectDef(
+                        reader.GetString(0),
+                        ElementRules.Parse(ReadStringOrEmpty(reader, 1)),
+                        ReadStringOrEmpty(reader, 2) == "XA",
+                        attackBp > 0 ? attackBp : StatBlock.BaseBp,
+                        speedBp > 0 ? speedBp : MoveRules.BasisPoints);
+                    data.AddSect(def);
                 }
             }
 
-            const string levelSql = "SELECT b.level, b.hp, b.linh_luc, e.realm_id FROM base_stats b JOIN level_exp e ON e.level = b.level";
+            await using (var cmd = new MySqlCommand("SELECT * FROM ai_profile", connection))
+            await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
+            {
+                while (await reader.ReadAsync())
+                {
+                    var def = new AiProfileDef
+                    {
+                        Id = Convert.ToString(reader["ai_id"]),
+                        Aggressive = ReadIntOrZero(reader, reader.GetOrdinal("chu_dong")) == 1,
+                        DetectRange = ReadIntOrZero(reader, reader.GetOrdinal("tam_phat_hien_x100")) / 100f,
+                        AttackRange = ReadIntOrZero(reader, reader.GetOrdinal("tam_danh_x100")) / 100f,
+                        KeepDistance = ReadIntOrZero(reader, reader.GetOrdinal("giu_khoang_cach_x100")) / 100f,
+                        SpeedBp = ReadIntOrZero(reader, reader.GetOrdinal("toc_chay_bp")),
+                        AttackCycleMs = ReadIntOrZero(reader, reader.GetOrdinal("chu_ky_danh_ms")),
+                        PatrolRadius = ReadIntOrZero(reader, reader.GetOrdinal("ban_kinh_tuan_x100")) / 100f,
+                        IdleMinMs = ReadIntOrZero(reader, reader.GetOrdinal("nghi_min_ms")),
+                        IdleMaxMs = ReadIntOrZero(reader, reader.GetOrdinal("nghi_max_ms")),
+                        Leash = ReadIntOrZero(reader, reader.GetOrdinal("leash_x100")) / 100f,
+                        GiveUpMs = ReadIntOrZero(reader, reader.GetOrdinal("bo_cuoc_ms")),
+                        SwitchTargetBp = ReadIntOrZero(reader, reader.GetOrdinal("doi_muc_tieu_bp")),
+                        ReturnSpeedBp = ReadIntOrZero(reader, reader.GetOrdinal("quay_ve_toc_bp"))
+                    };
+                    data.AddAiProfile(def);
+                }
+            }
+
+            const string respawnSql = "SELECT map_id, x, y FROM npc WHERE chuc_nang LIKE '%RESPAWN_POINT%' ORDER BY npc_id";
+            await using (var cmd = new MySqlCommand(respawnSql, connection))
+            await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
+            {
+                while (await reader.ReadAsync())
+                {
+                    data.AddRespawnPoint(ReadStringOrEmpty(reader, 0), ReadIntOrZero(reader, 1), ReadIntOrZero(reader, 2));
+                }
+            }
+
+            // Cấp 0 (Phàm nhân) có ở base_stats nhưng không có ở level_exp → LEFT JOIN, cảnh giới mặc định REALM_00.
+            const string levelSql = "SELECT b.level, b.hp, b.linh_luc, COALESCE(e.realm_id, 'REALM_00') FROM base_stats b LEFT JOIN level_exp e ON e.level = b.level";
             await using (var cmd = new MySqlCommand(levelSql, connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {
                 while (await reader.ReadAsync())
                 {
                     int level = Convert.ToInt32(reader.GetValue(0));
-                    data._levels[level] = new LevelStats(level, Convert.ToInt64(reader.GetValue(1)),
-                        Convert.ToInt64(reader.GetValue(2)), reader.GetString(3));
+                    data.AddLevel(new LevelStats(level, Convert.ToInt64(reader.GetValue(1)),
+                        Convert.ToInt64(reader.GetValue(2)), reader.GetString(3)));
                 }
             }
 
@@ -77,7 +128,7 @@ namespace Game.Server.Data
                         ReadLongOrZero(reader, 8),
                         ReadIntOrZero(reader, 9),
                         ReadStringOrEmpty(reader, 10));
-                    data._mobs[def.Id] = def;
+                    data.AddMob(def);
                 }
             }
 
@@ -97,17 +148,42 @@ namespace Game.Server.Data
                         ReadIntOrZero(reader, 6),
                         ReadIntOrZero(reader, 7),
                         ReadIntOrZero(reader, 8));
-                    if (!data._spawnsByMap.TryGetValue(def.MapId, out List<SpawnDef> list))
-                    {
-                        list = new List<SpawnDef>();
-                        data._spawnsByMap[def.MapId] = list;
-                    }
-
-                    list.Add(def);
+                    data.AddSpawn(def);
                 }
             }
 
             return data;
+        }
+
+        // Các hàm Add… dùng khi nạp từ MySQL và khi dựng dữ liệu nhỏ trong test.
+        public void AddMap(MapDef def) => _maps[def.Id] = def;
+
+        public void AddSect(SectDef def) => _sects[def.Id] = def;
+
+        public void AddAiProfile(AiProfileDef def) => _aiProfiles[def.Id] = def;
+
+        public void AddLevel(LevelStats stats) => _levels[stats.Level] = stats;
+
+        public void AddMob(MobDef def) => _mobs[def.Id] = def;
+
+        /// <summary>Map có nhiều NPC hồi sinh thì lấy NPC đầu tiên.</summary>
+        public void AddRespawnPoint(string mapId, int csvX, int csvY)
+        {
+            if (!_respawnPoints.ContainsKey(mapId))
+            {
+                _respawnPoints[mapId] = (csvX, csvY);
+            }
+        }
+
+        public void AddSpawn(SpawnDef def)
+        {
+            if (!_spawnsByMap.TryGetValue(def.MapId, out List<SpawnDef> list))
+            {
+                list = new List<SpawnDef>();
+                _spawnsByMap[def.MapId] = list;
+            }
+
+            list.Add(def);
         }
 
         public bool TryGetMap(string mapId, out MapDef map) => _maps.TryGetValue(mapId ?? "", out map);
@@ -127,10 +203,30 @@ namespace Game.Server.Data
             return Array.Empty<SpawnDef>();
         }
 
+        /// <summary>Phái của nhân vật; chưa vào phái (Phàm nhân) trả false.</summary>
+        public bool TryGetSect(string sectId, out SectDef sect) => _sects.TryGetValue(sectId ?? "", out sect);
+
+        public bool TryGetAiProfile(string id, out AiProfileDef profile) => _aiProfiles.TryGetValue(id ?? "", out profile);
+
+        /// <summary>Điểm hồi sinh của map (tọa độ CSV, gốc trên-trái); map không có thì trả false.</summary>
+        public bool TryGetRespawnPoint(string mapId, out int csvX, out int csvY)
+        {
+            if (_respawnPoints.TryGetValue(mapId ?? "", out (int X, int Y) point))
+            {
+                csvX = point.X;
+                csvY = point.Y;
+                return true;
+            }
+
+            csvX = 0;
+            csvY = 0;
+            return false;
+        }
+
         /// <summary>Tốc chạy (ô/giây) theo phái; chưa có phái dùng tốc gốc.</summary>
         public float SpeedForSect(string sectId)
         {
-            int bp = sectId != null && _sectSpeedBp.TryGetValue(sectId, out int value) ? value : MoveRules.BasisPoints;
+            int bp = TryGetSect(sectId, out SectDef sect) ? sect.SpeedBp : MoveRules.BasisPoints;
             return MoveRules.SpeedFromBp(bp);
         }
 
