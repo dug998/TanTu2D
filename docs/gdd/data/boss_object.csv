@@ -1,0 +1,11 @@
+obj_id,loai,boss_id,hp_pct_boss_bp,cong_pct_boss_bp,ai_profile,chet_khi_boss_chet,_ten,_mo_ta
+BOSS_003_ANH,PHAN_THAN,BOSS_003,1000,3000,AI_TRIEUHOI_DUNG,1,Ảo ảnh Hỏa Hồ,"Phân thân 10% máu boss, đánh 30% công boss"
+OBJ_LONGVU,VAT_THE,BOSS_004,200,0,,1,Lông vũ sấm,Vật thể đứng yên; phá đủ 4 kéo boss xuống sớm
+MOB_THIENBINH,LINH_THU,BOSS_006,300,2000,AI_CAN_BD,1,Thiên binh,Lính triệu hồi theo đợt 6 con
+OBJ_TINHTHE,VAT_THE,BOSS_009,300,0,,1,Tinh thể hồi máu,Mỗi cái hồi boss 1% máu/giây tới khi bị phá
+OBJ_B201_HOVE,LINH_THU,BOSS_B201,600,2500,AI_CAN_CD,1,Hộ vệ Đằng gia,"Lính áo đỏ cầm đao; 6 con đi cùng xe, mỗi con 6% HP boss, đánh 25% công boss"
+OBJ_B202_QUANTAI,VAT_THE,BOSS_B202,300,0,,1,Quan tài đá,"Vật thể đứng yên, 4 cái; còn cái nào thì boss hồi 1% HP mỗi 3 giây; đánh vỡ = đốt (VFX cháy)"
+OBJ_B202_THIBINH,LINH_THU,BOSS_B202,400,2000,AI_CAN_CD,1,Thi binh,"Xác lính đội mũ sắt gỉ, 4 con mỗi đợt"
+OBJ_B206_TRANLINH,LINH_THU,BOSS_B206,500,0,AI_CAN_CD,1,Trận linh canh mắt trận,"Linh thể đá vàng; 3 con quanh mỗi mắt trận, đánh bằng công quái thường cùng level ×3"
+OBJ_B301_COT,VAT_THE,BOSS_B301,400,0,,1,Cột huyết trận,4 cột; mỗi cột còn đứng thì Huyết tuyến hồi boss thêm 25%
+OBJ_B306_TRANNHAN,VAT_THE,BOSS_B306,500,0,,1,Trận nhãn,4 trận nhãn ở 4 góc mê cung; còn trận nhãn thì trận linh miễn sát thương

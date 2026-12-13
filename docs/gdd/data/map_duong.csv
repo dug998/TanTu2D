@@ -1,0 +1,100 @@
+map_id,duong_id,thu_tu,x,y,tang,_ghi_chu
+MAP_101,D1,1,0,14,1,Cổng Tây (thôn)
+MAP_101,D1,2,10,14,1,
+MAP_101,D1,3,20,15,1,Dốc xuống bờ suối
+MAP_101,D1,4,36,14,1,Mỏm ngắm cảnh (cuối đường)
+MAP_102,D1,1,0,22,1,Cổng Tây (trấn)
+MAP_102,D1,2,12,24,1,
+MAP_102,D1,3,24,20,1,Bãi trống giữa tầng 1 – nơi B102 xuất hiện
+MAP_102,D1,4,36,22,1,
+MAP_102,D1,5,48,20,1,
+MAP_102,D1,6,59,22,1,Cổng Đông (Mê Vụ Lâm)
+MAP_103,D1,1,0,22,1,Cổng Tây
+MAP_103,D1,2,10,20,1,
+MAP_103,D1,3,18,14,1,Ngã ba bờ Bắc hồ
+MAP_103,D1,4,26,6,2,
+MAP_103,D1,5,30,0,2,Cổng Bắc (Hắc Phong Cốc)
+MAP_103,D2,1,18,14,1,Ngã ba bờ Bắc hồ
+MAP_103,D2,2,30,12,1,
+MAP_103,D2,3,42,14,1,
+MAP_103,D2,4,50,20,1,
+MAP_103,D2,5,59,22,1,Cổng Đông (lớp 2)
+MAP_104,D1,1,30,44,0,Cổng Nam (Mê Vụ Lâm)
+MAP_104,D1,2,28,36,0,
+MAP_104,D1,3,24,28,1,Bậc đá lên
+MAP_104,D1,4,30,20,1,
+MAP_104,D1,5,36,14,2,
+MAP_104,D1,6,30,8,2,Sân đá đỉnh hẻm – trận B103
+MAP_104,D2,1,24,28,1,
+MAP_104,D2,2,12,24,1,
+MAP_104,D2,3,0,22,1,Cổng Tây (phi kiếm
+MAP_104,D3,1,30,20,1,
+MAP_104,D3,2,44,22,1,
+MAP_104,D3,3,59,22,1,Cổng Đông (Xích Viêm Môn)
+MAP_201,D1,1,30,44,1,Cổng Nam (trấn)
+MAP_201,D1,2,20,38,1,Gờ Tây
+MAP_201,D1,3,16,24,1,
+MAP_201,D1,4,0,22,1,Cổng Tây (Kiếm Tông)
+MAP_201,D2,1,16,24,1,
+MAP_201,D2,2,22,22,1,Đầu cầu treo Tây
+MAP_201,D2,3,38,22,1,Đầu cầu treo Đông – U Hồn Quỷ Tướng đứng giữa cầu
+MAP_201,D2,4,44,22,2,
+MAP_201,D2,5,59,22,2,Cổng Đông (Hắc Phong Cốc)
+MAP_201,D3,1,44,22,2,
+MAP_201,D3,2,44,16,2,
+MAP_201,D3,3,40,6,2,
+MAP_201,D3,4,30,0,2,Cổng Bắc (cầu treo Quyết Minh
+MAP_202,D1,1,30,44,1,"Cổng Nam (Quyết Minh Cốc, cầu treo)"
+MAP_202,D1,2,28,34,1,
+MAP_202,D1,3,32,24,1,Ngã ba đá xanh
+MAP_202,D1,4,44,20,1,
+MAP_202,D1,5,59,22,1,Cổng Đông (Đằng Gia Hoang Nguyên)
+MAP_202,D2,1,32,24,1,
+MAP_202,D2,2,26,12,1,Dốc lên mỏm nhìn Thiên Thủy Thành
+MAP_202,D2,3,30,0,1,Cổng Bắc – Thạch Đạo (Hậu Thổ Tông)
+MAP_203,D1,1,0,22,1,Cổng Tây
+MAP_203,D1,2,14,24,1,
+MAP_203,D1,3,30,20,1,Trạm gác Đằng gia bỏ hoang
+MAP_203,D1,4,46,24,1,
+MAP_203,D1,5,59,22,1,Cổng Đông (Thi Âm Lĩnh)
+MAP_203,D2,1,30,20,1,
+MAP_203,D2,2,30,0,1,Cổng Bắc – Tuyết Kính Lộ (Huyền Băng Cung)
+MAP_204,D1,1,0,22,1,Cổng Tây
+MAP_204,D1,2,12,20,1,
+MAP_204,D1,3,26,26,1,Bia đá Thi Âm Tông
+MAP_204,D1,4,40,20,1,
+MAP_204,D1,5,52,23,1,Lối xuống cổ mộ
+MAP_204,D1,6,59,22,1,Cổng Đông – đèo Lạc Hà
+MAP_301,D1,1,32,0,1,Cổng Bắc (Lạc Hà Thành)
+MAP_301,D1,2,30,12,1,
+MAP_301,D1,3,36,24,1,Cầu gỗ giữa đầm – cửa Đấu Tà Ma Điện
+MAP_301,D1,4,50,22,1,
+MAP_301,D1,5,63,24,1,Cổng Đông (Thiên Xà Cốc)
+MAP_302,D1,1,0,24,1,Cổng Tây
+MAP_302,D1,2,14,26,1,
+MAP_302,D1,3,28,22,1,Cửa Kiếm Mộ Cốc
+MAP_302,D1,4,32,11,1,
+MAP_302,D1,5,32,0,1,Cổng Bắc (Lưu Hỏa Nguyên)
+MAP_303,D1,1,32,47,1,Cổng Nam
+MAP_303,D1,2,30,36,1,
+MAP_303,D1,3,20,27,1,Đá núi lửa – điểm địa hỏa
+MAP_303,D1,4,10,23,1,
+MAP_303,D1,5,0,24,1,Cổng Tây (Tu Ma Ngoại Hải)
+MAP_304,D1,1,63,24,1,Cổng Đông (Lưu Hỏa Nguyên)
+MAP_304,D1,2,48,22,1,
+MAP_304,D1,3,32,26,1,Cầu đá ra đảo – miếu hải yêu
+MAP_304,D1,4,16,22,1,
+MAP_304,D1,5,0,24,1,Cổng Tây – về Lạc Hà Thành
+MAP_304,D2,1,48,22,1,
+MAP_304,D2,2,38,12,1,Bến thuyền Lão Hà
+MAP_304,D2,3,32,0,1,Bến Bắc – thuyền sang Hàn Băng Nguyên
+MAP_802,D1,1,4,24,1,Doanh trại Hỏa Phần (Tây)
+MAP_802,D1,2,16,24,1,
+MAP_802,D1,3,32,22,1,Đài trung tâm – hang Du Hồn Vương
+MAP_802,D1,4,48,26,1,
+MAP_802,D1,5,60,24,1,Doanh trại Tuyên Vũ (Đông)
+MAP_V01,D1,1,25,49,1,Lối ra (về thành)
+MAP_V01,D1,2,25,38,1,
+MAP_V01,D1,3,20,25,1,Giếng cạn giữa thôn
+MAP_V01,D1,4,30,14,1,
+MAP_V01,D1,5,25,4,1,Miếu đổ – nơi Cổ Thôn Thi Vương hiện

@@ -1,0 +1,201 @@
+cau_id,cau_hoi,A,B,C,D,dap_an
+VD_001,Thiên Phong Kiếm Tông thuộc hệ nào?,Thổ,Mộc,Thủy,Kim,D
+VD_002,Hậu Thổ Tông thuộc hệ nào?,Mộc,Kim,Thổ,Hỏa,C
+VD_003,Xích Viêm Môn thuộc hệ nào?,Thủy,Mộc,Hỏa,Kim,C
+VD_004,Huyền Băng Cung thuộc hệ nào?,Kim,Thủy,Hỏa,Mộc,B
+VD_005,Thanh Mộc Cốc thuộc hệ nào?,Kim,Hỏa,Thủy,Mộc,D
+VD_006,Hệ Kim khắc hệ nào?,Thủy,Hỏa,Thổ,Mộc,D
+VD_007,Hệ Mộc khắc hệ nào?,Thủy,Hỏa,Thổ,Mộc,C
+VD_008,Hệ Thổ khắc hệ nào?,Thủy,Mộc,Hỏa,Kim,A
+VD_009,Hệ Thủy khắc hệ nào?,Kim,Hỏa,Thổ,Thủy,B
+VD_010,Hệ Hỏa khắc hệ nào?,Mộc,Thủy,Thổ,Kim,D
+VD_011,Hệ nào khắc hệ Mộc?,Hỏa,Kim,Thổ,Thủy,B
+VD_012,Hệ nào khắc hệ Thổ?,Hỏa,Mộc,Thổ,Thủy,B
+VD_013,Hệ nào khắc hệ Thủy?,Mộc,Kim,Thủy,Thổ,D
+VD_014,Hệ nào khắc hệ Hỏa?,Thủy,Hỏa,Kim,Thổ,A
+VD_015,Hệ nào khắc hệ Kim?,Mộc,Hỏa,Kim,Thủy,B
+VD_016,"Theo tương sinh, Mộc sinh ra hệ nào?",Hỏa,Thổ,Mộc,Thủy,A
+VD_017,"Theo tương sinh, Hỏa sinh ra hệ nào?",Hỏa,Thủy,Thổ,Mộc,C
+VD_018,"Theo tương sinh, Thổ sinh ra hệ nào?",Hỏa,Thổ,Kim,Mộc,C
+VD_019,"Theo tương sinh, Kim sinh ra hệ nào?",Thổ,Kim,Hỏa,Thủy,D
+VD_020,"Theo tương sinh, Thủy sinh ra hệ nào?",Mộc,Hỏa,Thổ,Kim,A
+VD_021,Phái nào thuộc hệ Kim?,Thanh Mộc Cốc,Huyền Băng Cung,Thiên Phong Kiếm Tông,Xích Viêm Môn,C
+VD_022,Phái nào thuộc hệ Thổ?,Huyền Băng Cung,Thiên Phong Kiếm Tông,Hậu Thổ Tông,Thanh Mộc Cốc,C
+VD_023,Phái nào thuộc hệ Hỏa?,Thiên Phong Kiếm Tông,Huyền Băng Cung,Thanh Mộc Cốc,Xích Viêm Môn,D
+VD_024,Phái nào thuộc hệ Thủy?,Thanh Mộc Cốc,Huyền Băng Cung,Xích Viêm Môn,Thiên Phong Kiếm Tông,B
+VD_025,Phái nào thuộc hệ Mộc?,Thanh Mộc Cốc,Thiên Phong Kiếm Tông,Xích Viêm Môn,Huyền Băng Cung,A
+VD_026,Sau cảnh giới Ngưng Khí là cảnh giới nào?,Phàm nhân,Nguyên Anh,Ngưng Khí,Trúc Cơ,D
+VD_027,Sau cảnh giới Trúc Cơ là cảnh giới nào?,Nguyên Anh,Ngưng Khí,Hóa Thần,Kết Đan,D
+VD_028,Sau cảnh giới Kết Đan là cảnh giới nào?,Trúc Cơ,Nguyên Anh,Kết Đan,Phàm nhân,B
+VD_029,Sau cảnh giới Nguyên Anh là cảnh giới nào?,Trúc Cơ,Nguyên Anh,Phàm nhân,Hóa Thần,D
+VD_030,Sau cảnh giới Hóa Thần là cảnh giới nào?,Anh Biến,Hóa Thần,Nguyên Anh,Ngưng Khí,A
+VD_031,Sau cảnh giới Anh Biến là cảnh giới nào?,Vấn Đỉnh,Phàm nhân,Nguyên Anh,Ngưng Khí,A
+VD_032,Muốn độ kiếp vào Trúc Cơ cần đan gì?,Vấn Đỉnh Đan,Ngưng Đan Hoàn,Trúc Cơ Đan,Hóa Anh Đan,C
+VD_033,Muốn độ kiếp vào Kết Đan cần đan gì?,Hóa Thần Đan,Ngưng Đan Hoàn,Hóa Anh Đan,Trúc Cơ Đan,B
+VD_034,Muốn độ kiếp vào Nguyên Anh cần đan gì?,Ngưng Đan Hoàn,Biến Anh Đan,Vấn Đỉnh Đan,Hóa Anh Đan,D
+VD_035,Muốn độ kiếp vào Hóa Thần cần đan gì?,Trúc Cơ Đan,Ngưng Đan Hoàn,Hóa Thần Đan,Vấn Đỉnh Đan,C
+VD_036,Muốn độ kiếp vào Anh Biến cần đan gì?,Hóa Anh Đan,Biến Anh Đan,Trúc Cơ Đan,Vấn Đỉnh Đan,B
+VD_037,Muốn độ kiếp vào Vấn Đỉnh cần đan gì?,Hóa Anh Đan,Trúc Cơ Đan,Vấn Đỉnh Đan,Biến Anh Đan,C
+VD_038,Mỗi cảnh giới có bao nhiêu tầng?,6,12,10,9,D
+VD_039,Thiên Kiếp có bao nhiêu đợt sét?,6,9,3,5,A
+VD_040,Trước mỗi đợt Thiên Kiếp được chọn mấy thẻ?,1 trong 3,1 trong 2,2 trong 4,1 trong 4,D
+VD_041,Tổ đội tối đa bao nhiêu người?,3,5,4,6,B
+VD_042,Đội đủ 5 hệ nhận trận gì?,Tam Tài Trận,Lưỡng Nghi Trận,Tứ Tượng Trận,Ngũ Hành Viên Mãn,D
+VD_043,Cường hóa trang bị tối đa tới mức nào?,+15,+12,+16,+10,C
+VD_044,Thọ nguyên tối đa ở Ngưng Khí là bao nhiêu năm?,150,2000,60,500,C
+VD_045,Thọ nguyên tối đa ở Trúc Cơ là bao nhiêu năm?,150,500,60,800,A
+VD_046,Thọ nguyên tối đa ở Kết Đan là bao nhiêu năm?,800,60,300,2000,C
+VD_047,Thọ nguyên tối đa ở Nguyên Anh là bao nhiêu năm?,2000,150,500,800,C
+VD_048,Thọ nguyên tối đa ở Hóa Thần là bao nhiêu năm?,150,800,60,300,B
+VD_049,Thọ nguyên tối đa ở Anh Biến là bao nhiêu năm?,500,60,1200,2000,C
+VD_050,Thọ nguyên tối đa ở Vấn Đỉnh là bao nhiêu năm?,1200,2000,60,300,B
+VD_051,Tân thủ bắt đầu ở thôn nào?,Thiên Đô,Lạc Hà Thành,Vương Gia Thôn,Hằng Nhạc Trấn,C
+VD_052,Kinh đô của Vân Châu Quốc là?,Lạc Hà Thành,Thiên Đô,Vương Gia Thôn,Hằng Nhạc Trấn,B
+VD_053,Boss nào giáng xuống vào Chủ nhật?,Ngũ Hành Yêu Tướng,Thái Cổ Ma Viên,Thiên Khiển Sứ Giả,Thạch Giáp Hùng Vương,C
+VD_054,"Kỹ năng ""Phong Nhận Trảm"" thuộc phái nào?",Thanh Mộc Cốc,Huyền Băng Cung,Xích Viêm Môn,Thiên Phong Kiếm Tông,D
+VD_055,"Kỹ năng ""Phong Hành Quyết"" thuộc phái nào?",Hậu Thổ Tông,Thiên Phong Kiếm Tông,Huyền Băng Cung,Thanh Mộc Cốc,B
+VD_056,"Kỹ năng ""Hàn Khí Quyết"" thuộc phái nào?",Xích Viêm Môn,Thanh Mộc Cốc,Thiên Phong Kiếm Tông,Huyền Băng Cung,D
+VD_057,"Kỹ năng ""Phản Chấn Quyết"" thuộc phái nào?",Huyền Băng Cung,Thanh Mộc Cốc,Hậu Thổ Tông,Xích Viêm Môn,C
+VD_058,"Kỹ năng ""Phù Hỏa Quyết"" thuộc phái nào?",Huyền Băng Cung,Xích Viêm Môn,Thanh Mộc Cốc,Hậu Thổ Tông,B
+VD_059,"Kỹ năng ""Thanh Mộc Hộ Thể"" thuộc phái nào?",Thiên Phong Kiếm Tông,Huyền Băng Cung,Xích Viêm Môn,Thanh Mộc Cốc,D
+VD_060,"Kỹ năng ""Sinh Cơ Quyết"" thuộc phái nào?",Huyền Băng Cung,Hậu Thổ Tông,Thanh Mộc Cốc,Xích Viêm Môn,C
+VD_061,"Kỹ năng ""Hậu Thổ Thân"" thuộc phái nào?",Huyền Băng Cung,Xích Viêm Môn,Thiên Phong Kiếm Tông,Hậu Thổ Tông,D
+VD_062,"Kỹ năng ""Băng Phách Châm"" thuộc phái nào?",Hậu Thổ Tông,Huyền Băng Cung,Xích Viêm Môn,Thanh Mộc Cốc,B
+VD_063,"Kỹ năng ""Thủy Kính Quyết"" thuộc phái nào?",Thiên Phong Kiếm Tông,Hậu Thổ Tông,Xích Viêm Môn,Huyền Băng Cung,D
+VD_064,"Kỹ năng ""Hàn Băng Toàn"" thuộc phái nào?",Huyền Băng Cung,Hậu Thổ Tông,Thiên Phong Kiếm Tông,Xích Viêm Môn,A
+VD_065,"Kỹ năng ""Bất Diệt Hỏa"" thuộc phái nào?",Xích Viêm Môn,Thiên Phong Kiếm Tông,Thanh Mộc Cốc,Huyền Băng Cung,A
+VD_066,"Kỹ năng ""Sinh Sinh Bất Tức"" thuộc phái nào?",Hậu Thổ Tông,Huyền Băng Cung,Xích Viêm Môn,Thanh Mộc Cốc,D
+VD_067,"Kỹ năng ""Kim Cang Bất Hoại"" thuộc phái nào?",Thanh Mộc Cốc,Xích Viêm Môn,Huyền Băng Cung,Hậu Thổ Tông,D
+VD_068,"Kỹ năng ""Thái Sơn Áp Đỉnh"" thuộc phái nào?",Xích Viêm Môn,Hậu Thổ Tông,Thanh Mộc Cốc,Thiên Phong Kiếm Tông,B
+VD_069,"Kỹ năng ""Phá Sơn Chùy"" thuộc phái nào?",Hậu Thổ Tông,Xích Viêm Môn,Huyền Băng Cung,Thanh Mộc Cốc,A
+VD_070,"Kỹ năng ""Hậu Thổ Kết Giới"" thuộc phái nào?",Thiên Phong Kiếm Tông,Huyền Băng Cung,Xích Viêm Môn,Hậu Thổ Tông,D
+VD_071,"Kỹ năng ""Phần Thiên Diệt Địa"" thuộc phái nào?",Thanh Mộc Cốc,Thiên Phong Kiếm Tông,Hậu Thổ Tông,Xích Viêm Môn,D
+VD_072,"Kỹ năng ""Độc Tôn Quyết"" thuộc phái nào?",Hậu Thổ Tông,Thiên Phong Kiếm Tông,Thanh Mộc Cốc,Xích Viêm Môn,C
+VD_073,"Kỹ năng ""Kiếm Tâm Quyết"" thuộc phái nào?",Hậu Thổ Tông,Huyền Băng Cung,Thiên Phong Kiếm Tông,Xích Viêm Môn,C
+VD_074,"Kỹ năng ""Trường Sinh Quyết"" thuộc phái nào?",Huyền Băng Cung,Xích Viêm Môn,Thanh Mộc Cốc,Thiên Phong Kiếm Tông,C
+VD_075,"Kỹ năng ""Vạn Độc Chướng"" thuộc phái nào?",Hậu Thổ Tông,Xích Viêm Môn,Huyền Băng Cung,Thanh Mộc Cốc,D
+VD_076,"Kỹ năng ""Phá Giáp Kiếm"" thuộc phái nào?",Thanh Mộc Cốc,Huyền Băng Cung,Thiên Phong Kiếm Tông,Hậu Thổ Tông,C
+VD_077,"Kỹ năng ""Kim Cốt Quyết"" thuộc phái nào?",Huyền Băng Cung,Thiên Phong Kiếm Tông,Xích Viêm Môn,Hậu Thổ Tông,B
+VD_078,"Kỹ năng ""Viêm Bạo"" thuộc phái nào?",Thiên Phong Kiếm Tông,Xích Viêm Môn,Huyền Băng Cung,Hậu Thổ Tông,B
+VD_079,"Kỹ năng ""Thiên Phong Kiếm Trận"" thuộc phái nào?",Thiên Phong Kiếm Tông,Thanh Mộc Cốc,Hậu Thổ Tông,Xích Viêm Môn,A
+VD_080,"Kỹ năng ""Băng Long Ngâm"" thuộc phái nào?",Hậu Thổ Tông,Thanh Mộc Cốc,Xích Viêm Môn,Huyền Băng Cung,D
+VD_081,"Kỹ năng ""Phá Phong Quyết"" thuộc phái nào?",Hậu Thổ Tông,Thanh Mộc Cốc,Thiên Phong Kiếm Tông,Huyền Băng Cung,C
+VD_082,"Kỹ năng ""Băng Phong"" thuộc phái nào?",Thanh Mộc Cốc,Xích Viêm Môn,Hậu Thổ Tông,Huyền Băng Cung,D
+VD_083,"Kỹ năng ""Liệt Địa Quyết"" thuộc phái nào?",Hậu Thổ Tông,Thiên Phong Kiếm Tông,Xích Viêm Môn,Huyền Băng Cung,A
+VD_084,"Kỹ năng ""Lưu Quang Bộ"" thuộc phái nào?",Hậu Thổ Tông,Xích Viêm Môn,Huyền Băng Cung,Thiên Phong Kiếm Tông,D
+VD_085,"Kỹ năng ""Băng Tâm Quyết"" thuộc phái nào?",Xích Viêm Môn,Hậu Thổ Tông,Huyền Băng Cung,Thanh Mộc Cốc,C
+VD_086,"Kỹ năng ""Xích Hỏa Căn"" thuộc phái nào?",Thanh Mộc Cốc,Xích Viêm Môn,Huyền Băng Cung,Thiên Phong Kiếm Tông,B
+VD_087,"Kỹ năng ""Kim Cang Quyết"" thuộc phái nào?",Xích Viêm Môn,Thanh Mộc Cốc,Thiên Phong Kiếm Tông,Hậu Thổ Tông,D
+VD_088,"Kỹ năng ""Nhất Kiếm Phá Không"" thuộc phái nào?",Thiên Phong Kiếm Tông,Xích Viêm Môn,Hậu Thổ Tông,Thanh Mộc Cốc,A
+VD_089,"Kỹ năng ""Thạch Trận Quyết"" thuộc phái nào?",Xích Viêm Môn,Huyền Băng Cung,Thanh Mộc Cốc,Hậu Thổ Tông,D
+VD_090,"Kỹ năng ""Kiếm Ý Thiên Phong"" thuộc phái nào?",Thiên Phong Kiếm Tông,Thanh Mộc Cốc,Hậu Thổ Tông,Xích Viêm Môn,A
+VD_091,"Kỹ năng ""Hàn Nguyệt Lưu Ly"" thuộc phái nào?",Xích Viêm Môn,Thiên Phong Kiếm Tông,Thanh Mộc Cốc,Huyền Băng Cung,D
+VD_092,"Kỹ năng ""Vạn Lý Băng Phong"" thuộc phái nào?",Thanh Mộc Cốc,Hậu Thổ Tông,Thiên Phong Kiếm Tông,Huyền Băng Cung,D
+VD_093,"Kỹ năng ""Vạn Cổ Phệ Tâm"" thuộc phái nào?",Huyền Băng Cung,Thanh Mộc Cốc,Hậu Thổ Tông,Thiên Phong Kiếm Tông,B
+VD_094,"Kỹ năng ""Sơn Hà Xung"" thuộc phái nào?",Hậu Thổ Tông,Thiên Phong Kiếm Tông,Huyền Băng Cung,Thanh Mộc Cốc,A
+VD_095,"Kỹ năng ""Hỏa Thần Giáng Thế"" thuộc phái nào?",Huyền Băng Cung,Thanh Mộc Cốc,Hậu Thổ Tông,Xích Viêm Môn,D
+VD_096,"Kỹ năng ""Địa Chấn"" thuộc phái nào?",Thanh Mộc Cốc,Xích Viêm Môn,Hậu Thổ Tông,Thiên Phong Kiếm Tông,C
+VD_097,"Kỹ năng ""Huyền Băng Thuẫn"" thuộc phái nào?",Thanh Mộc Cốc,Huyền Băng Cung,Hậu Thổ Tông,Thiên Phong Kiếm Tông,B
+VD_098,"Kỹ năng ""Hỏa Vân Bộ"" thuộc phái nào?",Thanh Mộc Cốc,Thiên Phong Kiếm Tông,Xích Viêm Môn,Huyền Băng Cung,C
+VD_099,"Kỹ năng ""Thiên Hỏa Phù Trận"" thuộc phái nào?",Hậu Thổ Tông,Huyền Băng Cung,Xích Viêm Môn,Thanh Mộc Cốc,C
+VD_100,"Kỹ năng ""Huyền Thủy Tâm"" thuộc phái nào?",Thanh Mộc Cốc,Huyền Băng Cung,Hậu Thổ Tông,Thiên Phong Kiếm Tông,B
+VD_101,"Kỹ năng ""Thanh Đằng Tiễn"" thuộc phái nào?",Thanh Mộc Cốc,Hậu Thổ Tông,Xích Viêm Môn,Huyền Băng Cung,A
+VD_102,"Kỹ năng ""Thạch Giáp Thuật"" thuộc phái nào?",Xích Viêm Môn,Huyền Băng Cung,Thanh Mộc Cốc,Hậu Thổ Tông,D
+VD_103,"Kỹ năng ""Thủy Ảnh Độn"" thuộc phái nào?",Huyền Băng Cung,Thanh Mộc Cốc,Hậu Thổ Tông,Xích Viêm Môn,A
+VD_104,"Kỹ năng ""Linh Căn Thanh Mộc"" thuộc phái nào?",Thiên Phong Kiếm Tông,Huyền Băng Cung,Xích Viêm Môn,Thanh Mộc Cốc,D
+VD_105,"Kỹ năng ""Hàn Nguyệt Quyết"" thuộc phái nào?",Hậu Thổ Tông,Thanh Mộc Cốc,Thiên Phong Kiếm Tông,Huyền Băng Cung,D
+VD_106,"Kỹ năng ""Viêm Tâm Quyết"" thuộc phái nào?",Hậu Thổ Tông,Xích Viêm Môn,Thiên Phong Kiếm Tông,Thanh Mộc Cốc,B
+VD_107,"Kỹ năng ""Xích Viêm Hộ Thể"" thuộc phái nào?",Xích Viêm Môn,Hậu Thổ Tông,Huyền Băng Cung,Thiên Phong Kiếm Tông,A
+VD_108,"Kỹ năng ""Liệt Diễm Quyết"" thuộc phái nào?",Thanh Mộc Cốc,Xích Viêm Môn,Huyền Băng Cung,Thiên Phong Kiếm Tông,B
+VD_109,"Quái ""Hỏa Linh"" xuất hiện ở đâu?",Ngoại Ô Vương Gia,Lôi Minh Sơn,Lưu Hỏa Nguyên,Hàn Băng Nguyên,C
+VD_110,"Quái ""Sói xám con"" xuất hiện ở đâu?",Ngoại Ô Vương Gia,Thi Âm Lĩnh,Mê Vụ Lâm,Cổ Thần Phế Tích,A
+VD_111,"Quái ""Huyết Nha Ngưu"" xuất hiện ở đâu?",Đằng Gia Hoang Nguyên,Tu Ma Ngoại Hải,Hàn Băng Nguyên,Quyết Minh Cốc,A
+VD_112,"Quái ""Thủy Quái"" xuất hiện ở đâu?",Quyết Minh Cốc,U Lâm Cổ Mộ,Hằng Nhạc Hậu Sơn,Tu Ma Ngoại Hải,D
+VD_113,"Quái ""Huỳnh Quang Thụ Yêu"" xuất hiện ở đâu?",Thiên Trì Cảnh,Mê Vụ Lâm,Tử Vụ Sâm Lâm,Vân Đỉnh Thiên Lộ,C
+VD_114,"Quái ""Độc Giải"" xuất hiện ở đâu?",Lôi Minh Sơn,Ngoại Ô Vương Gia,Vạn Độc Đầm,Thiên Trì Cảnh,C
+VD_115,"Quái ""Cốt Ưng"" xuất hiện ở đâu?",Vạn Độc Đầm,Tu Ma Ngoại Hải,Toái Tinh Hạp,Quyết Minh Cốc,D
+VD_116,"Quái ""Thiên Lộ Thủ Vệ"" xuất hiện ở đâu?",Hàn Băng Nguyên,Vân Đỉnh Thiên Lộ,Hư Không Liệt Cốc,Vạn Độc Đầm,B
+VD_117,"Quái ""Thái Cổ Chiến Hồn"" xuất hiện ở đâu?",Thái Cổ Chiến Trường,Thiên Thủy Cương,Viêm Ma Hỏa Vực,Thiên Trì Cảnh,A
+VD_118,"Quái ""Thi Nha"" xuất hiện ở đâu?",Tu Ma Ngoại Hải,Mê Vụ Lâm,Cổ Thần Phế Tích,Thi Âm Lĩnh,D
+VD_119,"Quái ""Thanh Xà"" xuất hiện ở đâu?",Vạn Độc Đầm,Hằng Nhạc Hậu Sơn,Viêm Ma Hỏa Vực,Hắc Phong Cốc,B
+VD_120,"Quái ""Xà Nhân"" xuất hiện ở đâu?",Thiên Xà Cốc,Cửu U Hàn Uyên,Mê Vụ Lâm,Tu Ma Ngoại Hải,A
+VD_121,"Quái ""Cự Cốt Ma"" xuất hiện ở đâu?",Thái Cổ Chiến Trường,Quyết Minh Cốc,Tu Ma Ngoại Hải,Mê Vụ Lâm,A
+VD_122,"Quái ""Viêm Ma"" xuất hiện ở đâu?",Vạn Độc Đầm,Viêm Ma Hỏa Vực,Thiên Thủy Cương,Mê Vụ Lâm,B
+VD_123,"Quái ""Long Quy"" xuất hiện ở đâu?",Tu Ma Ngoại Hải,U Lâm Cổ Mộ,Đằng Gia Hoang Nguyên,Thiên Thủy Cương,A
+VD_124,"Quái ""Hắc Sa Trùng"" xuất hiện ở đâu?",Hư Không Liệt Cốc,Thi Âm Lĩnh,Thiên Thạch Hải,Tử Vụ Sâm Lâm,C
+VD_125,"Quái ""Thỏ hoang"" xuất hiện ở đâu?",U Lâm Cổ Mộ,Ngoại Ô Vương Gia,Thiên Thủy Cương,Thiên Thạch Hải,B
+VD_126,"Quái ""Thiên Thạch Cự Nhân"" xuất hiện ở đâu?",Thái Cổ Chiến Trường,Thiên Xà Cốc,Thiên Thạch Hải,Mê Vụ Lâm,C
+VD_127,"Quái ""U Hồn"" xuất hiện ở đâu?",Viêm Ma Hỏa Vực,Quyết Minh Cốc,Hàn Băng Nguyên,Cổ Thần Phế Tích,B
+VD_128,"Quái ""Nham Thử"" xuất hiện ở đâu?",Vạn Độc Đầm,Hắc Phong Cốc,U Lâm Cổ Mộ,Thiên Thủy Cương,D
+VD_129,"Quái ""Hỏa Phượng Non"" xuất hiện ở đâu?",Lưu Hỏa Nguyên,Thái Cổ Chiến Trường,Quyết Minh Cốc,Viêm Ma Hỏa Vực,D
+VD_130,"Quái ""Tuyết Lang"" xuất hiện ở đâu?",Quyết Minh Cốc,Hắc Phong Cốc,Đằng Gia Hoang Nguyên,Hàn Băng Nguyên,D
+VD_131,"Quái ""Cổ Mộ Thi"" xuất hiện ở đâu?",Hắc Phong Cốc,Đằng Gia Hoang Nguyên,Viêm Ma Hỏa Vực,U Lâm Cổ Mộ,D
+VD_132,"Quái ""Lôi Thú"" xuất hiện ở đâu?",Thái Cổ Chiến Trường,Viêm Ma Hỏa Vực,Lôi Minh Sơn,Toái Tinh Hạp,C
+VD_133,"Quái ""Hư Không Ảnh Ma"" xuất hiện ở đâu?",Hư Không Liệt Cốc,Thi Âm Lĩnh,Ngoại Ô Vương Gia,Thiên Thạch Hải,A
+VD_134,"Quái ""Vụ Phong"" xuất hiện ở đâu?",Thiên Trì Cảnh,Tu Ma Ngoại Hải,Toái Tinh Hạp,Mê Vụ Lâm,D
+VD_135,"Quái ""Linh Hầu"" xuất hiện ở đâu?",Hằng Nhạc Hậu Sơn,Lưu Hỏa Nguyên,Thiên Trì Cảnh,Tử Vụ Sâm Lâm,A
+VD_136,"Quái ""Vân Đỉnh Kim Bằng"" xuất hiện ở đâu?",Thiên Thủy Cương,Thiên Xà Cốc,Lưu Hỏa Nguyên,Vân Đỉnh Thiên Lộ,D
+VD_137,"Quái ""Phong Lang"" xuất hiện ở đâu?",Tử Vụ Sâm Lâm,Thái Cổ Chiến Trường,Hắc Phong Cốc,Cửu U Hàn Uyên,C
+VD_138,"Quái ""Yêu Xà"" xuất hiện ở đâu?",U Lâm Cổ Mộ,Thi Âm Lĩnh,Thiên Thạch Hải,Vạn Độc Đầm,D
+VD_139,"Quái ""Hàn Uyên Ma Long Non"" xuất hiện ở đâu?",Hư Không Liệt Cốc,Thi Âm Lĩnh,Mê Vụ Lâm,Cửu U Hàn Uyên,D
+VD_140,"Quái ""U Linh Hồ"" xuất hiện ở đâu?",Hắc Phong Cốc,Quyết Minh Cốc,U Lâm Cổ Mộ,Thiên Thủy Cương,C
+VD_141,"Quái ""Tinh Thể Ma Tượng"" xuất hiện ở đâu?",Thi Âm Lĩnh,Toái Tinh Hạp,Cổ Thần Phế Tích,Tử Vụ Sâm Lâm,B
+VD_142,"Quái ""Nham Tương Thú"" xuất hiện ở đâu?",Lưu Hỏa Nguyên,Đằng Gia Hoang Nguyên,Vạn Độc Đầm,Thiên Thạch Hải,A
+VD_143,"Quái ""Lôi Ưng"" xuất hiện ở đâu?",Tu Ma Ngoại Hải,Thiên Thạch Hải,Cổ Thần Phế Tích,Lôi Minh Sơn,D
+VD_144,"Quái ""Khô Lâu Binh"" xuất hiện ở đâu?",Thi Âm Lĩnh,U Lâm Cổ Mộ,Thiên Trì Cảnh,Đằng Gia Hoang Nguyên,A
+VD_145,"Quái ""Liệt Cốc Cự Thú"" xuất hiện ở đâu?",Lưu Hỏa Nguyên,Vân Đỉnh Thiên Lộ,Hư Không Liệt Cốc,Hàn Băng Nguyên,C
+VD_146,"Quái ""Thiên Trì Ngư Yêu"" xuất hiện ở đâu?",Đằng Gia Hoang Nguyên,Thiên Trì Cảnh,Viêm Ma Hỏa Vực,Thiên Thạch Hải,B
+VD_147,"Quái ""Tử Vụ Hồ Ly"" xuất hiện ở đâu?",Viêm Ma Hỏa Vực,Thi Âm Lĩnh,Vân Đỉnh Thiên Lộ,Tử Vụ Sâm Lâm,D
+VD_148,"Quái ""Sa Mạc Yêu"" xuất hiện ở đâu?",Thi Âm Lĩnh,Toái Tinh Hạp,Đằng Gia Hoang Nguyên,Mê Vụ Lâm,C
+VD_149,"Quái ""Mộc Tinh"" xuất hiện ở đâu?",Cửu U Hàn Uyên,Mê Vụ Lâm,Tử Vụ Sâm Lâm,U Lâm Cổ Mộ,B
+VD_150,"Quái ""Phế Tích Ma Linh"" xuất hiện ở đâu?",Thiên Thủy Cương,Vạn Độc Đầm,Hằng Nhạc Hậu Sơn,Cổ Thần Phế Tích,D
+VD_151,"Quái ""Cửu U Băng Hồn"" xuất hiện ở đâu?",Lưu Hỏa Nguyên,Vân Đỉnh Thiên Lộ,Cửu U Hàn Uyên,Đằng Gia Hoang Nguyên,C
+VD_152,"Quái ""Thanh Thạch Hầu"" xuất hiện ở đâu?",Vân Đỉnh Thiên Lộ,Thiên Thủy Cương,Hắc Phong Cốc,Toái Tinh Hạp,B
+VD_153,"Quái ""Thạch Quỷ"" xuất hiện ở đâu?",Hắc Phong Cốc,Hằng Nhạc Hậu Sơn,Thiên Xà Cốc,Vạn Độc Đầm,A
+VD_154,"Quái ""Hỏa Linh"" thuộc hệ nào?",Không,Thủy,Hỏa,Thổ,C
+VD_155,"Quái ""Sói xám con"" thuộc hệ nào?",Kim,Không,Hỏa,Thủy,B
+VD_156,"Quái ""Huyết Nha Ngưu"" thuộc hệ nào?",Mộc,Hỏa,Thổ,Không,B
+VD_157,"Quái ""Thủy Quái"" thuộc hệ nào?",Mộc,Kim,Hỏa,Thủy,D
+VD_158,"Quái ""Huỳnh Quang Thụ Yêu"" thuộc hệ nào?",Hỏa,Thủy,Mộc,Không,C
+VD_159,"Quái ""Độc Giải"" thuộc hệ nào?",Thổ,Không,Thủy,Mộc,C
+VD_160,"Quái ""Cốt Ưng"" thuộc hệ nào?",Hỏa,Kim,Không,Thủy,B
+VD_161,"Quái ""Thiên Lộ Thủ Vệ"" thuộc hệ nào?",Hỏa,Thổ,Mộc,Kim,D
+VD_162,"Quái ""Thái Cổ Chiến Hồn"" thuộc hệ nào?",Thủy,Không,Kim,Mộc,C
+VD_163,"Quái ""Thi Nha"" thuộc hệ nào?",Thổ,Mộc,Thủy,Không,C
+VD_164,"Quái ""Thanh Xà"" thuộc hệ nào?",Mộc,Thủy,Thổ,Kim,A
+VD_165,"Quái ""Xà Nhân"" thuộc hệ nào?",Mộc,Thủy,Hỏa,Kim,B
+VD_166,"Quái ""Cự Cốt Ma"" thuộc hệ nào?",Hỏa,Mộc,Thổ,Kim,A
+VD_167,"Quái ""Viêm Ma"" thuộc hệ nào?",Kim,Hỏa,Không,Thổ,B
+VD_168,"Quái ""Long Quy"" thuộc hệ nào?",Kim,Không,Thủy,Thổ,C
+VD_169,"Bãi ""Ngoại Ô Vương Gia"" dành cho cảnh giới nào?",Ngưng Khí,Anh Biến,Phàm nhân,Vấn Đỉnh,C
+VD_170,"Bãi ""Hằng Nhạc Hậu Sơn"" dành cho cảnh giới nào?",Hóa Thần,Nguyên Anh,Kết Đan,Ngưng Khí,D
+VD_171,"Bãi ""Mê Vụ Lâm"" dành cho cảnh giới nào?",Nguyên Anh,Anh Biến,Ngưng Khí,Vấn Đỉnh,C
+VD_172,"Bãi ""Hắc Phong Cốc"" dành cho cảnh giới nào?",Vấn Đỉnh,Phàm nhân,Ngưng Khí,Hóa Thần,C
+VD_173,"Bãi ""Quyết Minh Cốc"" dành cho cảnh giới nào?",Trúc Cơ,Vấn Đỉnh,Hóa Thần,Ngưng Khí,A
+VD_174,"Bãi ""Thiên Thủy Cương"" dành cho cảnh giới nào?",Vấn Đỉnh,Hóa Thần,Kết Đan,Trúc Cơ,D
+VD_175,"Bãi ""Đằng Gia Hoang Nguyên"" dành cho cảnh giới nào?",Hóa Thần,Anh Biến,Trúc Cơ,Nguyên Anh,C
+VD_176,"Bãi ""Thi Âm Lĩnh"" dành cho cảnh giới nào?",Anh Biến,Phàm nhân,Trúc Cơ,Vấn Đỉnh,C
+VD_177,"Bãi ""Vạn Độc Đầm"" dành cho cảnh giới nào?",Trúc Cơ,Kết Đan,Hóa Thần,Vấn Đỉnh,B
+VD_178,"Bãi ""Thiên Xà Cốc"" dành cho cảnh giới nào?",Nguyên Anh,Hóa Thần,Kết Đan,Ngưng Khí,C
+VD_179,"Bãi ""Lưu Hỏa Nguyên"" dành cho cảnh giới nào?",Vấn Đỉnh,Nguyên Anh,Kết Đan,Hóa Thần,C
+VD_180,"Bãi ""Tu Ma Ngoại Hải"" dành cho cảnh giới nào?",Hóa Thần,Ngưng Khí,Trúc Cơ,Kết Đan,D
+VD_181,"Bãi ""Hàn Băng Nguyên"" dành cho cảnh giới nào?",Nguyên Anh,Ngưng Khí,Anh Biến,Phàm nhân,A
+VD_182,"Bãi ""U Lâm Cổ Mộ"" dành cho cảnh giới nào?",Ngưng Khí,Nguyên Anh,Trúc Cơ,Anh Biến,B
+VD_183,"Bãi ""Lôi Minh Sơn"" dành cho cảnh giới nào?",Nguyên Anh,Vấn Đỉnh,Kết Đan,Anh Biến,A
+VD_184,"Bãi ""Thiên Trì Cảnh"" dành cho cảnh giới nào?",Phàm nhân,Nguyên Anh,Hóa Thần,Ngưng Khí,B
+VD_185,"Bãi ""Tử Vụ Sâm Lâm"" dành cho cảnh giới nào?",Hóa Thần,Trúc Cơ,Kết Đan,Vấn Đỉnh,A
+VD_186,"Bãi ""Toái Tinh Hạp"" dành cho cảnh giới nào?",Hóa Thần,Anh Biến,Phàm nhân,Kết Đan,A
+VD_187,"Bãi ""Viêm Ma Hỏa Vực"" dành cho cảnh giới nào?",Phàm nhân,Vấn Đỉnh,Trúc Cơ,Hóa Thần,D
+VD_188,"Bãi ""Thiên Thạch Hải"" dành cho cảnh giới nào?",Ngưng Khí,Phàm nhân,Nguyên Anh,Anh Biến,D
+VD_189,"Bãi ""Cửu U Hàn Uyên"" dành cho cảnh giới nào?",Ngưng Khí,Phàm nhân,Hóa Thần,Anh Biến,D
+VD_190,"Bãi ""Cổ Thần Phế Tích"" dành cho cảnh giới nào?",Hóa Thần,Vấn Đỉnh,Anh Biến,Kết Đan,C
+VD_191,"Bãi ""Vân Đỉnh Thiên Lộ"" dành cho cảnh giới nào?",Trúc Cơ,Phàm nhân,Vấn Đỉnh,Anh Biến,C
+VD_192,"Bãi ""Hư Không Liệt Cốc"" dành cho cảnh giới nào?",Vấn Đỉnh,Anh Biến,Nguyên Anh,Trúc Cơ,A
+VD_193,"Bãi ""Thái Cổ Chiến Trường"" dành cho cảnh giới nào?",Vấn Đỉnh,Trúc Cơ,Anh Biến,Hóa Thần,A
+VD_194,NPC nào giúp cường hóa ở Hằng Nhạc Trấn?,Thủ Kho Lục,Hàn Đội Trưởng,Âu Lão,Chưởng quỹ Hồ,C
+VD_195,Đứng trong linh mạch được thêm bao nhiêu tu vi?,50%,30%,20%,10%,B
+VD_196,Map VIP nào cho phép PK?,Cổ Thôn Hoang Phế,U Minh Quỷ Vực,Hằng Nhạc Hậu Sơn,Vương Gia Thôn,B
+VD_197,Tinh anh xuất hiện lại sau bao lâu?,30 phút,5 phút,2 giờ,15 phút,A
+VD_198,Thủ lĩnh bãi xuất hiện lại sau bao lâu?,1 giờ,30 phút,2 giờ,6 giờ,C
+VD_199,Bế quan offline tối đa bao nhiêu giờ mỗi ngày (chưa tính thẻ tháng)?,4,6,8,12,C
+VD_200,Phá Chướng Đan dùng ở tầng nào?,3→4 và 6→7,9→cảnh giới mới,1→2,Mọi tầng,A

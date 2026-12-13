@@ -1,0 +1,30 @@
+dh_id,_ten_b,ten_a,bac,nguon_loai,dieu_kien,chi_so,han
+DH_TANTU,Tán Tu,,1,TAO_NV,Tạo nhân vật,HP:50,VV
+DH_DAOHUU,Đạo Hữu,,1,XA_HOI,Kết bạn 20 người,HP:50,VV
+DH_TIENBOI,Tiền Bối,,2,XA_HOI,"Dẫn 10 người mới đột phá Trúc Cơ (sư đồ, Q59)",HP:100,VV
+DH_TIENSU,Tiên Sư,,2,TRUYEN,Xong chuỗi Hóa Phàm (Q68),TU_VI:100,VV
+DH_PHAMTAM,Phàm Tâm Ngộ Đạo,,3,TRUYEN,Hóa Phàm + Phàm Tâm đủ 8 mảnh,TU_VI:100,VV
+DH_LAOQUAI,Lão Quái,,3,TU_LUYEN,Hóa Thần và tuổi quá 60% thọ nguyên,HP:100,VV
+DH_SATTINH,Sát Tinh,,4,Y_CANH,Ý Cảnh Sát Lục viên mãn,ATK:100,VV
+DH_MADAU,Ma Đầu,,3,PK,Nghiệp PK đỏ 7 ngày liền,ATK:50,NGAY_30
+DH_DAIHONSU,Đại Hồn Sư,,4,HE_DAO,Hệ đạo Luyện Hồn cấp tối đa,HP:100,VV
+DH_THUATCHU,Thuật Chú Sư,,3,BOSS,Qua tháp 9 tầng Tiên Di (B605),HP:100,VV
+DH_YEUTUONG,Yêu Tướng,,4,CO_TOC,Bộ Cổ Yêu sao 3,NE:50,VV
+DH_COTHANHUYET,Cổ Thần Huyết,,2,CO_TOC,Bộ Cổ Thần sao 1,HP:50,VV
+DH_TAMTINH,Cổ Thần Tam Tinh,,4,CO_TOC,Bộ Cổ Thần sao 3,HP:100,VV
+DH_MAVAN,Ma Văn Tam Trọng,,4,CO_TOC,Bộ Cổ Ma sao 3,ATK:100,VV
+DH_TIENQUANG,Tiên Quang,,4,CO_TOC,Bộ Tiên sao 3,TU_VI:100,VV
+DH_THIENKIEU,Thiên Kiêu,,4,TU_LUYEN,Thành tựu Thiên Kiêu (file 14),ATK:100,VV
+DH_KIEMTON,Kiếm Tôn,,5,TOP,Top 1 Luận Kiếm Đài cuối mùa,ATK:100,MUA
+DH_TUHE,Tử Hệ Thủ Tịch,,4,TOP,Top 1 xếp hạng nội tông B607 trong tuần,ATK:100,NGAY_7
+DH_CHUTUOCTU,Chu Tước Tử,,6,TOP,"Người thắng Chu Tước Mộ mùa (B602, Q41)",HP:100,MUA
+DH_LOITIEN_KK,Khách khanh Lôi Tiên Điện,,5,TRUYEN,Ngân Giác Lôi Thú sao 6 + qua B711,HP:100,VV
+DH_LOILONG,Ngự Lôi Long,,5,TOA_KY,Ghép đủ Thái Cổ Lôi Long,TOC_CHAY:100,VV
+DH_VODAOTAM,Phá đạo tâm thiên kiêu,,3,BOSS,Thắng khiêu chiến B508,ATK:50,VV
+DH_TRAMNGAY,Sống sót trăm ngày,,4,SU_KIEN,Sống qua Lệnh truy sát trăm ngày (Q25),HP:100,VV
+DH_HOANGTUYEN,Kẻ về từ Hoàng Tuyền,,3,BOSS,Qua phó bản B706,HP:50,VV
+DH_THAMLANG,Truy bảo,,3,BOSS,Hạ Tham Lang 10 lần (B704),ROI_DO:50,VV
+DH_THANHTHUY,Phá khốn sát tinh,,4,SU_KIEN,Giải cứu B703,ATK:100,VV
+DH_VONGNGUYET,Phong ấn Vọng Nguyệt,,4,BOSS,Tham gia phong ấn B717 lần đầu,HP:100,VV
+DH_COTHAN_DAU,Khai mở Cổ Thần Chi Địa,,6,DAU_SERVER,Đội đầu tiên server qua lớp 2 Cổ Thần Chi Địa,HP:100,VV
+DH_HUYETLANG,Lang Vương,,3,TOA_KY,Huyết Lang sao 9,TOC_CHAY:50,VV

@@ -1,0 +1,29 @@
+cos_id,o,bac,nguon_loai,dieu_kien,item_id,_ten,_hinh
+COS_KT_1,KHUNG_TEN,1,REALM,Đạt Trúc Cơ (REALM_02),,Khung Thanh Vân,Viền mây xanh lá mảnh quanh tên
+COS_KT_2,KHUNG_TEN,2,TOP,Top 100 Luận Kiếm Đài cuối mùa (ACT_LUANKIEM),,Khung Lạc Hà,"Viền ráng chiều cam, 2 góc mây"
+COS_KT_3,KHUNG_TEN,3,VIP,VIP 4 (file 23),,Khung Thiên Đô,Viền vàng hoa văn cung điện
+COS_KT_4,KHUNG_TEN,4,TOP,Top 10 bảng cảnh giới server cuối mùa,,Khung Thiên Kiêu,"Viền vàng kim có rồng nhỏ, chuyển động 8 frame"
+COS_HT_1,HIEU_UNG_TEN,1,VIP,VIP 6 (file 23),,Tên Lưu Quang,Ánh sáng chạy qua chữ mỗi 4 giây
+COS_HT_2,HIEU_UNG_TEN,2,TOP,Top 3 Luận Kiếm Đài cuối mùa,,Tên Chuyển Sắc,Chữ chuyển 5 màu ngũ hành
+COS_HT_3,HIEU_UNG_TEN,3,ACHIEVEMENT,Người đầu tiên của server độ kiếp Vấn Đỉnh thành công,,Tên Lôi Văn,"Chữ có tia sét chạy, độc nhất 1 người"
+COS_HC_1,HAO_QUANG_CHAN,1,CUONG_HOA,Tổng mức cường hóa 9 món ≥ 40,,Hào quang Thiết Cốt,Vòng sáng trắng dưới chân
+COS_HC_2,HAO_QUANG_CHAN,2,CUONG_HOA,Tổng cường hóa ≥ 70,,Hào quang Ngân Cốt,Vòng lam 2 lớp
+COS_HC_3,HAO_QUANG_CHAN,3,CUONG_HOA,Tổng cường hóa ≥ 100,,Hào quang Kim Cốt,Vòng tím có phù văn xoay
+COS_HC_4,HAO_QUANG_CHAN,4,CUONG_HOA,Tổng cường hóa ≥ 120,,Hào quang Ngọc Cốt,Vòng vàng hoa sen
+COS_HC_5,HAO_QUANG_CHAN,5,CUONG_HOA,Tổng cường hóa ≥ 140,,Hào quang Tiên Cốt,"Vòng cầu vồng ngũ hành, hạt bay lên"
+COS_HQT_HOSON,HAO_QUANG_THAN,3,RANK,Top 1 đóng góp Thủ Hộ Sơn Môn của tông trong tuần (ACT_THUHO),,Hào quang Hộ Sơn,"Màn sáng màu tông bao quanh người, nhấp nháy khi đứng yên"
+COS_HQT_DAOLU,HAO_QUANG_THAN,2,DAO_LU,"Đạo lữ Duyên cấp 4 (dao_lu_cap.csv), hiện khi đứng gần đạo lữ 5 ô",,Hào quang Đồng Tâm,"Hai sợi chỉ đỏ nối hai người, cánh hoa rơi"
+COS_PT_1,PHAP_TUONG,1,DAO,Ý Cảnh cấp 3 (DAO_YCANH),,Ý Cảnh Pháp Tướng,"Bóng vũ khí phái cỡ lớn mờ sau lưng, màu hệ"
+COS_PT_2,PHAP_TUONG,2,REALM,Đạt Anh Biến (REALM_06),,Ngũ Hành Pháp Tướng,Vòng 5 viên ngọc ngũ hành xoay sau lưng
+COS_PT_3,PHAP_TUONG,3,RANK,Giữ chức Thủ tịch tông (RANK_THUTICH) – mất khi mất chức,,Thủ Tịch Pháp Tướng,Hình linh thú hộ sơn của tông hiện mờ sau lưng
+COS_PT_4,PHAP_TUONG,4,TOP,Top 1 bảng cảnh giới server cuối mùa,,Thiên Kiêu Dực,"Đôi cánh ánh sáng 6 frame vỗ, rơi lông vũ sáng"
+COS_VET_1,VET,1,ACHIEVEMENT,Đi 1.000 km tổng (thành tựu di chuyển),,Vệt Kiếm Quang,"Vệt sáng trắng mảnh sau bước chạy 0,5 giây"
+COS_VET_2,VET,2,EVENT,Shop sự kiện Tết (SHOP_SUKIEN_TET) đổi bằng Xu Tết,COS_VET_2,Vệt Hoa Đào,Cánh hoa đào rơi theo bước chạy
+COS_VET_3,VET,3,ACHIEVEMENT,Độ Thiên Kiếp Vấn Đỉnh không dùng đan hỗ trợ,,Vệt Lôi Quang,Tia sét nhỏ lóe theo bước chạy và vệt phi kiếm
+COS_KC_1,KHUNG_CHAT,1,VIP,VIP 2 (file 23),,Khung chat Ngọc Bội,Khung bong bóng chat viền ngọc xanh
+COS_KC_2,KHUNG_CHAT,2,DAO_LU,Đạo lữ Duyên cấp 3,,Khung chat Đồng Tâm,Khung đôi có 2 vòng nhẫn lồng nhau
+COS_KC_3,KHUNG_CHAT,2,TOP,Gia tộc top 1 tuần (Gia Tộc Điện),,Khung chat Gia Tộc Đệ Nhất,Khung có cờ gia tộc nhỏ
+COS_HQ_SONGBIEN,HAO_QUANG_THAN,3,EVENT,Shop SHOP_SUKIEN_HE đổi 200 xu sự kiện,COS_HQ_SONGBIEN,Hào quang Sóng Biển,"Gợn sóng xanh lan quanh chân, bọt trắng mỗi 3 giây"
+COS_HQ_ANHTRANG,HAO_QUANG_THAN,3,EVENT,Shop SHOP_SUKIEN_TRUNGTHU đổi 200 xu sự kiện,COS_HQ_ANHTRANG,Hào quang Ánh Trăng,"Quầng trăng bạc mờ quanh người, hạt sáng rơi chậm"
+COS_HQ_MATROI,HAO_QUANG_THAN,3,EVENT,Shop SHOP_SUKIEN_HALLOWEEN đổi 200 xu sự kiện,COS_HQ_MATROI,Hào quang Ma Trơi,3 đốm lửa xanh lơ lửng xoay quanh người
+COS_HQ_TUYETROI,HAO_QUANG_THAN,3,EVENT,Shop SHOP_SUKIEN_NOEL đổi 200 xu sự kiện,COS_HQ_TUYETROI,Hào quang Tuyết Rơi,"Tuyết rơi nhẹ trên đầu nhân vật, đọng thành lớp mỏng dưới chân"

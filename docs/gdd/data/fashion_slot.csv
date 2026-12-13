@@ -1,0 +1,10 @@
+slot_id,ten,lop_z,neo,hoat_anh,cach_lam,gio_ve_moi_mon
+HAO_QUANG_CHAN,Hào quang chân,1,Tâm chân,Lặp 8 frame riêng,"Vẽ 1 lần, không theo hoạt ảnh nhân vật",2
+LUNG,Đeo lưng / pháp tướng / cánh,5,"Lưng (48,50)",Lặp 6 frame riêng + lệch theo frame chạy,Ảnh riêng gắn neo lưng,3
+BODY,Thân gốc (giới tính),10,"Chân (48,92)",8 hoạt ảnh chuẩn (art_spec CHR_BODY),Vẽ 1 lần cho 2 giới tính – không đổi,0
+AO,Trang phục (áo + quần liền 1 lớp),20,"Chân (48,92)","Đủ 8 hoạt ảnh, cùng khung xương BODY",Vẽ mới hoặc đổi màu từ bộ gốc,10
+TOC,Mũ / tóc / khăn,40,"Đầu (48,30)",Theo frame đầu của BODY (dịch theo bảng lệch đầu),"Ảnh 1–3 frame, dịch theo neo đầu",2
+MAT_NA,Mặt nạ,45,"Mặt (48,34)","1 frame, dịch theo neo đầu",Ảnh 1 frame 24×24,1
+VU_KHI,Ngoại hình vũ khí,50,#FF00FF trên tay,"1 frame, xoay theo góc tay từng frame",Ảnh 1 frame theo loại vũ khí của phái,2
+HAO_QUANG_THAN,Hào quang thân,60,Tâm thân,Lặp 8 frame riêng,Hạt hiệu ứng,2
+TOA_KY,Tọa kỵ,0,"Điểm ngồi (64,40)","idle4, run6","Nhân vật ngồi lên, che phần chân",12

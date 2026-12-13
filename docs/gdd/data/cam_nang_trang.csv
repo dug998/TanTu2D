@@ -1,0 +1,10 @@
+trang_id,ten,noi_dung,nguon_du_lieu
+CN_TRANGCHU,Trang chủ,"Game là gì, hôm nay có gì (lịch), tin mới","lich_ngay, content_pack"
+CN_TANTHU,Tân thủ 30 phút đầu,Tạo nhân vật → chọn phái → treo máy → nhiệm vụ tông,"quest, tutorial_step"
+CN_7NGAY,7 ngày đầu,"Mỗi ngày làm gì, lên tới đâu (số từ thử chơi)",playtest_moc
+CN_PHAI,Chọn phái,"5 phái: mạnh, yếu, hợp ai, giống NSO phái nào","sect_identity, sect_profile"
+CN_CANHGIOI,Cảnh giới và Thiên Kiếp,"Lên cảnh giới được gì, mất bao lâu, chuẩn bị kiếp thế nào","realm_quyen_loi, kiep_sim, playtest_moc"
+CN_HOATDONG,Hoạt động và lịch,"Lịch theo giờ, đáng làm gì nếu chỉ có 1 giờ","lich_ngay, activity"
+CN_SUKIEN,Sự kiện đang diễn ra,"Lịch, quà, tỉ lệ chỉ số mặt nạ, giá thuê","content_pack, fashion_roll, han_su_dung"
+CN_CAPNHAT,Bản cập nhật,"Bài cập nhật mới nhất, giọng người với người",CHANGELOG
+CN_HOIDAP,Hỏi đáp,Câu hỏi người mới hay hỏi,viết tay

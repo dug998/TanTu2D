@@ -1,0 +1,30 @@
+{
+ "Thường": {
+  "thụ động": 51.1,
+  "có bộc phát": 51.1,
+  "+ Nghịch Tu + Hồng Lôi": 82.4
+ },
+ "Cổ Thần sao3": {
+  "thụ động": 82.6,
+  "có bộc phát": 96.5,
+  "+ Nghịch Tu + Hồng Lôi": 99.6
+ },
+ "Cổ Ma sao3": {
+  "thụ động": 78.0,
+  "có bộc phát": 92.6,
+  "+ Nghịch Tu + Hồng Lôi": 98.4
+ },
+ "Cổ Yêu sao3": {
+  "thụ động": 65.9,
+  "có bộc phát": 83.0,
+  "+ Nghịch Tu + Hồng Lôi": 94.4
+ },
+ "Tiên sao3": {
+  "thụ động": 69.2,
+  "có bộc phát": 77.1,
+  "+ Nghịch Tu + Hồng Lôi": 95.2
+ },
+ "Mốc tham chiếu: hơn 20% Công+HP": {
+  "thụ động": 99.0
+ }
+}

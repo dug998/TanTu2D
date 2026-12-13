@@ -1,0 +1,6 @@
+han_id,so_ngay,ti_le_gia_bp,cach_nhan,ghi_chu
+HAN_3D,3,1000,"Quà mốc ngày của sự kiện (ngày 1, 3, 5, 7, 10) – không bán",Tích đủ 120 ngày cùng một món → thành vĩnh viễn
+HAN_7D,7,2000,"Shop sự kiện, Trân Bảo",Tích đủ 120 ngày cùng một món → thành vĩnh viễn
+HAN_30D,30,4500,"Shop sự kiện, Trân Bảo",Tích đủ 120 ngày cùng một món → thành vĩnh viễn
+HAN_90D,90,7000,Trân Bảo; shop sự kiện chỉ mở ở 3 ngày cuối,Tích đủ 120 ngày cùng một món → thành vĩnh viễn
+HAN_VV,0,10000,"Shop sự kiện (đủ xu cả mùa), Trân Bảo, tích đủ 120 ngày",Tích đủ 120 ngày cùng một món → thành vĩnh viễn

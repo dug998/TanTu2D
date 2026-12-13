@@ -1,0 +1,13 @@
+cv_id,ten,hieu_ung,gia_tri_cap1_bp,gia_tri_cap5_bp,hinh_dang_ap_dung,phai_cho_phep,vfx_tham_so,pvp_he_so_bp,ghi_chu,he_so_quy_doi_bp,diem_suc_manh_bp
+CV_RONG,Chiêu Văn Khoáng,Vùng chiêu +,600,2000,TRON_QUANH;TRON_DIEM;NON;THANG,,kich_thuoc ×(1+giá trị),3000,Nội suy tuyến tính cấp 1→5,1250,250
+CV_HOI,Chiêu Văn Tốc,Hồi chiêu −,300,1000,ALL,,,3000,Nội suy tuyến tính cấp 1→5,2800,280
+CV_KEODAI,Chiêu Văn Trường,Thời gian trạng thái của chiêu +,600,2000,ALL,,thời gian decal ×(1+giá trị),3000,Nội suy tuyến tính cấp 1→5,1000,200
+CV_TIA,Chiêu Văn Phân Quang,"Thêm 1 tia, sát thương tia thêm = giá trị × chiêu gốc",1000,2000,DON;THANG,,so_tia +1,3000,Nội suy tuyến tính cấp 1→5,2000,400
+CV_CHAM,Chiêu Văn Hàn,"Thêm Chậm 2 giây, giá trị = % chậm",800,2000,ALL,THUY;MOC;THO,viền màu Thủy,3000,Nội suy tuyến tính cấp 1→5,1000,200
+CV_THIEU,Chiêu Văn Viêm,"Thêm Thiêu 3 giây, giá trị = % Công mỗi giây",200,600,ALL,HOA,viền màu Hỏa,3000,Nội suy tuyến tính cấp 1→5,5000,300
+CV_HUT,Chiêu Văn Huyết,Hút máu theo % sát thương chiêu,100,400,ALL,,,3000,Nội suy tuyến tính cấp 1→5,5000,200
+CV_PHA,Chiêu Văn Phá,Xuyên thủ +,300,1000,ALL,,,3000,Nội suy tuyến tính cấp 1→5,2500,250
+CV_TIET,Chiêu Văn Tiết,Linh lực tiêu hao −,800,2500,ALL,,,3000,Nội suy tuyến tính cấp 1→5,800,200
+CV_KHIEN,Chiêu Văn Thuẫn,Khiên theo % HP tối đa khi dùng chiêu,100,400,ALL,,"vòng khiên mỏng 0,3 giây",3000,Nội suy tuyến tính cấp 1→5,5000,200
+CV_CHIMANG,Chiêu Văn Nhuệ,Chí mạng của chiêu +,200,700,ALL,,,3000,Nội suy tuyến tính cấp 1→5,5000,350
+CV_NO,Chiêu Văn Bạo,"Hạ quái: nổ r1,5 ô, sát thương = giá trị × chiêu (chỉ PvE)",1500,3500,ALL,,nổ nhỏ màu phái,0,Nội suy tuyến tính cấp 1→5,1000,350

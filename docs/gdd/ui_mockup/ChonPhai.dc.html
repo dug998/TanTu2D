@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chọn phái v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800;900&family=Noto+Serif:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.card{appearance:none;position:relative;width:360px;height:470px;box-sizing:border-box;padding:0;text-align:left;background:rgba(46,58,54,.95);border:4px solid #1B1B24;border-radius:14px;cursor:pointer;color:#F2EBD9;font-family:'Be Vietnam Pro',sans-serif;overflow:hidden}
+.bar{display:grid;grid-template-columns:108px 1fr;align-items:center;gap:10px;font:700 16px 'Be Vietnam Pro',sans-serif;margin:5px 0}
+.bar i{display:block;height:12px;border-radius:6px;background:#1B1B24;overflow:hidden}
+.bar i b{display:block;height:100%}
+</style>
+</helmet>
+<div style="width:1280px;height:720px;position:relative;overflow:hidden;font-family:'Be Vietnam Pro',sans-serif;color:#F2EBD9;background:radial-gradient(ellipse at 50% 0%,#2f4858 0%,#1f2b28 55%,#151c1a 100%)">
+<button aria-label="Quay lại" style="appearance:none;position:absolute;left:44px;top:16px;width:64px;height:64px;border-radius:50%;background:#2E3A36;border:4px solid #1B1B24;box-shadow:inset 0 0 0 2px #B8902A;color:#FFF2B3;font:900 28px 'Noto Serif',serif;cursor:pointer">‹</button>
+<div style="position:absolute;left:0;right:0;top:18px;text-align:center"><span style="display:inline-block;padding:8px 34px;background:#F2EBD9;color:#1B1B24;border:4px solid #B8902A;border-radius:6px;font:900 30px 'Noto Serif',serif">Bàn tuyển đệ tử · Hằng Nhạc Trấn</span></div>
+<div style="position:absolute;left:0;right:0;top:82px;text-align:center;font:700 18px 'Be Vietnam Pro',sans-serif;color:#D8DEE6">Chạm một tông để xem đệ tử mẫu diễn chiêu</div>
+
+<div style="position:absolute;left:76px;top:118px;display:flex;gap:24px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+<button class="card" onClick="{{c.pick}}" style="border-color:{{c.vien}};box-shadow:{{c.bong}}">
+<div style="height:8px;background:{{c.mau}}"></div>
+<div style="position:relative;height:178px;background:#1B1B24;display:flex;align-items:flex-end;justify-content:center">
+<div style="width:46px;height:70px;margin-bottom:30px;background:#F2EBD9;border:4px solid #1B1B24;border-radius:16px 16px 6px 6px"></div>
+<div style="position:absolute;left:180px;top:70px;width:120px;height:12px;border-radius:6px;background:{{c.mau}};opacity:.9"></div>
+<div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font:800 15px 'Be Vietnam Pro',sans-serif;color:{{c.mau}}">Chiêu mẫu: {{c.chieu}}</div>
+</div>
+<div style="padding:12px 18px 0">
+<div style="font:900 23px 'Noto Serif',serif;color:#FFF2B3;white-space:nowrap">{{c.ten}}</div>
+<div style="font:800 16px 'Be Vietnam Pro',sans-serif;color:{{c.mau}};margin:4px 0 8px">Hệ {{c.he}} · {{c.vu_khi}} · {{c.tam}}</div>
+<div class="bar"><span>Đòn đơn</span><i><b style="width:{{c.don}}%;background:{{c.mau}}"></b></i></div>
+<div class="bar"><span>Dọn quái</span><i><b style="width:{{c.quai}}%;background:{{c.mau}}"></b></i></div>
+<div class="bar"><span>Sống sót</span><i><b style="width:{{c.song}}%;background:{{c.mau}}"></b></i></div>
+<div class="bar"><span>Khống chế</span><i><b style="width:{{c.khong}}%;background:{{c.mau}}"></b></i></div>
+<div style="font:600 17px/1.4 'Be Vietnam Pro',sans-serif;color:#F2EBD9;margin-top:8px">{{c.loi}}</div>
+</div>
+</button>
+</sc-for>
+</div>
+
+<div style="position:absolute;left:76px;top:614px;width:560px;font:700 17px/1.4 'Be Vietnam Pro',sans-serif;color:#E8B28F">Chọn rồi thì không đổi phái được. Phái Thổ, Mộc mở ở lớp sau.</div>
+<button style="appearance:none;position:absolute;right:76px;bottom:24px;width:440px;height:72px;border-radius:12px;background:linear-gradient(#8a6a20,#6B5A2A);border:4px solid #1B1B24;box-shadow:inset 0 0 0 2px #E8C547;color:#FFF2B3;font:900 22px 'Noto Serif',serif;white-space:nowrap;cursor:pointer">Bái nhập {{chon}}</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={picked:'KIM'};}
+renderVals(){
+// Chữ và số lấy từ sect.csv, skill.csv, sect_identity.csv
+const xs=[
+{id:'KIM',ten:'Thiên Phong Kiếm Tông',he:'Kim',vu_khi:'Kiếm',tam:'Cận chiến',mau:'#E8C547',chieu:'Phá Giáp Kiếm',don:100,quai:83,song:53,khong:0,loi:'Đòn đơn mạnh nhất, lướt áp sát kết liễu. Máu mỏng, gần như không khống chế.'},
+{id:'HOA',ten:'Xích Viêm Môn',he:'Hỏa',vu_khi:'Hộ thủ',tam:'Cận chiến',mau:'#F0533A',chieu:'Viêm Bạo',don:92,quai:100,song:56,khong:0,loi:'Dọn quái nhanh nhất: châm lửa rồi kích nổ. Tốn linh lực, không khống chế.'},
+{id:'THUY',ten:'Huyền Băng Cung',he:'Thủy',vu_khi:'Quạt ngọc',tam:'Đánh xa',mau:'#3FA9F5',chieu:'Băng Phong',don:84,quai:80,song:65,khong:100,loi:'Đóng băng, làm chậm, giữ khoảng cách giỏi nhất. Phải biết vỡ băng để có sát thương.'}];
+const p=this.state.picked;
+return {cards:xs.map(x=>({...x,vien:x.id===p?x.mau:'#1B1B24',bong:x.id===p?'0 0 0 3px '+x.mau+', 0 10px 30px rgba(0,0,0,.5)':'none',pick:()=>this.setState({picked:x.id})})),chon:xs.find(x=>x.id===p).ten};
+}
+}
+</script>
+</body>
+</html>

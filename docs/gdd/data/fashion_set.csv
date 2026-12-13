@@ -1,0 +1,7 @@
+set_id,ten,pack_id,mon,buff_2,buff_3,buff_4,han
+SET_TET,Bộ Tân Xuân,PACK_TET,FAS_TANXUAN;MASK_LANSU;WSK_KIM_HOADAO;LUNG_CHUONGGIO,TU_VI:200,ROI_DO:200,ATK:100,Theo hạn món; bộ vĩnh viễn khi đủ món vĩnh viễn
+SET_GIOTO,Bộ Văn Lang,PACK_GIOTO,FAS_THANHGIONG;MASK_LACVIET;WSK_THO_TRONGDONG;ACC_TRONGDONG,TU_VI:200,ROI_DO:200,ATK:100,Theo hạn món; bộ vĩnh viễn khi đủ món vĩnh viễn
+SET_HE,Bộ Hải Đảo,PACK_HE,FAS_HAIDAO;MASK_CA;WSK_MOC_SEN;LUNG_CANHBUOM,TU_VI:200,ROI_DO:200,HP:100,Theo hạn món; bộ vĩnh viễn khi đủ món vĩnh viễn
+SET_TRUNGTHU,Bộ Nguyệt Cung,PACK_TRUNGTHU,FAS_HANGNGA;MASK_THO;WSK_THUY_TRANG;ACC_LONGMATRANG,TU_VI:200,ROI_DO:200,HP:100,Theo hạn món; bộ vĩnh viễn khi đủ món vĩnh viễn
+SET_HALLOWEEN,Bộ Bách Quỷ,PACK_HALLOWEEN,FAS_QUYMON;MASK_QUY;WSK_HOA_QUYHOA;LUNG_QUYHOA,TU_VI:200,ROI_DO:200,ATK:100,Theo hạn món; bộ vĩnh viễn khi đủ món vĩnh viễn
+SET_NOEL,Bộ Tuyết Linh,PACK_NOEL,FAS_TUYETLINH;MASK_TUYET;WSK_THUY_TUYET;LUNG_TUYETTINH,TU_VI:200,ROI_DO:200,HP:100,Theo hạn món; bộ vĩnh viễn khi đủ món vĩnh viễn

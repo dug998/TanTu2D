@@ -1,0 +1,6 @@
+kn_id,ten,chi_so,moi_cap_bp,he_so_tran,_mo_ta
+GTK_TULINH,Tụ Linh,EXP_GAIN,100,2,Tu vi treo +1%/cấp
+GTK_CUONGTHAN,Cường Thân,HP,100,2,HP +1%/cấp
+GTK_LOIKHI,Lợi Khí,ATK,100,2,Công +1%/cấp
+GTK_HOTHE,Hộ Thể,DEF,100,2,Thủ +1%/cấp
+GTK_PHUCDUYEN,Phúc Duyên,TI_LE_ROI,100,1,Tỉ lệ rơi đồ +1%/cấp

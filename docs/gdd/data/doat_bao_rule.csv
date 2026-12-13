@@ -1,0 +1,18 @@
+khoa,gia_tri,ghi_chu
+so_nguoi_phong,40,Người mỗi phòng; đủ người thì mở phòng mới
+thoi_luong_phut,20,Thời lượng
+tran_rut_1_phut,8,Trận rút lui thứ nhất mở (đứng 5 giây để rút)
+tran_rut_2_phut,14,
+tran_rut_3_phut,18,
+di_hai_ti_le_bp,5000,Ngã xuống: Di Hài giữ 50% đồ NHẶT TRONG TRẬN; trang bị đang mặc không mất
+ruong_1_so,24,Rương Gỗ mỗi phòng
+ruong_2_so,8,Rương Đồng: chưa có Cấm Chế thì phá 8 giây (bị đánh là ngắt); Cấm Chế cấp 1 hoặc Nhập Môn Hậu Thổ thì 2 giây
+ruong_3_so,2,"Rương Huyết Ngọc, có tinh anh canh"
+ruong_3_cam_che_cap,4,Cấm Chế cấp để mở Rương Huyết Ngọc không tốn thời gian (thiếu thì mất 20 giây phá)
+tan_hon_moi_ha,1,Hạ 1 người được 1 Tàn hồn tu sĩ (dùng cho Phiên Đạo – Luyện Hồn)
+luot_ngay,2,Số lần vào có thưởng mỗi ngày
+sat_khi,0,Không cộng sát khí trong Đoạt Bảo
+level_mo,37,Hóa Thần 1
+map_mau,MAP_801,Dùng lại Huyết Hoang Chiến Vực làm bản phòng
+ruong_2_pha_giay,8,Giây phá Rương Đồng khi chưa có Cấm Chế (v10.1)
+ruong_2_pha_giay_cam_che,2,Giây phá khi có Cấm Chế cấp 1 / Nhập Môn Hậu Thổ

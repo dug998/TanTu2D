@@ -1,0 +1,41 @@
+{
+  "name": "com.ohze.gameup.core",
+  "version": "0.9.1",
+  "displayName": "GameUp Core",
+  "description": "Bộ khung nền cho dự án game Unity 6: Singleton, Signal, Object Pool, UI Screen/Popup, Audio, Save/Load, Bootstrap và Scene Loader. Cần cài DOTween trước khi biên dịch — xem README.md để biết thứ tự cài đặt và hướng dẫn dùng.\n\nKèm bộ công cụ AI (Claude Code / Cursor): CLAUDE.md, agent, skill, hook, bảng tra API tự sinh cho GameUp Core, GameUp SDK, GameUp IAP, và trình cài một nút Claude Code × Unity / Cursor × Unity (skills + MCP điều khiển Editor).\n\nDuyLV 2026",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.addressables": "2.9.1",
+    "com.unity.ugui": "2.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ohze/gameup-unity-template.git",
+    "directory": "Assets/GameUpCore"
+  },
+  "author": {
+    "name": "GameUp",
+    "url": "https://github.com/ohze/gameup-unity-template"
+  },
+  "samples": [
+    {
+      "displayName": "QuickStart",
+      "description": "Luồng khởi động mẫu: GUBootstrap chạy các bước init rồi GUSceneLoader chuyển sang scene chính.",
+      "path": "Samples~/QuickStart"
+    }
+  ],
+  "keywords": [
+    "framework",
+    "core",
+    "ui",
+    "singleton",
+    "signal",
+    "pool",
+    "audio",
+    "addressables",
+    "ai",
+    "claude",
+    "mcp"
+  ],
+  "_fingerprint": "731933f444654b86efc9ba4aba00db7ccbf4c598"
+}

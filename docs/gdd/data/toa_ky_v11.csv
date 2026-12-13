@@ -1,0 +1,22 @@
+mount_id,_ten,loai,he,realm_mo,nguon,sao_toi_da,hinh_thai,nguon_tag,_ghi_chu
+MNT_001,Lừa xám,DAT,NONE,REALM_01,Nhiệm vụ Ngưng Khí 5,5,MOT,TU,
+MNT_002,Ngựa nâu tông môn,DAT,NONE,REALM_01,Đổi cống hiến,5,MOT,TU,
+MNT_003,Phi kiếm gỗ,PHI_KIEM,NONE,REALM_02,Nhiệm vụ Trúc Cơ 1,5,MOT,TN,G9: phi kiếm chuẩn của tu sĩ Trúc Cơ–Kết Đan
+MNT_004,Phi kiếm theo phái,PHI_KIEM,PHAI,REALM_03,Nhiệm vụ Kết Đan,5,MOT,TN,
+MNT_005,Bạch Hạc,BAY,NONE,REALM_04,Boss thế giới (hiếm),5,MOT,CHUNG,
+MNT_006,Hỏa Lân,DAT,HOA,REALM_02,Trân Bảo Các,5,MOT,CHUNG,Shop: tối đa 5 sao
+MNT_007,Mây Cân Đẩu,BAY,NONE,REALM_02,Sự kiện,5,MOT,TU,
+MNT_008,Ngựa Sắt Phun Lửa,DAT,HOA,REALM_02,Shop sự kiện Giỗ Tổ,5,MOT,TU,
+MNT_HUYETLANG,Huyết Lang,DAT,NONE,REALM_03,Rơi MAP_302 Thiên Xà Cốc + MAP_V01 (VIP),9,MOT,CHUNG,"Sói cảm giác NSO, viết mới (Q18); sao 9 sói đầu đàn có bầy sói ảo chạy theo"
+MNT_HACGIAO,Hắc Giao,DAT_NUOC,THUY,REALM_03,Thuần phục ở MAP_304 Tu Ma Ngoại Hải (Tu Ma Hải),9,MOT,TU,Đi được trên nước
+MNT_HUYETVU,Huyết Vụ,BAY,MA,REALM_03,Chuỗi ma tu Tu Ma Hải (Nghịch Tu),9,MOT,TN,G9: độn thuật mây máu của ma tu
+MNT_THANHLOAN,Thanh Loan,BAY,NONE,REALM_04,Boss MAP_404 Thiên Trì Cảnh,9,MOT,CHUNG,
+MNT_BACHHO,Bạch Hổ,DAT,KIM,REALM_05,Mảnh hồn rơi MAP_V02 U Minh Quỷ Vực (VIP),9,MOT,CHUNG,Mảnh hồn giao dịch được
+MNT_VANTHU,Văn Thú (cưỡi),DAT,VAN,REALM_04,Linh thú Văn Thú tiến hóa lần 1 (pet_story),9,NHO_LON,TN,Phim tập 84: Vương Lâm cưỡi Văn Thú di chuyển. Cưỡi thì thôi đánh hộ
+MNT_HONPHIEN_VAN,Mây đen Hồn Phiên,BAY,HON,REALM_05,Pháp bảo Hồn Phiên bậc 3+ (Q75),9,MOT,TN,"G9: đứng trên mây đen hồn phiên, vạn hồn hộ giá; chỉ ai có Hồn Phiên"
+MNT_CUUDAUSU,Cửu Đầu Sư Tử,DAT,NONE,REALM_06,Thuần phục boss B608 (Thiên Yêu Quận Vương),9,MOT,CHUNG,Uy áp mạnh nhất nhóm đất
+MNT_XATHANXA,Xạ Thần Xa,CHIEN_XA,NONE,REALM_07,Thưởng B702 (pet_story),9,MOT,TN,Cần thú/hồn kéo; cưỡi được trong chiến trường
+MNT_LOITHU,Ngân Giác Lôi Thú,DAT,LOI,REALM_07,Thuần phục B707 (pet_story),9,LOI_XA,TN,Sao 9 + danh hiệu khách khanh Lôi Tiên Điện → kéo Lôi Xa (G9: Lôi Tiên Điện dùng lôi thú kéo chiến xa)
+MNT_LOILONG,Thái Cổ Lôi Long,BAY,LOI,REALM_07,100 mảnh hồn B708 (pet_story),9,MOT,TN,
+MNT_LOIOA,Lôi Oa (hóa lớn),DAT,LOI,REALM_07,"Lôi Oa (thu ở B513, Hóa Thần) tiến hóa ở B711 (Vấn Đỉnh)",9,NHO_LON,TU,"Truyện: Lôi Oa hóa lớn để chiến đấu (G12); đứng trên lưng cưỡi là lựa chọn của game (G9 có, G12 không chắc). Cưỡi thì thôi đánh hộ"
+MNT_PHICHU,Phi chu gia tộc (nhiều chỗ ngồi),BAY,NONE,REALM_06,Gia tộc chế tạo,0,MOT,TN,G9: phi chu/chiến hạm tinh không. HOÃN sau bản test

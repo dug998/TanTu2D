@@ -1,0 +1,7173 @@
+{
+  "version": "v10",
+  "enums": {
+    "HE": [
+      "KIM",
+      "MOC",
+      "THUY",
+      "HOA",
+      "THO",
+      "NONE"
+    ],
+    "STAT": [
+      "HP",
+      "MP",
+      "ATK",
+      "DEF",
+      "HIT",
+      "EVA",
+      "CRIT",
+      "CRIT_DMG",
+      "CRIT_RES",
+      "PEN",
+      "LIFESTEAL",
+      "ELEM_ATK",
+      "DMG_UP",
+      "DMG_DOWN",
+      "MOVE_SPD",
+      "CAST_SPD",
+      "HP_REGEN",
+      "MP_REGEN",
+      "HP_REGEN_COMBAT",
+      "HEAL_UP",
+      "HEAL_RECV",
+      "CD_REDUCE",
+      "AOE_DMG_UP",
+      "DOT_DMG_UP",
+      "CC_DUR_UP",
+      "RANGE_UP",
+      "ZONE_RADIUS_UP",
+      "REFLECT_MELEE",
+      "THUNDER_RES",
+      "EXP_GAIN",
+      "POISON_HEAL_CUT",
+      "ALL_CORE"
+    ],
+    "STAT_SO": [
+      "HP",
+      "MP",
+      "ATK",
+      "DEF",
+      "HIT",
+      "EVA",
+      "ELEM_ATK"
+    ],
+    "EFFECT_LOAI": [
+      "DAMAGE",
+      "HEAL",
+      "HEAL_MAXHP",
+      "HEAL_MP_MAX",
+      "SHIELD",
+      "SHIELD_MAXHP",
+      "APPLY_BUFF",
+      "STAT_MOD",
+      "DASH",
+      "LEAP",
+      "KNOCKBACK",
+      "PULL",
+      "ZONE",
+      "SUMMON",
+      "REVIVE",
+      "BONUS_VS_BUFF",
+      "SKILL_ADD_EFFECT",
+      "PASSIVE_TRIGGER",
+      "CLEANSE",
+      "KIEP_BLOCK_BOLT",
+      "KIEP_WAVE_DMG_MOD",
+      "KIEP_CHARGE_NEXT",
+      "KIEP_REROLL",
+      "KIEP_GAMBLE",
+      "KIEP_HP_COST_MAX",
+      "KIEP_HP_COST_CUR",
+      "KIEP_PERMA_HPMAX",
+      "KIEP_LAST_STAND",
+      "KIEP_HOPHAP_DMG_DOWN",
+      "CONSUME_BUFF",
+      "HEAL_FLAT",
+      "HEAL_MP_FLAT",
+      "DAMAGE_MAXHP_PCT"
+    ],
+    "EFFECT_MUC_TIEU": [
+      "TARGET",
+      "SELF",
+      "AREA_ENEMY",
+      "AREA_ALLY",
+      "ALLY_SINGLE",
+      "DEAD_ALLY",
+      "ATTACKER",
+      "TAM_MA"
+    ],
+    "DIEU_KIEN": [
+      "NONE",
+      "FIRST_HIT",
+      "TARGET_HAS_BUFF",
+      "SELF_HAS_BUFF",
+      "TARGET_HAS_BUFF_ALLY",
+      "HP_BELOW",
+      "HP_NOT_BELOW",
+      "NO_DEAD_ALLY",
+      "ON_KIEP_SUCCESS"
+    ],
+    "KIEU_ST": [
+      "DIRECT",
+      "DOT_THIEU",
+      "DOT_DOC",
+      "DOT_MAU",
+      "TRUE"
+    ],
+    "TRIGGER": [
+      "NONE",
+      "ON_BASIC_ATTACK",
+      "ON_HIT_TAKEN_MELEE",
+      "ON_BREAK",
+      "ON_EXPIRE",
+      "ON_HP_BELOW"
+    ],
+    "ZONE_HINH": [
+      "TRON_DIEM",
+      "TRON_QUANH",
+      "DUONG_LUOT",
+      "DIEM_BAT_DAU"
+    ],
+    "SKILL_O": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06a",
+      "A06b",
+      "A07",
+      "A08",
+      "P01",
+      "P02",
+      "P03a",
+      "P03b",
+      "P04"
+    ],
+    "SKILL_LOAI": [
+      "CHU_DONG",
+      "BI_DONG"
+    ],
+    "HINH_DANG": [
+      "DON",
+      "THANG",
+      "NON",
+      "TRON_QUANH",
+      "TRON_DIEM",
+      "LUOT",
+      "BUFF",
+      "HOI",
+      "TRIEU_HOI",
+      "BI_DONG"
+    ],
+    "SKILL_CHON": [
+      "ENEMY",
+      "SELF",
+      "ALLY_OR_SELF",
+      "PARTY",
+      "DEAD_ALLY",
+      "POINT"
+    ],
+    "HUONG_LUOT": [
+      "TOI",
+      "LUI"
+    ],
+    "CHAN_TRUYEN": [
+      "A",
+      "B"
+    ],
+    "BUFF_NHOM": [
+      "KHONG_CHE",
+      "GAY_HAI",
+      "TANG",
+      "GIAM",
+      "DAC_BIET"
+    ],
+    "TOT_XAU": [
+      "TOT",
+      "XAU"
+    ],
+    "LUAT_GAN_LAI": [
+      "LAM_MOI",
+      "CONG_TANG",
+      "LAY_LON"
+    ],
+    "LEN_BOSS": [
+      "BINH_THUONG",
+      "DOI_THANH_CHAM_50",
+      "MIEN"
+    ],
+    "TICK_LOAI": [
+      "NONE",
+      "DMG_PCT_ATK",
+      "DMG_PCT_HPMAX",
+      "HEAL_PCT_ATK"
+    ],
+    "THE_LOAI": [
+      "AN_TOAN",
+      "CHIEN_LUOC",
+      "MAO_HIEM"
+    ],
+    "GIOI_HAN_LOAI": [
+      "NONE",
+      "MOI_LUOT",
+      "MOI_KIEP",
+      "MOI_CANH_GIOI"
+    ],
+    "QUEST_CHUOI": [
+      "TAN_THU",
+      "CHINH",
+      "TONG_NGAY",
+      "TO_DOI_NGAY",
+      "TRUY_NA",
+      "NHANH"
+    ],
+    "OBJ_LOAI": [
+      "TALK",
+      "KILL",
+      "COLLECT_DROP",
+      "PICKUP",
+      "EQUIP_ANY",
+      "BUY",
+      "USE_ITEM",
+      "REACH",
+      "MEDITATE",
+      "BREAKTHROUGH",
+      "LEVEL",
+      "CHOOSE_SECT",
+      "LEARN_SKILL",
+      "ADD_POTENTIAL",
+      "MOUNT",
+      "CAPTURE_PET",
+      "CLEAR_DUNGEON",
+      "TOWER_FLOOR",
+      "JOIN_PARTY",
+      "JOIN_GUILD",
+      "CRAFT_PILL",
+      "BOSS_PARTICIPATE",
+      "REGISTER_EVENT",
+      "HOLD_POINT",
+      "SOCKET_PUNCH",
+      "DELIVER_ITEM",
+      "CUTSCENE",
+      "CHOOSE_CHANTRUYEN",
+      "TELEPORT",
+      "CHOOSE_DAOTAM"
+    ],
+    "REWARD_LOAI": [
+      "ITEM",
+      "EQUIP_GEN",
+      "CURRENCY",
+      "TU_VI",
+      "SKILL",
+      "OUTFIT_TIER",
+      "UNLOCK",
+      "TITLE",
+      "MOUNT"
+    ],
+    "EQ_O": [
+      "VK",
+      "MU",
+      "AO",
+      "QUAN",
+      "GIAY",
+      "HU",
+      "DAY",
+      "NHAN",
+      "BOI"
+    ],
+    "CURRENCY": [
+      "CUR_LT",
+      "CUR_LT_KHOA",
+      "CUR_LN",
+      "CUR_LN_KHOA",
+      "CUR_CONGHIEN"
+    ],
+    "MOB_RANK": [
+      "THUONG",
+      "TINH_ANH",
+      "THU_LINH",
+      "BOSS",
+      "TRIEU_HOI"
+    ],
+    "BOSS_LOAI": [
+      "THE_GIOI",
+      "VUOT_GIOI",
+      "MAP_VIP",
+      "BI_CANH",
+      "PHO_BAN",
+      "KHIEU_CHIEN",
+      "SONG_SOT",
+      "TRUY_THUONG"
+    ],
+    "NPC_CHUC_NANG": [
+      "QUEST",
+      "SHOP",
+      "TELEPORT",
+      "ANCIENT_ARRAY",
+      "STORAGE",
+      "MARKET",
+      "UPGRADE",
+      "BOUNTY",
+      "PARTY_FINDER",
+      "DUNGEON_ENTRY",
+      "TOWER_ENTRY",
+      "EVENT",
+      "GUILD",
+      "ARENA",
+      "RESPAWN_POINT",
+      "SECT_SELECT",
+      "SECT_GUIDE",
+      "TUTORIAL",
+      "FERRY",
+      "STATE",
+      "WARZONE_ENTRY",
+      "VIP_MAP_ENTRY",
+      "SECT_WAR",
+      "ALCHEMY",
+      "AUCTION",
+      "RANKING",
+      "DIALOG"
+    ],
+    "HUONG": [
+      "PHAI",
+      "TRAI"
+    ],
+    "NHOM_TON_TAI": [
+      "VAT_PHAM",
+      "NGUYEN_LIEU",
+      "TRANG_BI_BAC",
+      "TRANG_BI_O",
+      "TRANG_PHUC",
+      "CANH_GIOI",
+      "PHAI",
+      "CHUC_VI_TONG",
+      "TIEM_NANG",
+      "TIEN_TE",
+      "KY_NANG",
+      "QUAI",
+      "BOSS",
+      "NPC",
+      "NHIEM_VU",
+      "MAP",
+      "HOAT_DONG",
+      "THE_KIEP",
+      "TRANG_THAI",
+      "DANH_HIEU",
+      "KHU_TONG",
+      "HE_DAO",
+      "CHUONG_TRUYEN",
+      "PHO_DIEN",
+      "QUAN_HE_TONG",
+      "DAO_LU",
+      "PHOI_HOP",
+      "GOI_NOI_DUNG",
+      "BO_THOI_TRANG",
+      "SUU_TAM",
+      "O_THOI_TRANG"
+    ],
+    "VONG_LAP": [
+      "SINH_TON",
+      "TU_VI",
+      "DOT_PHA",
+      "TRANG_BI",
+      "KINH_TE",
+      "XA_HOI",
+      "PHO_DIEN",
+      "TIEN_ICH",
+      "CHE_TAO",
+      "KHAM_PHA",
+      "CO_TRUYEN",
+      "SU_KIEN",
+      "THU_THAP",
+      "CHIEN_DAU"
+    ],
+    "TRANG_THAI_TT": [
+      "DU",
+      "NHAP",
+      "HOAN",
+      "CAT",
+      "THIEU"
+    ],
+    "NGUON_LOAI": [
+      "SHOP",
+      "DROP",
+      "QUEST",
+      "CRAFT",
+      "EVENT",
+      "ACTIVITY",
+      "SYSTEM",
+      "GATHER"
+    ],
+    "DUNG_LOAI": [
+      "CONSUME",
+      "CRAFT_INPUT",
+      "UPGRADE_INPUT",
+      "BREAKTHROUGH",
+      "QUEST_DELIVER",
+      "QUEST",
+      "EQUIP",
+      "UNLOCK",
+      "EXCHANGE",
+      "COLLECT"
+    ],
+    "NGHE": [
+      "LUYEN_DAN",
+      "LUYEN_KHI",
+      "CHE_PHU",
+      "GHEP",
+      "GHEP_SU_KIEN"
+    ],
+    "GATE_KIEU": [
+      "DI_BO",
+      "PHI_KIEM",
+      "CAU_TREO",
+      "THUYEN",
+      "CAU_MAY",
+      "AN"
+    ],
+    "HUONG4": [
+      "BAC",
+      "NAM",
+      "DONG",
+      "TAY"
+    ],
+    "VUNG": [
+      "TAY_NAM",
+      "THANH_VAN",
+      "LAC_HA",
+      "THIEN_DO",
+      "DAC_BIET",
+      "TONG_MON"
+    ],
+    "MAP_LOAI": [
+      "THON",
+      "THANH",
+      "TONG",
+      "BAI",
+      "VIP",
+      "PK",
+      "ARENA",
+      "TONGCHIEN",
+      "INSTANCE",
+      "SUKIEN"
+    ],
+    "NPC_VAI_TRO": [
+      "CHUONGMON",
+      "TRUYENCONG",
+      "DANPHONG",
+      "NHIEMVUDUONG",
+      "TANGKINH",
+      "TRUYENTONG_TONG",
+      "DAI_LUYENCONG",
+      "THUSON",
+      "HINHNHAN",
+      "DAODIA",
+      "TOSU",
+      "HOSON",
+      "TRUONGLAO"
+    ],
+    "TUT_TRIGGER": [
+      "QUEST_ACCEPT",
+      "OBJECTIVE_START",
+      "UI_OPEN",
+      "FIRST_COMBAT",
+      "HP_BELOW",
+      "ITEM_GET",
+      "LEVEL_UP"
+    ],
+    "TUT_HANH_DONG": [
+      "ARROW_WORLD",
+      "ARROW_UI",
+      "HIGHLIGHT_UI",
+      "DIALOG_NPC",
+      "TOAST",
+      "LOCK_INPUT_EXCEPT",
+      "CAMERA_PAN"
+    ],
+    "TUT_KET_THUC": [
+      "OBJECTIVE_DONE",
+      "UI_CLICK",
+      "UI_CLOSE",
+      "TIMEOUT",
+      "QUEST_DONE"
+    ],
+    "KHU_TONG": [
+      "SONMON",
+      "QUANGTRUONG",
+      "HAUMON",
+      "DIENVO",
+      "TRUYENCONG",
+      "CHINHDIEN",
+      "DANPHONG",
+      "TANGKINH",
+      "DONGPHU",
+      "DAODIA",
+      "TOSU",
+      "HOSON",
+      "TRUONGLAO"
+    ],
+    "QUAN_HE": [
+      "SINH",
+      "KHAC"
+    ],
+    "COS_O": [
+      "KHUNG_TEN",
+      "HIEU_UNG_TEN",
+      "HAO_QUANG_CHAN",
+      "HAO_QUANG_THAN",
+      "PHAP_TUONG",
+      "VET",
+      "KHUNG_CHAT"
+    ],
+    "COS_NGUON": [
+      "REALM",
+      "TOP",
+      "VIP",
+      "ACHIEVEMENT",
+      "CUONG_HOA",
+      "RANK",
+      "DAO_LU",
+      "DAO",
+      "EVENT"
+    ],
+    "CHOI_CUNG": [
+      "MOT_MINH",
+      "DOI",
+      "TONG",
+      "GIA_TOC",
+      "SERVER",
+      "DAO_LU",
+      "TUY_CHON"
+    ],
+    "ART_LOAI": [],
+    "DEV_HE": []
+  },
+  "tables": {
+    "effect": {
+      "file": "effect.csv",
+      "key": "effect_id",
+      "desc": "Mọi tác động (kỹ năng, thẻ kiếp, buff kích hoạt, đan). Một hệ thống dùng chung.",
+      "cols": [
+        {
+          "name": "effect_id",
+          "type": "id",
+          "desc": "EF_..."
+        },
+        {
+          "name": "loai",
+          "type": "enum:EFFECT_LOAI",
+          "desc": "Loại tác động"
+        },
+        {
+          "name": "muc_tieu",
+          "type": "enum:EFFECT_MUC_TIEU",
+          "desc": "Ai nhận"
+        },
+        {
+          "name": "gia_tri_lv1",
+          "type": "int?",
+          "desc": "Giá trị ở cấp kỹ năng 1 (bp nếu là tỉ lệ)"
+        },
+        {
+          "name": "gia_tri_lv10",
+          "type": "int?",
+          "desc": "Giá trị ở cấp 10; trống = bằng lv1. Nội suy tuyến tính"
+        },
+        {
+          "name": "thoi_gian_lv1_ms",
+          "type": "ms?",
+          "desc": "Thời gian hiệu lực ở cấp 1"
+        },
+        {
+          "name": "thoi_gian_lv10_ms",
+          "type": "ms?",
+          "desc": "Thời gian ở cấp 10; trống = bằng lv1"
+        },
+        {
+          "name": "ti_le_bp",
+          "type": "bp?",
+          "desc": "Xác suất xảy ra; trống = 10000"
+        },
+        {
+          "name": "so_lan",
+          "type": "int?",
+          "desc": "Số lần đánh/tick; trống = 1"
+        },
+        {
+          "name": "chu_ky_ms",
+          "type": "ms?",
+          "desc": "Khoảng giữa các lần (đánh nhiều lần, ZONE tick)"
+        },
+        {
+          "name": "ban_kinh_x100",
+          "type": "x100?",
+          "desc": "Bán kính vùng của riêng effect (ZONE, AREA_*)"
+        },
+        {
+          "name": "khoang_cach_x100",
+          "type": "x100?",
+          "desc": "DASH/LEAP/KNOCKBACK/PULL: số ô ×100"
+        },
+        {
+          "name": "chi_so",
+          "type": "enum:STAT?",
+          "desc": "STAT_MOD: chỉ số bị đổi"
+        },
+        {
+          "name": "buff_id",
+          "type": "ref:buff?",
+          "desc": "APPLY_BUFF/SHIELD/BONUS_VS_BUFF: buff liên quan"
+        },
+        {
+          "name": "kieu_st",
+          "type": "enum:KIEU_ST?",
+          "desc": "DAMAGE: loại sát thương; trống = DIRECT"
+        },
+        {
+          "name": "bo_qua_thu_bp",
+          "type": "bp?",
+          "desc": "DAMAGE: bỏ qua thêm % Thủ"
+        },
+        {
+          "name": "zone_hinh",
+          "type": "enum:ZONE_HINH?",
+          "desc": "ZONE: hình vùng"
+        },
+        {
+          "name": "bam_theo",
+          "type": "bool?",
+          "desc": "ZONE: vùng đi theo người tạo"
+        },
+        {
+          "name": "con",
+          "type": "list:ref:effect?",
+          "desc": "ZONE/PASSIVE_TRIGGER/SKILL_ADD_EFFECT: effect con"
+        },
+        {
+          "name": "dieu_kien",
+          "type": "enum:DIEU_KIEN?",
+          "desc": "Điều kiện áp; trống = NONE"
+        },
+        {
+          "name": "dieu_kien_tham_so",
+          "type": "str?",
+          "desc": "Tham số điều kiện (mã buff; hoặc ngưỡng bp)"
+        },
+        {
+          "name": "tham_chieu",
+          "type": "str?",
+          "desc": "SUMMON: summon_id; SKILL_ADD_EFFECT: skill_id hoặc BASIC_ATTACK; PASSIVE_TRIGGER: trigger"
+        },
+        {
+          "name": "hoi_noi_ms",
+          "type": "ms?",
+          "desc": "PASSIVE_TRIGGER: hồi nội tại"
+        },
+        {
+          "name": "so_dot",
+          "type": "int?",
+          "desc": "KIEP_*: số đợt hiệu lực (0 = đến hết kiếp)"
+        },
+        {
+          "name": "tre_dot",
+          "type": "int?",
+          "desc": "KIEP_*: bắt đầu sau N đợt"
+        },
+        {
+          "name": "khong_len_boss",
+          "type": "bool?",
+          "desc": "1 = không áp lên boss"
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": "Ghi chú"
+        }
+      ]
+    },
+    "buff": {
+      "file": "buff.csv",
+      "key": "buff_id",
+      "desc": "Trạng thái (buff/debuff) và luật cộng dồn, khống chế, tick, kích hoạt.",
+      "cols": [
+        {
+          "name": "buff_id",
+          "type": "id",
+          "desc": "BUFF_..."
+        },
+        {
+          "name": "nhom",
+          "type": "enum:BUFF_NHOM",
+          "desc": ""
+        },
+        {
+          "name": "tot_xau",
+          "type": "enum:TOT_XAU",
+          "desc": ""
+        },
+        {
+          "name": "tang_toi_da",
+          "type": "int",
+          "desc": "1 = không cộng tầng"
+        },
+        {
+          "name": "luat_gan_lai",
+          "type": "enum:LUAT_GAN_LAI",
+          "desc": ""
+        },
+        {
+          "name": "giai_tru_duoc",
+          "type": "bool",
+          "desc": "Thanh Tâm Đan/kỹ năng giải trừ xóa được"
+        },
+        {
+          "name": "qua_chet",
+          "type": "bool",
+          "desc": "Giữ sau khi chết"
+        },
+        {
+          "name": "qua_offline",
+          "type": "bool",
+          "desc": "Thời gian trôi khi offline"
+        },
+        {
+          "name": "chan_di_chuyen",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "chan_danh_thuong",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "chan_than_thong",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "ngat_van_chieu",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "len_boss",
+          "type": "enum:LEN_BOSS",
+          "desc": ""
+        },
+        {
+          "name": "giam_dan_pvp",
+          "type": "bool",
+          "desc": "Áp luật giảm dần khống chế PvP (file 20 mục 1.3)"
+        },
+        {
+          "name": "chi_so",
+          "type": "enum:STAT?",
+          "desc": "Chỉ số buff thay đổi (giá trị lấy từ effect gắn buff)"
+        },
+        {
+          "name": "gioi_han_tong_bp",
+          "type": "bp?",
+          "desc": "Trần tổng của mọi nguồn cùng chỉ số"
+        },
+        {
+          "name": "tick_ms",
+          "type": "ms?",
+          "desc": "Chu kỳ tick"
+        },
+        {
+          "name": "tick_loai",
+          "type": "enum:TICK_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "kieu_st",
+          "type": "enum:KIEU_ST?",
+          "desc": "Loại sát thương của tick"
+        },
+        {
+          "name": "pvp_he_so_bp",
+          "type": "bp?",
+          "desc": "Hệ số trong PvP; trống = 10000"
+        },
+        {
+          "name": "trigger",
+          "type": "enum:TRIGGER",
+          "desc": ""
+        },
+        {
+          "name": "trigger_effects",
+          "type": "list:ref:effect?",
+          "desc": "Effect chạy khi trigger"
+        },
+        {
+          "name": "trigger_tham_so",
+          "type": "int?",
+          "desc": "Ví dụ ngưỡng HP bp"
+        },
+        {
+          "name": "icon",
+          "type": "str",
+          "desc": "Mã icon"
+        },
+        {
+          "name": "vfx",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "skill": {
+      "file": "skill.csv",
+      "key": "skill_id",
+      "desc": "70 kỹ năng 5 phái, chỉ số dạng số, hiệu ứng tham chiếu effect.",
+      "cols": [
+        {
+          "name": "skill_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "ref:sect",
+          "desc": ""
+        },
+        {
+          "name": "o",
+          "type": "enum:SKILL_O",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "enum:SKILL_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "mo_level",
+          "type": "int",
+          "desc": "Level mở (1 = Ngưng Khí 1, 10 = Trúc Cơ 1…)"
+        },
+        {
+          "name": "chan_truyen",
+          "type": "enum:CHAN_TRUYEN?",
+          "desc": ""
+        },
+        {
+          "name": "hinh_dang",
+          "type": "enum:HINH_DANG",
+          "desc": ""
+        },
+        {
+          "name": "chon",
+          "type": "enum:SKILL_CHON",
+          "desc": "Cách chọn mục tiêu"
+        },
+        {
+          "name": "tam_x100",
+          "type": "x100?",
+          "desc": "Tầm dùng"
+        },
+        {
+          "name": "rong_x100",
+          "type": "x100?",
+          "desc": "THANG: bề rộng"
+        },
+        {
+          "name": "ban_kinh_x100",
+          "type": "x100?",
+          "desc": "TRON_*: bán kính"
+        },
+        {
+          "name": "goc_do",
+          "type": "int?",
+          "desc": "NON: góc"
+        },
+        {
+          "name": "so_vung",
+          "type": "int?",
+          "desc": "Số vùng (Thiên Hỏa Phù Trận = 3)"
+        },
+        {
+          "name": "xuyen",
+          "type": "bool?",
+          "desc": "Đi xuyên mọi mục tiêu trên đường"
+        },
+        {
+          "name": "huong_luot",
+          "type": "enum:HUONG_LUOT?",
+          "desc": "LUOT"
+        },
+        {
+          "name": "linh_luc_bp",
+          "type": "bp",
+          "desc": "Tiêu hao theo % Linh lực tối đa"
+        },
+        {
+          "name": "cd_ms",
+          "type": "ms",
+          "desc": ""
+        },
+        {
+          "name": "van_chieu_ms",
+          "type": "ms",
+          "desc": "0 = dùng ngay"
+        },
+        {
+          "name": "frame_trung",
+          "type": "int",
+          "desc": "Frame tính sát thương"
+        },
+        {
+          "name": "effects",
+          "type": "list:ref:effect?",
+          "desc": "Chạy theo thứ tự khi thi triển"
+        },
+        {
+          "name": "effects_bi_dong",
+          "type": "list:ref:effect?",
+          "desc": "Luôn có hiệu lực khi đã học (bị động, hoặc phần bị động của chiêu chủ động)"
+        },
+        {
+          "name": "vfx",
+          "type": "str?",
+          "desc": "Trống với kỹ năng bị động"
+        },
+        {
+          "name": "sfx_cast",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sfx_hit",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "icon",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "hoc_phi_conghien",
+          "type": "int",
+          "desc": "Cống hiến để học ở Truyền Công Trưởng Lão (v7, thay bí tịch)"
+        }
+      ]
+    },
+    "summon": {
+      "file": "summon.csv",
+      "key": "summon_id",
+      "desc": "Vật triệu hồi của người chơi.",
+      "cols": [
+        {
+          "name": "summon_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "ke_thua_lv1_bp",
+          "type": "bp",
+          "desc": "Chỉ số = % của chủ ở cấp 1"
+        },
+        {
+          "name": "ke_thua_lv10_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "so_luong",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "khieu_khich",
+          "type": "bool",
+          "desc": "Quái ưu tiên đánh vật này"
+        },
+        {
+          "name": "biet_danh",
+          "type": "bool",
+          "desc": "Tự đánh mục tiêu của chủ"
+        },
+        {
+          "name": "ai_profile",
+          "type": "ref:ai_profile",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "thien_kiep_the": {
+      "file": "thien_kiep_the.csv",
+      "key": "the_id",
+      "desc": "12 thẻ Thiên Kiếp, hiệu ứng tham chiếu effect.",
+      "cols": [
+        {
+          "name": "the_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "enum:THE_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "hiem",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "trong_so",
+          "type": "int",
+          "desc": "Trọng số rút"
+        },
+        {
+          "name": "gioi_han_loai",
+          "type": "enum:GIOI_HAN_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "gioi_han_so",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "can_ho_phap",
+          "type": "bool",
+          "desc": "Chỉ xuất hiện khi có ≥1 người hộ pháp"
+        },
+        {
+          "name": "cam_o_dot",
+          "type": "list:int?",
+          "desc": "Không xuất hiện ở các đợt này"
+        },
+        {
+          "name": "effects",
+          "type": "list:ref:effect",
+          "desc": ""
+        },
+        {
+          "name": "icon",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "ai_profile": {
+      "file": "ai_profile.csv",
+      "key": "ai_id",
+      "desc": "Tham số AI dùng chung cho quái, tinh anh, thủ lĩnh, triệu hồi.",
+      "cols": [
+        {
+          "name": "ai_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "chu_dong",
+          "type": "bool",
+          "desc": "Tự tấn công người vào tầm phát hiện"
+        },
+        {
+          "name": "tam_phat_hien_x100",
+          "type": "x100",
+          "desc": ""
+        },
+        {
+          "name": "tam_danh_x100",
+          "type": "x100",
+          "desc": ""
+        },
+        {
+          "name": "giu_khoang_cach_x100",
+          "type": "x100",
+          "desc": "0 = áp sát"
+        },
+        {
+          "name": "toc_chay_bp",
+          "type": "bp",
+          "desc": "% tốc chạy gốc của người chơi"
+        },
+        {
+          "name": "chu_ky_danh_ms",
+          "type": "ms",
+          "desc": ""
+        },
+        {
+          "name": "ban_kinh_tuan_x100",
+          "type": "x100",
+          "desc": ""
+        },
+        {
+          "name": "nghi_min_ms",
+          "type": "ms",
+          "desc": ""
+        },
+        {
+          "name": "nghi_max_ms",
+          "type": "ms",
+          "desc": ""
+        },
+        {
+          "name": "leash_x100",
+          "type": "x100",
+          "desc": "Ra quá khoảng này khỏi tâm khu thì quay về"
+        },
+        {
+          "name": "bo_cuoc_ms",
+          "type": "ms",
+          "desc": "Không gây sát thương quá lâu thì quay về"
+        },
+        {
+          "name": "doi_muc_tieu_bp",
+          "type": "bp",
+          "desc": "Ngưỡng thù để đổi mục tiêu"
+        },
+        {
+          "name": "bay",
+          "type": "bool",
+          "desc": "Đi qua water/low"
+        },
+        {
+          "name": "quay_ve_toc_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "tim_duong_ms",
+          "type": "ms",
+          "desc": "Chu kỳ tính lại A*"
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "mob_rank": {
+      "file": "mob_rank.csv",
+      "key": "rank",
+      "desc": "Hệ số theo hạng quái.",
+      "cols": [
+        {
+          "name": "rank",
+          "type": "enum:MOB_RANK",
+          "desc": ""
+        },
+        {
+          "name": "hp_bp",
+          "type": "bp",
+          "desc": "× HP quái gốc"
+        },
+        {
+          "name": "cong_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "thu_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "tu_vi_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "kich_thuoc_bp",
+          "type": "bp",
+          "desc": "Tỉ lệ vẽ"
+        },
+        {
+          "name": "so_con_moi_map",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "hoi_sinh_ms",
+          "type": "ms?",
+          "desc": ""
+        },
+        {
+          "name": "ky_nang_them",
+          "type": "list:ref:mob_skill?",
+          "desc": ""
+        },
+        {
+          "name": "bao_ca_map",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "vien_mau",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "khong_che",
+          "type": "enum:LEN_BOSS",
+          "desc": "Cách nhận khống chế"
+        }
+      ]
+    },
+    "mob_skill": {
+      "file": "mob_skill.csv",
+      "key": "mskill_id",
+      "desc": "Kỹ năng quái, tinh anh, thủ lĩnh, boss.",
+      "cols": [
+        {
+          "name": "mskill_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "hinh_dang",
+          "type": "enum:HINH_DANG",
+          "desc": ""
+        },
+        {
+          "name": "tam_x100",
+          "type": "x100?",
+          "desc": ""
+        },
+        {
+          "name": "rong_x100",
+          "type": "x100?",
+          "desc": ""
+        },
+        {
+          "name": "ban_kinh_x100",
+          "type": "x100?",
+          "desc": ""
+        },
+        {
+          "name": "goc_do",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "so_diem",
+          "type": "int?",
+          "desc": "Số điểm rơi (đá rơi, sét…)"
+        },
+        {
+          "name": "canh_bao_ms",
+          "type": "ms",
+          "desc": "Vòng cảnh báo đỏ trước khi trúng"
+        },
+        {
+          "name": "cd_ms",
+          "type": "ms",
+          "desc": ""
+        },
+        {
+          "name": "effects",
+          "type": "list:ref:effect",
+          "desc": ""
+        },
+        {
+          "name": "vfx",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "mob": {
+      "file": "mob.csv",
+      "key": "mob_id",
+      "desc": "50 loại quái thường.",
+      "cols": [
+        {
+          "name": "mob_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "map_id",
+          "type": "ref:map",
+          "desc": ""
+        },
+        {
+          "name": "level",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "he",
+          "type": "enum:HE",
+          "desc": ""
+        },
+        {
+          "name": "ai_profile",
+          "type": "ref:ai_profile",
+          "desc": ""
+        },
+        {
+          "name": "hp",
+          "type": "int64",
+          "desc": ""
+        },
+        {
+          "name": "cong",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "thu",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "tu_vi",
+          "type": "int64",
+          "desc": ""
+        },
+        {
+          "name": "lt_tb",
+          "type": "int",
+          "desc": "Linh thạch trung bình mỗi con"
+        },
+        {
+          "name": "da_cap",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "ky_nang",
+          "type": "list:ref:mob_skill?",
+          "desc": ""
+        },
+        {
+          "name": "kich_thuoc_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_ngoai_hinh",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "boss": {
+      "file": "boss.csv",
+      "key": "boss_id",
+      "desc": "10 boss; chỉ số theo hệ số trên quái cùng level (file 06 mục 5).",
+      "cols": [
+        {
+          "name": "boss_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "loai_boss",
+          "type": "enum:BOSS_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "level",
+          "type": "int",
+          "desc": "0 = theo cấp đội"
+        },
+        {
+          "name": "he",
+          "type": "enum:HE",
+          "desc": "NONE = đổi theo pha"
+        },
+        {
+          "name": "map_id",
+          "type": "ref:map?",
+          "desc": ""
+        },
+        {
+          "name": "hp_bp",
+          "type": "bp",
+          "desc": "× HP quái cùng level"
+        },
+        {
+          "name": "cong_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "thu_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "cuong_no_sau_ms",
+          "type": "ms?",
+          "desc": ""
+        },
+        {
+          "name": "cuong_no_bp_moi_phut",
+          "type": "bp?",
+          "desc": ""
+        },
+        {
+          "name": "reset_khong_ai_ms",
+          "type": "ms?",
+          "desc": ""
+        },
+        {
+          "name": "ai_profile",
+          "type": "ref:ai_profile",
+          "desc": ""
+        },
+        {
+          "name": "trang_thai",
+          "type": "str",
+          "desc": "DUYET / NHAP (chờ cân bằng)"
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_ngoai_hinh",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "boss_phase": {
+      "file": "boss_phase.csv",
+      "key": null,
+      "desc": "Pha của boss theo % HP.",
+      "cols": [
+        {
+          "name": "boss_id",
+          "type": "ref:boss",
+          "desc": ""
+        },
+        {
+          "name": "pha",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "hp_tu_bp",
+          "type": "bp",
+          "desc": "Bắt đầu khi HP ≤ giá trị này"
+        },
+        {
+          "name": "he",
+          "type": "enum:HE",
+          "desc": ""
+        },
+        {
+          "name": "ky_nang",
+          "type": "list:ref:mob_skill",
+          "desc": ""
+        },
+        {
+          "name": "effects_vao_pha",
+          "type": "list:ref:effect?",
+          "desc": "Chạy một lần khi vào pha"
+        },
+        {
+          "name": "trieu_hoi",
+          "type": "str?",
+          "desc": "mob_id × số lượng, ví dụ MOB_X:3"
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "quest": {
+      "file": "quest.csv",
+      "key": "quest_id",
+      "desc": "Khung nhiệm vụ.",
+      "cols": [
+        {
+          "name": "quest_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "chuoi",
+          "type": "enum:QUEST_CHUOI",
+          "desc": ""
+        },
+        {
+          "name": "thu_tu",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "level_yc",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "quest_truoc",
+          "type": "ref:quest?",
+          "desc": ""
+        },
+        {
+          "name": "npc_nhan",
+          "type": "npcref?",
+          "desc": "Trống = tự nhận. NPCR_<VAI_TRO> = NPC vai trò đó ở tông của người chơi"
+        },
+        {
+          "name": "npc_tra",
+          "type": "npcref?",
+          "desc": "Trống = tự hoàn thành"
+        },
+        {
+          "name": "tu_dong_nhan_tiep",
+          "type": "bool",
+          "desc": "Xong thì tự nhận nhiệm vụ kế"
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "quest_objective": {
+      "file": "quest_objective.csv",
+      "key": null,
+      "desc": "Mục tiêu nhiệm vụ: kiểu + đối tượng + số lượng.",
+      "cols": [
+        {
+          "name": "quest_id",
+          "type": "ref:quest",
+          "desc": ""
+        },
+        {
+          "name": "stt",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "enum:OBJ_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "doi_tuong",
+          "type": "str?",
+          "desc": "Mã quái/NPC/vật phẩm/map/tính năng tùy loại"
+        },
+        {
+          "name": "so_luong",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "map_id",
+          "type": "mapref?",
+          "desc": "Map dẫn đường; SECT_HOME = tông môn của người chơi"
+        },
+        {
+          "name": "x",
+          "type": "int?",
+          "desc": "Ô dẫn đường"
+        },
+        {
+          "name": "y",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_roi_bp",
+          "type": "bp?",
+          "desc": "COLLECT_DROP"
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "quest_reward": {
+      "file": "quest_reward.csv",
+      "key": null,
+      "desc": "Phần thưởng nhiệm vụ.",
+      "cols": [
+        {
+          "name": "quest_id",
+          "type": "ref:quest",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "enum:REWARD_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "ma",
+          "type": "str?",
+          "desc": "item_id / currency / unlock_id / skill ô…"
+        },
+        {
+          "name": "so_luong",
+          "type": "int64",
+          "desc": ""
+        },
+        {
+          "name": "tham_so",
+          "type": "str?",
+          "desc": "EQUIP_GEN: bac=0;o=AO;pham=1"
+        }
+      ]
+    },
+    "unlock": {
+      "file": "unlock.csv",
+      "key": "unlock_id",
+      "desc": "Mốc mở tính năng (thay file 02 mục 5 khi code).",
+      "cols": [
+        {
+          "name": "unlock_id",
+          "type": "id",
+          "desc": "FEAT_..."
+        },
+        {
+          "name": "level_yc",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "quest_yc",
+          "type": "ref:quest?",
+          "desc": "Mở khi hoàn thành nhiệm vụ này (ưu tiên hơn level)"
+        },
+        {
+          "name": "nut_hud",
+          "type": "str?",
+          "desc": "Mã nút HUD bay vào khi mở"
+        },
+        {
+          "name": "thong_bao",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "file_gdd",
+          "type": "text",
+          "desc": "Nơi mô tả chi tiết"
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "tutorial_step": {
+      "file": "tutorial_step.csv",
+      "key": "step_id",
+      "desc": "Bước hướng dẫn trên màn hình cho tân thủ.",
+      "cols": [
+        {
+          "name": "step_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "quest_id",
+          "type": "ref:quest",
+          "desc": ""
+        },
+        {
+          "name": "stt",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "kich_hoat",
+          "type": "enum:TUT_TRIGGER",
+          "desc": ""
+        },
+        {
+          "name": "hanh_dong",
+          "type": "enum:TUT_HANH_DONG",
+          "desc": ""
+        },
+        {
+          "name": "muc_tieu_ui",
+          "type": "str?",
+          "desc": "Mã nút UI hoặc NPC/map"
+        },
+        {
+          "name": "text_key",
+          "type": "ref:text",
+          "desc": ""
+        },
+        {
+          "name": "ket_thuc",
+          "type": "enum:TUT_KET_THUC",
+          "desc": ""
+        },
+        {
+          "name": "timeout_ms",
+          "type": "ms?",
+          "desc": ""
+        }
+      ]
+    },
+    "npc": {
+      "file": "npc.csv",
+      "key": "npc_id",
+      "desc": "NPC với tọa độ số và chức năng dạng mã.",
+      "cols": [
+        {
+          "name": "npc_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "map_id",
+          "type": "ref:map",
+          "desc": ""
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "huong",
+          "type": "enum:HUONG",
+          "desc": "Sprite 1 hướng: PHAI hoặc lật TRAI"
+        },
+        {
+          "name": "sect_id",
+          "type": "ref:sect?",
+          "desc": "NPC trong tông môn"
+        },
+        {
+          "name": "vai_tro",
+          "type": "enum:NPC_VAI_TRO?",
+          "desc": "Vai trò dùng chung 5 tông (quest gọi NPCR_<vai_tro>)"
+        },
+        {
+          "name": "chuc_nang",
+          "type": "list:enum:NPC_CHUC_NANG",
+          "desc": ""
+        },
+        {
+          "name": "tham_chieu",
+          "type": "str?",
+          "desc": "shop_id / dungeon / sect…"
+        },
+        {
+          "name": "hien_khi_quest",
+          "type": "ref:quest?",
+          "desc": "Chỉ hiện khi đang làm nhiệm vụ này"
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_ngoai_hinh",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "map": {
+      "file": "map.csv",
+      "key": "map_id",
+      "desc": "Map với level và kích thước dạng số.",
+      "cols": [
+        {
+          "name": "map_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "enum:MAP_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "realm_id",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "level_min",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "level_max",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "tileset",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "rong",
+          "type": "int",
+          "desc": "Ô"
+        },
+        {
+          "name": "cao",
+          "type": "int",
+          "desc": "Ô"
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "ton_tai": {
+      "file": "ton_tai.csv",
+      "key": "ma",
+      "desc": "Thẻ tồn tại: mọi thứ trong game trả lời đủ 10 câu (file 34). Không có thẻ DU thì không được code.",
+      "cols": [
+        {
+          "name": "ma",
+          "type": "str",
+          "desc": "Mã thực thể"
+        },
+        {
+          "name": "nhom",
+          "type": "enum:NHOM_TON_TAI",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "q1_hinh_hai",
+          "type": "text",
+          "desc": "1. Trông ra sao"
+        },
+        {
+          "name": "q2_xuat_hien",
+          "type": "text",
+          "desc": "2. Xuất hiện ở đâu"
+        },
+        {
+          "name": "q3_cach_co",
+          "type": "text",
+          "desc": "3. Có được bằng cách nào"
+        },
+        {
+          "name": "q4_dieu_kien",
+          "type": "text",
+          "desc": "4. Điều kiện"
+        },
+        {
+          "name": "q5_cach_dung",
+          "type": "text",
+          "desc": "5. Người chơi thao tác thế nào"
+        },
+        {
+          "name": "q6_tac_dung",
+          "type": "text",
+          "desc": "6. Tác dụng bằng số"
+        },
+        {
+          "name": "q7_muc_dich",
+          "type": "text",
+          "desc": "7. Vì sao tồn tại"
+        },
+        {
+          "name": "vong_lap",
+          "type": "enum:VONG_LAP",
+          "desc": "Vòng lặp phục vụ"
+        },
+        {
+          "name": "q8_vong_doi",
+          "type": "text",
+          "desc": "8. Vòng đời"
+        },
+        {
+          "name": "q9_lien_ket",
+          "type": "list:str?",
+          "desc": "9. Liên kết (mã)"
+        },
+        {
+          "name": "q10_gap_lan_dau",
+          "type": "text",
+          "desc": "10. Gặp lần đầu khi nào"
+        },
+        {
+          "name": "q11_gia_tri_lau_dai",
+          "type": "text",
+          "desc": "11. Về lâu dài người chơi được gì, dùng tới khi nào"
+        },
+        {
+          "name": "q12_choi_cung",
+          "type": "enum:CHOI_CUNG",
+          "desc": "12. Chơi một mình hay cần người khác"
+        },
+        {
+          "name": "art_id",
+          "type": "str?",
+          "desc": "Luật art áp dụng (art_spec.csv)"
+        },
+        {
+          "name": "dev_id",
+          "type": "str?",
+          "desc": "Luật dev áp dụng (dev_spec.csv)"
+        },
+        {
+          "name": "level_gap",
+          "type": "int",
+          "desc": "Level gặp lần đầu"
+        },
+        {
+          "name": "trang_thai",
+          "type": "enum:TRANG_THAI_TT",
+          "desc": "DU = đủ, được code; NHAP = có thẻ nhưng số chờ cân bằng; HOAN = để sau; CAT = bỏ"
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "item_source": {
+      "file": "item_source.csv",
+      "key": null,
+      "desc": "Mọi nguồn có được vật phẩm.",
+      "cols": [
+        {
+          "name": "item_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "loai_nguon",
+          "type": "enum:NGUON_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "ma_nguon",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "chi_tiet",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "item_use": {
+      "file": "item_use.csv",
+      "key": null,
+      "desc": "Mọi nơi tiêu/dùng vật phẩm (bán NPC không tính).",
+      "cols": [
+        {
+          "name": "item_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "loai_dung",
+          "type": "enum:DUNG_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "ma_dich",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "chi_tiet",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "recipe": {
+      "file": "recipe.csv",
+      "key": "recipe_id",
+      "desc": "Công thức luyện đan, luyện khí, chế phù, ghép (file 18).",
+      "cols": [
+        {
+          "name": "recipe_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "nghe",
+          "type": "enum:NGHE",
+          "desc": ""
+        },
+        {
+          "name": "thanh_pham",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "so_luong",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "nguyen_lieu",
+          "type": "list:str",
+          "desc": "MA:SO;MA:SO"
+        },
+        {
+          "name": "cap_nghe",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_goc_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "tinh_luc",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "kinh_nghiem",
+          "type": "int",
+          "desc": ""
+        }
+      ]
+    },
+    "activity": {
+      "file": "activity.csv",
+      "key": "act_id",
+      "desc": "Hoạt động ngày (file 08).",
+      "cols": [
+        {
+          "name": "act_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "level_mo",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "khung_gio",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "hinh_thuc",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "luot",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "thuong",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "npc",
+          "type": "npcref?",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "map_gate": {
+      "file": "map_gate.csv",
+      "key": "gate_id",
+      "desc": "Cổng nối map (hai chiều).",
+      "cols": [
+        {
+          "name": "gate_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "map_a",
+          "type": "ref:map",
+          "desc": ""
+        },
+        {
+          "name": "x_a",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "y_a",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "huong_a",
+          "type": "enum:HUONG4",
+          "desc": ""
+        },
+        {
+          "name": "map_b",
+          "type": "ref:map",
+          "desc": ""
+        },
+        {
+          "name": "x_b",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "y_b",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "huong_b",
+          "type": "enum:HUONG4",
+          "desc": ""
+        },
+        {
+          "name": "kieu",
+          "type": "enum:GATE_KIEU",
+          "desc": ""
+        },
+        {
+          "name": "level_mo",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "hai_chieu",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "_ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "map_brief": {
+      "file": "map_brief.csv",
+      "key": "map_id",
+      "desc": "Bố cục nhiều tầng cao của từng map.",
+      "cols": [
+        {
+          "name": "map_id",
+          "type": "ref:map",
+          "desc": ""
+        },
+        {
+          "name": "so_tang",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "dia_hinh",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "tang_0",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "tang_1",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "tang_2",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "tang_3",
+          "type": "text",
+          "desc": "Tầng 3 (map 4 tầng)"
+        },
+        {
+          "name": "so_dao",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "so_loi_noi_tang",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "linh_mach_tang",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "khu_theo_tang",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "thu_linh",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "thu_linh_tang",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "tileset_pixellab",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "world_map": {
+      "file": "world_map.csv",
+      "key": "map_id",
+      "desc": "Vị trí map trên bản đồ thế giới 64×40.",
+      "cols": [
+        {
+          "name": "map_id",
+          "type": "ref:map",
+          "desc": ""
+        },
+        {
+          "name": "vung",
+          "type": "enum:VUNG",
+          "desc": ""
+        },
+        {
+          "name": "world_x",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "world_y",
+          "type": "int",
+          "desc": ""
+        }
+      ]
+    },
+    "outfit": {
+      "file": "outfit.csv",
+      "key": "outfit_id",
+      "desc": "v9: trang phục cảnh giới 5 phái × 8 bậc + phàm nhân, lớp AO ghép lên CHR_BODY.",
+      "cols": [
+        {
+          "name": "outfit_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "bac",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "level_mo",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "dieu_kien",
+          "type": "str?",
+          "desc": "Điều kiện thêm ngoài level (mã chức vị)"
+        },
+        {
+          "name": "kieu_ve",
+          "type": "str",
+          "desc": "NEW vẽ mới | ACC bộ gốc + phụ kiện | RECOLOR đổi màu"
+        },
+        {
+          "name": "goc",
+          "type": "str?",
+          "desc": "Bộ gốc khi kieu_ve ACC/RECOLOR"
+        },
+        {
+          "name": "can_truoc",
+          "type": "str?",
+          "desc": "Mốc phải vẽ xong"
+        },
+        {
+          "name": "sprite_nam",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sprite_nu",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "gio_ve",
+          "type": "str?",
+          "desc": "Tổng giờ vẽ (2 giới tính nếu là trang phục)"
+        },
+        {
+          "name": "trang_thai_art",
+          "type": "str?",
+          "desc": "DA_VE | NHAP | CHUA_VE"
+        },
+        {
+          "name": "du_phong",
+          "type": "str?",
+          "desc": "Trang phục hiện thay khi chưa có ảnh"
+        },
+        {
+          "name": "giai_doan",
+          "type": "int?",
+          "desc": "Giai đoạn vẽ (1 = 10 bộ đầu)"
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "sect_rank": {
+      "file": "sect_rank.csv",
+      "key": "rank_id",
+      "desc": "Chức vị tông môn.",
+      "cols": [
+        {
+          "name": "rank_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "level_yc",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "dieu_kien",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "quyen_loi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "hien_thi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "daily_task": {
+      "file": "daily_task.csv",
+      "key": "task_id",
+      "desc": "Mẫu nhiệm vụ ngày (tông môn, truy nã, tổ đội) – file 07 mục 5–7.",
+      "cols": [
+        {
+          "name": "task_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "chuoi",
+          "type": "enum:QUEST_CHUOI",
+          "desc": ""
+        },
+        {
+          "name": "dang",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "obj_loai",
+          "type": "enum:OBJ_LOAI",
+          "desc": ""
+        },
+        {
+          "name": "chon_doi_tuong",
+          "type": "text",
+          "desc": "Luật chọn mục tiêu"
+        },
+        {
+          "name": "so_luong",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_rut_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "thuong_tu_vi_phut",
+          "type": "int",
+          "desc": "Tu vi = số phút treo quy đổi của level"
+        },
+        {
+          "name": "thuong_conghien",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "thuong_lt_khoa_x_R",
+          "type": "int",
+          "desc": "LT khóa × chỉ số cảnh giới R"
+        },
+        {
+          "name": "thuong_item",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "event_drop": {
+      "file": "event_drop.csv",
+      "key": null,
+      "desc": "Vật phẩm rơi trong sự kiện (thay dòng giữ chỗ EVT_*).",
+      "cols": [
+        {
+          "name": "event_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "item_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "tran_ngay",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "nguon",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "text": {
+      "file": "text.csv",
+      "key": "key",
+      "desc": "Mọi chữ hiển thị. Khóa: name.<ID>, desc.<ID>, obj.<quest>.<stt>, tut.<step>…",
+      "cols": [
+        {
+          "name": "key",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "vi",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "sect_profile": {
+      "file": "sect_profile.csv",
+      "key": "sect_id",
+      "desc": "Hồ sơ tông môn: vị trí, tổ sư, bí mật cốt truyện, hệ đạo thân thuộc (file 36).",
+      "cols": [
+        {
+          "name": "sect_id",
+          "type": "ref:sect",
+          "desc": ""
+        },
+        {
+          "name": "map_id",
+          "type": "ref:map",
+          "desc": ""
+        },
+        {
+          "name": "vi_tri",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "to_su",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "nam_lap",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "triet_ly",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "dao_than",
+          "type": "str",
+          "desc": "DAO_* thân thuộc"
+        },
+        {
+          "name": "dao_dia",
+          "type": "text",
+          "desc": "Tên đạo địa"
+        },
+        {
+          "name": "hau_mon",
+          "type": "ref:map",
+          "desc": "Bãi nối hậu môn"
+        },
+        {
+          "name": "ho_son_thu",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "mau",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "kien_truc",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "am_nhac",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "bi_mat",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "vai_cot_truyen",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "nhap_mon",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "sect_zone": {
+      "file": "sect_zone.csv",
+      "key": "zone_id",
+      "desc": "13 khu chức năng mỗi tông, cùng lưới tọa độ cho 5 tông (file 36).",
+      "cols": [
+        {
+          "name": "zone_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "ref:sect",
+          "desc": ""
+        },
+        {
+          "name": "map_id",
+          "type": "ref:map",
+          "desc": ""
+        },
+        {
+          "name": "ma_khu",
+          "type": "enum:KHU_TONG",
+          "desc": ""
+        },
+        {
+          "name": "tang",
+          "type": "int",
+          "desc": "0 = thấp nhất"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "desc": "Ô"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "desc": "Ô"
+        },
+        {
+          "name": "w",
+          "type": "int",
+          "desc": "Ô"
+        },
+        {
+          "name": "h",
+          "type": "int",
+          "desc": "Ô"
+        },
+        {
+          "name": "rank_yc",
+          "type": "str?",
+          "desc": "Chức vị tối thiểu; trống = ai cũng vào"
+        },
+        {
+          "name": "khach",
+          "type": "bool",
+          "desc": "Khách có Khách Khanh Lệnh vào được"
+        },
+        {
+          "name": "co_che",
+          "type": "text",
+          "desc": "Cơ chế bằng số"
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_tong",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "sect_relation": {
+      "file": "sect_relation.csv",
+      "key": null,
+      "desc": "Quan hệ ngũ hành giữa 5 tông.",
+      "cols": [
+        {
+          "name": "sect_a",
+          "type": "ref:sect",
+          "desc": ""
+        },
+        {
+          "name": "sect_b",
+          "type": "ref:sect",
+          "desc": ""
+        },
+        {
+          "name": "quan_he",
+          "type": "enum:QUAN_HE",
+          "desc": ""
+        },
+        {
+          "name": "hieu_ung",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_lore",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "dao_he": {
+      "file": "dao_he.csv",
+      "key": "dao_id",
+      "desc": "6 hệ đạo chất Tiên Nghịch (file 37).",
+      "cols": [
+        {
+          "name": "dao_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "realm_mo",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "level_mo",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "quest_mo",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "sect_than",
+          "type": "str?",
+          "desc": "Phái thân thuộc; trống = không phái nào"
+        },
+        {
+          "name": "tai_nguyen",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "vong_lap",
+          "type": "enum:VONG_LAP",
+          "desc": ""
+        },
+        {
+          "name": "_ban_chat",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_gameplay",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_cot_truyen",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "dao_cap": {
+      "file": "dao_cap.csv",
+      "key": null,
+      "desc": "10 cấp mỗi hệ đạo: điều kiện, chi phí, hiệu ứng bằng số, thay đổi hình ảnh.",
+      "cols": [
+        {
+          "name": "dao_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "cap",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "level_yc",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "realm_yc",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "chi_phi",
+          "type": "list:str",
+          "desc": "MA:SO;MA:SO"
+        },
+        {
+          "name": "lt",
+          "type": "int",
+          "desc": "Linh thạch"
+        },
+        {
+          "name": "gio_on_duong",
+          "type": "int",
+          "desc": "Giờ online ôn dưỡng (pháp bảo)"
+        },
+        {
+          "name": "diem_ngo",
+          "type": "int",
+          "desc": "Điểm ngộ cần (ý cảnh)"
+        },
+        {
+          "name": "chi_so",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "hieu_ung",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "hien_thi",
+          "type": "text",
+          "desc": "Thay đổi hình ảnh cho art"
+        },
+        {
+          "name": "mo_khoa",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "xung_ban_kinh_o",
+          "type": "int?",
+          "desc": "Bán kính xung thần thức (ô)"
+        },
+        {
+          "name": "xung_hoi_ms",
+          "type": "int?",
+          "desc": "Hồi chiêu xung"
+        }
+      ]
+    },
+    "skill_dao": {
+      "file": "skill_dao.csv",
+      "key": null,
+      "desc": "Thần thông biến hóa theo mốc Ý Cảnh.",
+      "cols": [
+        {
+          "name": "skill_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "ref:sect",
+          "desc": ""
+        },
+        {
+          "name": "y_canh_cap",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "bien_hoa",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "vfx_moi",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "story_arc": {
+      "file": "story_arc.csv",
+      "key": "chuong",
+      "desc": "8 chương cốt truyện GĐ1 theo cảnh giới, gắn hệ đạo và tông.",
+      "cols": [
+        {
+          "name": "chuong",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "realm_id",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "boi_canh",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "xung_dot",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "dao_mo",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "he_lo",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "boss_chuong",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "quest_mo",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "quest_ket",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "tong_vai_tro",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "dao_lu_cap": {
+      "file": "dao_lu_cap.csv",
+      "key": "cap",
+      "desc": "Cấp Duyên đạo lữ.",
+      "cols": [
+        {
+          "name": "cap",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "than_mat_sau_ket",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "quyen_loi",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "cosmetic": {
+      "file": "cosmetic.csv",
+      "key": "cos_id",
+      "desc": "Đồ phô diễn (khung tên, hiệu ứng tên, hào quang, pháp tướng, vệt, khung chat) – không chỉ số.",
+      "cols": [
+        {
+          "name": "cos_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "o",
+          "type": "enum:COS_O",
+          "desc": ""
+        },
+        {
+          "name": "bac",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "nguon_loai",
+          "type": "enum:COS_NGUON",
+          "desc": ""
+        },
+        {
+          "name": "dieu_kien",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "item_id",
+          "type": "str?",
+          "desc": "Nếu lấy dạng vật phẩm"
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_hinh",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "art_spec": {
+      "file": "art_spec.csv",
+      "key": "art_id",
+      "desc": "Luật art cho từng loại hình ảnh: kích thước, khung, bảng màu, mẫu chuẩn, PixelLab, đúng/sai (file 38).",
+      "cols": [
+        {
+          "name": "art_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "kich_thuoc",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "huong",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "khung_hinh",
+          "type": "text",
+          "desc": "Số frame từng hoạt ảnh"
+        },
+        {
+          "name": "bang_mau",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "vien",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "goc_nhin",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "neo",
+          "type": "text",
+          "desc": "Điểm neo/pivot"
+        },
+        {
+          "name": "dat_ten_file",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "mau_chuan",
+          "type": "text",
+          "desc": "Mã ảnh mẫu trong art_ref.csv"
+        },
+        {
+          "name": "pixellab",
+          "type": "text",
+          "desc": "Công cụ + tham số"
+        },
+        {
+          "name": "dung",
+          "type": "text",
+          "desc": "Tiêu chí đạt"
+        },
+        {
+          "name": "sai",
+          "type": "text",
+          "desc": "Lỗi bị trả về"
+        },
+        {
+          "name": "kiem",
+          "type": "text",
+          "desc": "Cách kiểm"
+        }
+      ]
+    },
+    "art_ref": {
+      "file": "art_ref.csv",
+      "key": "ref_id",
+      "desc": "Đường dẫn ảnh mẫu đã duyệt trong dự án; Claude Code điền duong_dan ở bước T1.",
+      "cols": [
+        {
+          "name": "ref_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "art_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "mo_ta",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "duong_dan",
+          "type": "text",
+          "desc": "Điền khi tích hợp"
+        },
+        {
+          "name": "trang_thai",
+          "type": "text",
+          "desc": "CHO_DIEN / DA_DIEN"
+        }
+      ]
+    },
+    "dev_spec": {
+      "file": "dev_spec.csv",
+      "key": "dev_id",
+      "desc": "Luật dev cho từng hệ thống: module, bảng, máy trạng thái, gói tin, server quyết gì, cấm gì, test chấp nhận (file 38).",
+      "cols": [
+        {
+          "name": "dev_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "module",
+          "type": "text",
+          "desc": "Namespace C#"
+        },
+        {
+          "name": "bang",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "may_trang_thai",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "goi_tin",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "server_quyet",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "client_chi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "cam",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "test_chap_nhan",
+          "type": "text",
+          "desc": "Cho/Khi/Thì"
+        },
+        {
+          "name": "log",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "file_gdd",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "realm_quyen_loi": {
+      "file": "realm_quyen_loi.csv",
+      "key": "realm_id",
+      "desc": "Lên cảnh giới này được làm gì, quyền lợi gì, chơi cùng ai, mất bao lâu (file 38).",
+      "cols": [
+        {
+          "name": "realm_id",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "gio_choi_uoc",
+          "type": "text",
+          "desc": "Giờ chơi quy đổi để qua"
+        },
+        {
+          "name": "mo_map",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "mo_he",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "mo_tinh_nang",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "mo_hoat_dong",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "chuc_vi_tong",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ngoai_hinh",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "dong_doi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "muc_tieu_ngan",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "muc_tieu_dai",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "boss_value": {
+      "file": "boss_value.csv",
+      "key": "boss_id",
+      "desc": "Săn boss có đáng không: phần thưởng kỳ vọng so với cày bãi cùng thời gian (file 38).",
+      "cols": [
+        {
+          "name": "boss_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "cap",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "lich",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "so_nguoi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "phut",
+          "type": "int",
+          "desc": "Phút gồm chờ + đánh"
+        },
+        {
+          "name": "lt_cay_cung_thoi_gian",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "lt_ky_vong_dong",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "lt_ky_vong_vang",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "doc_quyen",
+          "type": "text",
+          "desc": "Thứ chỉ boss mới cho"
+        },
+        {
+          "name": "he_so_dang",
+          "type": "text",
+          "desc": "Thưởng boss / cày cùng thời gian"
+        },
+        {
+          "name": "ket_luan",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "kiem_cheo": {
+      "file": "kiem_cheo.csv",
+      "key": "kc_id",
+      "desc": "Khẳng định kiểm chéo cho 2–3 AI (file 39).",
+      "cols": [
+        {
+          "name": "kc_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "nhom",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "khang_dinh",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "cach_kiem",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "file",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ai",
+          "type": "text",
+          "desc": "A/B/C"
+        }
+      ]
+    },
+    "sect": {
+      "file": "sect.csv",
+      "key": "sect_id",
+      "desc": "5 phái: hệ, kiểu đánh, vũ khí, tiềm năng chính, 2 nhánh chân truyền, hệ số v9 từ mô phỏng.",
+      "cols": [
+        {
+          "name": "sect_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "he",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "kieu_danh",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "vu_khi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "tiem_nang_chinh",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "chan_truyen_a",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "chan_truyen_b",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "danh_thuong_bp",
+          "type": "int?",
+          "desc": "Hệ số đánh thường của phái (v9)"
+        },
+        {
+          "name": "toc_chay_bp",
+          "type": "int?",
+          "desc": "Tốc chạy so với chuẩn (cận chiến 11000)"
+        }
+      ]
+    },
+    "fashion_slot": {
+      "file": "fashion_slot.csv",
+      "key": "slot_id",
+      "desc": "Ô ghép lớp nhân vật: thứ tự vẽ, neo, cách vẽ.",
+      "cols": [
+        {
+          "name": "slot_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "lop_z",
+          "type": "int?",
+          "desc": "Thứ tự vẽ: nhỏ vẽ trước (dưới)"
+        },
+        {
+          "name": "neo",
+          "type": "text",
+          "desc": "Điểm neo pixel trong khung 96×96 của CHR_BODY"
+        },
+        {
+          "name": "hoat_anh",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "cach_lam",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "gio_ve_moi_mon",
+          "type": "int?",
+          "desc": "Giờ vẽ ước tính mỗi món, 1 giới tính"
+        }
+      ]
+    },
+    "fashion_piece": {
+      "file": "fashion_piece.csv",
+      "key": "piece_id",
+      "desc": "Mọi món ngoại hình (trang phục cảnh giới, thời trang, mặt nạ, vũ khí, lưng, mũ, hào quang, tọa kỵ) và ô của nó.",
+      "cols": [
+        {
+          "name": "piece_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "slot_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "gioi",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "kieu_ve",
+          "type": "str",
+          "desc": "NEW vẽ mới | ACC bộ gốc + phụ kiện | RECOLOR đổi màu"
+        },
+        {
+          "name": "goc",
+          "type": "str?",
+          "desc": "Bộ gốc khi kieu_ve ACC/RECOLOR"
+        },
+        {
+          "name": "pack_id",
+          "type": "str",
+          "desc": "Gói nội dung chứa món"
+        },
+        {
+          "name": "chi_so",
+          "type": "str?",
+          "desc": "Chỉ số buff (ATK/HP/TU_VI/ROI_DO) hoặc STAT"
+        },
+        {
+          "name": "gia_tri_bp",
+          "type": "int?",
+          "desc": "Giá trị buff, bp"
+        },
+        {
+          "name": "gio_ve",
+          "type": "int?",
+          "desc": "Tổng giờ vẽ (2 giới tính nếu là trang phục)"
+        },
+        {
+          "name": "sprite",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_hinh",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "fashion_set": {
+      "file": "fashion_set.csv",
+      "key": "set_id",
+      "desc": "Bộ thời trang sự kiện: buff 2/3/4 món.",
+      "cols": [
+        {
+          "name": "set_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "pack_id",
+          "type": "str",
+          "desc": "Gói nội dung chứa món"
+        },
+        {
+          "name": "mon",
+          "type": "str",
+          "desc": "Danh sách piece_id, cách nhau ;"
+        },
+        {
+          "name": "buff_2",
+          "type": "str?",
+          "desc": "Buff khi mặc đủ 2 món (CHI_SO:bp)"
+        },
+        {
+          "name": "buff_3",
+          "type": "str?",
+          "desc": "Buff 3 món"
+        },
+        {
+          "name": "buff_4",
+          "type": "str?",
+          "desc": "Buff 4 món"
+        },
+        {
+          "name": "han",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "fashion_collection": {
+      "file": "fashion_collection.csv",
+      "key": "moc",
+      "desc": "Mốc sưu tầm thời trang vĩnh viễn.",
+      "cols": [
+        {
+          "name": "moc",
+          "type": "int",
+          "desc": "Số món vĩnh viễn khác nhau cần có"
+        },
+        {
+          "name": "buff",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "danh_hieu",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "cach_tinh",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "fashion_cap": {
+      "file": "fashion_cap.csv",
+      "key": "chi_so",
+      "desc": "Trần tổng buff từ thời trang.",
+      "cols": [
+        {
+          "name": "chi_so",
+          "type": "str",
+          "desc": "Chỉ số buff (ATK/HP/TU_VI/ROI_DO) hoặc STAT"
+        },
+        {
+          "name": "tran_bp",
+          "type": "int?",
+          "desc": "Trần tổng buff thời trang"
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "content_pack": {
+      "file": "content_pack.csv",
+      "key": "pack_id",
+      "desc": "Gói nội dung: đơn vị thêm sự kiện/món mới không sửa code.",
+      "cols": [
+        {
+          "name": "pack_id",
+          "type": "str",
+          "desc": "Gói nội dung chứa món"
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "bat_dau",
+          "type": "str?",
+          "desc": "MM-DD giờ server"
+        },
+        {
+          "name": "ket_thuc",
+          "type": "str?",
+          "desc": "MM-DD"
+        },
+        {
+          "name": "event_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "shop_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "set_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mon",
+          "type": "str",
+          "desc": "Danh sách piece_id, cách nhau ;"
+        },
+        {
+          "name": "trang_thai",
+          "type": "str?",
+          "desc": "Buff làm điều kiện"
+        }
+      ]
+    },
+    "combo": {
+      "file": "combo.csv",
+      "key": "combo_id",
+      "desc": "Phối hợp chiêu nội phái và phản ứng ngũ hành tương sinh giữa 2 người.",
+      "cols": [
+        {
+          "name": "combo_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "sect_dat",
+          "type": "str?",
+          "desc": "Phái đặt trạng thái"
+        },
+        {
+          "name": "skill_dat",
+          "type": "str?",
+          "desc": "Chiêu đặt trạng thái (ANY = bất kỳ)"
+        },
+        {
+          "name": "trang_thai",
+          "type": "str?",
+          "desc": "Buff làm điều kiện"
+        },
+        {
+          "name": "sect_an",
+          "type": "str?",
+          "desc": "Phái ăn combo"
+        },
+        {
+          "name": "skill_an",
+          "type": "str?",
+          "desc": "Chiêu ăn combo"
+        },
+        {
+          "name": "effect_thuong",
+          "type": "str?",
+          "desc": "Effect thưởng (đã gắn vào chiêu ăn)"
+        },
+        {
+          "name": "gia_tri_lv1",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri_lv10",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "tieu_hao",
+          "type": "int?",
+          "desc": "1 = xóa trạng thái sau đòn (CONSUME_BUFF)"
+        },
+        {
+          "name": "cua_so_ms",
+          "type": "str?",
+          "desc": "Thời gian trạng thái tồn tại = cửa sổ bấm"
+        },
+        {
+          "name": "nhip_ms",
+          "type": "str?",
+          "desc": "Combo lặp tối đa 1 lần mỗi nhịp này"
+        },
+        {
+          "name": "thu_tu_bam",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "vfx_phan_ung",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sfx_phan_ung",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "cach_day",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_vi_sao_hay",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "loi_ich_uoc_tinh",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "vfx_spec": {
+      "file": "vfx_spec.csv",
+      "key": "vfx_id",
+      "desc": "Đặc tả hiệu ứng top-down cho mọi chiêu chủ động, chiêu quái/boss, phản ứng combo.",
+      "cols": [
+        {
+          "name": "vfx_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "nguon",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "hinh",
+          "type": "str",
+          "desc": "Hình vùng hiển thị"
+        },
+        {
+          "name": "kich_thuoc_o",
+          "type": "str?",
+          "desc": "Kích thước theo ô (1 ô = 64 px, khớp tile 64×64)"
+        },
+        {
+          "name": "mo_ta_vung",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "canh_bao_ms",
+          "type": "str?",
+          "desc": "Thời gian vùng cảnh báo trước khi gây sát thương"
+        },
+        {
+          "name": "mau_chinh",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mau_phu",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "lop",
+          "type": "str?",
+          "desc": "Lớp vẽ: DECAL_DAT dưới nhân vật | TREN_NHAN_VAT"
+        },
+        {
+          "name": "frame_trung",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "hit_stop_ms",
+          "type": "int?",
+          "desc": "Dừng hình khi trúng (cảm giác đòn)"
+        },
+        {
+          "name": "rung_man_px",
+          "type": "int?",
+          "desc": "Biên độ rung màn"
+        },
+        {
+          "name": "so_sat_thuong",
+          "type": "str?",
+          "desc": "Kiểu số sát thương bay lên"
+        },
+        {
+          "name": "khung_hinh",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "do_ro",
+          "type": "text",
+          "desc": "Độ trong suốt theo người nhìn"
+        },
+        {
+          "name": "am_thanh",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "bo_di_mat_gi": {
+      "file": "bo_di_mat_gi.csv",
+      "key": "ma",
+      "desc": "Đồ thị bỏ đi thì mất gì cho mọi thẻ tồn tại (sinh tự động).",
+      "cols": [
+        {
+          "name": "ma",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "nhom",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "so_phu_thuoc",
+          "type": "int?",
+          "desc": "Số dòng dữ liệu khác tham chiếu tới thẻ này"
+        },
+        {
+          "name": "so_noi_toi",
+          "type": "int?",
+          "desc": "Số thứ thẻ này nối tới"
+        },
+        {
+          "name": "bo_di_mat",
+          "type": "text",
+          "desc": "Bỏ đi thì mất gì (sinh từ đồ thị tham chiếu)"
+        },
+        {
+          "name": "muc_do",
+          "type": "str",
+          "desc": "CAO ≥5 phụ thuộc | VUA 1–4 | THAP 0 (chỉ mất tác dụng của chính nó)"
+        }
+      ]
+    },
+    "item_effect": {
+      "file": "item_effect.csv",
+      "key": "item_id",
+      "desc": "Tác dụng vật phẩm dùng được (thuốc) bằng effect.",
+      "cols": [
+        {
+          "name": "item_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "effects",
+          "type": "str",
+          "desc": "Effect khi dùng"
+        },
+        {
+          "name": "hoi_chieu_ms",
+          "type": "int?",
+          "desc": "Hồi chiêu sau khi dùng"
+        },
+        {
+          "name": "nhom_hoi_chieu",
+          "type": "str?",
+          "desc": "Món cùng nhóm dùng chung hồi chiêu"
+        }
+      ]
+    },
+    "cuong_hoa_bac": {
+      "file": "cuong_hoa_bac.csv",
+      "key": "bac",
+      "desc": "Hệ số phí cường hóa theo bậc trang bị (v9, mô phỏng kinh tế).",
+      "cols": [
+        {
+          "name": "bac",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "he_so_phi_x10",
+          "type": "int?",
+          "desc": "Hệ số phí cường hóa ×10 (v9)"
+        },
+        {
+          "name": "he_so_cu_x10",
+          "type": "int?",
+          "desc": "Hệ số cũ (bậc+1)×10, để so sánh"
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "sect_identity": {
+      "file": "sect_identity.csv",
+      "key": "sect_id",
+      "desc": "Bản sắc 5 phái: mục tiêu và kết quả mô phỏng (thang 0–10).",
+      "cols": [
+        {
+          "name": "sect_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "muc_tieu_don",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "muc_tieu_don_quai",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "muc_tieu_song",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "muc_tieu_khong",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "muc_tieu_ho_tro",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mo_phong_don",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mo_phong_don_quai",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mo_phong_song",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mo_phong_khong",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mo_phong_ho_tro",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "dps_boss_tb",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "quai_moi_phut_tb",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mat_mau_pct_phut",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "he_so_don",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "he_so_dien_rong",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "pvp_he_so": {
+      "file": "pvp_he_so.csv",
+      "key": "",
+      "desc": "Hệ số sát thương PvP theo phái × mốc level (nội suy giữa mốc).",
+      "cols": [
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "level",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "he_so_bp",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "pvp_matrix": {
+      "file": "pvp_matrix.csv",
+      "key": "",
+      "desc": "Tỉ lệ thắng PvP từng cặp phái theo level (mô phỏng).",
+      "cols": [
+        {
+          "name": "level",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "sect_a",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sect_b",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_thang_a",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "giay_tb",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "quan_he",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "team_sim": {
+      "file": "team_sim.csv",
+      "key": "",
+      "desc": "Đội 5 người: cùng phái vs đủ ngũ hành.",
+      "cols": [
+        {
+          "name": "level",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "doi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "dps_boss",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "song_tuong_doi",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "dap_quai_phut",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "econ_sim": {
+      "file": "econ_sim.csv",
+      "key": "",
+      "desc": "Mô phỏng kinh tế theo kiểu người chơi × cảnh giới.",
+      "cols": [
+        {
+          "name": "arch",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "canh_gioi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "so_ngay",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "lt_vao",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ty_le_ra_vao",
+          "type": "str?",
+          "desc": "LT tiêu / LT kiếm (mục tiêu 0,85–0,97)"
+        },
+        {
+          "name": "thuoc_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "cuong_hoa_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "he_dao_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "gia_toc_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "dong_phu_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "khac_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "boss_pct_vao",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ton_cuoi_ngay_thu_nhap",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "cuong_hoa_dat",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "cuong_hoa_khuyen",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "he_dao_cap",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "dong_phu",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "econ_thuoc": {
+      "file": "econ_thuoc.csv",
+      "key": "canh_gioi",
+      "desc": "Tiền thuốc so với thu nhập (luật ≤ 15%).",
+      "cols": [
+        {
+          "name": "canh_gioi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "thuoc_moi_gio",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "thu_nhap_gio",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ty_le",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ty_le_can_chien_max",
+          "type": "str?",
+          "desc": "Phái mất máu nhiều nhất: tiền thuốc / thu nhập (≤ 0,15)"
+        }
+      ]
+    },
+    "econ_quai_nguy_hiem": {
+      "file": "econ_quai_nguy_hiem.csv",
+      "key": "canh_gioi",
+      "desc": "Hệ số sát thương quái thường theo cảnh giới (v9).",
+      "cols": [
+        {
+          "name": "canh_gioi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "he_so_sat_thuong_quai_thuong",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mat_mau_rong_pct_phut_tb",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mat_mau_rong_pct_phut_can_chien_max",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "tinh_luyen": {
+      "file": "tinh_luyen.csv",
+      "key": "cap",
+      "desc": "Tinh luyện dòng phụ cấp 1–5 (file 04 §5; v10.1 thêm phí theo giờ thu nhập).",
+      "cols": [
+        {
+          "name": "cap",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_bp",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "that_bai",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "stn_tinhluyen",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "gio_thu_nhap_moi_lan",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "tang_gia_tri_bp",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "ky_vong_gio",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "tinh_luyen_luat": {
+      "file": "tinh_luyen_luat.csv",
+      "key": "khoa",
+      "desc": "Luật Tinh Luyện (v10.1).",
+      "cols": [
+        {
+          "name": "khoa",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "dong_phu": {
+      "file": "dong_phu.csv",
+      "key": "dong_id",
+      "desc": "Dòng phụ trang bị (file 04 §2.4, v10.1 đưa vào CSV).",
+      "cols": [
+        {
+          "name": "dong_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "o_ra",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "max_bac1",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "max_bac7",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "don_vi",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "chi_pve",
+          "type": "int?",
+          "desc": ""
+        }
+      ]
+    },
+    "dong_phu_luat": {
+      "file": "dong_phu_luat.csv",
+      "key": "khoa",
+      "desc": "Luật tẩy dòng phụ (v10.1).",
+      "cols": [
+        {
+          "name": "khoa",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "gift_code_loai": {
+      "file": "gift_code_loai.csv",
+      "key": "loai",
+      "desc": "Loại gift code + trần quà (v10.1).",
+      "cols": [
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "luot_moi_tk",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "han_ngay",
+          "type": "int?",
+          "desc": "Hạn của dòng bán (0 = vĩnh viễn) – theo han_su_dung"
+        },
+        {
+          "name": "tran_gio_thu_nhap",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "qua_mau",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "khi_nao",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "gift_code_luat": {
+      "file": "gift_code_luat.csv",
+      "key": "khoa",
+      "desc": "Luật gift code (v10.1).",
+      "cols": [
+        {
+          "name": "khoa",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "boss_object": {
+      "file": "boss_object.csv",
+      "key": "obj_id",
+      "desc": "Thực thể boss triệu hồi (v10.1).",
+      "cols": [
+        {
+          "name": "obj_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "boss_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "hp_pct_boss_bp",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "cong_pct_boss_bp",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "ai_profile",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "chet_khi_boss_chet",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "tam_ma_phai": {
+      "file": "tam_ma_phai.csv",
+      "key": "",
+      "desc": "Hệ số bóng Tâm Ma riêng (phái, kiếp) (v10, từ mô phỏng).",
+      "cols": [
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "den_realm",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "he_so_bong_bp",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "su_kien_xu": {
+      "file": "su_kien_xu.csv",
+      "key": "khoa",
+      "desc": "Xu sự kiện mỗi ngày (dùng cho mọi sự kiện).",
+      "cols": [
+        {
+          "name": "khoa",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "han_su_dung": {
+      "file": "han_su_dung.csv",
+      "key": "han_id",
+      "desc": "Các mức hạn dùng và giá so với vĩnh viễn.",
+      "cols": [
+        {
+          "name": "han_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "so_ngay",
+          "type": "int?",
+          "desc": "Số ngày (0 = vĩnh viễn)"
+        },
+        {
+          "name": "ti_le_gia_bp",
+          "type": "int?",
+          "desc": "Giá so với giá vĩnh viễn"
+        },
+        {
+          "name": "cach_nhan",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "fashion_roll": {
+      "file": "fashion_roll.csv",
+      "key": "",
+      "desc": "Chỉ số ngẫu nhiên của mặt nạ / ngoại hình vũ khí sự kiện (tỉ lệ công khai).",
+      "cols": [
+        {
+          "name": "roll_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "chi_so",
+          "type": "str?",
+          "desc": "Chỉ số buff (ATK/HP/TU_VI/ROI_DO) hoặc STAT"
+        },
+        {
+          "name": "trong_so_dong",
+          "type": "int?",
+          "desc": "Trọng số chọn dòng chỉ số"
+        },
+        {
+          "name": "pham",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ten_pham",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_pham_bp",
+          "type": "int?",
+          "desc": "Tỉ lệ phẩm (công khai)"
+        },
+        {
+          "name": "gia_tri_min_bp",
+          "type": "int?",
+          "desc": "Giá trị nhỏ nhất của phẩm"
+        },
+        {
+          "name": "gia_tri_max_bp",
+          "type": "int?",
+          "desc": "Giá trị lớn nhất"
+        },
+        {
+          "name": "tay_gia_tri_xu",
+          "type": "int?",
+          "desc": "Giá tẩy giá trị (giữ dòng)"
+        },
+        {
+          "name": "doi_dong_xu",
+          "type": "int?",
+          "desc": "Giá đổi dòng"
+        },
+        {
+          "name": "tien_te_tay",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "cong_khai",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "deco_theme": {
+      "file": "deco_theme.csv",
+      "key": "theme_id",
+      "desc": "Chủ đề trang trí theo mùa lễ.",
+      "cols": [
+        {
+          "name": "theme_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "pack_id",
+          "type": "str",
+          "desc": "Gói nội dung chứa món"
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "mo_ta",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "thoi_tiet_vfx",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "nhac",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mau_lut",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "lut_file",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "gio_ve",
+          "type": "int?",
+          "desc": "Tổng giờ vẽ (2 giới tính nếu là trang phục)"
+        }
+      ]
+    },
+    "deco_prop": {
+      "file": "deco_prop.csv",
+      "key": "prop_id",
+      "desc": "Đạo cụ trang trí theo chủ đề × loại chỗ.",
+      "cols": [
+        {
+          "name": "prop_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "theme_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "loai_cho",
+          "type": "str?",
+          "desc": "Loại điểm DECO_SLOT"
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "sprite",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "kich_thuoc",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "gio_ve",
+          "type": "int?",
+          "desc": "Tổng giờ vẽ (2 giới tính nếu là trang phục)"
+        },
+        {
+          "name": "mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "deco_quota": {
+      "file": "deco_quota.csv",
+      "key": "",
+      "desc": "Số điểm trang trí mỗi map theo loại chỗ.",
+      "cols": [
+        {
+          "name": "map_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "loai_cho",
+          "type": "str?",
+          "desc": "Loại điểm DECO_SLOT"
+        },
+        {
+          "name": "so_cho",
+          "type": "int?",
+          "desc": "Số điểm đặt trên map"
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "lich_ngay": {
+      "file": "lich_ngay.csv",
+      "key": "",
+      "desc": "Lịch khung giờ hoạt động trong ngày/tuần.",
+      "cols": [
+        {
+          "name": "ngay",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "gio",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "phut",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "act_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "quy_mo",
+          "type": "str?",
+          "desc": "SERVER | TONG | GIA_TOC | PHONG"
+        },
+        {
+          "name": "uoc_ccu_bp",
+          "type": "int?",
+          "desc": "Ước % người online tham gia"
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "doat_bao_rule": {
+      "file": "doat_bao_rule.csv",
+      "key": "khoa",
+      "desc": "Luật Huyết Hoang Đoạt Bảo.",
+      "cols": [
+        {
+          "name": "khoa",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "chieu_van": {
+      "file": "chieu_van.csv",
+      "key": "cv_id",
+      "desc": "Chiêu Văn: hiệu ứng, giá trị cấp 1→5, hình dạng/phái được khắc.",
+      "cols": [
+        {
+          "name": "cv_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "hieu_ung",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri_cap1_bp",
+          "type": "int?",
+          "desc": "Giá trị cấp 1"
+        },
+        {
+          "name": "gia_tri_cap5_bp",
+          "type": "int?",
+          "desc": "Giá trị cấp 5"
+        },
+        {
+          "name": "hinh_dang_ap_dung",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "phai_cho_phep",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "vfx_tham_so",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "pvp_he_so_bp",
+          "type": "int?",
+          "desc": "Hệ số trong PvP"
+        },
+        {
+          "name": "ghi_chu",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "he_so_quy_doi_bp",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "diem_suc_manh_bp",
+          "type": "int?",
+          "desc": ""
+        }
+      ]
+    },
+    "chieu_khieu": {
+      "file": "chieu_khieu.csv",
+      "key": "khieu",
+      "desc": "Khiếu chiêu: điều kiện mở.",
+      "cols": [
+        {
+          "name": "khieu",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "dieu_kien",
+          "type": "text",
+          "desc": "Điều kiện thêm ngoài level (mã chức vị)"
+        },
+        {
+          "name": "gia_tri",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "mo_ta",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "tran_tong_bp",
+          "type": "int?",
+          "desc": "Trần tổng mọi Chiêu Văn"
+        },
+        {
+          "name": "ghep",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "agent_skill": {
+      "file": "agent_skill.csv",
+      "key": "ma",
+      "desc": "Agent skill và subagent cho Claude Code (file 46).",
+      "cols": [
+        {
+          "name": "ma",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "dung_khi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "lam_gi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "cong_kiem",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "luot",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "ban_that",
+          "type": "text?",
+          "desc": "Tên skill/subagent thật trong GOI_LOP1/skills|agents (v12)"
+        }
+      ]
+    },
+    "cam_nang_trang": {
+      "file": "cam_nang_trang.csv",
+      "key": "trang_id",
+      "desc": "Trang cẩm nang người chơi và nguồn dữ liệu (file 44).",
+      "cols": [
+        {
+          "name": "trang_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "noi_dung",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "nguon_du_lieu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "ket_dan_pham": {
+      "file": "ket_dan_pham.csv",
+      "key": "pham",
+      "desc": "Phẩm Kết Đan theo % máu còn sau kiếp.",
+      "cols": [
+        {
+          "name": "pham",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "hp_con_pct_min",
+          "type": "str?",
+          "desc": "% máu còn tối thiểu sau đợt 6 để đạt phẩm"
+        },
+        {
+          "name": "thuong_hp_bp",
+          "type": "int?",
+          "desc": "HP tối đa thêm vĩnh viễn"
+        },
+        {
+          "name": "thien_tuong_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "thong_bao_server",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "tay_dan",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "kiep_sim": {
+      "file": "kiep_sim.csv",
+      "key": "den_realm",
+      "desc": "Mô phỏng Thiên Kiếp + Tâm Ma (file 47).",
+      "cols": [
+        {
+          "name": "den_realm",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "canh_gioi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "k_R_bp",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "tam_ma_hs_bp",
+          "type": "str?",
+          "desc": "Chỉ số bóng so với người chơi"
+        },
+        {
+          "name": "co_chuan_bi",
+          "type": "str?",
+          "desc": "Tỉ lệ qua kiếp có chuẩn bị"
+        },
+        {
+          "name": "khong_chuan_bi",
+          "type": "str?",
+          "desc": "Tỉ lệ qua kiếp không chuẩn bị"
+        },
+        {
+          "name": "qua_set_co_chuan_bi",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "thang_tam_ma_khi_qua_set",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "co_chuan_bi_KIM",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "co_chuan_bi_THO",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "co_chuan_bi_HOA",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "co_chuan_bi_THUY",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "co_chuan_bi_MOC",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "hp_con_tb_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pham_1_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pham_2_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pham_3_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pham_4_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pham_5_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pham_6_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pham_7_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pham_8_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pham_9_pct",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "chieu_van_pvp_test": {
+      "file": "chieu_van_pvp_test.csv",
+      "key": "",
+      "desc": "Một phái có Chiêu Văn, 4 phái không: tỉ lệ thắng PvP.",
+      "cols": [
+        {
+          "name": "level",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "khong_chieu_van",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "them_100",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "them_pvp",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "playtest_moc": {
+      "file": "playtest_moc.csv",
+      "key": "",
+      "desc": "Thử chơi: ngày tới từng cảnh giới.",
+      "cols": [
+        {
+          "name": "arch",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_R1",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_R2",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_R3",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_R4",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_R5",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_R6",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_R7",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "level_ngay_30",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "level_ngay_90",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "tong_lan_do_kiep",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "lan_truot",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_lv63",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sao_tinh_luyen_260",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "luot_tay_260",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "playtest_kinhte": {
+      "file": "playtest_kinhte.csv",
+      "key": "",
+      "desc": "Thử chơi: kinh tế theo cảnh giới.",
+      "cols": [
+        {
+          "name": "arch",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "canh_gioi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "so_ngay",
+          "type": "int?",
+          "desc": "Số ngày (0 = vĩnh viễn)"
+        },
+        {
+          "name": "tieu_tren_kiem",
+          "type": "str?",
+          "desc": "LT tiêu / LT kiếm"
+        },
+        {
+          "name": "thuoc_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "cuong_hoa_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "tinh_luyen_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "tay_dp_pct",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ton_cuoi_ngay_thu_nhap",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "playtest_kiep": {
+      "file": "playtest_kiep.csv",
+      "key": "",
+      "desc": "Thử chơi: số lần độ kiếp mỗi cảnh giới.",
+      "cols": [
+        {
+          "name": "arch",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "den",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "so_lan",
+          "type": "int?",
+          "desc": ""
+        }
+      ]
+    },
+    "playtest_sukien": {
+      "file": "playtest_sukien.csv",
+      "key": "",
+      "desc": "Thử chơi: kết quả từng sự kiện.",
+      "cols": [
+        {
+          "name": "arch",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "pack_id",
+          "type": "str",
+          "desc": "Gói nội dung chứa món"
+        },
+        {
+          "name": "ngay_tham_gia",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "xu_con",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ban_3_ngay_tich",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "mat_na_pham",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "lan_tay",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_dat_pham_muon",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "trang_phuc",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "playtest_doatbao": {
+      "file": "playtest_doatbao.csv",
+      "key": "",
+      "desc": "Thử chơi: Huyết Hoang Đoạt Bảo.",
+      "cols": [
+        {
+          "name": "arch",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "sect_id",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "phien",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_rut",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "tan_hon",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "chieu_van",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "lt_moi_phien",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "lt_moi_gio_quy_doi",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "gap_cay_cung_thoi_gian",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "boss_v11": {
+      "file": "boss_v11.csv",
+      "key": "boss_id",
+      "desc": "v11 Q64: 61 boss theo truyện; chỉ số lấy theo khuon_chi_so (boss.csv). Mô tả: claude/phan-tich-sau-noi-dung.md §2",
+      "cols": [
+        {
+          "name": "boss_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "realm_id",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "_canh_gioi",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "khuon_chi_so",
+          "type": "ref:boss",
+          "desc": ""
+        },
+        {
+          "name": "level",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "khuon",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "nhan",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_chuong",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "giet_duoc",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "co_buoc2",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "thuan_phuc",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "kiem_lai",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "_ten_goc",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "_co_che",
+          "type": "text?",
+          "desc": ""
+        }
+      ]
+    },
+    "co_buoc2": {
+      "file": "co_buoc2.csv",
+      "key": "co_id",
+      "desc": "v11 Q74: cờ 11 tuyến truyện chừa Bước 2",
+      "cols": [
+        {
+          "name": "co_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_tuyen",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "dat_boi",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ket_buoc1",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "doc_boi",
+          "type": "str",
+          "desc": ""
+        }
+      ]
+    },
+    "do_tinh_luat": {
+      "file": "do_tinh_luat.csv",
+      "key": "do_tinh",
+      "desc": "v11 Q69: độ tinh 90–100, trọng số /10000",
+      "cols": [
+        {
+          "name": "do_tinh",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "trong_so",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "nhan",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "pet_story": {
+      "file": "pet_story.csv",
+      "key": "pet_id",
+      "desc": "v11 Q66/Q76: thú theo truyện, thuần phục, môi trường nuôi",
+      "cols": [
+        {
+          "name": "pet_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_ten_goc",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "he",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "realm_mo",
+          "type": "ref:realm?",
+          "desc": ""
+        },
+        {
+          "name": "than_thuc_can",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "nguon",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "nhan",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_chuong",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "map_moi_truong",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "he_so_moi_truong_bp",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "thanh_no",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "kiem_lai",
+          "type": "bool",
+          "desc": ""
+        }
+      ]
+    },
+    "pham_tam": {
+      "file": "pham_tam.csv",
+      "key": "dong_id",
+      "desc": "v11 Q68: dòng Phàm Tâm sau Hóa Phàm",
+      "cols": [
+        {
+          "name": "dong_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "don_vi",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "min",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "max",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "so_dong",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "tay_khi",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "khoa_khi",
+          "type": "ref:realm",
+          "desc": ""
+        }
+      ]
+    },
+    "phap_bao_bac": {
+      "file": "phap_bao_bac.csv",
+      "key": null,
+      "desc": "v11 Q75: pháp bảo 5 bậc × 4 phẩm",
+      "cols": [
+        {
+          "name": "bac_id",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "realm_mo",
+          "type": "ref:realm?",
+          "desc": ""
+        },
+        {
+          "name": "so_chieu",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "khi_linh",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "co_dong_buoc2",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "pham",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "he_so_bp",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "nang_cap",
+          "type": "str",
+          "desc": ""
+        }
+      ]
+    },
+    "tan_hon": {
+      "file": "tan_hon.csv",
+      "key": "tan_hon_id",
+      "desc": "v11 Q71: 3 tàn hồn dẫn đường",
+      "cols": [
+        {
+          "name": "tan_hon_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "vai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "realm_tu",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "realm_den",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "bay",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "nut_cam_nang",
+          "type": "bool",
+          "desc": ""
+        }
+      ]
+    },
+    "y_canh_nhanh": {
+      "file": "y_canh_nhanh.csv",
+      "key": "nhanh_id",
+      "desc": "v11 Q82 (sửa Q67 sau G7): 3 Ý Cảnh thật của Bước 1",
+      "cols": [
+        {
+          "name": "nhanh_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "vai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "bang_mau",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "hat_ban_nguyen",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_chuong",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "kiem_lai",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "realm_chon_chinh",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "realm_cham_nhan_qua",
+          "type": "ref:realm",
+          "desc": "Nhân Quả chỉ chạm (đạo của Thiên Vận Tử)"
+        },
+        {
+          "name": "mat_tien_do_doi_bp",
+          "type": "int",
+          "desc": ""
+        }
+      ]
+    },
+    "ten_rieng": {
+      "file": "ten_rieng.csv",
+      "key": "ten_id",
+      "desc": "v11 Q07/H5/LT35: tên riêng theo truyện. _ten_b = bộ B (lái nhẹ, CHỈ test kín); _ten_a = bộ A tự đặt, bắt buộc điền trước mọi thứ công khai. Client hiển thị theo cờ server_config.bo_ten.",
+      "cols": [
+        {
+          "name": "ten_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": "NGUOI/THE_LUC/DIA_DANH/THU/BAO_VAT/THUAT"
+        },
+        {
+          "name": "_ten_goc",
+          "type": "text",
+          "desc": "tên gốc truyện, chỉ để soát"
+        },
+        {
+          "name": "_ten_b",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_ten_a",
+          "type": "text?",
+          "desc": "trống = chưa đặt"
+        },
+        {
+          "name": "_lien_ket",
+          "type": "text?",
+          "desc": ""
+        }
+      ]
+    },
+    "co_giao_dich": {
+      "file": "co_giao_dich.csv",
+      "key": "luat_id",
+      "desc": "v11 Q53: luật cờ giao dịch; tools/v11/ap_giao_dich.py áp vào item.csv",
+      "cols": [
+        {
+          "name": "luat_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "khoa_mac_dinh",
+          "type": "str",
+          "desc": "KHONG/KHI_NHAN/KHI_DUNG"
+        },
+        {
+          "name": "ap_cho",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "quyet_dinh",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "tan_hon_loi": {
+      "file": "tan_hon_loi.csv",
+      "key": "loi_id",
+      "desc": "v11 Q71: lời 3 tàn hồn theo mốc mở tính năng (file 07 §3b); tối đa 2 dòng; nút mở trang cẩm nang",
+      "cols": [
+        {
+          "name": "loi_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "tan_hon_id",
+          "type": "ref:tan_hon",
+          "desc": ""
+        },
+        {
+          "name": "moc",
+          "type": "str",
+          "desc": "mốc/tính năng kích hoạt"
+        },
+        {
+          "name": "_loi",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "trang_cam_nang",
+          "type": "ref:cam_nang_trang",
+          "desc": ""
+        }
+      ]
+    },
+    "phap_bao": {
+      "file": "phap_bao.csv",
+      "key": "pb_id",
+      "desc": "v11 Q75: pháp bảo cụ thể theo 5 bậc (cây truyện 8.1). Chưa nhận chủ: giao dịch; nhận chủ: khóa (Q53). Bậc 5 chưa có món (chừa Bước 2).",
+      "cols": [
+        {
+          "name": "pb_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "bac_id",
+          "type": "str",
+          "desc": "phap_bao_bac.bac_id"
+        },
+        {
+          "name": "ten_id",
+          "type": "ref:ten_rieng?",
+          "desc": "trống = tên chung, không cần bộ B"
+        },
+        {
+          "name": "_ten_goc",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "realm_co",
+          "type": "ref:realm",
+          "desc": "cảnh giới có được (tiên bảo phát huy đủ ở Anh Biến – Tiên Lực)"
+        },
+        {
+          "name": "nguon",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "ban_menh_duoc",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "nhanh_hop",
+          "type": "str?",
+          "desc": "YC_* (Ý Cảnh) hoặc TD_* (Thuật Đạo)"
+        },
+        {
+          "name": "_chuong",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "kiem_lai",
+          "type": "bool",
+          "desc": ""
+        }
+      ]
+    },
+    "realm_buoc2": {
+      "file": "realm_buoc2.csv",
+      "key": "realm_id",
+      "desc": "v11 LT36: cảnh giới Bước 2 chừa sẵn, cờ đóng. Server đọc cap_toi_da từ server_config.",
+      "cols": [
+        {
+          "name": "realm_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "R",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "level_tu",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "level_den",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "dong",
+          "type": "bool",
+          "desc": "1 = chưa mở"
+        },
+        {
+          "name": "kiem_lai",
+          "type": "bool",
+          "desc": ""
+        },
+        {
+          "name": "_ghi_chu",
+          "type": "text?",
+          "desc": ""
+        }
+      ]
+    },
+    "thuat_dao": {
+      "file": "thuat_dao.csv",
+      "key": "thuat_id",
+      "desc": "v11 Q82: Thuật Đạo (Lôi, Huyễn/Chân Giả, Hồn) – thuật pháp mở ở Anh Biến, hiệu lực 50%; thành bản nguyên ở Bước 2",
+      "cols": [
+        {
+          "name": "thuat_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "vai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "bang_mau",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "hat_ban_nguyen_buoc2",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_chuong",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "realm_mo",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "he_so_bp",
+          "type": "int",
+          "desc": ""
+        }
+      ]
+    },
+    "dong_hanh_loi": {
+      "file": "dong_hanh_loi.csv",
+      "key": "loi_id",
+      "desc": "v11 Q83: lời 2 đồng hành biểu tượng theo tình huống (khí linh nói; Lôi Oa chỉ có hành động + tiếng ộp). Lời tự viết, không chép truyện.",
+      "cols": [
+        {
+          "name": "loi_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "dong_hanh",
+          "type": "ref:pet_story",
+          "desc": ""
+        },
+        {
+          "name": "tinh_huong",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "_loi",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "toa_ky_v11": {
+      "file": "toa_ky_v11.csv",
+      "key": "mount_id",
+      "desc": "v11.1 Q89/Q92: danh sách tọa kỵ (cũ + truyện + loài thần thoại chung)",
+      "cols": [
+        {
+          "name": "mount_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "he",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "realm_mo",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "nguon",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "sao_toi_da",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "hinh_thai",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "nguon_tag",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "_ghi_chu",
+          "type": "text?",
+          "desc": ""
+        }
+      ]
+    },
+    "trang_bi_thu": {
+      "file": "trang_bi_thu.csv",
+      "key": "tbt_id",
+      "desc": "v11.1 Q89: 4 ô trang bị thú × 5 bậc; rơi map VIP + map Hóa Thần+ + boss truyện; giao dịch được (Q53)",
+      "cols": [
+        {
+          "name": "tbt_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "o",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "bac",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "realm_yc",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "chi_so",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri_bp",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "nguon",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "giao_dich",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "toa_ky_sao": {
+      "file": "toa_ky_sao.csv",
+      "key": "sao",
+      "desc": "v11.1 Q89: lên sao tọa kỵ 1–9; thất bại mất nguyên liệu, không tụt sao, +5% may mắn mỗi lần hỏng; TINH_THEO_HE = lôi tinh/hỏa tinh… theo hệ tọa kỵ",
+      "cols": [
+        {
+          "name": "sao",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "nguyen_lieu",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "so_luong",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_bp",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "chi_so_phu_them_bp",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "mo_ngoai_hinh",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "may_man_that_bai_bp",
+          "type": "int",
+          "desc": ""
+        }
+      ]
+    },
+    "co_toc_bo": {
+      "file": "co_toc_bo.csv",
+      "key": "bo_sao_id",
+      "desc": "v11.1 Q90/Q92: bộ cải trang Cổ Thần/Cổ Ma/Cổ Yêu + Tiên; mặc 1 bộ; trần 10%; sao 4–9 Bước 2; bộc phát tính trần Q39",
+      "cols": [
+        {
+          "name": "bo_sao_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "bo",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "sao",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "realm_yc",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "chi_so",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "gia_tri_bp",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "_dau_hieu",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "nguon",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "nguyen_lieu",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_bo_phat",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "_bo_phat_tac_dung",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "_bo_phat_diem_yeu",
+          "type": "text?",
+          "desc": ""
+        },
+        {
+          "name": "diem_yeu_bi_dong",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "cai_trang_phe": {
+      "file": "cai_trang_phe.csv",
+      "key": "ct_id",
+      "desc": "v11.1 Q91: bộ cải trang theo phe phái (G9 việc 3); tên riêng là bộ B; chỉ số theo luật thời trang ≤3%; tối đa 2 bộ SHOP; nối fashion_piece khi vẽ",
+      "cols": [
+        {
+          "name": "ct_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_ten_b",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_mau",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_dau_hieu",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "nguon",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "kenh",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "danh_hieu": {
+      "file": "danh_hieu.csv",
+      "key": "dh_id",
+      "desc": "v11.1 Q91: danh hiệu theo truyện (G9 việc 4 chọn lọc); bậc 1–6 file 04 §10b.2; chỉ số ≤ 1%; ten_a điền trước công khai",
+      "cols": [
+        {
+          "name": "dh_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "_ten_b",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "ten_a",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "bac",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "nguon_loai",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "dieu_kien",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "chi_so",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "han",
+          "type": "str",
+          "desc": ""
+        }
+      ]
+    },
+    "lop_asset": {
+      "file": "lop_asset.csv",
+      "key": "asset_id",
+      "desc": "Q100: lớp làm của từng asset (sinh bởi tools/v11/gen_chia_lop.py)",
+      "cols": [
+        {
+          "name": "asset_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "lop",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "realm",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "phai",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "frame_uoc",
+          "type": "int",
+          "desc": ""
+        }
+      ]
+    },
+    "lop_noi_dung": {
+      "file": "lop_noi_dung.csv",
+      "key": "doi_tuong_id",
+      "desc": "Q100: lớp làm của map, quái, boss, kỹ năng, nhiệm vụ, NPC",
+      "cols": [
+        {
+          "name": "doi_tuong_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "loai",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "realm",
+          "type": "str",
+          "desc": ""
+        },
+        {
+          "name": "lop",
+          "type": "int",
+          "desc": ""
+        }
+      ]
+    },
+    "realm": {
+      "file": "realm.csv",
+      "key": "realm_id",
+      "desc": "Cảnh giới Bước 1 (REALM_00–07)",
+      "cols": [
+        {
+          "name": "realm_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "R",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "level_tu",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "level_den",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "tho_nguyen_max",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "dan_dot_pha",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ti_le_goc",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "kiep",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "phachuong_dan",
+          "type": "str?",
+          "desc": ""
+        }
+      ]
+    },
+    "boss_dat": {
+      "file": "boss_dat.csv",
+      "key": null,
+      "desc": "v12: chỗ đặt, kiểu xuất hiện, lịch của boss truyện (Q108)",
+      "cols": [
+        {
+          "name": "boss_id",
+          "type": "ref:boss",
+          "desc": ""
+        },
+        {
+          "name": "stt",
+          "type": "int",
+          "desc": "Một boss nhiều chỗ (mắt trận, 2 tướng)"
+        },
+        {
+          "name": "map_id",
+          "type": "ref:map",
+          "desc": ""
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "desc": "Ô; 0 = theo người"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "kieu",
+          "type": "str",
+          "desc": "CO_DINH / LICH / PHO_BAN / NHIEM_VU / SU_KIEN / THEO_NGUOI"
+        },
+        {
+          "name": "act_id",
+          "type": "str?",
+          "desc": "activity.csv"
+        },
+        {
+          "name": "so_nguoi_min",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "so_nguoi_max",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "luot",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "phe",
+          "type": "str?",
+          "desc": "HOA_PHAN / TUYEN_VU"
+        },
+        {
+          "name": "_ghi_chu",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "boss_co_che": {
+      "file": "boss_co_che.csv",
+      "key": null,
+      "desc": "v12: cơ chế riêng của boss ngoài pha/chiêu – mỗi mã là 1 module server (thiet_ke_lop2.md §4)",
+      "cols": [
+        {
+          "name": "boss_id",
+          "type": "ref:boss",
+          "desc": ""
+        },
+        {
+          "name": "ma",
+          "type": "str",
+          "desc": "Mã module: DANH_DAN, QUA_DEU, DANH_DU, PHUC_KICH, DOT_VAT_THE, NUOT_HON, DAY_RA, PHE, NUI_LUA, KENH_PHA, CHAY_THOAT, HUT_MAU_DAY, THU_PHUC, SONG_DANG, TRUY_SAT, O_SUP, ME_CUNG"
+        },
+        {
+          "name": "tham_so",
+          "type": "str",
+          "desc": "khóa=giá trị; nhiều giá trị theo pha cách bằng |"
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "cutscene": {
+      "file": "cutscene.csv",
+      "key": "cs_id",
+      "desc": "v12: cảnh phim ngắn (Q42: ≤ 30 giây, bỏ qua được)",
+      "cols": [
+        {
+          "name": "cs_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "map_id",
+          "type": "ref:map?",
+          "desc": "Bối cảnh"
+        },
+        {
+          "name": "do_dai_giay",
+          "type": "int",
+          "desc": "≤ 30"
+        },
+        {
+          "name": "bo_qua_duoc",
+          "type": "int",
+          "desc": "1 = có nút bỏ qua"
+        },
+        {
+          "name": "nhan_vat",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "_kich_ban",
+          "type": "text",
+          "desc": "Kịch bản ngắn: thấy gì, nghe gì"
+        }
+      ]
+    },
+    "gia_toc_cap": {
+      "file": "gia_toc_cap.csv",
+      "key": "cap",
+      "desc": "v12: cấp gia tộc (file 09 §1.2)",
+      "cols": [
+        {
+          "name": "cap",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "cho_theo_cap",
+          "type": "int",
+          "desc": "Số chỗ; +10 mỗi trưởng lão Nguyên Anh (tối đa 2)"
+        },
+        {
+          "name": "tv_toi_thieu",
+          "type": "int",
+          "desc": "Thành viên tối thiểu để nâng"
+        },
+        {
+          "name": "diem_xay_dung",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "chi_phi_lt",
+          "type": "int64",
+          "desc": "Trừ quỹ"
+        },
+        {
+          "name": "realm_toa_tran",
+          "type": "ref:realm?",
+          "desc": "Cảnh giới thành viên tọa trấn cần có"
+        },
+        {
+          "name": "so_toa_tran",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "_mo_them",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "gia_toc_kynang": {
+      "file": "gia_toc_kynang.csv",
+      "key": "kn_id",
+      "desc": "v12: kỹ năng gia tộc (file 09 §1.5)",
+      "cols": [
+        {
+          "name": "kn_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "chi_so",
+          "type": "str",
+          "desc": "STAT hoặc TI_LE_ROI"
+        },
+        {
+          "name": "moi_cap_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "he_so_tran",
+          "type": "int",
+          "desc": "Cấp tối đa = hệ số × cấp gia tộc"
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "nghe_bac": {
+      "file": "nghe_bac.csv",
+      "key": "bac",
+      "desc": "v12: bậc nghề 1–9 (Q77, khớp recipe.cap_nghe); nghề chính tới 9, nghề phụ tới 6",
+      "cols": [
+        {
+          "name": "bac",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "kinh_nghiem_can",
+          "type": "int",
+          "desc": "Tích lũy"
+        },
+        {
+          "name": "realm_mo",
+          "type": "ref:realm",
+          "desc": "Mở công thức của cảnh giới"
+        },
+        {
+          "name": "_ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "can_thi",
+          "type": "int",
+          "desc": "1 = phải thi ở công hội (luyện thành công 3 lần liên tiếp công thức bậc đó)"
+        }
+      ]
+    },
+    "seed": {
+      "file": "seed.csv",
+      "key": "seed_id",
+      "desc": "v12: linh điền (file 18 §5.3)",
+      "cols": [
+        {
+          "name": "seed_id",
+          "type": "ref:item",
+          "desc": ""
+        },
+        {
+          "name": "herb_id",
+          "type": "str",
+          "desc": "Thảo dược thu được"
+        },
+        {
+          "name": "realm",
+          "type": "ref:realm",
+          "desc": ""
+        },
+        {
+          "name": "phut_lon",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "thu_min",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "thu_max",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "_nguon",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    },
+    "dong_phu_cap": {
+      "file": "dong_phu_cap.csv",
+      "key": "cap",
+      "desc": "v12: cấp động phủ + Tụ Linh Trận (file 18 §5.1–5.2)",
+      "cols": [
+        {
+          "name": "cap",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "chi_phi_lt",
+          "type": "int64",
+          "desc": ""
+        },
+        {
+          "name": "yeu_hach",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "so_hach",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "cuc_pham_lt",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "o_linh_dien",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "cap_lo",
+          "type": "int",
+          "desc": "Lò đan / lò rèn / bàn phù"
+        },
+        {
+          "name": "cap_tu_linh",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "o_ap_trung",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "be_quan_bp",
+          "type": "bp",
+          "desc": "Bế quan offline khi thoát trong động phủ"
+        },
+        {
+          "name": "pha_binh_canh_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "khang_loi_bp",
+          "type": "bp",
+          "desc": ""
+        }
+      ]
+    },
+    "event": {
+      "file": "event.csv",
+      "key": "event_id",
+      "desc": "v12: lịch sự kiện (file 15 §1–2). Rơi: event_drop.csv; shop + đổi quà: shop.csv SHOP_SUKIEN_*",
+      "cols": [
+        {
+          "name": "event_id",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "kieu_lich",
+          "type": "str",
+          "desc": "THEO_SERVER / CO_DINH"
+        },
+        {
+          "name": "bat_dau",
+          "type": "str?",
+          "desc": "UTC+7"
+        },
+        {
+          "name": "ket_thuc",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "ngay_doi_qua_cuoi",
+          "type": "int",
+          "desc": "Ngày thêm sau khi kết thúc"
+        },
+        {
+          "name": "_ghi_chu",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "lop",
+          "type": "int",
+          "desc": "Lớp làm"
+        }
+      ]
+    },
+    "tu_dao": {
+      "file": "tu_dao.csv",
+      "key": "ma",
+      "desc": "v12: đạo tâm Thuận / Nghịch Tu (Q22, Q34, Q39, Q95) – chọn ở Trúc Cơ 2 qua QST_L2_00, đổi 1 lần (mất 50% tu vi tầng hiện tại)",
+      "cols": [
+        {
+          "name": "ma",
+          "type": "id",
+          "desc": ""
+        },
+        {
+          "name": "ten",
+          "type": "text",
+          "desc": ""
+        },
+        {
+          "name": "he_so_tu_vi_bp",
+          "type": "bp",
+          "desc": ""
+        },
+        {
+          "name": "he_so_cung_canh_bp",
+          "type": "bp",
+          "desc": "Nhân chỉ số khi đánh người cùng đại cảnh"
+        },
+        {
+          "name": "dot_kiep_them",
+          "type": "int",
+          "desc": ""
+        },
+        {
+          "name": "loi_phat_moi_phut_bp",
+          "type": "bp",
+          "desc": "Xác suất mỗi phút khi đứng yên quá 3 phút ngoài vùng an toàn"
+        },
+        {
+          "name": "than_thong_effects",
+          "type": "list:ref:effect?",
+          "desc": "Hồng Lôi Cực Cảnh"
+        },
+        {
+          "name": "than_thong_mo_level",
+          "type": "int?",
+          "desc": ""
+        },
+        {
+          "name": "than_thong_vfx",
+          "type": "str?",
+          "desc": ""
+        },
+        {
+          "name": "_mo_ta",
+          "type": "text",
+          "desc": ""
+        }
+      ]
+    }
+  }
+}

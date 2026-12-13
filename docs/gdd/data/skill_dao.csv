@@ -1,0 +1,16 @@
+skill_id,sect_id,y_canh_cap,bien_hoa,vfx_moi,_ten
+SKL_KIM_A02,SECT_KIM,3,Kiếm Khí Tung Hoành xuyên thêm 1 mục tiêu,VFX_SKL_KIM_A02_YC3,Kiếm Khí Tung Hoành
+SKL_KIM_A04,SECT_KIM,6,Phá Giáp Kiếm giảm thủ thêm 10% trong 5 giây,VFX_SKL_KIM_A04_YC6,Phá Giáp Kiếm
+SKL_KIM_A08,SECT_KIM,9,Kiếm Ý Thiên Phong để lại vết kiếm 3 giây gây 40% Công/giây,VFX_SKL_KIM_A08_YC9,Kiếm Ý Thiên Phong
+SKL_THO_A03,SECT_THO,3,Sơn Hà Xung đẩy lùi thêm 2 ô,VFX_SKL_THO_A03_YC3,Sơn Hà Xung
+SKL_THO_A05,SECT_THO,6,khiên phòng thủ +10% thời gian,VFX_SKL_THO_A05_YC6,Hậu Thổ Kết Giới
+SKL_THO_A08,SECT_THO,9,Thái Sơn Áp Đỉnh để lại vùng đá chậm 30% 4 giây,VFX_SKL_THO_A08_YC9,Thái Sơn Áp Đỉnh
+SKL_HOA_A02,SECT_HOA,3,đòn lửa lan sang 1 mục tiêu gần,VFX_SKL_HOA_A02_YC3,Viêm Bạo
+SKL_HOA_A04,SECT_HOA,6,thiêu đốt kéo dài thêm 2 giây,VFX_SKL_HOA_A04_YC6,Phần Thiên Chưởng
+SKL_HOA_A08,SECT_HOA,9,tuyệt kỹ nổ thêm 1 lần 50% sát thương,VFX_SKL_HOA_A08_YC9,Phần Thiên Diệt Địa
+SKL_THUY_A02,SECT_THUY,3,làm chậm thêm 10%,VFX_SKL_THUY_A02_YC3,Hàn Băng Toàn
+SKL_THUY_A05,SECT_THUY,6,"đóng băng +0,5 giây",VFX_SKL_THUY_A05_YC6,Huyền Băng Thuẫn
+SKL_THUY_A08,SECT_THUY,9,tuyệt kỹ tạo băng kính phản 20% sát thương 4 giây,VFX_SKL_THUY_A08_YC9,Vạn Lý Băng Phong
+SKL_MOC_A02,SECT_MOC,3,hồi máu thêm 10%,VFX_SKL_MOC_A02_YC3,Hồi Xuân Thuật
+SKL_MOC_A04,SECT_MOC,6,độc lan sang 2 mục tiêu,VFX_SKL_MOC_A04_YC6,Vạn Độc Chướng
+SKL_MOC_A08,SECT_MOC,9,"tuyệt kỹ triệu thêm 1 dây leo trói 1,5 giây",VFX_SKL_MOC_A08_YC9,Khô Mộc Phùng Xuân

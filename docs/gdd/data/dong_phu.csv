@@ -1,0 +1,18 @@
+dong_id,ten,o_ra,max_bac1,max_bac7,don_vi,chi_pve
+ATK_PCT,Công %,VK;HU;NH;DC,300,800,PCT_BP,0
+HP_PCT,HP %,MU;AO;QU;DA,300,800,PCT_BP,0
+DEF_PCT,Thủ %,MU;AO;QU;GI,300,800,PCT_BP,0
+CRIT,Bạo kích,VK;DC;NH;HU,150,400,PCT_BP,0
+CRIT_DMG,Bạo thương,VK;DC,500,1500,PCT_BP,0
+CRIT_RES,Kháng bạo,AO;QU;MU,150,400,PCT_BP,0
+PEN,Xuyên thủ,VK;NH,150,500,PCT_BP,0
+LIFESTEAL,Hút huyết,VK,50,150,PCT_BP,0
+ELEM_ATK,Ngũ hành công,VK;NH;DC;NB,15,120,DIEM,0
+ELEM_RES,Kháng một hệ,NB;DA;AO,20,160,DIEM,0
+DMG_UP,Tăng sát thương,DC;NH,100,400,PCT_BP,0
+DMG_RED,Giảm sát thương nhận,AO;DA,100,400,PCT_BP,0
+MOVE,Tốc chạy,GI,300,800,PCT_BP,0
+CDR,Giảm hồi chiêu,NB;DC,100,400,PCT_BP,0
+HEAL_UP,Hiệu quả hồi máu,NB;HU,300,800,PCT_BP,0
+TU_VI,Tu vi nhận khi treo,DA;NB,200,500,PCT_BP,1
+DROP,Tỉ lệ rơi đồ,GI;NH,200,500,PCT_BP,1

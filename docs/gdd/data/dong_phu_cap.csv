@@ -1,0 +1,6 @@
+cap,chi_phi_lt,yeu_hach,so_hach,cuc_pham_lt,o_linh_dien,cap_lo,cap_tu_linh,o_ap_trung,be_quan_bp,pha_binh_canh_bp,khang_loi_bp
+1,0,,0,0,2,1,0,1,3000,0,0
+2,200000,MAT_HACH_3,20,0,3,2,1,1,4000,500,500
+3,1000000,MAT_HACH_4,30,0,4,3,1,2,4000,500,500
+4,5000000,MAT_HACH_5,40,0,5,4,2,2,4500,500,1000
+5,20000000,MAT_HACH_6,50,5,6,5,3,3,5000,1000,1500

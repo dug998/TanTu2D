@@ -1,0 +1,12 @@
+task_id,chuoi,dang,obj_loai,chon_doi_tuong,so_luong,ti_le_rut_bp,thuong_tu_vi_phut,thuong_conghien,thuong_lt_khoa_x_R,thuong_item,_mo_ta
+DT_TONG_DIETYEU,TONG_NGAY,Diệt yêu,KILL,Quái thường ngẫu nhiên ở bãi có level_min ≤ level người chơi ≤ level_max+2,30,3500,6,20,300,,Hạ 30 quái chỉ định
+DT_TONG_THUTHAP,TONG_NGAY,Thu thập,COLLECT_DROP,Nguyên liệu đặc trưng (material.csv) của bãi phù hợp; rơi 30% khi đang làm,10,2500,6,20,300,,Nhặt 10 nguyên liệu bãi
+DT_TONG_GIAODO,TONG_NGAY,Giao đồ,DELIVER_ITEM,PIL_HP_n với n = cấp thuốc của cảnh giới hiện tại,5,1500,6,25,200,,Nộp 5 Hồi Huyết Đan đúng cấp
+DT_TONG_TUANTRA,TONG_NGAY,Tuần tra,REACH,3 điểm ngẫu nhiên trên 3 tầng khác nhau của 1 bãi phù hợp (map_brief),3,1500,6,20,300,,"Đi tới 3 điểm, mỗi điểm 1 tầng"
+DT_TONG_DUATHU,TONG_NGAY,Đưa thư,TALK,"1 NPC dịch vụ ở thành gần nhất (Tạp hóa, Luyện Khí Sư, Thủ Kho)",1,1000,5,15,200,,Mang thư tới NPC
+DT_TRUYNA,TRUY_NA,Truy nã,KILL,"Tinh anh có tên riêng sinh riêng cho người nhận (và đội) ở bãi phù hợp, tồn tại 20 phút",1,10000,12,0,500,STN_CH theo cảnh giới ×1,"Bảng 8 lệnh/ngày, nhận 5"
+DT_TODOI_HOISAN,TO_DOI_NGAY,Hội săn yêu,KILL,Cả đội hạ quái bất kỳ ở 1 bãi phù hợp đội trưởng,100,2500,20,0,800,MAT_HACH_R ×1,Đội ≥3 người
+DT_TODOI_THULINH,TO_DOI_NGAY,Diệt thủ lĩnh,KILL,Thủ lĩnh riêng của đội (map_brief.thu_linh) xuất hiện ngay ở tầng thủ lĩnh,1,2500,20,0,800,MAT_HACH_R ×2,Đội ≥3 người
+DT_TODOI_HOTONG,TO_DOI_NGAY,Hộ tống thương đoàn,HOLD_POINT,"Xe hàng NPC đi qua 2 map nối nhau (map_gate), 3 đợt quái phục kích",1,2000,20,0,1000,,"Xe mất hết HP thì thất bại, nhận lại được"
+DT_TODOI_BICANH,TO_DOI_NGAY,Bí cảnh,CLEAR_DUNGEON,ACT_LINHHUYET 1 lượt,1,1500,20,0,800,,Dùng lượt Linh Huyệt của ngày
+DT_TODOI_NGUHANH,TO_DOI_NGAY,Ngũ hành tề tụ,KILL,"Đội có ≥3 hệ cùng hạ quái ở bãi phù hợp; thưởng ×1,5",50,1500,30,0,1200,MAT_HACH_R ×2,Khuyến khích đội nhiều hệ

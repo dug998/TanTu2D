@@ -1,0 +1,11 @@
+ai_id,chu_dong,tam_phat_hien_x100,tam_danh_x100,giu_khoang_cach_x100,toc_chay_bp,chu_ky_danh_ms,ban_kinh_tuan_x100,nghi_min_ms,nghi_max_ms,leash_x100,bo_cuoc_ms,doi_muc_tieu_bp,bay,quay_ve_toc_bp,tim_duong_ms,_mo_ta
+AI_CAN_BD,0,400,150,0,9000,1500,600,3000,8000,1000,8000,11000,0,15000,500,"Cận chiến, bị động (chỉ đánh khi bị đánh)"
+AI_CAN_CD,1,400,150,0,9000,1500,600,3000,8000,1000,8000,11000,0,15000,500,"Cận chiến, chủ động (đánh người vào 4 ô)"
+AI_XA_BD,0,400,400,300,9000,1500,600,3000,8000,1000,8000,13000,0,15000,500,"Tầm xa 4 ô, giữ cách 3 ô, bị động"
+AI_XA_CD,1,400,400,300,9000,1500,600,3000,8000,1000,8000,13000,0,15000,500,"Tầm xa 4 ô, giữ cách 3 ô, chủ động"
+AI_BAY_CAN_CD,1,400,150,0,9000,1500,600,3000,8000,1000,8000,11000,1,15000,500,"Bay (qua nước, vật cản thấp), cận chiến, chủ động"
+AI_BAY_XA_CD,1,400,400,300,9000,1500,600,3000,8000,1000,8000,13000,1,15000,500,"Bay, tầm xa, chủ động"
+AI_BOSS,1,800,250,0,8000,2000,0,3000,8000,0,0,11000,0,15000,500,Boss: không quay về khi bị kéo; reset theo boss.reset_khong_ai_ms
+AI_TRIEUHOI_DUNG,0,400,0,0,0,1500,0,3000,8000,0,0,11000,0,15000,500,"Vật triệu hồi đứng yên, không đánh (mồi nhử)"
+AI_TRIEUHOI_DANH,1,400,150,0,10000,1500,0,3000,8000,1200,0,11000,0,15000,500,"Vật triệu hồi đi theo chủ, đánh mục tiêu của chủ"
+AI_TAMMA,1,400,150,0,9000,1500,600,3000,8000,1000,8000,11000,0,15000,500,"v10 Bóng Tâm Ma: dùng đúng thanh chiêu, chỉ số × thien_kiep.tam_ma_hs_bp và cách chọn chiêu của người chơi (bộ AI chung với Phân Thân, bot Luận Kiếm)"

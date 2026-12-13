@@ -1,0 +1,27 @@
+boss_id,cap,lich,so_nguoi,phut,lt_cay_cung_thoi_gian,lt_ky_vong_dong,lt_ky_vong_vang,doc_quyen,he_so_dang,ket_luan
+BOSS_001,27,"11h30 và 19h30 mỗi ngày (ACT_BOSS_TG), 2 lượt",Cả server; 1 người không thể giết (HP ×600 quái cùng level),15,500,2000,8000,"Hồn phách trung phẩm (chỉ boss ra), hồn phách thượng 10% ở rương Vàng, Bạch Hạc 1%, danh hiệu tuần cho đòn kết liễu","4,0× (rương Đồng) → 16,0× (rương Vàng)",ĐÁNG: chỉ cần gây ≥ 1% HP boss là nhận rương Đồng bằng 1 giờ cày trong 15 phút; người mạnh nhận rương Vàng bằng 4 giờ cày
+BOSS_002,36,"11h30 và 19h30 mỗi ngày (ACT_BOSS_TG), 2 lượt",Cả server; 1 người không thể giết (HP ×600 quái cùng level),15,1250,5000,20000,"Hồn phách trung phẩm (chỉ boss ra), hồn phách thượng 10% ở rương Vàng, Bạch Hạc 1%, danh hiệu tuần cho đòn kết liễu","4,0× (rương Đồng) → 16,0× (rương Vàng)",ĐÁNG: chỉ cần gây ≥ 1% HP boss là nhận rương Đồng bằng 1 giờ cày trong 15 phút; người mạnh nhận rương Vàng bằng 4 giờ cày
+BOSS_003,45,"11h30 và 19h30 mỗi ngày (ACT_BOSS_TG), 2 lượt",Cả server; 1 người không thể giết (HP ×600 quái cùng level),15,3000,12000,48000,"Hồn phách trung phẩm (chỉ boss ra), hồn phách thượng 10% ở rương Vàng, Bạch Hạc 1%, danh hiệu tuần cho đòn kết liễu","4,0× (rương Đồng) → 16,0× (rương Vàng)",ĐÁNG: chỉ cần gây ≥ 1% HP boss là nhận rương Đồng bằng 1 giờ cày trong 15 phút; người mạnh nhận rương Vàng bằng 4 giờ cày
+BOSS_004,54,"11h30 và 19h30 mỗi ngày (ACT_BOSS_TG), 2 lượt",Cả server; 1 người không thể giết (HP ×600 quái cùng level),15,7500,30000,120000,"Hồn phách trung phẩm (chỉ boss ra), hồn phách thượng 10% ở rương Vàng, Bạch Hạc 1%, danh hiệu tuần cho đòn kết liễu","4,0× (rương Đồng) → 16,0× (rương Vàng)",ĐÁNG: chỉ cần gây ≥ 1% HP boss là nhận rương Đồng bằng 1 giờ cày trong 15 phút; người mạnh nhận rương Vàng bằng 4 giờ cày
+BOSS_005,63,"11h30 và 19h30 mỗi ngày (ACT_BOSS_TG), 2 lượt",Cả server; 1 người không thể giết (HP ×600 quái cùng level),15,17500,70000,280000,"Hồn phách trung phẩm (chỉ boss ra), hồn phách thượng 10% ở rương Vàng, Bạch Hạc 1%, danh hiệu tuần cho đòn kết liễu","4,0× (rương Đồng) → 16,0× (rương Vàng)",ĐÁNG: chỉ cần gây ≥ 1% HP boss là nhận rương Đồng bằng 1 giờ cày trong 15 phút; người mạnh nhận rương Vàng bằng 4 giờ cày
+BOSS_006,63,Chủ nhật 21h,Cả server; cần ≥ 30 người Vấn Đỉnh,25,29166,105000,420000,"Hồn phách trung phẩm (chỉ boss ra), hồn phách thượng 10% ở rương Vàng, Bạch Hạc 1%, danh hiệu tuần cho đòn kết liễu; Lông vũ Thiên Khiển 30%","3,6× (rương Đồng) → 14,4× (rương Vàng)",ĐÁNG: chỉ cần gây ≥ 1% HP boss là nhận rương Đồng bằng 1 giờ cày trong 15 phút; người mạnh nhận rương Vàng bằng 4 giờ cày
+BOSS_007,36,Mỗi 30 phút trong map VIP (cần vé),Tự do trong map VIP,10,833,0,0,"Bảng rơi VIP theo tầng vé (POOL_MAP_V0x_T*_BOSS): Tinh Luyện Thạch, hồn phách trung/thượng ở U Minh",Không quy ra linh thạch: giá trị nằm ở vật phẩm độc quyền,ĐÁNG nếu đã mua vé: boss là phần lớn giá trị của vé
+BOSS_008,63,Mỗi 30 phút trong map VIP (cần vé),Tự do trong map VIP,10,11666,0,0,"Bảng rơi VIP theo tầng vé (POOL_MAP_V0x_T*_BOSS): Tinh Luyện Thạch, hồn phách trung/thượng ở U Minh",Không quy ra linh thạch: giá trị nằm ở vật phẩm độc quyền,ĐÁNG nếu đã mua vé: boss là phần lớn giá trị của vé
+BOSS_009,0,"Phòng cuối Linh Huyệt, 2 lượt/ngày",Đội 1–5,20,266,0,0,Rương Linh Huyệt theo sao: Cấm Chế Ngọc Giản (đội có người Anh Biến),Không quy ra linh thạch: giá trị nằm ở vật phẩm độc quyền,"ĐÁNG: đi đội 5 người nhanh hơn, rương theo sao"
+BOSS_010,0,"Phòng cuối Ngũ Hành Huyễn Cảnh, 1 lượt/ngày","Đội đúng 5, đủ 5 hệ",25,333,0,0,"Đồ phẩm Bảo, Phá Chướng Đan",Không quy ra linh thạch: giá trị nằm ở vật phẩm độc quyền,ĐÁNG cho người cần đồ Bảo; bắt buộc đúng 5 hệ để phá khiên
+BOSS_B101,6,Theo nhiệm vụ,1–1,10,50,250,500,PIL_HP_1,5.0×,ĐÁNG
+BOSS_B102,9,"Mỗi 15 phút, 8h–23h",1–100,15,75,150,300,"MAT_HACH_1, STN_CH_01",2.0×,ĐÁNG
+BOSS_B103,9,Theo nhiệm vụ,1–1,3,15,350,700,STN_CH_02,23.3×,ĐÁNG
+BOSS_B201,15,Cả ngày,1–3,10,133,750,1500,"MAT_HACH_2, STN_CH_03",5.6×,ĐÁNG
+BOSS_B202,17,Cả ngày,2–5,10,133,1000,2000,"ITM_HONPHACH_1, MAT_HACH_2",7.5×,ĐÁNG
+BOSS_B203,18,"10h, 13h, 16h, 19h, 22h (15 phút)",5–60,15,200,800,1600,"ITM_DUHON_TINH, ITM_XAC_PHAP_BAO",4.0×,ĐÁNG
+BOSS_B204,18,Chủ nhật 20h (30 phút),10–100,15,200,1500,3000,ITM_DUHON_TINH,7.5×,ĐÁNG
+BOSS_B205,18,"12h00, 20h00 (15 phút)",10–100,15,200,2000,4000,"ITM_HONPHACH_1, ITM_TRUNG_HOAPHAN",10.0×,ĐÁNG
+BOSS_B206,18,Thứ Năm 20h (20 phút),1–100,20,266,1000,2000,STN_CH_04,3.8×,ĐÁNG
+BOSS_B301,21,Cả ngày,2–5,10,333,2500,5000,"ITM_HONPHACH_1, MAT_HACH_3",7.5×,ĐÁNG
+BOSS_B302,24,Cả ngày,2–5,10,333,2500,5000,"MAT_HACH_3, STN_CH_05",7.5×,ĐÁNG
+BOSS_B303,27,"14h00, 18h30 (15 phút)",10–100,15,500,5000,10000,"ITM_HONPHACH_2, MAT_HACH_3",10.0×,ĐÁNG
+BOSS_B305,26,Cả ngày,2–5,15,500,2500,5000,MAT_HACH_3,5.0×,ĐÁNG
+BOSS_B306,27,Cả ngày,2–5,15,500,2500,5000,"ITM_TRANKY, MAT_HACH_3",5.0×,ĐÁNG
+BOSS_B207,16,Theo nhiệm vụ QST_L2_05,1,2,0,0,0,Mở Vực Ngoại Chiến Trường,—,"ĐÁNG: cảnh truyện bắt buộc, không thưởng tiền"
+BOSS_B304,24,Thứ Bảy 20h (100 phút),1 bị truy + cả server,100,3333,4000,8000,Danh hiệu Vạn Ma Bất Diệt (người sống),"2,4×",ĐÁNG cho người bị truy; người săn 2 giờ LT/lần hạ

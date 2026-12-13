@@ -1,0 +1,65 @@
+boss_id,realm_id,_canh_gioi,khuon_chi_so,level,loai,khuon,nhan,_chuong,giet_duoc,co_buoc2,thuan_phuc,kiem_lai,_ten_goc,_co_che
+BOSS_B101,REALM_01,Ngưng Khí,BOSS_B101,6,PHO_BAN,KHUON_NGUOI_THUONG,TN,1–71,1,,,0,Sư huynh ký danh tham đan (kiểu Tôn Đại Trụ),Boss nhập môn: dạy né vùng; thua thì mất phần đan nhiệm vụ
+BOSS_B102,REALM_01,Ngưng Khí,BOSS_B102,9,THE_GIOI,KHUON_THU_LON,TU,,1,,,0,Yêu lang Hậu Sơn,"World boss tân thủ 15 phút/lần, ai đánh cũng có quà (người mới quen đông người)"
+BOSS_B103,REALM_01,Ngưng Khí,BOSS_B103,9,KHIEU_CHIEN,KHUON_NGUOI_THUONG,TN,58–68 ⚠,1,,,1,Đệ tử Huyền Đạo Tông ép sáp nhập,Cuối Ngưng Khí: tông tân thủ bị tông lớn ép sáp nhập; người chơi đấu đệ tử tông địch để giữ danh dự rồi lên đường (G12 việc 3)
+BOSS_B201,REALM_02,Trúc Cơ,BOSS_B201,15,PHO_BAN,KHUON_NGUOI_THUONG,TN,103,1,,,0,Đằng Lệ (đích tôn Đằng gia),"Phó bản ""phục kích"": đánh lén từ bụi, ra tay trước thì cộng sát thương"
+BOSS_B202,REALM_02,Trúc Cơ,BOSS_B202,15,PHO_BAN,KHUON_HON_THUONG,TN,92–94,1,,,0,Thi vương Thi Âm Tông,Gọi thi binh; phải đốt quan tài để boss hết hồi máu
+BOSS_B203,REALM_02,Trúc Cơ,BOSS_B203,18,BI_CANH,KHUON_HON_THUONG,TN,118,1,,,0,Du Hồn Vương,Ở Vực Ngoại Chiến Trường; nuốt du hồn tăng Thần Thức; hắc phong đẩy người chơi ra
+BOSS_B204,REALM_02,Trúc Cơ,BOSS_B204,18,BI_CANH,KHUON_NGUOI_THUONG,TN,118–135,1,,,0,Tướng quân Hỏa Phần / Tuyên Vũ,Mỗi server chia 2 phe; giết tướng phe kia thì phe mình được thưởng cả server
+BOSS_B205,REALM_02,Trúc Cơ,BOSS_B205,18,THE_GIOI,KHUON_THU_LON,TN,132–133,1,,PET_HOAPHAN,0,Hỏa Thú lão tổ,Núi lửa phun theo nhịp; rơi trứng linh thú hệ Hỏa (mục 4)
+BOSS_B206,REALM_02,Trúc Cơ,BOSS_B206,18,SONG_SOT,KHUON_KHOI_LOI_THUONG,TN,137,1,,,0,Mắt trận Tỏa Quốc Đại Trận,Truyền tống cả vùng bị khóa; server phá 5 mắt trận trong 20 phút
+BOSS_B207,REALM_02,Trúc Cơ,BOSS_B207,16,SONG_SOT,KHUON_NGUOI_LON,TN,~90–100 ⚠,1,,,0,Quyết Minh Cốc – bóng lão tổ truy sát,"Sự kiện sống sót: chạy qua hẻm cốc dưới truy sát của bóng lão tổ (tái dùng khuôn B401), tới khe nứt thì thoát sang Vực Ngoại Chiến Trường"
+BOSS_B301,REALM_03,Kết Đan,BOSS_B301,24,PHO_BAN,KHUON_NGUOI_THUONG,TN,141,1,,,0,Chưởng môn Đấu Tà Phái,Ma công hút máu; đội phải cắt chuỗi hút
+BOSS_B302,REALM_03,Kết Đan,BOSS_B302,24,PHO_BAN,KHUON_HON_THUONG,TN,160,1,,PET_KHILINH,0,Ma hồn kiếm linh (kiểu Hứa Lập Quốc),"Đánh hạ thì **thu phục làm khí linh** cho pháp bảo (đồng hành hài hước, Q36)"
+BOSS_B303,REALM_03,Kết Đan,BOSS_B303,27,THE_GIOI,KHUON_THU_LON,LAI,,1,,,0,Đảo chủ hải yêu,"Boss biển ở Ngoại Hải; đánh trên đảo, sóng dâng thu hẹp chỗ đứng"
+BOSS_B304,REALM_03,Kết Đan,BOSS_B304,24,TRUY_THUONG,KHUON_SU_KIEN_THUONG,TN,151,1,,,0,Vạn Ma truy sát lệnh (kẻ truy: Bát Cực Ma Quân),Server treo thưởng 1 người chơi top PK trong 100 phút; giữ mạng được thì nhận thưởng lớn; kẻ truy sát hiện hình là Bát Cực Ma Quân (G12 ⚠ chương)
+BOSS_B305,REALM_03,Kết Đan,BOSS_B305,27,BI_CANH,KHUON_KHOI_LOI_THUONG,TN,172,1,,,0,Khôi lỗi Thổ Hành,Cổ Thần Chi Địa tầng ngoài: đất sụp theo ô
+BOSS_B306,REALM_03,Kết Đan,BOSS_B306,27,BI_CANH,KHUON_KHOI_LOI_THUONG,TN,178,1,,,0,Trận linh Cấm Chế Sơn,Mê cung cấm chế; xong thì mở hệ đạo Cấm Chế
+BOSS_B401,REALM_04,Nguyên Anh,BOSS_010,36,PHO_BAN,KHUON_NGUOI_LON,TN,234–247,1,,,0,Đằng Hóa Nguyên,"Cuối chuỗi ""Trở về Triệu Quốc""; cấm chế bao thành, người chơi giữ 4 trụ cờ"
+BOSS_B402,REALM_04,Nguyên Anh,BOSS_002,33,SU_KIEN,KHUON_SU_KIEN_THUONG,TN,211–226,1,,,0,Trưởng lão Vân Thiên Tông (lễ cưới),"Chuỗi ""cướp hôn"": hộ tống NPC ra khỏi tông"
+BOSS_B403,REALM_04,Nguyên Anh,BOSS_002,33,KHIEU_CHIEN,KHUON_NGUOI_THUONG,TN,51;247,1,,,0,Phác Nam Tử,"Lão tổ Huyền Đạo Tông đứng nhìn; thách đấu được, rất khó, chỉ thưởng danh hiệu"
+BOSS_B404,REALM_04,Nguyên Anh,BOSS_002,36,THE_GIOI,KHUON_THU_LON,TN,203,1,,,0,Thú vương Kỳ Lân Thú Thành,Rơi linh thú; thành này là **chợ linh thú** (mục 4)
+BOSS_B405,REALM_04,Kết Đan,BOSS_002,36,SONG_SOT,KHUON_NGUOI_THUONG,TN,168,1,,,0,Đoan Mộc Cực – lần gặp đầu,"Bị lão quái bắt làm bia đỡ đạn: người chơi chạy, chưa đánh được (mồi cho Hóa Thần)"
+BOSS_B407,REALM_05,Hóa Thần,BOSS_002,42,KHIEU_CHIEN,KHUON_NGUOI_THUONG,TN,365; 430,1,,,1,Lý Nguyên Phong,"Cường giả Tuyết Vực Quốc; khiêu chiến trong arc Chu Tước Tinh – Tuyết Vực (G12, độ chắc vừa)"
+BOSS_B406,REALM_04,Nguyên Anh,BOSS_002,36,THE_GIOI,KHUON_THU_LON,LAI,,1,,,0,Hải yêu Nội Hải,Nội Hải: đấu giá ở thành đảo + boss biển sâu
+BOSS_B501,REALM_05,Hóa Thần,BOSS_010,45,PHO_BAN,KHUON_CU_THE_LON,TN,184,1,,,0,Yêu Thần Huyết Hải – đại quân huyết hải,"Sóng quái đỏ 5 đợt; mặt đất dâng máu, ai đứng yên quá 3 giây mất máu"
+BOSS_B502,REALM_05,Hóa Thần,BOSS_010,42,PHO_BAN,KHUON_HON_THUONG,TN,188,1,,,0,Lục Dục Ma Quân,Mê hoặc: đảo phím điều khiển 5 giây; đồng đội phải gọi tỉnh
+BOSS_B503,REALM_05,Hóa Thần,BOSS_010,42,PHO_BAN,KHUON_HON_THUONG,TN,191,1,,,0,Thần Thức Tử Hải,Tắt bản đồ nhỏ và tự đánh; đi theo vệt thần thức
+BOSS_B504,REALM_05,Hóa Thần,BOSS_010,42,PHO_BAN,KHUON_NGUOI_THUONG,TN,200,1,,,0,Mạnh Đà Tử,Lão quái Hóa Thần; ra tay với cả phe khác trong phó bản
+BOSS_B505,REALM_05,Hóa Thần,BOSS_010,42,PHO_BAN,KHUON_NGUOI_THUONG,TN,195–199,1,,,0,Đoan Mộc Cực,"Đánh thật ở Truyền Thừa Điện; giữa trận lão quay sang đánh Mạnh Đà Tử, ai lợi dụng được thì thắng nhanh"
+BOSS_B506,REALM_05,Hóa Thần,BOSS_003,45,SONG_SOT,KHUON_HON_THUONG,TN,199,0,FLAG_THACSAM_THUC,,0,Ma niệm Thác Sâm,Không giết được; cả đội giữ trận phong ấn 3 phút. Xong thì **Đồ Tư** (NPC) trao truyền thừa và máu Cổ Thần
+BOSS_B507,REALM_05,Hóa Thần,BOSS_009,45,BI_CANH,KHUON_THU_THUONG,TN,295–304,1,,,0,Yêu thú cổ Vũ Chi Tiên Giới,Săn Tiên Ngọc; không gian sụp từng mảng
+BOSS_B508,REALM_05,Hóa Thần,BOSS_003,42,KHIEU_CHIEN,KHUON_NGUOI_THUONG,TN,277;299,1,,,0,Hồng Điệp,"Thiên kiêu: thắng thì được ""vỡ đạo tâm"" (danh hiệu), thua không mất gì"
+BOSS_B509,REALM_05,Hóa Thần,BOSS_009,45,BI_CANH,KHUON_CU_THE_THUONG,TN,,1,,,0,Lão tổ Cự Ma Tộc,"Thân to, đánh nặng, chậm"
+BOSS_B510,REALM_05,Hóa Thần,BOSS_003,45,SONG_SOT,KHUON_NGUOI_THUONG,TN,,0,FLAG_LANGTHIENHAU,,0,Phân thân Lăng Thiên Hầu,"Cướp bảo vật mạnh nhất bí cảnh; ai giữ được tới cuối thì thưởng lớn (Q15, Q40)"
+BOSS_B511,REALM_05,Hóa Thần,BOSS_010,42,PHO_BAN,KHUON_HON_THUONG,TN,347,1,,,0,Đại Hồn Sư Tiên Di Tộc (5–7 lá),"Hồn lực khắc linh lực: chiêu thường yếu 20%, chiêu hệ Hồn mạnh"
+BOSS_B512,REALM_05,Hóa Thần,BOSS_003,42,SU_KIEN,KHUON_SU_KIEN_THUONG,TN,375–383,1,,,0,Kẻ địch đánh Luyện Hồn Tông,Thủ tông đồng minh 15 phút; thưởng mảnh Hồn Phiên
+BOSS_B513,REALM_05,Hóa Thần,BOSS_009,43,BI_CANH,KHUON_THU_THUONG,TN,≤344; phim tập 63,1,,PET_LOIOA,0,Lôi Oa trong thân Cổ Thần,"Cổ Thần Chi Địa lớp 2: cóc sấm nuốt lôi, phun sét theo hàng; đánh tới 10% máu thì thuần phục (Thần Thức 5)"
+BOSS_B601,REALM_06,Anh Biến,BOSS_004,54,THE_GIOI,KHUON_CU_THE_LON,TN,407–408,1,,,0,Thiên Đạo Sứ Giả,Cả server cản sứ giả cướp hồn; mốc Tiên Lực (Q51)
+BOSS_B602,REALM_06,Anh Biến,BOSS_009,54,BI_CANH,KHUON_HON_THUONG,TN,444–464,1,,,0,Tàn niệm các đời Chu Tước Tử trước,"Chu Tước Mộ: battle royale theo mùa; người thắng giữ Chu Tước Ấn (danh hiệu, Q41) Chu Tước Tử đời 14 (sư tôn Càn Phong, Liễu Mi) là NPC còn sống, không phải boss (G12)."
+BOSS_B603,REALM_06,Anh Biến,BOSS_004,51,KHIEU_CHIEN,KHUON_NGUOI_THUONG,TN,444,1,,,0,Càn Phong,Kiếm ý; đánh lén người đang đánh boss
+BOSS_B604,REALM_06,Anh Biến,BOSS_004,51,KHIEU_CHIEN,KHUON_NGUOI_THUONG,TN,444;680,1,,,0,Liễu Mi,"Vô Tình Đạo: càng thua máu càng lạnh, tăng phòng"
+BOSS_B605,REALM_06,Anh Biến,BOSS_009,54,BI_CANH,KHUON_HON_THUONG,TN,,1,,,0,Đại Hồn Sư 9 lá (tầng 9 Tiên Di Chi Địa),"Tháp 9 tầng, mỗi tầng một luật hồn lực"
+BOSS_B606,REALM_06,Anh Biến,BOSS_004,54,THE_GIOI,KHUON_CU_THE_LON,TN,428;512,1,,,0,Ma Đồng,"Thân ""trời sinh để đoạt xá"": chiếm thân 1 người chơi 10 giây, đồng đội phải đánh bật ra"
+BOSS_B607,REALM_06,Anh Biến,BOSS_004,51,KHIEU_CHIEN,KHUON_NGUOI_THUONG,TN,7,1,,,0,"Đồng môn Tử hệ (Triệu Tinh Sát, Tôn Vân, Lôi Cát, Bạch Vi)",Xếp hạng nội tông Thiên Vận 7 hệ mỗi tuần
+BOSS_B608,REALM_06,Anh Biến,BOSS_004,54,THE_GIOI,KHUON_NGUOI_LON,TN,525,1,,,0,Mạc La – Thiên Yêu Quận Vương,Gọi yêu binh; ai có Cổ Yêu Lệnh thì yêu binh không đánh
+BOSS_B609,REALM_06,Anh Biến,BOSS_010,51,PHO_BAN,KHUON_NGUOI_THUONG,TN,547,1,,,0,Doanh trưởng Hắc Giáp quân,Trận quân: phá 3 lớp khiên trận
+BOSS_B610,REALM_06,Anh Biến,BOSS_004,54,THE_GIOI,KHUON_CU_THE_LON,TN,507,1,,,0,Địa Ma Bắc Giới,Ma khí tầng đất; ban đêm mạnh hơn
+BOSS_B611,REALM_06,Anh Biến,BOSS_009,54,BI_CANH,KHUON_CU_THE_THUONG,TN,7,1,,,0,Cổ Yêu Tướng,"Yêu Linh Chi Địa lớp 1: yêu văn trên người, phải phá yêu văn trước"
+BOSS_B701,REALM_07,Vấn Đỉnh,BOSS_009,63,BI_CANH,KHUON_CU_THE_THUONG,TN,7,1,,,0,Mạc Lệ Hải (Yêu Tướng Thiên Yêu Thành),Hỗn chiến tranh Cổ Yêu Bối; bên nào giữ Bối thì Thanh Thủy (NPC) đứng về phe đó
+BOSS_B702,REALM_07,Vấn Đỉnh,BOSS_006,63,RAID,KHUON_HON_LON,TN,7,1,,,0,Tàn hồn Yêu Đế (di cung + đan lô; Yêu Đế đã chết),"Đan lô khổng lồ luyện người: ai trúng vòng đỏ bị kéo vào lò, đồng đội cứu ra"
+BOSS_B703,REALM_07,Vấn Đỉnh,BOSS_005,60,SU_KIEN,KHUON_SU_KIEN_THUONG,TN,572,1,FLAG_THANHTHUY,,0,Sát tinh bị giam (Thanh Thủy) – giải cứu,"Giải cứu xong, Thanh Thủy giúp đánh B702; thưởng mảnh Sát Lục Tiên Quyết"
+BOSS_B704,REALM_07,Vấn Đỉnh,BOSS_005,60,TRUY_THUONG,KHUON_NGUOI_THUONG,TN,646;712;719,1,FLAG_THAMLANG,,0,Tham Lang,"Kẻ săn bảo vật có la bàn tầm bảo, xuất hiện ngẫu nhiên ở La Thiên, chạy trốn bằng pháp bảo. Đánh rơi từng món ""bảo vật nhỏ"" (đồ hiếm, giao dịch được). Mỗi ngày 1 lần/kênh"
+BOSS_B705,REALM_07,Vấn Đỉnh,BOSS_005,63,SONG_SOT,KHUON_SU_KIEN_THUONG,TN,592,0,FLAG_THIENVANTU,,0,Thiên Vận Tử truy sát,Sự kiện chuyển vùng: cả server chạy từ Thiên Vận sang La Thiên dưới áp lực truy sát; mở vùng La Thiên
+BOSS_B706,REALM_07,Vấn Đỉnh,BOSS_010,60,PHO_BAN,KHUON_HON_THUONG,TN,604–607,1,,,0,Chủ Hoàng Tuyền,"Cõi âm: chết trong phó bản không mất đồ, thành hồn đi tiếp được 30 giây"
+BOSS_B707,REALM_07,Vấn Đỉnh,BOSS_009,63,BI_CANH,KHUON_THU_THUONG,TN,618,1,,PET_NGANGIAC_LOITHU,0,Ngân Giác Lôi Thú,Đánh tới 10% máu thì thuần phục thay vì giết → tọa kỵ (mục 4)
+BOSS_B708,REALM_07,Vấn Đỉnh,BOSS_005,63,THE_GIOI,KHUON_THU_LON,TN,648,1,,PET_THAICO_LOILONG,0,Thái Cổ Lôi Long,"Boss bay, sét đánh theo hàng; rơi mảnh hồn Lôi Long (100 mảnh = tọa kỵ)"
+BOSS_B709,REALM_07,Vấn Đỉnh,BOSS_010,60,PHO_BAN,KHUON_KHOI_LOI_THUONG,TN,699,1,,,0,Tiên Vệ khôi lỗi (Lôi Tiên Điện),Chạy bằng tiên ngọc; phá lõi ngọc thì khôi lỗi ngừng
+BOSS_B710,REALM_07,Vấn Đỉnh,BOSS_010,60,PHO_BAN,KHUON_CU_THE_THUONG,TN,717,1,,,0,Chủ Lôi Ngục,"Lôi trì: đứng trong lôi trì được buff, đứng lâu bị sét"
+BOSS_B711,REALM_07,Vấn Đỉnh,BOSS_006,63,RAID,KHUON_KHOI_LOI_LON,TN,736,1,FLAG_LOITIENDIEN,,0,Lôi chi Tiên Giới – Lôi Trì Tâm,"Biển sét đánh định kỳ, cần kháng Lôi; Lôi Oa của người chơi **tiến hóa** ở đây (hấp thu lôi đình, G12) → mở hình thái hóa lớn"
+BOSS_B712,REALM_07,Vấn Đỉnh,BOSS_009,63,BI_CANH,KHUON_KHOI_LOI_THUONG,TN,776,1,,,0,Thủ quan Thiên Trượng Cấm Địa,"Cấm địa: cấm bay, cấm tọa kỵ"
+BOSS_B713,REALM_07,Vấn Đỉnh,BOSS_005,63,THE_GIOI,KHUON_THU_LON,TN,805,1,,PET_VUTHU,0,Vụ Thú,Sương mù ẩn thân; phải dùng Thần Thức soi
+BOSS_B714,REALM_07,Vấn Đỉnh,BOSS_009,63,BI_CANH,KHUON_HON_THUONG,TN,792,1,,,0,Hư ảnh Viễn Cổ Tiên Vực,Thưởng di vật tiên nhân
+BOSS_B716,REALM_07,Vấn Đỉnh,BOSS_005,60,SU_KIEN,KHUON_KHOI_LOI_THUONG,TN,829 ⚠ (sau ch.789 phong ấn – thứ tự cần kiểm),1,,,0,Cửu Tuyệt Tổn Thần Trận,"9 mắt trận, mỗi mắt bị phá thì boss B717 yếu đi"
+BOSS_B717,REALM_07,Vấn Đỉnh,BOSS_005,63,THE_GIOI,KHUON_CU_THE_LON,TN,714–715; 789,0,FLAG_VONGNGUYET,,0,Vọng Nguyệt (cổ thú tinh không bị phong ấn),"Pha 1 (714–715): cả server tháo chạy, sống sót. Pha 2 (789): phong ấn lại, không giết; mỗi tuần 1 lần. Vọng Nguyệt còn sống ở Bước 2 → hook"
+BOSS_B718,REALM_07,Vấn Đỉnh,BOSS_005,63,SONG_SOT,KHUON_HON_THUONG,TN,2,0,FLAG_BOILA,,0,Bóng Cổ Yêu Bối La,Kẻ truy sát Bước 2 thoáng hiện ở cuối Vấn Đỉnh → hook

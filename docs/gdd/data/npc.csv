@@ -1,0 +1,143 @@
+npc_id,map_id,x,y,huong,sect_id,vai_tro,chuc_nang,tham_chieu,hien_khi_quest,_ten,_ngoai_hinh
+NPC_001,MAP_001,20,6,PHAI,,,QUEST,,,Lão Lâm,"Ông già râu bạc dài, áo nâu, chống gậy trúc, lưng hơi còng"
+NPC_002,MAP_001,8,12,PHAI,,,SHOP;TUTORIAL,SHOP_THOREN_THON,,Thiết Ngưu,"Lực sĩ cởi trần, tạp dề da, liên tục gõ búa lên đe"
+NPC_003,MAP_001,30,12,TRAI,,,SHOP;TUTORIAL,SHOP_DUOC_THON,,Bà Tư Dược,"Bà lão đội khăn, ngồi cạnh rổ thảo dược"
+NPC_004,MAP_001,22,16,PHAI,,,TUTORIAL,,,Tiểu Mao,"Bé trai búi tóc củ tỏi, cầm chong chóng, nhún nhảy"
+NPC_005,MAP_001,20,15,PHAI,,,RESPAWN_POINT,,,Giếng cổ,Giếng đá có mái ngói nhỏ
+NPC_006,MAP_001,20,20,PHAI,,,SECT_SELECT,,QST_TT_09,Sứ giả 5 tông,"Mỗi người mặc áo bậc 2 của phái mình, cầm vũ khí phái"
+NPC_010,MAP_002,24,16,PHAI,,,TELEPORT,,,Truyền Tống Sứ,"Đạo sĩ áo xanh lam, cầm phất trần, đứng cạnh trận pháp sáng"
+NPC_011,MAP_002,8,18,PHAI,,,SHOP,SHOP_TAPHOA,,Chưởng quỹ Hồ,"Ông béo đeo bàn tính, cười tít mắt"
+NPC_012,MAP_002,8,24,PHAI,,,UPGRADE,SHOP_LUYENKHI,,Âu Lão,"Ông già cụt một tay, tay kia cầm búa nhỏ phát sáng, cạnh lò rèn"
+NPC_013,MAP_002,12,10,PHAI,,,STORAGE,,,Thủ Kho Lục,"Người gầy đeo kính tròn, ôm sổ sách"
+NPC_014,MAP_002,6,14,PHAI,,,MARKET,,,Vạn Bảo Lâu,Cô gái áo đỏ đứng sau quầy gỗ có treo đèn lồng
+NPC_015,MAP_002,30,20,PHAI,,,BOUNTY,ACT_TRUYNA,,Bảng Truy Nã,"Bảng gỗ dán giấy vàng, có chân dung quái"
+NPC_016,MAP_002,36,18,TRAI,,,QUEST;PARTY_FINDER,ACT_NV_TODOI,,Hàn Đội Trưởng,"Nam giáp da, đeo cung sau lưng, chống nạnh"
+NPC_017,MAP_002,40,10,TRAI,,,DUNGEON_ENTRY,ACT_LINHHUYET,,Linh Huyệt Dẫn Lộ,"Nhà sư trẻ đầu trọc, tay lần tràng hạt, cạnh cửa hang nhỏ phát sáng"
+NPC_018,MAP_002,40,26,TRAI,,,TOWER_ENTRY,ACT_THAP,,Tháp Thủ,"Hộ vệ giáp bạc đứng thẳng, cầm thương"
+NPC_019,MAP_002,24,24,PHAI,,,EVENT,SHOP_SUKIEN_TET;SHOP_SUKIEN_GIOTO;SHOP_SUKIEN_TRUNGTHU;SHOP_SUKIEN_HE;SHOP_SUKIEN_HALLOWEEN;SHOP_SUKIEN_NOEL,,Thiên Cơ Sứ,"Cô gái áo trắng tóc dài, cầm quạt có chữ ""Cơ"", trang phục đổi theo sự kiện mùa"
+NPC_020,MAP_002,24,4,PHAI,,,SECT_GUIDE;TELEPORT,,,Tiếp dẫn 5 tông,5 đệ tử đứng dưới cổng chào lớn có 5 lá cờ hệ
+NPC_021,MAP_002,16,24,PHAI,,,SHOP,SHOP_TRANBAO,,Trân Bảo Các,"Thương nhân áo vàng có kính lúp, đứng cạnh rương báu"
+NPC_040,MAP_008,26,18,PHAI,,,TELEPORT,,,Truyền Tống Sứ,Như NPC_010
+NPC_041,MAP_008,26,6,PHAI,,,GUILD,SHOP_GIATOC;ACT_GT_PHOBAN;ACT_GT_DAUGIA,,Gia Tộc Điện Quản Sự,"Quan văn áo đỏ thẫm, đội mũ cánh chuồn"
+NPC_042,MAP_008,44,20,TRAI,,,ARENA,ACT_LUANKIEM;SHOP_VINHDU,,Luận Kiếm Đài Quản Sự,"Võ quan râu quai nón, khoanh tay"
+NPC_043,MAP_008,8,22,PHAI,,,SHOP,SHOP_TAPHOA,,Tạp hóa,Bà chủ tiệm trung niên
+NPC_044,MAP_008,8,28,PHAI,,,UPGRADE,SHOP_LUYENKHI,,Luyện Khí Sư,Thợ rèn trẻ đeo kính bảo hộ
+NPC_045,MAP_008,12,12,PHAI,,,STORAGE,,,Thủ Kho,
+NPC_046,MAP_008,6,18,PHAI,,,MARKET,,,Vạn Bảo Lâu,
+NPC_047,MAP_008,32,22,PHAI,,,BOUNTY,ACT_TRUYNA,,Bảng Truy Nã,
+NPC_048,MAP_008,40,30,TRAI,,,DUNGEON_ENTRY,ACT_PHOBAN_NH,,Ngũ Hành Huyễn Cảnh Sứ,"Đạo cô áo năm màu, quanh người có 5 quả cầu nhỏ 5 màu xoay"
+NPC_049,MAP_008,16,30,PHAI,,,SHOP;ALCHEMY,SHOP_DUOCSU,,Dược Sư Lạc Hà,Thầy thuốc trung niên đeo hộp gỗ thuốc
+NPC_060,MAP_009,30,20,PHAI,,,TELEPORT,,,Truyền Tống Sứ,
+NPC_061,MAP_009,30,4,PHAI,,,STATE,,,Thừa Tướng Triều Đình,"Quan lớn áo tím thêu rồng, tay cầm hốt ngọc"
+NPC_062,MAP_009,30,24,PHAI,,,MARKET;AUCTION,,,Vạn Bảo Lâu Tổng Đà,"Lão chưởng quỹ áo gấm, ngồi sau bàn có bàn tính vàng"
+NPC_063,MAP_009,50,22,TRAI,,,EVENT;RANKING,ACT_THIENKHIEN,,Thiên Cơ Các Chủ,"Người đeo mặt nạ bạc, áo choàng sao"
+NPC_064,MAP_009,4,22,PHAI,,,WARZONE_ENTRY,MAP_801;ACT_GT_CHIEN,,Chiến Vực Tướng Quân,"Tướng giáp đen áo choàng đỏ, chống đại đao"
+NPC_065,MAP_009,10,36,PHAI,,,VIP_MAP_ENTRY,SHOP_AMDUONG,,Âm Dương Sư,"Nửa áo trắng nửa áo đen, cầm la bàn phong thủy"
+NPC_066,MAP_009,50,36,TRAI,,,SECT_WAR,ACT_TONGCHIEN,,Tông Chiến Lệnh Sứ,Sứ giả cầm lệnh bài 5 màu
+NPC_080,MAP_304,20,30,PHAI,,,FERRY,PHI_10_LT,,Thuyền Phu Lão Hà,Ông lão chèo đò nón lá
+NPC_COTRAN_002,MAP_002,26,16,PHAI,,,ANCIENT_ARRAY,truyen_tong_co,,Cổ Trận Thủ,Lão giả áo đạo bạc màu ngồi bên vòng trận đá cổ đồng xanh
+NPC_COTRAN_008,MAP_008,28,18,PHAI,,,ANCIENT_ARRAY,truyen_tong_co,,Cổ Trận Thủ,Lão giả áo đạo bạc màu ngồi bên vòng trận đá cổ đồng xanh
+NPC_COTRAN_009,MAP_009,32,20,PHAI,,,ANCIENT_ARRAY,truyen_tong_co,,Cổ Trận Thủ,Lão giả áo đạo bạc màu ngồi bên vòng trận đá cổ đồng xanh
+NPC_KIM_CHUONGMON,MAP_003,31,26,PHAI,SECT_KIM,CHUONGMON,QUEST,,,Kiếm Trần Chân Nhân,Theo màu phái (file 03 mục 8)
+NPC_KIM_TRUYENCONG,MAP_003,19,26,PHAI,SECT_KIM,TRUYENCONG,DIALOG,,,Phong Lão,Theo màu phái (file 03 mục 8)
+NPC_KIM_DANPHONG,MAP_003,44,26,PHAI,SECT_KIM,DANPHONG,SHOP,SHOP_TONGMON,,Lý Chấp Sự,Theo màu phái (file 03 mục 8)
+NPC_KIM_NHIEMVUDUONG,MAP_003,11,36,TRAI,SECT_KIM,NHIEMVUDUONG,QUEST,,,Tần sư huynh,Theo màu phái (file 03 mục 8)
+NPC_KIM_TANGKINH,MAP_003,7,16,PHAI,SECT_KIM,TANGKINH,SHOP,,,Tàng Kinh Các,Theo màu phái (file 03 mục 8)
+NPC_KIM_TRUYENTONG_TONG,MAP_003,14,36,PHAI,SECT_KIM,TRUYENTONG_TONG,TELEPORT,,,Đệ tử gác cổng,Theo màu phái (file 03 mục 8)
+NPC_THO_CHUONGMON,MAP_004,31,26,PHAI,SECT_THO,CHUONGMON,QUEST,,,Thạch Sơn Lão Tổ,Theo màu phái (file 03 mục 8)
+NPC_THO_TRUYENCONG,MAP_004,19,26,PHAI,SECT_THO,TRUYENCONG,DIALOG,,,Nham Lão,Theo màu phái (file 03 mục 8)
+NPC_THO_DANPHONG,MAP_004,44,26,PHAI,SECT_THO,DANPHONG,SHOP,SHOP_TONGMON,,Đồng Chấp Sự,Theo màu phái (file 03 mục 8)
+NPC_THO_NHIEMVUDUONG,MAP_004,11,36,TRAI,SECT_THO,NHIEMVUDUONG,QUEST,,,Khương sư huynh,Theo màu phái (file 03 mục 8)
+NPC_THO_TANGKINH,MAP_004,7,16,PHAI,SECT_THO,TANGKINH,SHOP,,,Tàng Kinh Các,Theo màu phái (file 03 mục 8)
+NPC_THO_TRUYENTONG_TONG,MAP_004,14,36,PHAI,SECT_THO,TRUYENTONG_TONG,TELEPORT,,,Đệ tử gác cổng,Theo màu phái (file 03 mục 8)
+NPC_HOA_CHUONGMON,MAP_005,31,26,PHAI,SECT_HOA,CHUONGMON,QUEST,,,Liệt Dương Chân Nhân,Theo màu phái (file 03 mục 8)
+NPC_HOA_TRUYENCONG,MAP_005,19,26,PHAI,SECT_HOA,TRUYENCONG,DIALOG,,,Viêm Lão,Theo màu phái (file 03 mục 8)
+NPC_HOA_DANPHONG,MAP_005,44,26,PHAI,SECT_HOA,DANPHONG,SHOP,SHOP_TONGMON,,Xích Chấp Sự,Theo màu phái (file 03 mục 8)
+NPC_HOA_NHIEMVUDUONG,MAP_005,11,36,TRAI,SECT_HOA,NHIEMVUDUONG,QUEST,,,Hồng sư tỷ,Theo màu phái (file 03 mục 8)
+NPC_HOA_TANGKINH,MAP_005,7,16,PHAI,SECT_HOA,TANGKINH,SHOP,,,Tàng Kinh Các,Theo màu phái (file 03 mục 8)
+NPC_HOA_TRUYENTONG_TONG,MAP_005,14,36,PHAI,SECT_HOA,TRUYENTONG_TONG,TELEPORT,,,Đệ tử gác cổng,Theo màu phái (file 03 mục 8)
+NPC_THUY_CHUONGMON,MAP_006,31,26,PHAI,SECT_THUY,CHUONGMON,QUEST,,,Băng Tâm Tiên Tử,Theo màu phái (file 03 mục 8)
+NPC_THUY_TRUYENCONG,MAP_006,19,26,PHAI,SECT_THUY,TRUYENCONG,DIALOG,,,Hàn Lão,Theo màu phái (file 03 mục 8)
+NPC_THUY_DANPHONG,MAP_006,44,26,PHAI,SECT_THUY,DANPHONG,SHOP,SHOP_TONGMON,,Lam Chấp Sự,Theo màu phái (file 03 mục 8)
+NPC_THUY_NHIEMVUDUONG,MAP_006,11,36,TRAI,SECT_THUY,NHIEMVUDUONG,QUEST,,,Tuyết sư tỷ,Theo màu phái (file 03 mục 8)
+NPC_THUY_TANGKINH,MAP_006,7,16,PHAI,SECT_THUY,TANGKINH,SHOP,,,Tàng Kinh Các,Theo màu phái (file 03 mục 8)
+NPC_THUY_TRUYENTONG_TONG,MAP_006,14,36,PHAI,SECT_THUY,TRUYENTONG_TONG,TELEPORT,,,Đệ tử gác cổng,Theo màu phái (file 03 mục 8)
+NPC_MOC_CHUONGMON,MAP_007,31,26,PHAI,SECT_MOC,CHUONGMON,QUEST,,,Thanh Mộc Lão Nhân,Theo màu phái (file 03 mục 8)
+NPC_MOC_TRUYENCONG,MAP_007,19,26,PHAI,SECT_MOC,TRUYENCONG,DIALOG,,,Mộc Lão,Theo màu phái (file 03 mục 8)
+NPC_MOC_DANPHONG,MAP_007,44,26,PHAI,SECT_MOC,DANPHONG,SHOP,SHOP_TONGMON,,Lục Chấp Sự,Theo màu phái (file 03 mục 8)
+NPC_MOC_NHIEMVUDUONG,MAP_007,11,36,TRAI,SECT_MOC,NHIEMVUDUONG,QUEST,,,Diệp sư tỷ,Theo màu phái (file 03 mục 8)
+NPC_MOC_TANGKINH,MAP_007,7,16,PHAI,SECT_MOC,TANGKINH,SHOP,,,Tàng Kinh Các,Theo màu phái (file 03 mục 8)
+NPC_MOC_TRUYENTONG_TONG,MAP_007,14,36,PHAI,SECT_MOC,TRUYENTONG_TONG,TELEPORT,,,Đệ tử gác cổng,Theo màu phái (file 03 mục 8)
+NPC_KIM_BANGVANG,MAP_003,17,36,PHAI,SECT_KIM,,RANKING,BANG_VANG_TONG,,Bảng vàng tông môn,Bia đá lớn khắc chữ vàng giữa sân tông
+NPC_THO_BANGVANG,MAP_004,17,36,PHAI,SECT_THO,,RANKING,BANG_VANG_TONG,,Bảng vàng tông môn,Bia đá lớn khắc chữ vàng giữa sân tông
+NPC_HOA_BANGVANG,MAP_005,17,36,PHAI,SECT_HOA,,RANKING,BANG_VANG_TONG,,Bảng vàng tông môn,Bia đá lớn khắc chữ vàng giữa sân tông
+NPC_THUY_BANGVANG,MAP_006,17,36,PHAI,SECT_THUY,,RANKING,BANG_VANG_TONG,,Bảng vàng tông môn,Bia đá lớn khắc chữ vàng giữa sân tông
+NPC_MOC_BANGVANG,MAP_007,17,36,PHAI,SECT_MOC,,RANKING,BANG_VANG_TONG,,Bảng vàng tông môn,Bia đá lớn khắc chữ vàng giữa sân tông
+NPC_KIM_THUSON,MAP_003,28,41,TRAI,SECT_KIM,THUSON,SHOP,SHOP_SONMON,,Thủ Sơn Đệ Tử,"Đệ tử ngoại môn cầm giáo đứng cạnh cổng, áo màu phái, băng tay đỏ"
+NPC_KIM_HINHNHAN,MAP_003,9,27,TRAI,SECT_KIM,HINHNHAN,DIALOG,,,Hình Nhân Luyện Công,"Hình nhân gỗ cao bằng người, quấn vải, khắc phù văn màu phái"
+NPC_KIM_DAODIA,MAP_003,42,16,TRAI,SECT_KIM,DAODIA,QUEST;SHOP,SHOP_DAODIA_KIM,,Thủ Đạo Trưởng Lão,"Lão nhân tóc bạc ngồi thiền, quanh người có hiệu ứng hệ đạo của tông"
+NPC_KIM_TOSU,MAP_003,12,5,TRAI,SECT_KIM,TOSU,QUEST,,,Từ Đường Lão Bộc,"Lão bộc lưng còng cầm chổi trúc, áo xám, đứng trước 5 linh vị"
+NPC_KIM_HOSON,MAP_003,28,4,TRAI,SECT_KIM,HOSON,EVENT,ACT_THUHO,,Trận Nhãn Linh Thú,"Phong Ưng hóa đá canh trận nhãn, mắt sáng khi trận mở"
+NPC_KIM_TRUONGLAO,MAP_003,44,5,TRAI,SECT_KIM,TRUONGLAO,SHOP;QUEST,SHOP_TRUONGLAO,,Đại Trưởng Lão,"Lão giả áo choàng trưởng lão màu phái, râu dài, cầm phất trần"
+NPC_THO_THUSON,MAP_004,28,41,TRAI,SECT_THO,THUSON,SHOP,SHOP_SONMON,,Thủ Sơn Đệ Tử,"Đệ tử ngoại môn cầm giáo đứng cạnh cổng, áo màu phái, băng tay đỏ"
+NPC_THO_HINHNHAN,MAP_004,9,27,TRAI,SECT_THO,HINHNHAN,DIALOG,,,Hình Nhân Luyện Công,"Hình nhân gỗ cao bằng người, quấn vải, khắc phù văn màu phái"
+NPC_THO_DAODIA,MAP_004,42,16,TRAI,SECT_THO,DAODIA,QUEST;SHOP,SHOP_DAODIA_THO,,Thủ Đạo Trưởng Lão,"Lão nhân tóc bạc ngồi thiền, quanh người có hiệu ứng hệ đạo của tông"
+NPC_THO_TOSU,MAP_004,12,5,TRAI,SECT_THO,TOSU,QUEST,,,Từ Đường Lão Bộc,"Lão bộc lưng còng cầm chổi trúc, áo xám, đứng trước 5 linh vị"
+NPC_THO_HOSON,MAP_004,28,4,TRAI,SECT_THO,HOSON,EVENT,ACT_THUHO,,Trận Nhãn Linh Thú,"Thạch Quy hóa đá canh trận nhãn, mắt sáng khi trận mở"
+NPC_THO_TRUONGLAO,MAP_004,44,5,TRAI,SECT_THO,TRUONGLAO,SHOP;QUEST,SHOP_TRUONGLAO,,Đại Trưởng Lão,"Lão giả áo choàng trưởng lão màu phái, râu dài, cầm phất trần"
+NPC_HOA_THUSON,MAP_005,28,41,TRAI,SECT_HOA,THUSON,SHOP,SHOP_SONMON,,Thủ Sơn Đệ Tử,"Đệ tử ngoại môn cầm giáo đứng cạnh cổng, áo màu phái, băng tay đỏ"
+NPC_HOA_HINHNHAN,MAP_005,9,27,TRAI,SECT_HOA,HINHNHAN,DIALOG,,,Hình Nhân Luyện Công,"Hình nhân gỗ cao bằng người, quấn vải, khắc phù văn màu phái"
+NPC_HOA_DAODIA,MAP_005,42,16,TRAI,SECT_HOA,DAODIA,QUEST;SHOP,SHOP_DAODIA_HOA,,Thủ Đạo Trưởng Lão,"Lão nhân tóc bạc ngồi thiền, quanh người có hiệu ứng hệ đạo của tông"
+NPC_HOA_TOSU,MAP_005,12,5,TRAI,SECT_HOA,TOSU,QUEST,,,Từ Đường Lão Bộc,"Lão bộc lưng còng cầm chổi trúc, áo xám, đứng trước 5 linh vị"
+NPC_HOA_HOSON,MAP_005,28,4,TRAI,SECT_HOA,HOSON,EVENT,ACT_THUHO,,Trận Nhãn Linh Thú,"Hỏa Tê hóa đá canh trận nhãn, mắt sáng khi trận mở"
+NPC_HOA_TRUONGLAO,MAP_005,44,5,TRAI,SECT_HOA,TRUONGLAO,SHOP;QUEST,SHOP_TRUONGLAO,,Đại Trưởng Lão,"Lão giả áo choàng trưởng lão màu phái, râu dài, cầm phất trần"
+NPC_THUY_THUSON,MAP_006,28,41,TRAI,SECT_THUY,THUSON,SHOP,SHOP_SONMON,,Thủ Sơn Đệ Tử,"Đệ tử ngoại môn cầm giáo đứng cạnh cổng, áo màu phái, băng tay đỏ"
+NPC_THUY_HINHNHAN,MAP_006,9,27,TRAI,SECT_THUY,HINHNHAN,DIALOG,,,Hình Nhân Luyện Công,"Hình nhân gỗ cao bằng người, quấn vải, khắc phù văn màu phái"
+NPC_THUY_DAODIA,MAP_006,42,16,TRAI,SECT_THUY,DAODIA,QUEST;SHOP,SHOP_DAODIA_THUY,,Thủ Đạo Trưởng Lão,"Lão nhân tóc bạc ngồi thiền, quanh người có hiệu ứng hệ đạo của tông"
+NPC_THUY_TOSU,MAP_006,12,5,TRAI,SECT_THUY,TOSU,QUEST,,,Từ Đường Lão Bộc,"Lão bộc lưng còng cầm chổi trúc, áo xám, đứng trước 5 linh vị"
+NPC_THUY_HOSON,MAP_006,28,4,TRAI,SECT_THUY,HOSON,EVENT,ACT_THUHO,,Trận Nhãn Linh Thú,"Băng Ngư hóa đá canh trận nhãn, mắt sáng khi trận mở"
+NPC_THUY_TRUONGLAO,MAP_006,44,5,TRAI,SECT_THUY,TRUONGLAO,SHOP;QUEST,SHOP_TRUONGLAO,,Đại Trưởng Lão,"Lão giả áo choàng trưởng lão màu phái, râu dài, cầm phất trần"
+NPC_MOC_THUSON,MAP_007,28,41,TRAI,SECT_MOC,THUSON,SHOP,SHOP_SONMON,,Thủ Sơn Đệ Tử,"Đệ tử ngoại môn cầm giáo đứng cạnh cổng, áo màu phái, băng tay đỏ"
+NPC_MOC_HINHNHAN,MAP_007,9,27,TRAI,SECT_MOC,HINHNHAN,DIALOG,,,Hình Nhân Luyện Công,"Hình nhân gỗ cao bằng người, quấn vải, khắc phù văn màu phái"
+NPC_MOC_DAODIA,MAP_007,42,16,TRAI,SECT_MOC,DAODIA,QUEST;SHOP,SHOP_DAODIA_MOC,,Thủ Đạo Trưởng Lão,"Lão nhân tóc bạc ngồi thiền, quanh người có hiệu ứng hệ đạo của tông"
+NPC_MOC_TOSU,MAP_007,12,5,TRAI,SECT_MOC,TOSU,QUEST,,,Từ Đường Lão Bộc,"Lão bộc lưng còng cầm chổi trúc, áo xám, đứng trước 5 linh vị"
+NPC_MOC_HOSON,MAP_007,28,4,TRAI,SECT_MOC,HOSON,EVENT,ACT_THUHO,,Trận Nhãn Linh Thú,"Thanh Lộc hóa đá canh trận nhãn, mắt sáng khi trận mở"
+NPC_MOC_TRUONGLAO,MAP_007,44,5,TRAI,SECT_MOC,TRUONGLAO,SHOP;QUEST,SHOP_TRUONGLAO,,Đại Trưởng Lão,"Lão giả áo choàng trưởng lão màu phái, râu dài, cầm phất trần"
+NPC_TRAM_101,MAP_101,3,17,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R0,,Lão Tiều Phu Vương,"Ông tiều phu râu muối tiêu, gánh củi, ngồi gốc cây"
+NPC_TRAM_102,MAP_102,3,25,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R1,,Trúc Nương,Thiếu nữ áo xanh đeo gùi lá trúc
+NPC_TRAM_103,MAP_103,3,25,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R1,,Mù Tiên Sinh,"Ông thầy bói mù chống gậy, đeo khăn đen che mắt"
+NPC_TRAM_104,MAP_104,27,41,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R1,,Hắc Phong Tiêu Sư,"Tiêu sư áo đen, khăn che mặt, vác đao"
+NPC_TRAM_201,MAP_201,27,41,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R2,,Cầu Lão Nhân,"Ông già gác cầu treo, tay cầm đèn lồng"
+NPC_TRAM_202,MAP_202,27,3,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R2,,Thạch Đồng,"Cậu bé đá xanh lanh lợi, đeo búa nhỏ"
+NPC_TRAM_203,MAP_203,27,3,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R2,,Sa Mạc Lạc Đà Khách,"Thương nhân quấn khăn, dắt lạc đà"
+NPC_TRAM_204,MAP_204,3,25,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R2,,Thu Cốt Bà,"Bà lão nhặt xương thú, đeo chuỗi răng"
+NPC_TRAM_301,MAP_301,29,3,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R3,,Độc Y Tán Nhân,"Thầy thuốc đeo mặt nạ vải, áo đầy túi thuốc"
+NPC_TRAM_302,MAP_302,3,21,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R3,,Xà Mẫu Đệ Tử Phản Bội,Nữ tu áo xám vảy rắn ở cổ tay
+NPC_TRAM_303,MAP_303,29,44,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R3,,Nham Thạch Lão Hán,Ông già da đỏ sạm ngồi cạnh lò rèn nhỏ
+NPC_TRAM_304,MAP_304,60,21,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R3,,Ngư Ông Long Hồ,"Ông chài nón lá, thuyền nhỏ buộc bờ"
+NPC_TRAM_401,MAP_401,29,44,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R4,,Tuyết Sơn Hành Giả,"Hành giả áo lông trắng, râu đóng băng"
+NPC_TRAM_402,MAP_402,3,21,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R4,,Thủ Mộ Nhân,"Người giữ mộ áo đen, cầm chuông đồng"
+NPC_TRAM_403,MAP_403,3,21,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R4,,Lôi Sơn Đạo Sĩ,"Đạo sĩ tóc dựng, áo cháy sém, cầm kiếm gỗ đào"
+NPC_TRAM_404,MAP_404,29,3,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R4,,Thiên Trì Tiên Cô,Nữ tu áo trắng đứng trên lá sen lớn
+NPC_TRAM_501,MAP_501,31,3,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R5,,Tử Vụ Hồ Ly Nữ,"Thiếu nữ áo tím, có đôi tai hồ ly giấu dưới mũ"
+NPC_TRAM_502,MAP_502,3,27,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R5,,Tinh Thạch Thương Nhân,"Thương nhân đeo kính tinh thể, bày đá sáng"
+NPC_TRAM_503,MAP_503,64,27,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R5,,Viêm Ma Hàng Tướng,"Tướng giáp đỏ cháy dở, bị xích một tay"
+NPC_TRAM_601,MAP_601,31,46,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R6,,Thiên Thạch Khổ Tu,Khổ tu gầy gò ngồi trên đá thiên thạch
+NPC_TRAM_602,MAP_602,3,27,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R6,,Hàn Uyên Long Nữ,Nữ tu tóc trắng có vảy rồng ở trán
+NPC_TRAM_603,MAP_603,3,27,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R6,,Cổ Thần Thủ Vệ Hậu Duệ,"Chiến binh đeo mặt nạ đá, xăm văn cổ"
+NPC_TRAM_701,MAP_701,31,3,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R7,,Vân Du Tán Tiên,"Tán tiên cưỡi hồ lô bay, áo mây"
+NPC_TRAM_702,MAP_702,31,3,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R7,,Hư Không Lữ Khách,"Lữ khách áo choàng sao, mặt mờ không rõ"
+NPC_TRAM_703,MAP_703,64,27,TRAI,,,SHOP;RESPAWN_POINT,SHOP_TRAM_R7,,Chiến Trường Thu Thi Nhân,Người thu xác lưng còng kéo xe gỗ
+NPC_NGUYETLAO,MAP_008,36,10,TRAI,,,SHOP;QUEST,SHOP_NGUYETLAO,,Nguyệt Lão,"Ông lão râu trắng dài, áo đỏ, tay cầm cuộn chỉ đỏ và sổ nhân duyên"
+NPC_KHENUT_201,MAP_201,42,8,PHAI,,,WARZONE_ENTRY,MAP_802,,Khe Nứt Không Gian,"Không phải người: khe nứt tím xanh sát đất, chạm vào để vào Vực Ngoại Chiến Trường (mở lv 15)"
+NPC_VUCNGOAI_002,MAP_002,30,18,PHAI,,,WARZONE_ENTRY;SHOP,SHOP_PHE,,Sứ Giả Chiến Trường,"Tu sĩ giáp đen đỏ, cầm lệnh bài phe; đưa người tới Vực Ngoại sau khi đã vào lần đầu"
+NPC_PB_911,MAP_203,52,8,TRAI,,,DUNGEON_ENTRY,MAP_911,,Vương gia thôn dân chạy nạn,"Nông dân áo vá, mặt lấm bụi, chỉ tay về rừng đá đỏ"
+NPC_PB_912,MAP_204,54,26,TRAI,,,DUNGEON_ENTRY,MAP_912,,Cửa Cổ Mộ Thi Âm,Không phải người: cửa mộ đá có cờ hồn; chạm để vào phó bản
+NPC_PB_913,MAP_301,38,27,PHAI,,,DUNGEON_ENTRY,MAP_913,,Ma tu canh cửa Đấu Tà,"Ma tu áo đen viền đỏ, mặt nạ xương"
+NPC_PB_914,MAP_302,28,26,PHAI,,,DUNGEON_ENTRY,MAP_914,,Thanh kiếm gãy biết nói,"Không phải người: thanh kiếm gãy cắm đá, lóe sáng khi đến gần"
+NPC_HOAPHAN_002,MAP_002,18,18,PHAI,,,EVENT,MAP_920,,Hỏa Phần Sứ,"Tu sĩ áo đỏ cam, mũ lông, mở trận vào Hỏa Phần Hỏa Sơn lúc boss xuất hiện"
+NPC_HOAPHAN_008,MAP_008,30,26,PHAI,,,EVENT,MAP_920,,Hỏa Phần Sứ,Như NPC_HOAPHAN_002
+NPC_COTHAN_304,MAP_304,34,28,PHAI,,,DUNGEON_ENTRY,MAP_921,,Lão Quái Nội Hải,"Lão giả áo xám bạc, mắt nhắm, gậy xương; vai Đoan Mộc Cực (tên tự đặt khi phát hành)"
+NPC_GIATOC_002,MAP_002,34,12,PHAI,,,GUILD,,,Gia Tộc Điện Phân Đường,"Trung niên áo lam, bàn sổ sách; lập gia tộc từ Trúc Cơ 5 (Q99) trước khi tới Lạc Hà"
+NPC_PB_910,MAP_002,14,12,PHAI,,,DUNGEON_ENTRY,MAP_910,,Đan Phòng Quản Sự,"Đệ tử áo nâu, đeo túi thuốc, mặt lo lắng"
+NPC_TANHON_802,MAP_802,32,30,PHAI,,,QUEST,TH_TUONGHON,,Tướng hồn Vực Ngoại,"Hồn tướng giáp cổ rách, nửa trong suốt màu xanh xám, cầm giáo gãy (tàn hồn 2, Q71)"

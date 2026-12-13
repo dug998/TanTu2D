@@ -1,0 +1,10 @@
+hu_id,ten,dieu_kien,o_gan,vfx_id,uu_tien,lop,_ghi_chu
+HU_VK_8,Vũ khí +8 sáng nhẹ,cuong_hoa_vu_khi>=8,O_VU_KHI,VFX_ENHANCE_GLOW_8,5,1,Màu hệ phái
+HU_VK_12,Vũ khí +12 sáng vừa,cuong_hoa_vu_khi>=12,O_VU_KHI,VFX_ENHANCE_GLOW_12,4,2,Thay HU_VK_8
+HU_VK_16,Vũ khí +16 sáng mạnh + hào quang tay,cuong_hoa_vu_khi>=16,O_VU_KHI|O_TAY_P,VFX_ENHANCE_GLOW_16,2,2,Thay HU_VK_12; file 04 bảng cường hóa
+HU_NHAN_3,Nhẫn bậc cao,trang_bi_NH_bac>=3,O_TAY_P,VFX_TAY_VONG_SANG,6,2,Màu theo phẩm nhẫn
+HU_NHAN_GT,Nhẫn gia tộc,deo_nhan_gia_toc=1,O_TAY_T,VFX_TAY_AN_GIA_TOC,3,2,Ấn gia tộc trên mu bàn tay
+HU_AO_CHOANG,Áo choàng thời trang,thoi_trang_LUNG=1,O_LUNG,VFX_LUNG_HAT_ROI,3,2,Vải 3 đốt xương lò xo + hạt theo chủ đề món
+HU_DU_BO,Đủ bộ 6 món cùng bậc,du_bo_cung_bac=1,O_CHAN,VFX_CHAN_VONG_BAC,7,1,Màu theo bậc trang bị
+HU_HAO_QUANG,Hào quang thời trang,thoi_trang_HAO_QUANG=1,O_CHAN|O_THAN,theo_mon,1,2,File 40
+HU_DOT_PHA,Vừa đột phá,dot_pha_trong_10_phut=1,O_THAN,VFX_THAN_KHI_BOC,8,1,Tắt sau 10 phút

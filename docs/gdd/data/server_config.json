@@ -1,0 +1,317 @@
+{
+  "server": {
+    "id": "S1",
+    "ten": "Vân Châu 1",
+    "ngay_mo": "2027-01-15T10:00:00+07:00",
+    "loai": "THUONG",
+    "cum_server": "CUM_1",
+    "phien_ban": "0.1.0",
+    "phien_ban_toi_thieu": "0.1.0"
+  },
+  "rate": {
+    "exp": 1.0,
+    "exp_treo": 1.0,
+    "exp_nhiemvu": 1.0,
+    "exp_hoatdong": 1.0,
+    "exp_bequan": 1.0,
+    "drop": 1.0,
+    "drop_hiem": 1.0,
+    "linhthach": 1.0,
+    "cuonghoa_cong_bp": 0,
+    "phachuong_cong_bp": 0,
+    "luyendan_cong_bp": 0,
+    "thienkiep_satthuong": 1.0,
+    "tinhluc_tieuhao": 1.0
+  },
+  "rate_map": {
+    "MAP_801": {
+      "drop": 1.5
+    },
+    "MAP_V02": {
+      "drop": 2.0
+    }
+  },
+  "gio_vang": [
+    {
+      "ten": "Cuối tuần",
+      "thu": [
+        6,
+        7
+      ],
+      "tu": "00:00",
+      "den": "23:59",
+      "exp_treo": 0.5
+    },
+    {
+      "ten": "Giờ vàng tối",
+      "thu": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tu": "19:00",
+      "den": "21:00",
+      "exp": 0.2,
+      "drop": 0.2
+    }
+  ],
+  "khu": {
+    "bai_quai": 30,
+    "thanh_tong": 30,
+    "nguoi_moi_khu_bai": 30,
+    "nguoi_moi_khu_thanh": 50,
+    "map_vip": 10,
+    "map_pk": 5,
+    "khu_mo_san": 3,
+    "nguong_mo_bp": 8000,
+    "dong_sau_phut": 30
+  },
+  "tinh_nang": {
+    "tinh_luyen": false,
+    "giao_dich": true,
+    "cho": true,
+    "pk": true,
+    "nap": true,
+    "tien_duyen": false
+  },
+  "su_kien_bat": [
+    "EVT_MOSERVER"
+  ],
+  "hoat_dong_tat": [],
+  "hoat_dong_doi_gio": {},
+  "kiep_fail_penalty": "BAR_70",
+  "nguoi_duoi_18": {
+    "phut_moi_ngay": 60,
+    "tong_phut_moi_ngay": 180,
+    "bat": false
+  },
+  "bao_tri": {
+    "dang_bao_tri": false,
+    "thong_bao": "",
+    "du_kien_xong": ""
+  },
+  "tho_nguyen": {
+    "suy_tu_vi_bp": 500,
+    "tan_tu_vi_bp": 1000,
+    "tan_phachuong_bp": 500,
+    "tan_khang_loi_bp": 500,
+    "tan_pvp_gay_bp": 300,
+    "tan_pvp_nhan_bp": 300
+  },
+  "chat_kenh_mo": [
+    "THEGIOI",
+    "KHU",
+    "DOI",
+    "RIENG"
+  ],
+  "truyen_tong_co": {
+    "BAI_TRUCCO_KETDAN": 100,
+    "BAI_NGUYENANH_HOATHAN": 10000,
+    "BAI_ANHBIEN_VANDINH": 30000,
+    "CO_TRAN_AN_COTHAN": {
+      "phi_item": "MAT_CUCPHAM_LT",
+      "so_luong": 1,
+      "mo_tu": "REALM_05",
+      "luot_tuan": 2,
+      "_ghi_chu": "Q65 Cổ Thần Chi Địa lớp Hóa Thần"
+    }
+  },
+  "han_su_dung": {
+    "tich_ngay_doi_vinh_vien": 120,
+    "het_han": "Giữ trong tủ, xám, nút Gia hạn",
+    "cong_don": "Mua thêm cùng món cộng dồn ngày"
+  },
+  "xep_hang": {
+    "khoa": "server_id",
+    "ghi_chu": "v10: mọi bảng xếp hạng khóa theo server_id để mở liên server ở GĐ sau không đổi dữ liệu"
+  },
+  "tai_khoan": {
+    "do_tuoi_toi_thieu": 18,
+    "xac_thuc_so_dien_thoai": true,
+    "ghi_chu": "Khách hàng chốt 11/12/2026: chỉ người từ 18 tuổi; dưới 18 không tạo được tài khoản (file 24).",
+    "tai_khoan_toi_da_moi_sdt": 5,
+    "co_may_canh_bao_khi_qua_acc": 5,
+    "kho_chung_sdt": true,
+    "kho_chung_cho_do_khoa": "CHI_KHOA_PHAT_SINH",
+    "thuong_hai_nguoi_can_khac_sdt": [
+      "BAO_THU",
+      "MOI_BAN",
+      "SU_DO"
+    ],
+    "ghi_chu_v11": "Q61 (12/12): đa tài khoản là lối chơi hợp lệ; chỉ gắn cờ khi >5 acc/máy hoặc hành vi bot.",
+    "kho_chung_canh_gioi_toi_thieu": "REALM_02",
+    "bo_qua_tan_thu_acc_thu_2": true,
+    "_ghi_chu_q94": "Q94: kho chung không nhận đồ khóa gốc (quà miễn phí hàng loạt); chỉ đồ giao dịch được + khóa phát sinh (vượt trần, PK)"
+  },
+  "giao_dich": {
+    "_ghi_chu": "v11 Q53/Q56/Q57/Q63 – tham số chỉnh nóng",
+    "canh_gioi_toi_thieu": "REALM_02",
+    "tran_khong_khoa_moi_ngay": 15,
+    "thue_cho_bp": 500,
+    "tay_doi_xac_nhan_2_buoc": true,
+    "tay_doi_dem_giay_khi_doi_mon": 3,
+    "lenh_bai_ln": {
+      "item_id": "ITM_LENHBAI_LN",
+      "linh_ngoc_moi_lenh": 100,
+      "khoa_ngay_sau_mua": 7,
+      "thue_ban_bp": 1000,
+      "khoang_gia_lt": [
+        60000,
+        150000
+      ],
+      "_ghi_chu": "Q80: khoảng giá cho phép, đổi nóng; chốt sau test người thật"
+    },
+    "tran_khong_khoa_moi_ngay_sdt": 30
+  },
+  "bua": {
+    "_ghi_chu": "v11 Q14/Q62",
+    "mo_tu": "REALM_04",
+    "x2_gio_moi_la": 2,
+    "x3_gio_moi_la": 1,
+    "tran_gio_x3_moi_ngay": 2,
+    "tran_gio_x2_moi_ngay": 4,
+    "cong_don": false
+  },
+  "pho_ban_so_nguoi": {
+    "_ghi_chu": "v11 Q61: độ khó theo số người; ít nhất 1 phó bản/ngày cho đội 2–3 người",
+    "he_so_hp_bp": {
+      "2": 5500,
+      "3": 7000,
+      "4": 8500,
+      "5": 10000
+    },
+    "so_nguoi_toi_thieu": 2,
+    "ghep_tu_dong_toi_thieu": 3
+  },
+  "ti_le_roi_chinh_nong": {
+    "_ghi_chu": "v11 Q63: mọi tỉ lệ rơi/trần đổi nóng không cần bản mới",
+    "linh_thao_vung_pk_moi_gio_x100": 80,
+    "muc_tieu_theo_doi": {
+      "ty_le_chuan_toi_hoa_than_60_ngay_bp_toi_thieu": 4000,
+      "gia_dan_dot_pha_so_voi_goc_bp": [
+        5000,
+        20000
+      ],
+      "ty_le_ket_dot_pha_qua_3_ngay_bp_toi_da": 500
+    },
+    "he_so_roi_thu_hon_bp": 6500,
+    "he_so_roi_khoang_bp": 6500,
+    "tieu_kiem_muc_tieu_chuan": [
+      0.8,
+      0.85
+    ]
+  },
+  "suc_dia_lenh": {
+    "_ghi_chu": "Q70 tên tạm, tự đặt",
+    "item_ids": [
+      "ITM_SUCDIA_7",
+      "ITM_SUCDIA_30"
+    ],
+    "toi_dong_doi": true,
+    "toi_gia_toc": true,
+    "chi_map_da_den": true
+  },
+  "canh_gioi": {
+    "_ghi_chu": "v11 LT36/Q12: cấp tối đa đọc cấu hình, không viết cứng 63",
+    "cap_toi_da": 63,
+    "realm_mo_toi_da": "REALM_07",
+    "realm_buoc2_bang": "realm_buoc2.csv"
+  },
+  "luyen_v11": {
+    "_ghi_chu": "Q85/Q88 – tham số đổi nóng",
+    "dan_loi_giay": 60,
+    "cuc_pham_chi_o_dia_hoa": true,
+    "pham_toi_da_trong_thanh": "THUONG",
+    "hien_vi_tri_khi_dan_loi": true,
+    "uy_thac": {
+      "bat": true,
+      "phi_dang_bp": 200,
+      "han_gio": 24
+    }
+  },
+  "do_thach": {
+    "_ghi_chu": "Q86 – chỉ linh thạch, không Linh Ngọc",
+    "tien_te": "CUR_LT",
+    "ti_le_bp": {
+      "DA_VUN": 5500,
+      "NGUYEN_LIEU": 3500,
+      "HIEM": 700,
+      "TIEU_BOSS": 300
+    },
+    "tieu_boss_khu": "BAI_DA_NGOAI_THANH",
+    "gioi_han_ngay": 20,
+    "gioi_han_ngay_theo": "SDT"
+  },
+  "di_bao": {
+    "_ghi_chu": "Q87 – dòng Dị chỉ trên pháp bảo phụ",
+    "chi_phap_bao_phu": true,
+    "ti_le_dong_di_bp": 50,
+    "tinh_vao_tran_vuot_canh": true
+  },
+  "toa_ky": {
+    "_ghi_chu": "Q89",
+    "cap_toi_da": "bang_cap_chu",
+    "sao_toi_da": 9,
+    "sao_mo_ngoai_hinh": [
+      3,
+      6,
+      9
+    ],
+    "o_trang_bi_thu": [
+      "YEN",
+      "CUONG",
+      "GIAP_THU",
+      "LINH_DANG"
+    ],
+    "bac_trang_bi_thu": [
+      "REALM_03",
+      "REALM_04",
+      "REALM_05",
+      "REALM_06",
+      "REALM_07"
+    ],
+    "tran_chi_so_bp": 500,
+    "tran_toc_chay_bp": 8000,
+    "uy_ap_chenh_cap": 10,
+    "thong_bao_vao_thanh_phut": 30,
+    "that_bai_tut_sao": false
+  },
+  "co_toc": {
+    "_ghi_chu": "Q90 sửa 18:35: Cổ tộc qua cải trang",
+    "bo": {
+      "CO_THAN": [
+        "HP",
+        "THU"
+      ],
+      "CO_MA": [
+        "ATK",
+        "HUT_MAU"
+      ],
+      "CO_YEU": [
+        "NE",
+        "TOC_CHAY"
+      ]
+    },
+    "sao_mo_buoc1": 3,
+    "sao_toi_da": 9,
+    "mac_cung_luc": 1,
+    "tran_chi_so_bp": 1000,
+    "bo_phat_sao3_hoi_chieu_s": 600,
+    "tinh_tran_q39": true,
+    "pvp_he_so": 0.5,
+    "_pvp_ghi_chu": "Q93: chỉ số + bộc phát Cổ tộc/Tiên ×0,5 khi đánh người (tiền lệ Chiêu Văn ×0,3)"
+  },
+  "gia_toc_v11": {
+    "_ghi_chu": "Q99",
+    "lap_tu_realm": "REALM_02",
+    "lap_tu_level": 14,
+    "kenh_tong_tu_ngay_1": true
+  },
+  "pk_v11": {
+    "_ghi_chu": "Q99",
+    "bao_ho_duoi_level": 12,
+    "ti_thi_tu_level": 10
+  }
+}

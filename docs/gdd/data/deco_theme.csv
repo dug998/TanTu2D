@@ -1,0 +1,7 @@
+theme_id,pack_id,ten,mo_ta,thoi_tiet_vfx,nhac,mau_lut,lut_file,gio_ve
+DECO_TET,PACK_TET,Tết,"Mai vàng, đào, câu đối đỏ, đèn lồng đỏ, bánh chưng bày sạp",Cánh hoa mai bay,BGM_TET,#FFD54A,LUT_DECO_TET.png,22
+DECO_GIOTO,PACK_GIOTO,Giỗ Tổ,"Trống đồng, cờ ngũ sắc, cổng tre",Khói hương mỏng,BGM_GIOTO,#C9A227,LUT_DECO_GIOTO.png,22
+DECO_HE,PACK_HE,Hè,"Thuyền, lưới, dừa, đèn cá","Bọt sóng, đom đóm tối",BGM_HE,#5BC0EB,LUT_DECO_HE.png,22
+DECO_TRUNGTHU,PACK_TRUNGTHU,Trung Thu,"Đèn ông sao, đèn kéo quân, cây đa, mâm cỗ",Đèn trời bay lên,BGM_TRUNGTHU,#FF9F1C,LUT_DECO_TRUNGTHU.png,22
+DECO_HALLOWEEN,PACK_HALLOWEEN,Bách Quỷ,"Đèn giấy đen, bí đỏ khắc mặt, mạng nhện, quỷ hỏa",Sương tím thấp,BGM_BACHQUY,#7B2CBF,LUT_DECO_HALLOWEEN.png,22
+DECO_NOEL,PACK_NOEL,Tuyết Linh,"Cây tùng phủ tuyết, chuông, người tuyết",Tuyết rơi,BGM_TUYETLINH,#E6FBFF,LUT_DECO_NOEL.png,22

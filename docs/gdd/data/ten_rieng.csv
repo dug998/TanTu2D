@@ -1,0 +1,93 @@
+ten_id,loai,_ten_goc,_ten_b,_ten_a,_lien_ket
+TR_VUONGLAM,NGUOI,Vương Lâm,Vương Lân,,NPC chính tuyến; Q25
+TR_TUDONAM,NGUOI,Tư Đồ Nam,Tư Mã Nam,,FLAG_TUDONAM
+TR_LYMOUYEN,NGUOI,Lý Mộ Uyển,Lý Mộ Uyên,,FLAG_LMU_HOISINH
+TR_TONTHAI,NGUOI,Tôn Thái,Tôn Thạc,,
+TR_DANGGIA,THE_LUC,Đằng gia,Đường gia,,BOSS_B201;BOSS_B401
+TR_DANGLE,NGUOI,Đằng Lệ,Đường Lệ,,BOSS_B201
+TR_DANGHOANGUYEN,NGUOI,Đằng Hóa Nguyên,Đường Hóa Nguyên,,BOSS_B401
+TR_THIAMTONG,THE_LUC,Thi Âm Tông,Thi Âm Môn,,BOSS_B202
+TR_HOAPHAN,DIA_DANH,Hỏa Phần Quốc,Viêm Phần Quốc,,BOSS_B204;BOSS_B205
+TR_TUYENVU,DIA_DANH,Tuyên Vũ Quốc,Tuyên Võ Quốc,,BOSS_B204
+TR_HOATHU,THU,Hỏa Thú lão tổ,Viêm Thú lão tổ,,BOSS_B205
+TR_TOAQUOC,DIA_DANH,Tỏa Quốc Đại Trận,Phong Quốc Đại Trận,,BOSS_B206
+TR_TUMAHAI,DIA_DANH,Tu Ma Hải,Tu Ma Dương,,Q73
+TR_LOANTINH,DIA_DANH,Loạn Tinh Hải (Phàm Nhân Tu Tiên),Loạn Tinh Đảo,,BOSS_B303;BOSS_B406;Q73
+TR_DAUTAPHAI,THE_LUC,Đấu Tà Phái,Đấu Tà Tông,,BOSS_B301
+TR_HUALAPQUOC,NGUOI,Hứa Lập Quốc,Hứa Lập Quân,,BOSS_B302;PET_KHILINH
+TR_COTHANCHIDIA,DIA_DANH,Cổ Thần Chi Địa,Cổ Thần Di Địa,,BOSS_B305..B506;Q65
+TR_CAMCHESON,DIA_DANH,Cấm Chế Sơn,Cấm Chế Phong,,BOSS_B306
+TR_YEUTHANHUYETHAI,DIA_DANH,Yêu Thần Huyết Hải,Yêu Huyết Thần Hải,,BOSS_B501
+TR_LUCDUC,NGUOI,Lục Dục Ma Quân,Lục Dục Ma Tôn,,BOSS_B502
+TR_THANTHUCTUHAI,DIA_DANH,Thần Thức Tử Hải,Thần Thức Tịch Hải,,BOSS_B503
+TR_MANHDATU,NGUOI,Mạnh Đà Tử,Mạnh Đà Lão,,BOSS_B504
+TR_DOANMOCCUC,NGUOI,Đoan Mộc Cực,Đoan Mộc Huyền,,BOSS_B405;BOSS_B505
+TR_THACSAM,NGUOI,Thác Sâm,Thác Lâm,,BOSS_B506;FLAG_THACSAM_THUC
+TR_DOTU,NGUOI,Đồ Tư,Đồ Tố,,NPC truyền thừa Q65
+TR_VANTHIENTONG,THE_LUC,Vân Thiên Tông,Vân Thiên Các,,BOSS_B402
+TR_PHACNAMTU,NGUOI,Phác Nam Tử,Phác Nam Lão,,BOSS_B403
+TR_KYLANTHUTHANH,DIA_DANH,Kỳ Lân Thú Thành,Kỳ Lân Thành,,BOSS_B404;Q66
+TR_VUCHITIENGIOI,DIA_DANH,Vũ Chi Tiên Giới,Vũ Tiên Tàn Giới,,BOSS_B507;BOSS_B510
+TR_HONGDIEP,NGUOI,Hồng Điệp,Hồng Diệp,,BOSS_B508
+TR_CUMATOC,THE_LUC,Cự Ma Tộc,Cự Ma Bộ,,BOSS_B509
+TR_LANGTHIENHAU,NGUOI,Lăng Thiên Hầu,Lăng Thiên Quân,,BOSS_B510;FLAG_LANGTHIENHAU
+TR_TIENDITOC,THE_LUC,Tiên Di Tộc,Tiên Di Bộ,,BOSS_B511;BOSS_B605
+TR_LUYENHONTONG,THE_LUC,Luyện Hồn Tông,Luyện Hồn Môn,,BOSS_B512
+TR_THIENDAOSUGIA,NGUOI,Thiên Đạo Sứ Giả,Thiên Đạo Sứ,,BOSS_B601
+TR_CHUTUOC,DIA_DANH,Chu Tước Tinh / Chu Tước Mộ,Xích Tước Tinh / Xích Tước Lăng,,BOSS_B602
+TR_CANPHONG,NGUOI,Càn Phong,Kiền Phong,,BOSS_B603
+TR_LIEUMI,NGUOI,Liễu Mi,Liễu My,,BOSS_B604
+TR_MADONG,NGUOI,Ma Đồng,Hồn Đồng,,BOSS_B606
+TR_THIENVANTONG,THE_LUC,Thiên Vận Tông,Thiên Vận Môn,,BOSS_B607
+TR_THIENVANTU,NGUOI,Thiên Vận Tử,Thiên Vận Lão Tổ,,BOSS_B705;FLAG_THIENVANTU
+TR_MACLA,NGUOI,Mạc La (Thiên Yêu Quận Vương),Mạc Lạp (Thiên Yêu Châu Vương),,BOSS_B608
+TR_HACGIAP,THE_LUC,Hắc Giáp quân,Hắc Giáp Doanh,,BOSS_B609
+TR_DIAMA,DIA_DANH,Địa Ma Bắc Giới,Bắc Giới Địa Ma,,BOSS_B610
+TR_YEULINHCHIDIA,DIA_DANH,Yêu Linh Chi Địa,Yêu Linh Cổ Địa,,BOSS_B611;BOSS_B701;BOSS_B702
+TR_MACLEHAI,NGUOI,Mạc Lệ Hải,Mạc Lệ Hà,,BOSS_B701
+TR_YEUDE,NGUOI,Yêu Đế,Yêu Hoàng,,BOSS_B702
+TR_THANHTHUY,NGUOI,Thanh Thủy,Thanh Lưu,,BOSS_B703;FLAG_THANHTHUY
+TR_THAMLANG,NGUOI,Tham Lang,Tham Lãng,,BOSS_B704;FLAG_THAMLANG
+TR_LATHIEN,DIA_DANH,La Thiên tinh vực,Lạc Thiên Tinh Vực,,vùng 3
+TR_LOITIENDIEN,DIA_DANH,Lôi Tiên Điện,Lôi Tiên Cung,,BOSS_B709;FLAG_LOITIENDIEN
+TR_LOINGUC,DIA_DANH,Lôi Ngục,Lôi Lao,,BOSS_B710
+TR_LOITIENGIOI,DIA_DANH,Lôi chi Tiên Giới,Lôi Tiên Tàn Giới,,BOSS_B711
+TR_THIENTRUONG,DIA_DANH,Thiên Trượng Cấm Địa,Thiên Trượng Cấm Vực,,BOSS_B712
+TR_VIENCOTIENVUC,DIA_DANH,Viễn Cổ Tiên Vực,Thái Cổ Tiên Vực,,BOSS_B714
+TR_TITHIENQUAN,DIA_DANH,Tị Thiên Quan,Tị Thiên Ải,,BOSS_B715
+TR_CUUTUYET,DIA_DANH,Cửu Tuyệt Tổn Thần Trận,Cửu Tuyệt Diệt Thần Trận,,BOSS_B716
+TR_VONGNGUYET,NGUOI,Vọng Nguyệt,Vọng Thiềm,,BOSS_B717;FLAG_VONGNGUYET
+TR_BOILA,NGUOI,Cổ Yêu Bối La,Cổ Yêu Bối Lạp,,BOSS_B718;FLAG_BOILA
+TR_VANTHU,THU,Văn Thú,Mộng Văn Thú,,PET_VANTHU
+TR_NGANGIAC,THU,Ngân Giác Lôi Thú,Ngân Giác Lôi Kỳ,,PET_NGANGIAC_LOITHU;BOSS_B707
+TR_LOILONG,THU,Thái Cổ Lôi Long,Viễn Cổ Lôi Long,,PET_THAICO_LOILONG;BOSS_B708
+TR_LOIOA,THU,Lôi Oa,Lôi Thiềm,,PET_LOIOA
+TR_VUTHU,THU,Vụ Thú,Vụ Linh Thú,,PET_VUTHU;BOSS_B713
+TR_XATHANXA,THU,Xạ Thần Xa,Xạ Thần Liễn,,PET_XATHANXA
+TR_TRIEUQUOC,DIA_DANH,Triệu Quốc,Triệu Châu,,vùng 1
+TR_THIENNGHICHCHAU,BAO_VAT,Thiên Nghịch Châu,Nghịch Thiên Châu,,chỉ NPC/đoạn phim (Q51)
+TR_CAMPHIEN,BAO_VAT,Cấm Phiên,Cấm Kỳ,,pháp bảo bậc 2
+TR_HONPHIEN,BAO_VAT,Thập Ức Tôn Hồn Phiên,Ức Hồn Đại Phiên,,tiên bảo; nhánh Hồn
+TR_TIENKIEM,BAO_VAT,Tiên Kiếm (Vũ Chi Tiên Giới),Cổ Tiên Kiếm,,tiên bảo
+TR_CONCUCTIEN,BAO_VAT,Côn Cực Tiên,Côn Cực Roi,,tiên bảo
+TR_KHONTIENVONG,BAO_VAT,Khổn Tiên Võng,Khốn Tiên Lưới,,pháp bảo khống chế
+TR_CHUTUOCAN,BAO_VAT,Chu Tước Ấn,Xích Tước Ấn,,danh hiệu Q41
+TR_COTHANBIGIAP,BAO_VAT,Cổ Thần Bì Giáp,Cổ Thần Giáp Da,,set cuối Vấn Đỉnh
+TR_TOAITIENAN,BAO_VAT,Toái Tiên Ấn,Phá Tiên Ấn,,đồ cuối
+TR_TINHLABAN,BAO_VAT,Tinh La Bàn,Tinh Bàn Chỉ Lộ,,vật chỉ đường bí cảnh
+TR_SATLUCTIENQUYET,THUAT,Sát Lục Tiên Quyết,Sát Lục Tiên Pháp,,nhánh Sát Lục
+TR_SINHCHILACAN,THUAT,Sinh Chi Lạc Ấn,Sinh Mệnh Lạc Ấn,,nhánh Sinh Tử
+TR_CUCCANH,THUAT,Cực Cảnh (Hồng Lôi),Cực Cảnh Xích Lôi,,"Nghịch Tu Q22, Q39"
+TR_DOCVUONGDINH,BAO_VAT,Độc Vương Đỉnh,Độc Vương Lô,,pháp bảo bậc 2
+TR_COKINH,BAO_VAT,Cổ Kính,Cổ Minh Kính,,pháp bảo bậc 2
+TR_TOLINHBAI,BAO_VAT,Tổ Linh Bài,Tổ Hồn Bài,,pháp bảo bậc 2
+TR_VUDINH,BAO_VAT,Vũ Đỉnh,Vũ Hồ Đỉnh,,pháp bảo bậc 2
+TR_DEKIEM,BAO_VAT,Đế Kiếm,Đế Phong Kiếm,,tiên bảo
+TR_HUYENAMDINH,BAO_VAT,Huyền Âm Đỉnh,Huyền Âm Lô,,tiên bảo
+TR_TITHIENQUAN_VAT,BAO_VAT,Tị Thiên Quan (⚠ vật phẩm hay quan ải),Tị Thiên Quách,,tiên bảo ⚠ G7
+TR_TIENVE,BAO_VAT,Tiên Vệ,Tiên Khôi Vệ,,khôi lỗi triệu hồi
+TR_TRIEUTINHSAT,NGUOI,Triệu Tinh Sát,Triệu Tinh Sương,,BOSS_B607
+TR_TONVAN,NGUOI,Tôn Vân,Tôn Vận,,BOSS_B607
+TR_LOICAT,NGUOI,Lôi Cát,Lôi Kiết,,BOSS_B607
+TR_BACHVI,NGUOI,Bạch Vi,Bạch Vy,,BOSS_B607
+TR_LYNGUYENPHONG,NGUOI,Lý Nguyên Phong,Lý Nguyên Phương,,BOSS_B407

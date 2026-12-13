@@ -1,0 +1,24 @@
+# Unity (project ở gốc repo)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.slnx
+*.user
+.vs/
+.idea/
+# .NET
+server/**/bin/
+server/**/obj/
+# Dự án
+_gui/
+_nhan/
+_cu/
+ref/**/*.zip
+__pycache__/

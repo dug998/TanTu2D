@@ -1,0 +1,56 @@
+map_id,vung,pk_tu_level,tinh_sat_khi,chet_roi_tui_bp,he_so_tu_vi_bp,he_so_roi_bp,_ghi_chu
+MAP_001,AN_TOAN,,0,0,10000,10000,"Vùng an toàn (09 §3.1, Q60)"
+MAP_002,AN_TOAN,,0,0,10000,10000,"Vùng an toàn (09 §3.1, Q60)"
+MAP_003,AN_TOAN,,0,0,10000,10000,"Vùng an toàn (09 §3.1, Q60)"
+MAP_004,AN_TOAN,,0,0,10000,10000,"Vùng an toàn (09 §3.1, Q60)"
+MAP_005,AN_TOAN,,0,0,10000,10000,"Vùng an toàn (09 §3.1, Q60)"
+MAP_006,AN_TOAN,,0,0,10000,10000,"Vùng an toàn (09 §3.1, Q60)"
+MAP_007,AN_TOAN,,0,0,10000,10000,"Vùng an toàn (09 §3.1, Q60)"
+MAP_008,AN_TOAN,,0,0,10000,10000,"Vùng an toàn (09 §3.1, Q60)"
+MAP_009,AN_TOAN,,0,0,10000,10000,"Vùng an toàn (09 §3.1, Q60)"
+MAP_101,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_102,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_103,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_104,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_201,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_202,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_203,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_204,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_301,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_302,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_303,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_304,TU_DO,12,0,2000,11500,12000,"Tu Ma Hải = PK tự do đầu tiên (Q21); bù tu vi +15%, đồ rơi +20%"
+MAP_401,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_402,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_403,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_404,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_501,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_502,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_503,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_601,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_602,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_603,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_701,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_702,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_703,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_V01,AN_TOAN,,0,0,15000,15000,"Map vé: không PK (file 06 §7); quỷ hóa ×1,5"
+MAP_V02,TU_DO,12,0,2000,10000,20000,"Map vé U Minh: PK, không sát khí (file 06 §7)"
+MAP_801,TU_DO,12,0,2000,10000,15000,"File 06: rơi ×1,5"
+MAP_901,TI_THI,,0,0,10000,10000,Luận Kiếm Đài
+MAP_902,TONG_CHIEN,,0,0,10000,10000,File 08 §4.1
+MAP_903,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_904,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_905,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_906,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_907,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_908,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_V03,CO_DIEU_KIEN,12,1,0,10000,10000,"PK theo chế độ, tính sát khí (09 §3)"
+MAP_802,PHE,12,0,0,12000,10000,PK theo phe Hỏa Phần / Tuyên Vũ; không sát khí
+MAP_911,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_912,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_913,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_914,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_920,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_921,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_922,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi
+MAP_910,AN_TOAN,,0,0,10000,10000,Instance / sự kiện: không PK giữa người chơi

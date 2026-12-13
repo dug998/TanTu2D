@@ -1,0 +1,14 @@
+event_id,item_id,ti_le_bp,tran_ngay,nguon
+EVT_TET,EVT_TET_LA_DONG,300,60,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_TET,EVT_TET_GAO_NEP,300,60,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_TET,EVT_TET_DAU_XANH,300,60,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_TET,EVT_TET_PHAO,200,30,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_GIOTO,EVT_GT_BANH_GIAY,300,60,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_GIOTO,EVT_GT_BANH_CHUNG,300,60,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_GIOTO,EVT_GT_MANH_TRONG,150,30,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_TRUNGTHU,EVT_TT_BOT_MI,300,60,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_TRUNGTHU,EVT_TT_NHAN_THAP_CAM,200,40,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_TRUNGTHU,EVT_TT_NHAN_DAU,200,40,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_HE,EVT_HE_XU,300,60,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_HALLOWEEN,EVT_HL_XU,300,60,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới
+EVT_NOEL,EVT_NOEL_XU,300,60,Mọi quái thường cùng cảnh giới hoặc thấp hơn tối đa 1 đại cảnh giới

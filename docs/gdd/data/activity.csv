@@ -1,0 +1,38 @@
+act_id,level_mo,khung_gio,hinh_thuc,luot,thuong,npc,_ten
+ACT_NV_TONGMON,3,Cả ngày,Một mình,10 lượt,"Tu vi, cống hiến, mảnh tàn quyển",NPCR_NHIEMVUDUONG,Nhiệm vụ tông môn
+ACT_TRUYNA,5,Cả ngày,Một mình/đội,5 lượt,"Tu vi, đá cường hóa",NPC_015,Truy nã
+ACT_NV_TODOI,7,Cả ngày,Đội từ 3,3 lượt,"Tu vi, yêu hạch",NPC_016,Nhiệm vụ tổ đội
+ACT_LINHHUYET,7,"8h, 12h, 18h, 22h (60 phút)",Đội 1–5,2 lượt,Rương Linh Huyệt,NPC_017,Bí cảnh Linh Huyệt
+ACT_THAP,14,Cả ngày,Một mình,"Leo không giới hạn, quét 1/ngày","Rương mốc tháp, danh hiệu",NPC_018,Thông Thiên Tháp
+ACT_BOSS_TG,23,"11h30, 19h30",Cả server,2 lượt,Rương Boss Đồng/Bạc/Vàng,NPC_019,Boss thế giới
+ACT_VANDAP,3,12h30–12h40,Một mình,1 lượt,"Tu vi, LN khóa",NPCR_TANGKINH,Vấn Đáp Tông Môn
+ACT_LUANKIEM,10,20h–20h30,1 đấu 1,10 trận có thưởng,Điểm vinh dự,NPC_042,Luận Kiếm Đài
+ACT_PHOBAN_NH,31,Cả ngày,Đội đúng 5,1 lượt,"Đồ Bảo, Phá Chướng Đan",NPC_048,Ngũ Hành Huyễn Cảnh
+ACT_MAPVIP,10,Cả ngày,Tự do,2 vé,"Đồ rơi VIP, Tinh Luyện Thạch",NPC_065,Map VIP
+ACT_LINHMACH_BP,1,"3 lần ngẫu nhiên 9h–23h, 15 phút",Tự do,—,Tu vi ×3 ở 1 bãi,,Linh mạch bạo phát
+ACT_TONGCHIEN,28,"Thứ Ba, Năm 21h (30 phút)",Cả tông,1 lượt/buổi,"Cống hiến, vinh dự, buff tông +5%/+3% tu vi cả tuần",NPC_066,Tông chiến
+ACT_THUHO,5,Thứ Tư 21h (25 phút),Đệ tử cùng tông,1 lượt/tuần,"Tu vi, đá cường hóa, cống hiến; top 1 Hào quang Hộ Sơn",NPCR_HOSON,Thủ hộ sơn môn
+ACT_GT_PHOBAN,10,Thứ Hai 21h (30 phút),Cả gia tộc,1 lượt/tuần,"Điểm gia tộc, đồ Bảo, rương theo sát thương",NPC_041,Phó bản gia tộc
+ACT_GT_DAUGIA,10,Thứ Sáu 21h (30 phút),Gia tộc,1 lượt/tuần,Chia tiền đấu giá cho người tham gia hoạt động gia tộc tuần,NPC_041,Đấu giá gia tộc
+ACT_GT_CHIEN,37,Thứ Bảy 21h (40 phút),Gia tộc,1 lượt/tuần,"Cứ điểm Chiến Vực, tọa trấn quốc gia (file 09)",NPC_064,Gia tộc chiến
+ACT_THIENKHIEN,37,Chủ nhật 21h (30 phút),Cả server,1 lượt/tuần,"Cực phẩm linh thạch, hồn phách thượng, Lông vũ Thiên Khiển; thắng: cả server +5% tu vi cả tuần",NPC_063,Thiên Khiển
+ACT_NGODAO,10,Cả ngày,Một mình,30 phút/ngày (Chân truyền 60 phút),Điểm tiến độ hệ đạo thân thuộc,NPCR_DAODIA,Ngộ đạo ở đạo địa
+ACT_DOATBAO,37,"13h00, 22h15 (20 phút)","Một mình/đội, phòng 40 người",2 lượt có thưởng/ngày,"Rương Gỗ/Đồng/Huyết Ngọc (Chiêu Văn, đá cường hóa), Tàn hồn tu sĩ",,Huyết Hoang Đoạt Bảo
+ACT_KHAOHACH,19,Theo nhiệm vụ,Một mình (cảnh riêng),1 lần (thua làm lại không giới hạn),Mở chức Chân Truyền + chọn hướng Chân Truyền,,Khảo hạch Chân Truyền
+ACT_PB_B101,5,Theo nhiệm vụ,Một mình (cảnh riêng),1 lần (thua làm lại),"Đan nhiệm vụ, tu vi",NPC_PB_910,Đan phòng hậu viện
+ACT_B102,3,"Mỗi 15 phút, 8h–23h",Tự do,Không giới hạn,"Rương tân thủ cho mọi người gây ≥ 0,5% HP",,Yêu lang Hậu Sơn
+ACT_PB_B201,15,Cả ngày,Một mình/đội 1–3,2 lượt,"Rương phó bản, tu vi",NPC_PB_911,Phục kích Đằng gia
+ACT_PB_B202,17,Cả ngày,Đội 2–5,2 lượt,"Rương phó bản, hồn phách",NPC_PB_912,Thi Âm cổ mộ
+ACT_VUCNGOAI,15,Cả ngày,Tự do theo phe,—,"Du hồn tinh, xác pháp bảo, tu vi ×1,2",NPC_KHENUT_201,Vực Ngoại Chiến Trường
+ACT_VUCNGOAI_DUHON,16,"10h, 13h, 16h, 19h, 22h (15 phút)",Cả map (2 phe),5 lượt,Rương theo sát thương,NPC_KHENUT_201,Du Hồn Vương
+ACT_VUCNGOAI_TUONG,16,Chủ nhật 20h (30 phút),Theo phe,1 lượt/tuần,Rương phe; phe thắng +10% tu vi treo 2 giờ,NPC_VUCNGOAI_002,Tướng quân hai phe
+ACT_HOATHU,16,"12h00, 20h00 (15 phút)",Cả server,2 lượt,Rương theo hạng sát thương; trứng Thú Hỏa Phần,NPC_HOAPHAN_002,Hỏa Thú lão tổ
+ACT_TOAQUOC,16,Thứ Năm 20h (20 phút),Cả server,1 lượt/tuần,Rương phá trận; thất bại: khóa truyền tống 60 phút,,Tỏa Quốc Đại Trận
+ACT_PB_B301,20,Cả ngày,Đội 2–5,2 lượt,"Rương phó bản, yêu hạch cấp 3",NPC_PB_913,Đấu Tà ma điện
+ACT_PB_B302,23,Cả ngày,Đội 2–5,2 lượt,Rương phó bản; lần nhiệm vụ: khí linh,NPC_PB_914,Kiếm mộ cốc
+ACT_HAIYEU,26,"14h00, 18h30 (15 phút)",Cả server,2 lượt,Rương theo hạng sát thương,,Đảo chủ hải yêu
+ACT_TRUYSAT,22,Thứ Bảy 20h (100 phút),Cả server,1 lượt/tuần,Người bị truy sống: 4 giờ LT + danh hiệu; người hạ: 2 giờ LT,,Vạn Ma truy sát lệnh
+ACT_PB_B305,25,Cả ngày,Đội 2–5,1 lượt,"Băng tinh ký ức (lần đầu), yêu hạch",NPC_COTHAN_304,Thổ Hành Chi Địa
+ACT_PB_B306,26,Cả ngày,Đội 2–5,1 lượt,"Cấm Chế Tàn Thiên (lần đầu), trận kỳ",NPC_COTHAN_304,Cấm Chế Sơn
+ACT_B103,9,Theo nhiệm vụ,"Một mình (1 đấu 1, cảnh riêng)",1 lần (thua đánh lại ngay),"Tu vi, đá cường hóa",,Trận danh dự
+ACT_B207,16,Theo nhiệm vụ,Một mình (cảnh riêng),1 lần (thua làm lại),Mở Vực Ngoại,NPC_KHENUT_201,Thoát Quyết Minh

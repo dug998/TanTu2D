@@ -1,0 +1,9 @@
+chuong,realm_id,ten,boi_canh,xung_dot,dao_mo,he_lo,boss_chuong,quest_mo,quest_ket,tong_vai_tro
+0,REALM_00,Đêm giông Vương Gia,Vương Gia Thôn,Một đứa trẻ thôn quê nhặt Mảnh gương cổ dưới suối sau đêm sét,,Gương lóe khi có sấm,,QST_TT_01,QST_TT_12,Năm sứ giả tông môn tới thôn chọn đệ tử
+1,REALM_01,Bái nhập sơn môn,"Hằng Nhạc Trấn, 5 tông",Ngũ hành tương khắc: tông mình có kẻ thù truyền kiếp,,Mỗi tông giữ một bí mật tổ sư,,QST_MAIN_101,QST_MAIN_105,"Chọn phái, lên Nội môn, mở đạo địa"
+2,REALM_02,Thần thức sơ khai,Quyết Minh Cốc → Thi Âm Lĩnh,Gương phản ứng với thần thức mới mở,DAO_THANTHUC,Trong gương có thần thức của người khác,,QST_MAIN_201,QST_MAIN_204,Huyền Băng Cung thấy cùng bóng áo trắng
+3,REALM_03,Bản mệnh,Lạc Hà Thành,Pháp bảo luyện từ giáp trời 'nhớ' chủ cũ,DAO_PHAPBAO,"Thiên Khiển là người, có giáp",BOSS_001,QST_MAIN_301,QST_MAIN_305,Xích Viêm Môn chứng minh bằng lõi Địa Hỏa
+4,REALM_04,Hồn và Nguyên Anh,Hàn Băng Nguyên → Thiên Trì,Hồn phách boss nói cùng một câu,DAO_LUYENHON,'Chúng ta bị thu hoạch',BOSS_002,QST_MAIN_401,QST_MAIN_403,Thanh Mộc Cốc đặt câu hỏi Phiên hay Độ
+5,REALM_05,Ý cảnh – kiếm chém trời,Thiên Đô,Triều đình giấu chuyện Thiên Khiển giáng xuống kinh đô 300 năm trước,DAO_YCANH,Trời chém được: kiếm ý tổ sư còn vết sét,BOSS_003,QST_MAIN_501,QST_MAIN_503,Thiên Phong Kiếm Tông dẫn tới Kiếm Trủng
+6,REALM_06,Cấm chế trên đầu,Thiên Thạch Hải → Cổ Thần Phế Tích,"Địa Mạch Đại Trận giam bên trong, không phải chặn bên ngoài",DAO_CAMCHE,Bầu trời có vân cấm chế,BOSS_004,QST_MAIN_601,QST_MAIN_602,Hậu Thổ Tông mở sổ tổ sư
+7,REALM_07,Thân ngoại hóa thân,Vân Đỉnh Thiên Lộ → Thái Cổ Chiến Trường,Thiên Khiển Sứ Giả xuống trận,DAO_PHANTHAN,Gương: 'Chưa đến lúc' – mở GĐ2 Tinh Hải,BOSS_006,QST_MAIN_701,QST_MAIN_709,Thanh Mộc Cốc trao Hóa Thân Mộc

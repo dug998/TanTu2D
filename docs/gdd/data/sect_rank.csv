@@ -1,0 +1,8 @@
+rank_id,level_yc,dieu_kien,quyen_loi,hien_thi,_ten
+RANK_KYDANH,1,Vừa vào tông,"Học kỹ năng, nhiệm vụ tông",Không huy hiệu,Đệ tử ký danh
+RANK_NGOAIMON,5,"Ngưng Khí 5, 500 cống hiến tổng, hạ 30 quái chỉ định",Shop tông −5%,Huy hiệu đồng,Đệ tử ngoại môn
+RANK_NOIMON,10,"Trúc Cơ 1, 3.000 cống hiến tổng, thắng hình nhân Truyền Công","−10%, bổng lộc tuần",Huy hiệu bạc + dải đai,Đệ tử nội môn
+RANK_CHANTRUYEN,19,"Kết Đan 1, 15.000 cống hiến tổng, khảo hạch QST_MAIN_301","−15%, hàng bậc chân truyền",Huy hiệu vàng + đai thêu,Đệ tử chân truyền
+RANK_HACHTAM,28,"Nguyên Anh 1, 50.000 tổng, top 20 cống hiến tuần (20 chỗ)","−20%, danh hiệu Hạch tâm",Huy hiệu vàng ngọc + áo choàng ngắn,Hạch tâm đệ tử
+RANK_THUTICH,28,"Hạch tâm, hạng 1 cống hiến tuần hoặc vô địch Đại hội (1 chỗ)","−25%, bổng lộc lớn, hào quang tông",Danh hiệu động + tên trên bảng vàng,Thủ tịch đệ tử
+RANK_TRUONGLAO,55,"Vấn Đỉnh 1, 200.000 tổng, nhiệm vụ Hộ tông (5 chỗ)","Shop riêng, bổng lộc ngày, giao nhiệm vụ chỉ điểm",Áo choàng trưởng lão,Trưởng lão khách khanh

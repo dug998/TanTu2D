@@ -1,0 +1,9 @@
+khoa,gia_tri,ghi_chu
+tran_thang_gio,6,"Tổng quà gift code mỗi tài khoản mỗi tháng ≤ 6 giờ thu nhập (≈ 1,5% thu nhập tháng người chơi chuẩn)"
+khoa,KHI_NHAN,"Mọi quà gift code là đồ khóa – không bán chợ, không giao dịch"
+cam,LINH_NGOC>50;TRANG_BI;CHIEU_VAN;THOI_TRANG_CHI_SO;DO_NAP_DOC_QUYEN,"Không phát: Linh Ngọc quá 50, trang bị, Chiêu Văn, thời trang có chỉ số, món chỉ bán nạp"
+dinh_dang,"10 ký tự A–Z 2–9 (bỏ 0 O 1 I), không phân biệt hoa thường",Dễ gõ trên điện thoại
+rang_buoc,server_id;tai_khoan,1 lượt mỗi tài khoản mỗi server; code tạo theo server
+chong_do,5 lần sai / 10 phút → khóa nhập 30 phút,Chống dò mã
+nhan_qua,HOP_THU,"Quà vào hộp thư, hạn nhận 7 ngày"
+nhap_o,Phúc lợi → Gift code; trang cẩm nang (đăng nhập),"2 chỗ nhập, cùng 1 API"

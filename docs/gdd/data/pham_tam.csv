@@ -1,0 +1,9 @@
+dong_id,_ten,don_vi,min,max,so_dong,tay_khi,khoa_khi
+PT_HP,Máu tối đa,bp,100,300,3,REALM_04,REALM_05
+PT_KHANG_TAMMA,Kháng tâm ma,bp,200,500,3,REALM_04,REALM_05
+PT_TUVI_TREO,Tu vi khi treo,bp,100,300,3,REALM_04,REALM_05
+PT_HOI_CHIEU,Giảm hồi chiêu,bp,50,200,3,REALM_04,REALM_05
+PT_THAN_THUC,Thần Thức,diem,1,3,3,REALM_04,REALM_05
+PT_NE,Né tránh,bp,50,150,3,REALM_04,REALM_05
+PT_HOI_LINHLUC,Hồi linh lực,bp,100,300,3,REALM_04,REALM_05
+PT_THO_NGUYEN,Thọ nguyên tối đa,nam,5,20,3,REALM_04,REALM_05

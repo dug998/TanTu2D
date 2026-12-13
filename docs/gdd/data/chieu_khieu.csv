@@ -1,0 +1,4 @@
+khieu,dieu_kien,gia_tri,mo_ta,tran_tong_bp,ghep
+1,SKILL_LV,4,Cấp chiêu 4 (trần tính trên tổng diem_suc_manh_bp của mọi Chiêu Văn đang khắc; vượt thì server co đều),1000,3 cùng loại cùng cấp + 2.000 LT × cấp → cấp + 1
+2,SKILL_LV,8,Cấp chiêu 8 (trần tính trên tổng diem_suc_manh_bp của mọi Chiêu Văn đang khắc; vượt thì server co đều),1000,3 cùng loại cùng cấp + 2.000 LT × cấp → cấp + 1
+3,DAO_CAMCHE,5,Cấm Chế cấp 5 (mở khiếu 3 cho mọi chiêu) (trần tính trên tổng diem_suc_manh_bp của mọi Chiêu Văn đang khắc; vượt thì server co đều),1000,3 cùng loại cùng cấp + 2.000 LT × cấp → cấp + 1

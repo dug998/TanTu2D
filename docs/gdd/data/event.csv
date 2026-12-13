@@ -1,0 +1,8 @@
+event_id,ten,kieu_lich,bat_dau,ket_thuc,ngay_doi_qua_cuoi,_ghi_chu,lop
+EVT_MOSERVER,Mở server,THEO_SERVER,ngày mở server,+7 ngày,0,"Đua top cảnh giới, quà đăng nhập 7 ngày, mục tiêu 7 ngày (file 15 §3.1)",2
+EVT_TET,Tân Xuân Tụ Phúc (Tết Đinh Mùi 2027),CO_DINH,2027-01-30T00:00+07:00,2027-02-15T23:59+07:00,3,"Từ 23 tháng Chạp tới mùng 10 tháng Giêng; mùng 1 = 6/2/2027 (file 15 §3.2). Ngày dương đổi mỗi năm, nhập vào đây, không tính trong code",2
+EVT_GIOTO,Lạc Hồng Truyền Thuyết,CO_DINH,,,3,"Quanh mùng 10 tháng 3 âm lịch, 7 ngày – nhập ngày trước khi mở lớp 3",3
+EVT_HE,Hải Đảo Linh Hội,CO_DINH,2027-06-01T00:00+07:00,2027-07-31T23:59+07:00,3,2 đợt mỗi đợt 1 tháng,3
+EVT_TRUNGTHU,Nguyệt Hạ Đoàn Viên,CO_DINH,,,3,1–20 tháng 8 âm lịch – nhập ngày trước khi mở lớp 3,3
+EVT_HALLOWEEN,Bách Quỷ Dạ Hành,CO_DINH,2027-10-25T00:00+07:00,2027-11-02T23:59+07:00,3,,3
+EVT_NOEL,Tuyết Linh,CO_DINH,2027-12-20T00:00+07:00,2028-01-02T23:59+07:00,3,,3

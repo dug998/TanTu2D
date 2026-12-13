@@ -1,0 +1,1265 @@
+{
+ "thu_tu_nap": [
+  "achievement",
+  "activity",
+  "agent_skill",
+  "ai_profile",
+  "art_spec",
+  "art_ref",
+  "asset_list",
+  "base_stats",
+  "bo_di_mat_gi",
+  "realm",
+  "map",
+  "boss",
+  "boss_co_che",
+  "boss_dat",
+  "boss_object",
+  "boss_phase",
+  "boss_v11",
+  "boss_value",
+  "buff",
+  "cai_trang_phe",
+  "cam_nang_trang",
+  "chieu_khieu",
+  "chieu_van",
+  "sect",
+  "chieu_van_pvp_test",
+  "co_buoc2",
+  "co_giao_dich",
+  "toa_ky_sao",
+  "co_toc_bo",
+  "combo",
+  "event",
+  "fashion_set",
+  "content_pack",
+  "cuong_hoa_bac",
+  "item",
+  "cosmetic",
+  "cuong_hoa",
+  "currency",
+  "cutscene",
+  "daily_task",
+  "danh_hieu",
+  "dao_he",
+  "dao_cap",
+  "dao_lu_cap",
+  "deco_theme",
+  "deco_prop",
+  "deco_quota",
+  "dev_spec",
+  "do_tinh_luat",
+  "doat_bao_rule",
+  "pet_story",
+  "dong_hanh_loi",
+  "dong_phu",
+  "dong_phu_cap",
+  "dong_phu_luat",
+  "drop_map",
+  "drop_pool",
+  "econ_quai_nguy_hiem",
+  "econ_sim",
+  "econ_sim_ngay",
+  "econ_thuoc",
+  "econ_truoc_chinh",
+  "econ_tune_log",
+  "effect",
+  "equip_base",
+  "error_code",
+  "event_drop",
+  "fashion_cap",
+  "fashion_collection",
+  "fashion_slot",
+  "fashion_piece",
+  "fashion_roll",
+  "feel",
+  "gia_toc_cap",
+  "gia_toc_kynang",
+  "gift_code_loai",
+  "gift_code_luat",
+  "han_su_dung",
+  "hieu_ung_ngoai_hinh",
+  "item_effect",
+  "item_source",
+  "item_use",
+  "ket_dan_pham",
+  "kiem_cheo",
+  "kiep_sim",
+  "kiep_tune_log",
+  "level_exp",
+  "lich_ngay",
+  "linh_van",
+  "lop_asset",
+  "lop_noi_dung",
+  "map_brief",
+  "map_duong",
+  "map_gate",
+  "map_luat",
+  "map_thong_so_lop1",
+  "map_thong_so_lop2",
+  "material",
+  "mob",
+  "mob_rank",
+  "mob_skill",
+  "nghe_bac",
+  "quest",
+  "npc",
+  "npc_dialogue",
+  "outfit",
+  "pha_chuong",
+  "pham_tam",
+  "ten_rieng",
+  "phap_bao",
+  "phap_bao_bac",
+  "playtest_doatbao",
+  "playtest_kiep",
+  "playtest_kinhte",
+  "playtest_moc",
+  "playtest_sukien",
+  "pvp_balance_log",
+  "pvp_he_so",
+  "pvp_matrix",
+  "quest_objective",
+  "quest_reward",
+  "realm_buoc2",
+  "realm_quyen_loi",
+  "recipe",
+  "sect_balance_log",
+  "sect_identity",
+  "sect_profile",
+  "sect_rank",
+  "sect_relation",
+  "sect_zone",
+  "seed",
+  "shop",
+  "skill",
+  "skill_dao",
+  "spawn",
+  "story_arc",
+  "su_kien_xu",
+  "summon",
+  "tam_ma_phai",
+  "tan_hon",
+  "tan_hon_loi",
+  "team_sim",
+  "text",
+  "thien_kiep",
+  "thien_kiep_the",
+  "thuat_dao",
+  "tinh_luyen",
+  "tinh_luyen_luat",
+  "toa_ky_v11",
+  "ton_tai",
+  "trang_bi_thu",
+  "tu_dao",
+  "tutorial_step",
+  "unlock",
+  "vandap",
+  "vfx_spec",
+  "world_map",
+  "y_canh_nhanh"
+ ],
+ "khoa_chinh": {
+  "achievement": [
+   "ac_id"
+  ],
+  "activity": [
+   "act_id"
+  ],
+  "agent_skill": [
+   "ma"
+  ],
+  "ai_profile": [
+   "ai_id"
+  ],
+  "art_spec": [
+   "art_id"
+  ],
+  "art_ref": [
+   "ref_id"
+  ],
+  "asset_list": [
+   "asset_id"
+  ],
+  "base_stats": [
+   "level"
+  ],
+  "bo_di_mat_gi": [
+   "ma"
+  ],
+  "realm": [
+   "realm_id"
+  ],
+  "map": [
+   "map_id"
+  ],
+  "boss": [
+   "boss_id"
+  ],
+  "boss_co_che": [
+   "boss_id",
+   "ma"
+  ],
+  "boss_dat": [
+   "boss_id",
+   "stt"
+  ],
+  "boss_object": [
+   "obj_id"
+  ],
+  "boss_phase": [
+   "boss_id",
+   "pha"
+  ],
+  "boss_v11": [
+   "boss_id"
+  ],
+  "boss_value": [
+   "boss_id"
+  ],
+  "buff": [
+   "buff_id"
+  ],
+  "cai_trang_phe": [
+   "ct_id"
+  ],
+  "cam_nang_trang": [
+   "trang_id"
+  ],
+  "chieu_khieu": [
+   "khieu"
+  ],
+  "chieu_van": [
+   "cv_id"
+  ],
+  "sect": [
+   "sect_id"
+  ],
+  "chieu_van_pvp_test": [
+   "level",
+   "sect_id"
+  ],
+  "co_buoc2": [
+   "co_id"
+  ],
+  "co_giao_dich": [
+   "luat_id"
+  ],
+  "toa_ky_sao": [
+   "sao"
+  ],
+  "co_toc_bo": [
+   "bo_sao_id"
+  ],
+  "combo": [
+   "combo_id"
+  ],
+  "event": [
+   "event_id"
+  ],
+  "fashion_set": [
+   "set_id"
+  ],
+  "content_pack": [
+   "pack_id"
+  ],
+  "cuong_hoa_bac": [
+   "bac"
+  ],
+  "item": [
+   "item_id"
+  ],
+  "cosmetic": [
+   "cos_id"
+  ],
+  "cuong_hoa": [
+   "muc"
+  ],
+  "currency": [
+   "cur_id"
+  ],
+  "cutscene": [
+   "cs_id"
+  ],
+  "daily_task": [
+   "task_id"
+  ],
+  "danh_hieu": [
+   "dh_id"
+  ],
+  "dao_he": [
+   "dao_id"
+  ],
+  "dao_cap": [
+   "dao_id",
+   "cap"
+  ],
+  "dao_lu_cap": [
+   "cap"
+  ],
+  "deco_theme": [
+   "theme_id"
+  ],
+  "deco_prop": [
+   "prop_id"
+  ],
+  "deco_quota": [
+   "map_id",
+   "loai_cho"
+  ],
+  "dev_spec": [
+   "dev_id"
+  ],
+  "do_tinh_luat": [
+   "do_tinh"
+  ],
+  "doat_bao_rule": [
+   "khoa"
+  ],
+  "pet_story": [
+   "pet_id"
+  ],
+  "dong_hanh_loi": [
+   "loi_id"
+  ],
+  "dong_phu": [
+   "dong_id"
+  ],
+  "dong_phu_cap": [
+   "cap"
+  ],
+  "dong_phu_luat": [
+   "khoa"
+  ],
+  "drop_map": [
+   "map_id",
+   "loai_quai"
+  ],
+  "drop_pool": [
+   "_row"
+  ],
+  "econ_quai_nguy_hiem": [
+   "canh_gioi"
+  ],
+  "econ_sim": [
+   "arch",
+   "canh_gioi"
+  ],
+  "econ_sim_ngay": [
+   "arch",
+   "ngay"
+  ],
+  "econ_thuoc": [
+   "canh_gioi"
+  ],
+  "econ_truoc_chinh": [
+   "arch",
+   "canh_gioi"
+  ],
+  "econ_tune_log": [
+   "vong"
+  ],
+  "effect": [
+   "effect_id"
+  ],
+  "equip_base": [
+   "_row"
+  ],
+  "error_code": [
+   "code"
+  ],
+  "event_drop": [
+   "event_id",
+   "item_id"
+  ],
+  "fashion_cap": [
+   "chi_so"
+  ],
+  "fashion_collection": [
+   "moc"
+  ],
+  "fashion_slot": [
+   "slot_id"
+  ],
+  "fashion_piece": [
+   "piece_id"
+  ],
+  "fashion_roll": [
+   "_row"
+  ],
+  "feel": [
+   "khoa"
+  ],
+  "gia_toc_cap": [
+   "cap"
+  ],
+  "gia_toc_kynang": [
+   "kn_id"
+  ],
+  "gift_code_loai": [
+   "loai"
+  ],
+  "gift_code_luat": [
+   "khoa"
+  ],
+  "han_su_dung": [
+   "han_id"
+  ],
+  "hieu_ung_ngoai_hinh": [
+   "hu_id"
+  ],
+  "item_effect": [
+   "item_id"
+  ],
+  "item_source": [
+   "_row"
+  ],
+  "item_use": [
+   "_row"
+  ],
+  "ket_dan_pham": [
+   "pham"
+  ],
+  "kiem_cheo": [
+   "kc_id"
+  ],
+  "kiep_sim": [
+   "den_realm"
+  ],
+  "kiep_tune_log": [
+   "_row"
+  ],
+  "level_exp": [
+   "level"
+  ],
+  "lich_ngay": [
+   "ngay",
+   "gio"
+  ],
+  "linh_van": [
+   "van_id"
+  ],
+  "lop_asset": [
+   "asset_id"
+  ],
+  "lop_noi_dung": [
+   "doi_tuong_id"
+  ],
+  "map_brief": [
+   "map_id"
+  ],
+  "map_duong": [
+   "_row"
+  ],
+  "map_gate": [
+   "gate_id"
+  ],
+  "map_luat": [
+   "map_id"
+  ],
+  "map_thong_so_lop1": [
+   "map_id"
+  ],
+  "map_thong_so_lop2": [
+   "map_id"
+  ],
+  "material": [
+   "mat_id"
+  ],
+  "mob": [
+   "mob_id"
+  ],
+  "mob_rank": [
+   "rank"
+  ],
+  "mob_skill": [
+   "mskill_id"
+  ],
+  "nghe_bac": [
+   "bac"
+  ],
+  "quest": [
+   "quest_id"
+  ],
+  "npc": [
+   "npc_id"
+  ],
+  "npc_dialogue": [
+   "npc_id"
+  ],
+  "outfit": [
+   "outfit_id"
+  ],
+  "pha_chuong": [
+   "realm_id"
+  ],
+  "pham_tam": [
+   "dong_id"
+  ],
+  "ten_rieng": [
+   "ten_id"
+  ],
+  "phap_bao": [
+   "pb_id"
+  ],
+  "phap_bao_bac": [
+   "bac_id",
+   "pham"
+  ],
+  "playtest_doatbao": [
+   "arch",
+   "sect_id"
+  ],
+  "playtest_kiep": [
+   "_row"
+  ],
+  "playtest_kinhte": [
+   "_row"
+  ],
+  "playtest_moc": [
+   "arch",
+   "sect_id"
+  ],
+  "playtest_sukien": [
+   "_row"
+  ],
+  "pvp_balance_log": [
+   "vong"
+  ],
+  "pvp_he_so": [
+   "sect_id",
+   "level"
+  ],
+  "pvp_matrix": [
+   "_row"
+  ],
+  "quest_objective": [
+   "quest_id",
+   "stt"
+  ],
+  "quest_reward": [
+   "_row"
+  ],
+  "realm_buoc2": [
+   "realm_id"
+  ],
+  "realm_quyen_loi": [
+   "realm_id"
+  ],
+  "recipe": [
+   "recipe_id"
+  ],
+  "sect_balance_log": [
+   "vong"
+  ],
+  "sect_identity": [
+   "sect_id"
+  ],
+  "sect_profile": [
+   "sect_id"
+  ],
+  "sect_rank": [
+   "rank_id"
+  ],
+  "sect_relation": [
+   "sect_a",
+   "sect_b"
+  ],
+  "sect_zone": [
+   "zone_id"
+  ],
+  "seed": [
+   "seed_id"
+  ],
+  "shop": [
+   "_row"
+  ],
+  "skill": [
+   "skill_id"
+  ],
+  "skill_dao": [
+   "skill_id"
+  ],
+  "spawn": [
+   "map_id",
+   "khu"
+  ],
+  "story_arc": [
+   "chuong"
+  ],
+  "su_kien_xu": [
+   "khoa"
+  ],
+  "summon": [
+   "summon_id"
+  ],
+  "tam_ma_phai": [
+   "sect_id",
+   "den_realm"
+  ],
+  "tan_hon": [
+   "tan_hon_id"
+  ],
+  "tan_hon_loi": [
+   "loi_id"
+  ],
+  "team_sim": [
+   "level",
+   "doi"
+  ],
+  "text": [
+   "key"
+  ],
+  "thien_kiep": [
+   "den_realm"
+  ],
+  "thien_kiep_the": [
+   "the_id"
+  ],
+  "thuat_dao": [
+   "thuat_id"
+  ],
+  "tinh_luyen": [
+   "cap"
+  ],
+  "tinh_luyen_luat": [
+   "khoa"
+  ],
+  "toa_ky_v11": [
+   "mount_id"
+  ],
+  "ton_tai": [
+   "ma"
+  ],
+  "trang_bi_thu": [
+   "tbt_id"
+  ],
+  "tu_dao": [
+   "ma"
+  ],
+  "tutorial_step": [
+   "step_id"
+  ],
+  "unlock": [
+   "unlock_id"
+  ],
+  "vandap": [
+   "cau_id"
+  ],
+  "vfx_spec": [
+   "vfx_id"
+  ],
+  "world_map": [
+   "map_id"
+  ],
+  "y_canh_nhanh": [
+   "nhanh_id"
+  ]
+ },
+ "khoa_ngoai": {
+  "art_ref": [
+   [
+    "art_id",
+    "art_spec"
+   ]
+  ],
+  "map": [
+   [
+    "realm_id",
+    "realm"
+   ]
+  ],
+  "boss": [
+   [
+    "level",
+    "base_stats"
+   ],
+   [
+    "map_id",
+    "map"
+   ],
+   [
+    "ai_profile",
+    "ai_profile"
+   ]
+  ],
+  "boss_co_che": [
+   [
+    "boss_id",
+    "boss"
+   ]
+  ],
+  "boss_dat": [
+   [
+    "boss_id",
+    "boss"
+   ],
+   [
+    "map_id",
+    "map"
+   ],
+   [
+    "act_id",
+    "activity"
+   ]
+  ],
+  "boss_phase": [
+   [
+    "boss_id",
+    "boss"
+   ]
+  ],
+  "boss_v11": [
+   [
+    "realm_id",
+    "realm"
+   ],
+   [
+    "khuon_chi_so",
+    "boss"
+   ],
+   [
+    "level",
+    "base_stats"
+   ]
+  ],
+  "chieu_van_pvp_test": [
+   [
+    "level",
+    "base_stats"
+   ],
+   [
+    "sect_id",
+    "sect"
+   ]
+  ],
+  "co_toc_bo": [
+   [
+    "sao",
+    "toa_ky_sao"
+   ]
+  ],
+  "fashion_set": [
+   [
+    "pack_id",
+    "content_pack"
+   ]
+  ],
+  "content_pack": [
+   [
+    "event_id",
+    "event"
+   ],
+   [
+    "set_id",
+    "fashion_set"
+   ]
+  ],
+  "cosmetic": [
+   [
+    "bac",
+    "cuong_hoa_bac"
+   ],
+   [
+    "item_id",
+    "item"
+   ]
+  ],
+  "cutscene": [
+   [
+    "map_id",
+    "map"
+   ]
+  ],
+  "danh_hieu": [
+   [
+    "bac",
+    "cuong_hoa_bac"
+   ]
+  ],
+  "dao_he": [
+   [
+    "realm_mo",
+    "realm"
+   ]
+  ],
+  "dao_cap": [
+   [
+    "dao_id",
+    "dao_he"
+   ],
+   [
+    "realm_yc",
+    "realm"
+   ]
+  ],
+  "deco_theme": [
+   [
+    "pack_id",
+    "content_pack"
+   ]
+  ],
+  "deco_prop": [
+   [
+    "theme_id",
+    "deco_theme"
+   ]
+  ],
+  "deco_quota": [
+   [
+    "map_id",
+    "map"
+   ]
+  ],
+  "pet_story": [
+   [
+    "realm_mo",
+    "realm"
+   ]
+  ],
+  "dong_hanh_loi": [
+   [
+    "dong_hanh",
+    "pet_story"
+   ]
+  ],
+  "drop_map": [
+   [
+    "map_id",
+    "map"
+   ]
+  ],
+  "econ_sim": [
+   [
+    "canh_gioi",
+    "econ_quai_nguy_hiem"
+   ]
+  ],
+  "econ_sim_ngay": [
+   [
+    "level",
+    "base_stats"
+   ],
+   [
+    "canh_gioi",
+    "econ_quai_nguy_hiem"
+   ]
+  ],
+  "econ_truoc_chinh": [
+   [
+    "canh_gioi",
+    "econ_quai_nguy_hiem"
+   ]
+  ],
+  "effect": [
+   [
+    "buff_id",
+    "buff"
+   ]
+  ],
+  "event_drop": [
+   [
+    "event_id",
+    "event"
+   ],
+   [
+    "item_id",
+    "item"
+   ]
+  ],
+  "fashion_piece": [
+   [
+    "slot_id",
+    "fashion_slot"
+   ],
+   [
+    "sect_id",
+    "sect"
+   ],
+   [
+    "pack_id",
+    "content_pack"
+   ]
+  ],
+  "fashion_roll": [
+   [
+    "chi_so",
+    "fashion_cap"
+   ]
+  ],
+  "gia_toc_cap": [
+   [
+    "realm_toa_tran",
+    "realm"
+   ]
+  ],
+  "kiep_sim": [
+   [
+    "canh_gioi",
+    "econ_quai_nguy_hiem"
+   ]
+  ],
+  "kiep_tune_log": [
+   [
+    "den_realm",
+    "kiep_sim"
+   ],
+   [
+    "vong",
+    "econ_tune_log"
+   ]
+  ],
+  "level_exp": [
+   [
+    "realm_id",
+    "realm"
+   ]
+  ],
+  "lich_ngay": [
+   [
+    "act_id",
+    "activity"
+   ]
+  ],
+  "map_brief": [
+   [
+    "map_id",
+    "map"
+   ]
+  ],
+  "map_duong": [
+   [
+    "map_id",
+    "map"
+   ]
+  ],
+  "map_gate": [
+   [
+    "map_a",
+    "map"
+   ],
+   [
+    "map_b",
+    "map"
+   ]
+  ],
+  "material": [
+   [
+    "map_id",
+    "map"
+   ]
+  ],
+  "mob": [
+   [
+    "map_id",
+    "map"
+   ],
+   [
+    "level",
+    "base_stats"
+   ],
+   [
+    "ai_profile",
+    "ai_profile"
+   ]
+  ],
+  "nghe_bac": [
+   [
+    "realm_mo",
+    "realm"
+   ]
+  ],
+  "npc": [
+   [
+    "map_id",
+    "map"
+   ],
+   [
+    "sect_id",
+    "sect"
+   ],
+   [
+    "hien_khi_quest",
+    "quest"
+   ]
+  ],
+  "outfit": [
+   [
+    "sect_id",
+    "sect"
+   ]
+  ],
+  "pham_tam": [
+   [
+    "tay_khi",
+    "realm"
+   ],
+   [
+    "khoa_khi",
+    "realm"
+   ]
+  ],
+  "phap_bao": [
+   [
+    "ten_id",
+    "ten_rieng"
+   ],
+   [
+    "realm_co",
+    "realm"
+   ]
+  ],
+  "phap_bao_bac": [
+   [
+    "realm_mo",
+    "realm"
+   ]
+  ],
+  "playtest_doatbao": [
+   [
+    "sect_id",
+    "sect"
+   ]
+  ],
+  "playtest_kiep": [
+   [
+    "sect_id",
+    "sect"
+   ]
+  ],
+  "playtest_kinhte": [
+   [
+    "sect_id",
+    "sect"
+   ],
+   [
+    "canh_gioi",
+    "econ_quai_nguy_hiem"
+   ]
+  ],
+  "playtest_moc": [
+   [
+    "sect_id",
+    "sect"
+   ]
+  ],
+  "playtest_sukien": [
+   [
+    "sect_id",
+    "sect"
+   ],
+   [
+    "pack_id",
+    "content_pack"
+   ]
+  ],
+  "pvp_he_so": [
+   [
+    "sect_id",
+    "sect"
+   ],
+   [
+    "level",
+    "base_stats"
+   ]
+  ],
+  "pvp_matrix": [
+   [
+    "level",
+    "base_stats"
+   ]
+  ],
+  "quest_objective": [
+   [
+    "quest_id",
+    "quest"
+   ]
+  ],
+  "quest_reward": [
+   [
+    "quest_id",
+    "quest"
+   ]
+  ],
+  "realm_quyen_loi": [
+   [
+    "realm_id",
+    "realm"
+   ]
+  ],
+  "sect_profile": [
+   [
+    "sect_id",
+    "sect"
+   ],
+   [
+    "map_id",
+    "map"
+   ],
+   [
+    "hau_mon",
+    "map"
+   ]
+  ],
+  "sect_relation": [
+   [
+    "sect_a",
+    "sect"
+   ],
+   [
+    "sect_b",
+    "sect"
+   ]
+  ],
+  "sect_zone": [
+   [
+    "sect_id",
+    "sect"
+   ],
+   [
+    "map_id",
+    "map"
+   ]
+  ],
+  "seed": [
+   [
+    "seed_id",
+    "item"
+   ],
+   [
+    "realm",
+    "realm"
+   ]
+  ],
+  "shop": [
+   [
+    "item_id",
+    "item"
+   ]
+  ],
+  "skill": [
+   [
+    "sect_id",
+    "sect"
+   ]
+  ],
+  "skill_dao": [
+   [
+    "sect_id",
+    "sect"
+   ]
+  ],
+  "spawn": [
+   [
+    "map_id",
+    "map"
+   ],
+   [
+    "mob_id",
+    "mob"
+   ]
+  ],
+  "story_arc": [
+   [
+    "realm_id",
+    "realm"
+   ]
+  ],
+  "summon": [
+   [
+    "ai_profile",
+    "ai_profile"
+   ]
+  ],
+  "tam_ma_phai": [
+   [
+    "sect_id",
+    "sect"
+   ],
+   [
+    "den_realm",
+    "kiep_sim"
+   ]
+  ],
+  "tan_hon": [
+   [
+    "realm_tu",
+    "realm"
+   ],
+   [
+    "realm_den",
+    "realm"
+   ]
+  ],
+  "tan_hon_loi": [
+   [
+    "tan_hon_id",
+    "tan_hon"
+   ],
+   [
+    "trang_cam_nang",
+    "cam_nang_trang"
+   ]
+  ],
+  "team_sim": [
+   [
+    "level",
+    "base_stats"
+   ]
+  ],
+  "thuat_dao": [
+   [
+    "realm_mo",
+    "realm"
+   ]
+  ],
+  "ton_tai": [
+   [
+    "art_id",
+    "art_spec"
+   ],
+   [
+    "dev_id",
+    "dev_spec"
+   ]
+  ],
+  "trang_bi_thu": [
+   [
+    "bac",
+    "cuong_hoa_bac"
+   ]
+  ],
+  "tutorial_step": [
+   [
+    "quest_id",
+    "quest"
+   ],
+   [
+    "text_key",
+    "text"
+   ]
+  ],
+  "unlock": [
+   [
+    "quest_yc",
+    "quest"
+   ]
+  ],
+  "world_map": [
+   [
+    "map_id",
+    "map"
+   ]
+  ],
+  "y_canh_nhanh": [
+   [
+    "realm_chon_chinh",
+    "realm"
+   ],
+   [
+    "realm_cham_nhan_qua",
+    "realm"
+   ]
+  ]
+ }
+}

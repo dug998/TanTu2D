@@ -1,0 +1,116 @@
+{
+ "bot5_ngu_tran15": {
+  "HT_CHUAN": 42.9,
+  "bot_th": 0.0,
+  "thuhon": 1920,
+  "ket": 9,
+  "lenh": 10013.3
+ },
+ "bot5_khon_tran15": {
+  "HT_CHUAN": 46.7,
+  "bot_th": 25.3,
+  "thuhon": 1920,
+  "ket": 8.3,
+  "lenh": 19336.3
+ },
+ "bot5_khon_trannhom20_8": {
+  "HT_CHUAN": 45.1,
+  "bot_th": 31.3,
+  "thuhon": 1920,
+  "ket": 8.7,
+  "lenh": 16737.7
+ },
+ "bot5_ngu_trannhom20_8": {
+  "HT_CHUAN": 39.1,
+  "bot_th": 28.0,
+  "thuhon": 1920,
+  "ket": 9.7,
+  "lenh": 13468.7
+ },
+ "bot15_ngu_tran15": {
+  "HT_CHUAN": 46.5,
+  "bot_th": 0.0,
+  "thuhon": 1920,
+  "ket": 12.7,
+  "lenh": 121093
+ },
+ "bot15_khon_tran15": {
+  "HT_CHUAN": 38.6,
+  "bot_th": 53.0,
+  "thuhon": 1920,
+  "ket": 12.7,
+  "lenh": 13083.3
+ },
+ "bot15_khon_trannhom20_8": {
+  "HT_CHUAN": 38.0,
+  "bot_th": 58.3,
+  "thuhon": 1920,
+  "ket": 11.3,
+  "lenh": 8232.3
+ },
+ "bot15_ngu_trannhom20_8": {
+  "HT_CHUAN": 42.1,
+  "bot_th": 52.3,
+  "thuhon": 1920,
+  "ket": 10.7,
+  "lenh": 22313.3
+ },
+ "v2_N100": {
+  "HT_CHUAN": [
+   44.7,
+   41.6
+  ],
+  "HT_BAN_NA": 21.0,
+  "VD_NL": [
+   56,
+   50.0
+  ],
+  "lenh": 20264,
+  "dan5": 14400,
+  "cucpham": 39446.7,
+  "danthu": 960,
+  "thuhon": 1920,
+  "khoang": 360,
+  "top1": 0.2,
+  "bot_th": 0.0,
+  "f2p_ban": 0.4,
+  "ket": 5.3,
+  "D30": [
+   0.3,
+   0.6,
+   0.6
+  ],
+  "lt_ton_chuan": 16850.7,
+  "thu_doi": 0.0,
+  "cothan": 157.7
+ },
+ "v2_N500": {
+  "HT_CHUAN": [
+   42.7,
+   47.9
+  ],
+  "HT_BAN_NA": 21.9,
+  "VD_NL": [
+   55.3,
+   64.9
+  ],
+  "lenh": 32293.7,
+  "dan5": 14400,
+  "cucpham": 25504.3,
+  "danthu": 960,
+  "thuhon": 1920,
+  "khoang": 360,
+  "top1": 0.2,
+  "bot_th": 0.0,
+  "f2p_ban": 0.4,
+  "ket": 12,
+  "D30": [
+   0.4,
+   0.6,
+   0.7
+  ],
+  "lt_ton_chuan": 15913.3,
+  "thu_doi": 0.0,
+  "cothan": 804.3
+ }
+}

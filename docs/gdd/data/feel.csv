@@ -1,0 +1,13 @@
+khoa,gia_tri,don_vi,ghi_chu
+hitstop_thuong,40,ms,
+hitstop_baokich,90,ms,
+hitstop_manh,150,ms,A07 A08 kết liễu boss
+giatlui_thuong,3,px,chỉ hình
+giatlui_baokich,6,px,
+giatlui_manh,10,px,
+rung_baokich,2,px,0.1s
+rung_manh,4,px,0.25s
+sobay_toida,40,cái,
+hat_toida,400,hạt,
+lienkich_cach,2000,ms,
+lienkich_moc,"10,30,50,100",,đổi màu

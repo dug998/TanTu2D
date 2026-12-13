@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>HUD màn chơi v3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800;900&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rb{appearance:none;position:absolute;border-radius:50%;border:4px solid #1B1B24;box-sizing:border-box;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;color:#FFF2B3;font-weight:800}
+.out{text-shadow:0 1px 0 #1B1B24,0 0 3px #1B1B24}
+.tab{appearance:none;flex:1;border:0;padding:6px 0;font:800 13px 'Be Vietnam Pro',sans-serif;cursor:pointer}
+.bar{border:2px solid #1B1B24;border-radius:4px;position:relative;overflow:hidden}
+.bar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 11px 'Be Vietnam Pro',sans-serif;color:#fff;text-shadow:0 1px 0 #1B1B24}
+.lb{position:absolute;white-space:nowrap;font:800 11px 'Be Vietnam Pro',sans-serif;color:#F2EBD9;text-shadow:0 1px 0 #1B1B24,0 0 3px #1B1B24}
+</style>
+</helmet>
+<div style="width:1280px;height:720px;position:relative;overflow:hidden;font-family:'Be Vietnam Pro',sans-serif;color:#F2EBD9;background-color:#4a6b3a;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 64px),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 64px)">
+
+<!-- Thế giới: chỗ giữ, game thật là pixel art -->
+<div aria-hidden="true">
+<div style="position:absolute;left:300px;top:330px;width:900px;height:110px;background:#8a7350;transform:skewY(-6deg);border-top:4px solid #6b5a3e;border-bottom:4px solid #6b5a3e"></div>
+<div style="position:absolute;left:700px;top:160px;width:90px;height:90px;border-radius:50%;background:#2f4a28;border:4px solid #1B1B24"></div>
+<div style="position:absolute;left:420px;top:470px;width:70px;height:70px;border-radius:50%;background:#2f4a28;border:4px solid #1B1B24"></div>
+<div style="position:absolute;left:560px;top:300px;display:flex;flex-direction:column;align-items:center;gap:2px">
+<div class="out" style="font:800 13px 'Be Vietnam Pro',sans-serif;color:#FFF2B3">Lâm Phong</div>
+<div style="width:42px;height:60px;background:#F2EBD9;border:4px solid #1B1B24;border-radius:14px 14px 6px 6px"></div>
+</div>
+<div style="position:absolute;left:690px;top:322px;width:62px;height:42px;background:#9A948A;border:4px solid #1B1B24;border-radius:22px 22px 8px 8px;box-shadow:0 0 0 3px #F0533A"></div>
+<div class="out" style="position:absolute;left:690px;top:270px;font:900 28px 'Be Vietnam Pro',sans-serif;color:#E8C547">1.284!</div>
+<div class="out" style="position:absolute;left:760px;top:300px;font:800 18px 'Be Vietnam Pro',sans-serif;color:#fff">316</div>
+<!-- vùng an toàn tai thỏ (chỉ để xem) -->
+<div style="position:absolute;left:0;top:0;width:44px;height:720px;background:repeating-linear-gradient(45deg,rgba(27,27,36,.18) 0 6px,transparent 6px 12px)"></div>
+<div style="position:absolute;right:0;top:0;width:44px;height:720px;background:repeating-linear-gradient(45deg,rgba(27,27,36,.18) 0 6px,transparent 6px 12px)"></div>
+</div>
+
+<!-- A · bản thân -->
+<div style="position:absolute;left:44px;top:12px;width:88px;height:88px;box-sizing:border-box;border-radius:50%;background:#2E3A36;border:4px solid #1B1B24;box-shadow:inset 0 0 0 2px #B8902A;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;z-index:1"><div style="width:44px;height:56px;border-radius:22px 22px 0 0;background:#F2EBD9;border:3px solid #1B1B24;border-bottom:0"></div></div>
+<div style="position:absolute;left:112px;top:16px;width:298px;box-sizing:border-box;padding:6px 10px 8px 30px;background:rgba(46,58,54,.9);border:3px solid #1B1B24;box-shadow:inset 0 0 0 2px #B8902A;border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="out" style="font-weight:800;font-size:15px;color:#FFF2B3">Lâm Phong</span><span style="font-weight:800;font-size:12px;color:#E8C547">Ngưng Khí tầng 7</span></div>
+<div class="bar" style="height:16px;background:#3b1414"><div style="width:72%;height:100%;background:linear-gradient(#f06a5a,#c8322b)"></div><b>864 / 1.200</b></div>
+<div class="bar" style="height:13px;background:#14243b"><div style="width:55%;height:100%;background:linear-gradient(#6aa8f0,#2f68c8)"></div><b style="font-size:10px">231 / 420</b></div>
+<div class="bar" style="height:13px;background:#2a2412"><div style="width:62%;height:100%;background:linear-gradient(#f4d76a,#c99a1e)"></div><b style="font-size:10px">Tu vi 62,3%</b></div>
+</div>
+<div style="position:absolute;left:132px;top:118px;display:flex;gap:6px">
+<sc-for list="{{buffs}}" as="b" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;align-items:center;width:36px;gap:1px"><span style="width:32px;height:32px;box-sizing:border-box;border-radius:7px;background:{{b.mau}};border:3px solid #1B1B24;display:flex;align-items:center;justify-content:center;font:900 12px 'Be Vietnam Pro',sans-serif;color:#1B1B24">{{b.g}}</span><span class="out" style="font:800 10px 'Be Vietnam Pro',sans-serif">{{b.t}}</span></div>
+</sc-for>
+</div>
+
+<!-- B · nhiệm vụ / đội -->
+<div style="position:absolute;left:44px;top:168px;width:250px;box-sizing:border-box;background:rgba(27,27,36,.72);border:3px solid #1B1B24;border-radius:10px;overflow:hidden">
+<div style="display:flex">
+<button class="tab" onClick="{{tabNV}}" style="background:{{nvBg}};color:{{nvCo}}">Nhiệm vụ</button>
+<button class="tab" onClick="{{tabDoi}}" style="background:{{doiBg}};color:{{doiCo}}">Đội (3)</button>
+</div>
+<div style="padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:13px;min-height:96px;box-sizing:border-box">
+<sc-for list="{{dong}}" as="d" hint-placeholder-count="3">
+<div style="display:flex;gap:6px;align-items:flex-start"><span style="flex:none;padding:0 5px;border-radius:4px;background:{{d.mau}};color:#1B1B24;font:800 11px/18px 'Be Vietnam Pro',sans-serif">{{d.nhan}}</span><span style="line-height:18px">{{d.chu}} <b style="color:#9BD45A">{{d.so}}</b></span></div>
+</sc-for>
+</div>
+</div>
+
+<!-- C · trên giữa: dải ① + khung mục tiêu -->
+<div style="position:absolute;left:440px;top:12px;width:400px;height:30px;box-sizing:border-box;background:rgba(27,27,36,.8);border-radius:15px;display:flex;align-items:center;justify-content:center;padding:0 14px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden"><span style="color:#FF9A2E">[Hệ thống]</span>&nbsp;Bạch Vân nhặt được Thanh Phong Kiếm · Hoàn Mỹ!</div>
+<div style="position:absolute;left:490px;top:52px;width:300px;box-sizing:border-box;padding:5px 12px 7px;background:rgba(46,58,54,.9);border:3px solid #1B1B24;box-shadow:inset 0 0 0 2px #F0533A;border-radius:8px;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;justify-content:space-between;font:800 13px 'Be Vietnam Pro',sans-serif"><span style="color:#F0533A">Phong Lang</span><span style="color:#F2EBD9">Cấp 6 · Thường</span></div>
+<div class="bar" style="height:12px;background:#3b1414"><div style="width:35%;height:100%;background:linear-gradient(#f06a5a,#c8322b)"></div></div>
+</div>
+
+<!-- D · trên phải -->
+<button class="rb" aria-label="Quà" style="left:932px;top:16px;width:60px;height:60px;background:#8a3a3a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF2B3" stroke-width="2.4" aria-hidden="true"><rect x="4" y="9" width="16" height="11"/><path d="M12 9v11M3 9h18M12 9c-3-5-7-3-4 0M12 9c3-5 7-3 4 0"/></svg><span style="position:absolute;right:-2px;top:-2px;width:14px;height:14px;border-radius:50%;background:#F0533A;border:2px solid #1B1B24"></span></button>
+<span class="lb" style="left:946px;top:78px">Quà</span>
+<button class="rb" aria-label="Hoạt động" style="left:1002px;top:16px;width:60px;height:60px;background:#3e6a72"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF2B3" stroke-width="2.4" aria-hidden="true"><path d="M5 20V5h10l-2 4 2 4H5"/></svg><span style="position:absolute;bottom:-8px;padding:0 5px;border-radius:8px;background:#F0533A;border:2px solid #1B1B24;font:800 10px 'Be Vietnam Pro',sans-serif;color:#fff">00:42</span></button>
+<span class="lb" style="left:1003px;top:82px">Hoạt động</span>
+<div style="position:absolute;left:1076px;top:12px;width:160px;height:120px;box-sizing:border-box;background:rgba(43,63,42,.88);border:3px solid #1B1B24;box-shadow:inset 0 0 0 2px #B8902A;border-radius:8px;overflow:hidden">
+<div style="position:absolute;left:24px;top:52px;width:112px;height:14px;background:#8a7350;transform:skewY(-6deg)"></div>
+<div style="position:absolute;left:66px;top:54px;width:10px;height:10px;border-radius:50%;background:#FFF2B3;border:2px solid #1B1B24"></div>
+<div style="position:absolute;left:96px;top:50px;width:7px;height:7px;border-radius:50%;background:#F0533A"></div>
+<div style="position:absolute;left:34px;top:24px;width:8px;height:8px;background:#E8C547;transform:rotate(45deg)"></div>
+<div class="out" style="position:absolute;left:0;right:0;bottom:3px;text-align:center;font:800 12px 'Be Vietnam Pro',sans-serif">Hắc Phong Cốc · 1</div>
+</div>
+<div style="position:absolute;left:1008px;top:148px;height:36px;box-sizing:border-box;padding:0 10px;background:rgba(27,27,36,.85);border:3px solid #1B1B24;border-radius:18px;display:flex;align-items:center;gap:6px;font:800 13px 'Be Vietnam Pro',sans-serif;color:#FFF2B3"><span style="width:11px;height:11px;background:#5ad0c0;transform:rotate(45deg);border:2px solid #1B1B24"></span>12.480</div>
+<button onClick="{{moMenu}}" style="appearance:none;position:absolute;left:1126px;top:142px;width:110px;height:48px;box-sizing:border-box;background:{{menuBg}};border:4px solid #1B1B24;border-radius:10px;box-shadow:inset 0 0 0 2px #B8902A;font:900 17px 'Noto Serif',serif;color:#FFF2B3;cursor:pointer">{{menuChu}}</button>
+<sc-if value="{{menuMo}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;right:44px;top:198px;box-sizing:border-box;padding:8px 12px;background:rgba(46,58,54,.96);border:4px solid #1B1B24;box-shadow:inset 0 0 0 2px #B8902A;border-radius:12px;display:flex;gap:10px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="8">
+<div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:64px"><span style="width:64px;height:64px;box-sizing:border-box;border-radius:50%;background:{{m.mau}};border:3px solid #1B1B24;display:flex;align-items:center;justify-content:center;font:900 17px 'Noto Serif',serif;color:#FFF2B3">{{m.g}}</span><span style="font:800 11px 'Be Vietnam Pro',sans-serif;white-space:nowrap">{{m.ten}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- E · cần điều khiển -->
+<div aria-hidden="true" style="position:absolute;left:80px;top:460px;width:200px;height:200px;border-radius:50%;background:rgba(27,27,36,.28);border:5px solid rgba(27,27,36,.75);box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div style="width:84px;height:84px;border-radius:50%;background:rgba(242,235,217,.55);border:4px solid #1B1B24"></div></div>
+
+<!-- F · dưới giữa: dải ② + chat -->
+<div class="out" style="position:absolute;left:330px;width:400px;top:578px;text-align:center;font:800 14px 'Be Vietnam Pro',sans-serif;color:#E8C547">+12 Linh thạch · +86 tu vi</div>
+<div style="position:absolute;left:330px;top:610px;width:400px;height:60px;box-sizing:border-box;padding:6px 10px;background:rgba(27,27,36,.62);border-radius:8px;font-size:12px;font-weight:700;display:flex;flex-direction:column;justify-content:center;gap:3px">
+<div style="color:#E8C547">[Tông] Hỏa Lang: ai đi Linh Huyệt không?</div>
+<div style="color:#5ad0c0">[Đội] Bạch Vân: kéo thêm 2 con nữa</div>
+</div>
+
+<!-- G · cụm đánh tay phải -->
+<sc-for list="{{chieu}}" as="s" hint-placeholder-count="4">
+<button class="rb" aria-label="{{s.ten}}" style="left:{{s.x}}px;top:{{s.y}}px;width:84px;height:84px;background:{{s.nen}};box-shadow:inset 0 0 0 3px #B8902A">
+<span aria-hidden="true" style="width:40px;height:40px;background:{{s.bg}} center/40px no-repeat"></span>
+<sc-if value="{{s.cd}}" hint-placeholder-val="{{false}}"><span class="out" style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(27,27,36,.78) 0 62%,transparent 62%);display:flex;align-items:center;justify-content:center;font:900 24px 'Be Vietnam Pro',sans-serif">{{s.cd}}</span></sc-if>
+<sc-if value="{{s.khoa}}" hint-placeholder-val="{{false}}"><span style="position:absolute;inset:0;border-radius:50%;background:rgba(27,27,36,.8);display:flex;align-items:center;justify-content:center;font:800 12px 'Be Vietnam Pro',sans-serif;color:#9A948A">{{s.khoa}}</span></sc-if>
+</button>
+</sc-for>
+<button class="rb" aria-label="Đánh" style="left:1054px;top:524px;width:132px;height:132px;border-width:6px;background:radial-gradient(circle at 40% 35%,#d64a3c,#8a2420);box-shadow:inset 0 0 0 3px #E8C547;font:900 22px 'Noto Serif',serif"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFF2B3" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 19L17 7M14 5h5v5M4 16l4 4M7 21l-3-3"/></svg>Đánh</button>
+<button class="rb" aria-label="Bình máu" style="left:834px;top:584px;width:72px;height:72px;background:#F2EBD9"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15V5H14V8C17 9 19 11.5 19 15A7 7 0 0 1 5 15C5 11.5 7 9 10 8V5H9Z" fill="#e04a3c" stroke="#1B1B24" stroke-width="1.6"/></svg><span style="position:absolute;right:-6px;bottom:-4px;min-width:24px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#1B1B24;font:800 12px/20px 'Be Vietnam Pro',sans-serif;text-align:center">12</span></button>
+<button class="rb" aria-label="Bình linh lực" style="left:834px;top:499px;width:72px;height:72px;background:#F2EBD9"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15V5H14V8C17 9 19 11.5 19 15A7 7 0 0 1 5 15C5 11.5 7 9 10 8V5H9Z" fill="#3c7fd8" stroke="#1B1B24" stroke-width="1.6"/></svg><span style="position:absolute;right:-6px;bottom:-4px;min-width:24px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#1B1B24;font:800 12px/20px 'Be Vietnam Pro',sans-serif;text-align:center">8</span></button>
+<button class="rb" aria-label="Đổi mục tiêu" style="left:909px;top:404px;width:72px;height:72px;background:#3e6a72;font-size:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFF2B3" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Mục tiêu</button>
+<button class="rb" aria-label="Tự đánh" style="left:1076px;top:326px;width:68px;height:68px;background:#2E3A36;box-shadow:inset 0 0 0 2px #9BD45A;font-size:10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9BD45A" stroke-width="2.4" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg>Tự đánh</button>
+<button class="rb" aria-label="Cưỡi" style="left:1166px;top:336px;width:68px;height:68px;background:#5a4a7a;font-size:10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF2B3" stroke-width="2.4" aria-hidden="true"><path d="M3 15c3-4 7-5 10-4l3-4 2 3-2 2c2 2 3 4 3 6M7 14v5M16 15v4"/></svg>Cưỡi</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={tab:'nv',menu:false};}
+renderVals(){
+const s=this.state, on='#B8902A', off='rgba(46,58,54,.9)';
+const nv=[{nhan:'Chính',mau:'#E8C547',chu:'Hạ Phong Lang ở Hắc Phong Cốc',so:'6/10'},{nhan:'Tông',mau:'#5ad0c0',chu:'Nộp Thạch Quỷ Tinh',so:'2/5'},{nhan:'Ngày',mau:'#9BD45A',chu:'Ngồi thiền ở Linh Huyệt',so:'0/1'}];
+const doi=[{nhan:'Đội',mau:'#5ad0c0',chu:'Bạch Vân · Thủy',so:'90%'},{nhan:'Đội',mau:'#5ad0c0',chu:'Hỏa Lang · Hỏa',so:'48%'},{nhan:'Mời',mau:'#E8C547',chu:'Tìm đội Linh Huyệt',so:''}];
+const ic=(d,c)=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"><path d="'+d+'"/></svg>')+'")';
+const sw='M5 19L17 7M14 5h5v5';
+const ch=[
+{x:938,y:548,ten:'Phong Nhận Trảm',nen:'#6B5A2A',net:'#FFF2B3',d:sw,cd:false,khoa:false},
+{x:971,y:458,ten:'Kiếm Khí Tung Hoành',nen:'#3e6a72',net:'#FFF2B3',d:'M3 12h14M13 7l5 5-5 5M3 7h6M3 17h6',cd:'3',khoa:false},
+{x:1054,y:410,ten:'Lưu Quang Bộ',nen:'#5a4a7a',net:'#FFF2B3',d:'M4 18l6-6-6-6M12 18l6-6-6-6',cd:false,khoa:false},
+{x:1148,y:427,ten:'Phá Giáp Kiếm',nen:'#2E3A36',net:'#9A948A',d:sw,cd:false,khoa:'Cấp 10'}];
+return {
+buffs:[{g:'x2',mau:'#E8C547',t:'23:41'},{g:'▲',mau:'#5ab0c8',t:'0:45'},{g:'!',mau:'#F0533A',t:'0:08'}],
+tabNV:()=>this.setState({tab:'nv'}), tabDoi:()=>this.setState({tab:'doi'}),
+nvBg:s.tab==='nv'?on:off, nvCo:s.tab==='nv'?'#1B1B24':'#F2EBD9',
+doiBg:s.tab==='doi'?on:off, doiCo:s.tab==='doi'?'#1B1B24':'#F2EBD9',
+dong:s.tab==='nv'?nv:doi,
+moMenu:()=>this.setState({menu:!s.menu}), menuMo:s.menu, menuChu:s.menu?'Đóng':'MENU', menuBg:s.menu?'#8a2420':'#2E3A36',
+menu:[{g:'Túi',ten:'Túi',mau:'#6B5A2A'},{g:'Nh',ten:'Nhân vật',mau:'#3e6a72'},{g:'Kỹ',ten:'Kỹ năng',mau:'#5a4a7a'},{g:'Cg',ten:'Cảnh giới',mau:'#8a6a20'},{g:'Đ',ten:'Đội',mau:'#2f6a4a'},{g:'B',ten:'Bạn',mau:'#2f6a4a'},{g:'Th',ten:'Thư',mau:'#3e6a72'},{g:'⚙',ten:'Cài đặt',mau:'#4E4A5E'}],
+chieu:ch.map(x=>({...x,bg:ic(x.d,x.net)}))
+};
+}
+}
+</script>
+</body>
+</html>

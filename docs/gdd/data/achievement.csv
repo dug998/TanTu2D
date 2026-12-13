@@ -1,0 +1,151 @@
+ac_id,danh_muc,ten,dieu_kien,diem,thuong
+AC_001,Tu luyện,Bước vào Ngưng Khí,Đạt Ngưng Khí tầng 1,5,
+AC_002,Tu luyện,Bước vào Trúc Cơ,Đạt Trúc Cơ tầng 1,10,
+AC_003,Tu luyện,Bước vào Kết Đan,Đạt Kết Đan tầng 1,15,
+AC_004,Tu luyện,Bước vào Nguyên Anh,Đạt Nguyên Anh tầng 1,20,Danh hiệu
+AC_005,Tu luyện,Bước vào Hóa Thần,Đạt Hóa Thần tầng 1,25,Danh hiệu
+AC_006,Tu luyện,Bước vào Anh Biến,Đạt Anh Biến tầng 1,30,Danh hiệu
+AC_007,Tu luyện,Bước vào Vấn Đỉnh,Đạt Vấn Đỉnh tầng 1,35,Danh hiệu
+AC_008,Tu luyện,Ngưng Khí viên mãn,Đạt Ngưng Khí tầng 9 Đại viên mãn,5,
+AC_009,Tu luyện,Trúc Cơ viên mãn,Đạt Trúc Cơ tầng 9 Đại viên mãn,10,
+AC_010,Tu luyện,Kết Đan viên mãn,Đạt Kết Đan tầng 9 Đại viên mãn,15,
+AC_011,Tu luyện,Nguyên Anh viên mãn,Đạt Nguyên Anh tầng 9 Đại viên mãn,20,
+AC_012,Tu luyện,Hóa Thần viên mãn,Đạt Hóa Thần tầng 9 Đại viên mãn,25,
+AC_013,Tu luyện,Anh Biến viên mãn,Đạt Anh Biến tầng 9 Đại viên mãn,30,
+AC_014,Tu luyện,Vấn Đỉnh viên mãn,Đạt Vấn Đỉnh tầng 9 Đại viên mãn,35,
+AC_015,Tu luyện,Độ kiếp 1 lần,Độ kiếp thành công 1 lần,5,
+AC_016,Tu luyện,Độ kiếp 5 lần,Độ kiếp thành công 5 lần,25,
+AC_017,Tu luyện,Độ kiếp 20 lần,Độ kiếp thành công 20 lần,60,
+AC_018,Tu luyện,Bất Khuất,Độ kiếp thành công sau 3 lần thất bại liên tiếp,15,"Danh hiệu ""Bất Khuất"""
+AC_019,Tu luyện,Hoàn Hảo,Vượt Thiên Kiếp mà không dùng thẻ hồi máu nào,20,Danh hiệu
+AC_020,Tu luyện,Thiên Kiêu,Đột phá khi tuổi dưới 50% thọ nguyên,10,Danh hiệu
+AC_021,Tu luyện,Phá chướng 10 lần,Phá bình cảnh thành công 10 lần,10,
+AC_022,Tu luyện,Phá chướng 50 lần,Phá bình cảnh thành công 50 lần,10,
+AC_023,Tu luyện,Bế quan ngàn giờ,Tích lũy 1.000 giờ bế quan,15,
+AC_024,Chiến đấu,Sơ Sát,Hạ 100 quái,5,
+AC_025,Chiến đấu,Bách Yêu,Hạ 1.000 quái,20,
+AC_026,Chiến đấu,Vạn Yêu Sát,Hạ 10.000 quái,20,Danh hiệu
+AC_027,Chiến đấu,Diệt Yêu Sư,Hạ 50.000 quái,20,Danh hiệu
+AC_028,Chiến đấu,Yêu Ma Khắc Tinh,Hạ 200.000 quái,20,Danh hiệu
+AC_029,Chiến đấu,Săn tinh anh 10,Hạ 10 tinh anh,10,
+AC_030,Chiến đấu,Săn tinh anh 100,Hạ 100 tinh anh,10,
+AC_031,Chiến đấu,Săn tinh anh 500,Hạ 500 tinh anh,10,
+AC_032,Chiến đấu,Hạ thủ lĩnh 5,Hạ 5 thủ lĩnh bãi,10,
+AC_033,Chiến đấu,Hạ thủ lĩnh 50,Hạ 50 thủ lĩnh bãi,10,
+AC_034,Chiến đấu,Diệt Thạch Giáp Hùng Vương,Tham gia hạ Thạch Giáp Hùng Vương,10,
+AC_035,Chiến đấu,Diệt Huyết Văn Mãng Hoàng,Tham gia hạ Huyết Văn Mãng Hoàng,10,
+AC_036,Chiến đấu,Diệt Cửu Vĩ Yêu Hồ,Tham gia hạ Cửu Vĩ Yêu Hồ,10,
+AC_037,Chiến đấu,Diệt Lôi Dực Bằng Điểu,Tham gia hạ Lôi Dực Bằng Điểu,10,
+AC_038,Chiến đấu,Diệt Thái Cổ Ma Viên,Tham gia hạ Thái Cổ Ma Viên,10,
+AC_039,Chiến đấu,Diệt Thiên Khiển Sứ Giả,Tham gia hạ Thiên Khiển Sứ Giả,10,
+AC_040,Chiến đấu,Diệt Cổ Thôn Thi Vương,Tham gia hạ Cổ Thôn Thi Vương,10,
+AC_041,Chiến đấu,Diệt U Minh Quỷ Vương,Tham gia hạ U Minh Quỷ Vương,10,
+AC_042,Chiến đấu,Diệt Linh Huyệt Thủ Hộ,Tham gia hạ Linh Huyệt Thủ Hộ,10,
+AC_043,Chiến đấu,Diệt Ngũ Hành Yêu Tướng,Tham gia hạ Ngũ Hành Yêu Tướng,10,
+AC_044,Chiến đấu,Bạo kích 100,Gây 100 đòn bạo kích trong một ngày,5,
+AC_045,Chiến đấu,Bạo kích 1000,Gây 1000 đòn bạo kích trong một ngày,5,
+AC_046,Chiến đấu,Liên kích 100,Đạt 100 liên kích,10,
+AC_047,Chiến đấu,Luận Kiếm bậc Bạc,Đạt bậc này trong Luận Kiếm Đài,10,
+AC_048,Chiến đấu,Luận Kiếm bậc Vàng,Đạt bậc này trong Luận Kiếm Đài,15,
+AC_049,Chiến đấu,Luận Kiếm bậc Bạch Kim,Đạt bậc này trong Luận Kiếm Đài,20,
+AC_050,Chiến đấu,Luận Kiếm bậc Kim Cương,Đạt bậc này trong Luận Kiếm Đài,25,
+AC_051,Chiến đấu,Luận Kiếm bậc Tông Sư,Đạt bậc này trong Luận Kiếm Đài,30,
+AC_052,Chiến đấu,Luận Kiếm bậc Chí Tôn,Đạt bậc này trong Luận Kiếm Đài,35,
+AC_053,Chiến đấu,Thông Thiên Tháp tầng 10,Vượt tầng 10,7,
+AC_054,Chiến đấu,Thông Thiên Tháp tầng 30,Vượt tầng 30,11,
+AC_055,Chiến đấu,Thông Thiên Tháp tầng 50,Vượt tầng 50,15,
+AC_056,Chiến đấu,Thông Thiên Tháp tầng 70,Vượt tầng 70,19,
+AC_057,Chiến đấu,Thông Thiên Tháp tầng 100,Vượt tầng 100,25,
+AC_058,Khám phá,Du Hành Vương Gia,Khám phá mọi map vùng Vương Gia,10,Danh hiệu
+AC_059,Khám phá,Du Hành Hằng Nhạc,Khám phá mọi map vùng Hằng Nhạc,10,Danh hiệu
+AC_060,Khám phá,Du Hành Lạc Hà,Khám phá mọi map vùng Lạc Hà,10,Danh hiệu
+AC_061,Khám phá,Du Hành Thiên Đô,Khám phá mọi map vùng Thiên Đô,10,Danh hiệu
+AC_062,Khám phá,Điểm bí ẩn 10,Tìm 10 điểm bí ẩn,10,
+AC_063,Khám phá,Điểm bí ẩn 30,Tìm 30 điểm bí ẩn,10,
+AC_064,Khám phá,Điểm bí ẩn 50,Tìm 50 điểm bí ẩn,10,
+AC_065,Khám phá,Cơ Duyên,Hái được Thiên Niên Thần Quả,20,Danh hiệu
+AC_066,Khám phá,Thiên tài địa bảo 1,Hái 1 thiên tài địa bảo,10,
+AC_067,Khám phá,Thiên tài địa bảo 10,Hái 10 thiên tài địa bảo,10,
+AC_068,Khám phá,Thiên tài địa bảo 50,Hái 50 thiên tài địa bảo,10,
+AC_069,Khám phá,Dạ Hành,Hạ 500 quái vào ban đêm,10,
+AC_070,Khám phá,Vào Cổ Thôn Hoang Phế,Lần đầu vào Cổ Thôn Hoang Phế,5,
+AC_071,Khám phá,Vào U Minh Quỷ Vực,Lần đầu vào U Minh Quỷ Vực,5,
+AC_072,Khám phá,Vào Bách Thảo Cốc,Lần đầu vào Bách Thảo Cốc,5,
+AC_073,Khám phá,Vào Huyết Hoang Chiến Vực,Lần đầu vào Huyết Hoang Chiến Vực,5,
+AC_074,Trang bị,Cường hóa +8,Có một món +8,13,
+AC_075,Trang bị,Cường hóa +10,Có một món +10,15,
+AC_076,Trang bị,Cường hóa +12,Có một món +12,17,
+AC_077,Trang bị,Cường hóa +14,Có một món +14,19,Danh hiệu
+AC_078,Trang bị,Cường hóa +16,Có một món +16,21,Danh hiệu
+AC_079,Trang bị,Thợ Rèn Tập Sự,Cường hóa thất bại 10 lần,10,
+AC_080,Trang bị,Thợ Rèn Gan Dạ,Cường hóa thất bại 50 lần,10,Danh hiệu
+AC_081,Trang bị,Thép Đã Tôi,Cường hóa thất bại 200 lần,10,Danh hiệu
+AC_082,Trang bị,Sở hữu đồ Linh,Có trang bị phẩm Linh,10,
+AC_083,Trang bị,Sở hữu đồ Bảo,Có trang bị phẩm Bảo,15,
+AC_084,Trang bị,Sở hữu đồ Tiên,Có trang bị phẩm Tiên,20,
+AC_085,Trang bị,Đủ bộ tông phái,Mặc đủ 6 món bộ tông phái,15,
+AC_086,Trang bị,Hào quang cầu vồng,Tổng cường hóa đạt 160,30,Danh hiệu
+AC_087,Trang bị,Khảm đầy,Khảm đủ lỗ trên 10 món,10,
+AC_088,Trang bị,Chuồng linh thú 1,Sở hữu 1 linh thú,6,
+AC_089,Trang bị,Chuồng linh thú 6,Sở hữu 6 linh thú,15,
+AC_090,Trang bị,Chuồng linh thú 12,Sở hữu 12 linh thú,25,
+AC_091,Trang bị,Tư chất trời ban,"Có linh thú tư chất từ 1,9",15,
+AC_092,Trang bị,Tiến hóa viên mãn,Linh thú tiến hóa đủ 3 lần,15,
+AC_093,Trang bị,Kỵ sĩ,Sở hữu 5 tọa kỵ,10,
+AC_094,Trang bị,Bạch Hạc,Sở hữu Bạch Hạc,20,Danh hiệu
+AC_095,Trang bị,Sưu tầm 10 danh hiệu,Có 10 danh hiệu,15,
+AC_096,Trang bị,Sưu tầm 30 danh hiệu,Có 30 danh hiệu,15,
+AC_097,Nghề,Luyện đan 10,Luyện thành công 10 lò,5,
+AC_098,Nghề,Luyện đan 100,Luyện thành công 100 lò,7,
+AC_099,Nghề,Luyện đan 1000,Luyện thành công 1000 lò,25,
+AC_100,Nghề,Cực phẩm đan,Luyện ra đan cực phẩm,15,
+AC_101,Nghề,Đan sư cấp 10,Nghề chính đạt cấp 10,25,Danh hiệu
+AC_102,Nghề,Đại nông,Thu hoạch linh điền 100 lần,10,
+AC_103,Nghề,Động phủ cấp 5,Nâng động phủ cấp 5,20,
+AC_104,Xã hội,Kết giao 1,Có 1 bạn bè,5,
+AC_105,Xã hội,Kết giao 10,Có 10 bạn bè,5,
+AC_106,Xã hội,Tri kỷ,Thân mật cấp 5 với một người,15,
+AC_107,Xã hội,Ngũ Hành Viên Mãn,Đi đội đủ 5 hệ 10 lần,15,Danh hiệu
+AC_108,Xã hội,Đồng hành 10,Hoàn thành 10 hoạt động cùng đội,10,
+AC_109,Xã hội,Đồng hành 100,Hoàn thành 100 hoạt động cùng đội,10,
+AC_110,Xã hội,Sư phụ,Có đồ đệ xuất sư,15,Danh hiệu
+AC_111,Xã hội,Đạo lữ,Kết đạo lữ,10,
+AC_112,Xã hội,Người tốt,Tưới hộ linh điền 100 lần,10,
+AC_113,Gia tộc,Gia nhập gia tộc,Vào một gia tộc,5,
+AC_114,Gia tộc,Tộc trưởng,Lập gia tộc,10,
+AC_115,Gia tộc,Gia tộc cấp 1,Gia tộc đạt cấp 2,10,
+AC_116,Gia tộc,Gia tộc cấp 5,Gia tộc đạt cấp 5,30,
+AC_117,Gia tộc,Chinh chiến,Tham gia 10 lần gia tộc chiến,15,
+AC_118,Gia tộc,Hộ Quốc,Gia tộc tọa trấn Vân Châu Quốc,30,Danh hiệu
+AC_119,Tông môn,Đệ tử ngoại môn,Lên đệ tử ngoại môn,5,
+AC_120,Tông môn,Đệ tử nội môn,Lên đệ tử nội môn,10,
+AC_121,Tông môn,Đệ tử chân truyền,Lên đệ tử chân truyền,15,
+AC_122,Tông môn,Hạch tâm,Lên hạch tâm đệ tử,20,Danh hiệu
+AC_123,Tông môn,Thủ tịch,Làm Thủ tịch đệ tử,40,Danh hiệu
+AC_124,Tông môn,Quán quân,Vô địch Đại hội tông môn,40,Danh hiệu
+AC_125,Tông môn,Tông chiến 10,Tham gia 10 trận tông chiến,10,
+AC_126,Tông môn,Tông chiến 50,Tham gia 50 trận tông chiến,10,
+AC_127,Tông môn,Hộ sơn,Thủ hộ sơn môn đạt đợt 20,20,
+AC_128,Sự kiện,Tham gia Tết,Hoàn thành 10 lượt đổi quà sự kiện Tết,10,
+AC_129,Sự kiện,Tham gia Giỗ Tổ,Hoàn thành 10 lượt đổi quà sự kiện Giỗ Tổ,10,
+AC_130,Sự kiện,Tham gia Hè,Hoàn thành 10 lượt đổi quà sự kiện Hè,10,
+AC_131,Sự kiện,Tham gia Trung Thu,Hoàn thành 10 lượt đổi quà sự kiện Trung Thu,10,
+AC_132,Sự kiện,Tham gia Halloween,Hoàn thành 10 lượt đổi quà sự kiện Halloween,10,
+AC_133,Sự kiện,Tham gia Noel,Hoàn thành 10 lượt đổi quà sự kiện Noel,10,
+AC_134,Sự kiện,Phá cỗ,Tham gia phá cỗ Trung Thu,5,
+AC_135,Sự kiện,Phe Sơn Tinh,Thắng 5 trận Sơn Tinh – Thủy Tinh,10,
+AC_136,Kinh tế,Thương nhân,Bán 100 món trên chợ,10,
+AC_137,Kinh tế,Phú hộ,Sở hữu 1 tỷ linh thạch cùng lúc,20,Danh hiệu
+AC_138,Kinh tế,Hào phóng,Góp 10 triệu linh thạch vào quỹ gia tộc,15,
+AC_139,Ẩn,Gương Soi Bóng,Ngồi thiền 1 giờ liên tục khi mang Mảnh gương cổ,20,Danh hiệu
+AC_140,Ẩn,Truyền thuyết,Gom đủ 3 vật phẩm truyền thuyết,30,Danh hiệu
+AC_141,Ẩn,Chết vì thỏ,Bị Thỏ hoang hạ gục,5,Danh hiệu vui
+AC_142,Ẩn,Kẻ lang thang,Chạy bộ tổng 1.000 km,10,
+AC_143,Ẩn,Đêm trăng,Đeo Lồng Mặt Trăng 24 giờ,5,
+AC_144,Ẩn,May mắn,Cường hóa +13 thành công lần đầu thử,20,Danh hiệu
+AC_145,Ẩn,Ngủ quên,Bế quan đủ 8 giờ 30 ngày,10,
+AC_146,Tu luyện,Kiên trì 30 ngày,Đăng nhập 30 ngày,6,
+AC_147,Tu luyện,Kiên trì 60 ngày,Đăng nhập 60 ngày,7,
+AC_148,Tu luyện,Kiên trì 90 ngày,Đăng nhập 90 ngày,8,
+AC_149,Tu luyện,Kiên trì 120 ngày,Đăng nhập 120 ngày,9,
+AC_150,Tu luyện,Kiên trì 150 ngày,Đăng nhập 150 ngày,10,

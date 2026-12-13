@@ -1,0 +1,6 @@
+cap,cho_theo_cap,tv_toi_thieu,diem_xay_dung,chi_phi_lt,realm_toa_tran,so_toa_tran,_mo_them
+1,20,0,0,0,,0,"Lãnh địa, quỹ, thương điếm bậc 1"
+2,25,15,30000,500000,,0,"Gia tộc chiến, kỹ năng gia tộc bậc 2, thương điếm bậc 2"
+3,30,20,100000,2000000,,0,"Phó bản gia tộc độ khó 2, thương điếm bậc 3"
+4,35,25,300000,8000000,REALM_05,1,"Danh hiệu gia tộc, thương điếm bậc 4, tranh tọa trấn quốc gia"
+5,40,30,1000000,30000000,REALM_05,3,"Hào quang gia tộc, kỹ năng gia tộc bậc 5"

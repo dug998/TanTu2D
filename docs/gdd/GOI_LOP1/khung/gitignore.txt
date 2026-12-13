@@ -1,0 +1,23 @@
+# Unity
+client/[Ll]ibrary/
+client/[Tt]emp/
+client/[Oo]bj/
+client/[Bb]uild/
+client/[Bb]uilds/
+client/[Ll]ogs/
+client/[Uu]ser[Ss]ettings/
+client/[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.user
+.vs/
+.idea/
+# .NET
+server/**/bin/
+server/**/obj/
+# Dự án
+_gui/
+_nhan/
+_cu/
+ref/**/*.zip
+__pycache__/

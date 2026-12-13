@@ -1,0 +1,107 @@
+piece_id,slot_id,gioi,sect_id,kieu_ve,goc,pack_id,chi_so,gia_tri_bp,gio_ve,sprite,_ten,_hinh
+MASK_LANSU,MAT_NA,ALL,,NEW,,PACK_TET,ROLL,300,1,MASK_LANSU.png,Mặt nạ Lân,"Mặt nạ đầu lân đỏ vàng, mắt to, râu tua; chỉ số ngẫu nhiên theo ROLL_MAT_NA"
+MASK_ONGDIA,MAT_NA,ALL,,NEW,,PACK_TET,ROLL,300,1,MASK_ONGDIA.png,Mặt nạ Ông Địa,"Mặt nạ cười tươi má hồng, bụng phệ in trên cổ áo; chỉ số ngẫu nhiên theo ROLL_MAT_NA"
+WSK_KIM_HOADAO,VU_KHI,ALL,,NEW,,PACK_TET,ROLL,200,2,WSK_KIM_HOADAO.png,Kiếm Hoa Đào,"Kiếm thân hồng nhạt, chuôi buộc cành đào; chỉ số ngẫu nhiên theo ROLL_VU_KHI"
+LUNG_CHUONGGIO,LUNG,ALL,,NEW,,PACK_TET,HP,50,3,LUNG_CHUONGGIO.png,Chuông gió đeo lưng,Chùm chuông đồng nhỏ đung đưa sau lưng
+TOC_KHANDONG,TOC,ALL,,NEW,,PACK_TET,TU_VI,100,2,TOC_KHANDONG.png,Khăn đóng,Khăn đóng đỏ quấn đầu
+MASK_LACVIET,MAT_NA,ALL,,NEW,,PACK_GIOTO,ROLL,300,1,MASK_LACVIET.png,Mặt nạ Lạc Việt,"Mặt nạ gỗ khắc hoa văn trống đồng, lông chim cài; chỉ số ngẫu nhiên theo ROLL_MAT_NA"
+WSK_THO_TRONGDONG,VU_KHI,ALL,,NEW,,PACK_GIOTO,ROLL,200,2,WSK_THO_TRONGDONG.png,Chùy Trống Đồng,Đầu chùy hình trống đồng xanh rêu; chỉ số ngẫu nhiên theo ROLL_VU_KHI
+MASK_CA,MAT_NA,ALL,,NEW,,PACK_HE,ROLL,300,1,MASK_CA.png,Mặt nạ Cá Chép,"Mặt nạ cá chép vàng cam, vây hai bên má; chỉ số ngẫu nhiên theo ROLL_MAT_NA"
+WSK_MOC_SEN,VU_KHI,ALL,,NEW,,PACK_HE,ROLL,200,2,WSK_MOC_SEN.png,Trượng Sen,Trượng gỗ đầu búp sen hồng; chỉ số ngẫu nhiên theo ROLL_VU_KHI
+LUNG_CANHBUOM,LUNG,ALL,,NEW,,PACK_HE,HP,50,3,LUNG_CANHBUOM.png,Cánh buồm nhỏ,Cánh buồm vải trắng gắn cột tre sau lưng
+TOC_NONLA,TOC,ALL,,NEW,,PACK_HE,TU_VI,100,2,TOC_NONLA.png,Nón lá,Nón lá trắng quai lụa xanh
+MASK_THO,MAT_NA,ALL,,NEW,,PACK_TRUNGTHU,ROLL,300,1,MASK_THO.png,Mặt nạ Thỏ,"Mặt nạ thỏ trắng tai dài, má hồng; chỉ số ngẫu nhiên theo ROLL_MAT_NA"
+WSK_THUY_TRANG,VU_KHI,ALL,,NEW,,PACK_TRUNGTHU,ROLL,200,2,WSK_THUY_TRANG.png,Quạt Trăng,Quạt ngọc bạc hình trăng khuyết; chỉ số ngẫu nhiên theo ROLL_VU_KHI
+MASK_QUY,MAT_NA,ALL,,NEW,,PACK_HALLOWEEN,ROLL,300,1,MASK_QUY.png,Mặt nạ Quỷ Đỏ,"Mặt nạ quỷ đỏ trắng, sừng ngắn; chỉ số ngẫu nhiên theo ROLL_MAT_NA"
+WSK_HOA_QUYHOA,VU_KHI,ALL,,NEW,,PACK_HALLOWEEN,ROLL,200,2,WSK_HOA_QUYHOA.png,Găng Quỷ Hỏa,Găng đen bốc lửa xanh; chỉ số ngẫu nhiên theo ROLL_VU_KHI
+LUNG_QUYHOA,LUNG,ALL,,NEW,,PACK_HALLOWEEN,HP,50,3,LUNG_QUYHOA.png,Đèn quỷ hỏa,Đèn lồng giấy đen treo trên cành khô sau lưng
+MASK_TUYET,MAT_NA,ALL,,NEW,,PACK_NOEL,ROLL,300,1,MASK_TUYET.png,Mặt nạ Tuyết Hồ,"Mặt nạ cáo tuyết trắng, viền lam; chỉ số ngẫu nhiên theo ROLL_MAT_NA"
+WSK_THUY_TUYET,VU_KHI,ALL,,NEW,,PACK_NOEL,ROLL,200,2,WSK_THUY_TUYET.png,Quạt Tuyết,Quạt kết bông tuyết lấp lánh; chỉ số ngẫu nhiên theo ROLL_VU_KHI
+LUNG_TUYETTINH,LUNG,ALL,,NEW,,PACK_NOEL,HP,50,3,LUNG_TUYETTINH.png,Tuyết tinh đeo lưng,Ba bông tuyết lớn xoay chậm sau lưng
+TOC_MUTUYET,TOC,ALL,,NEW,,PACK_NOEL,TU_VI,100,2,TOC_MUTUYET.png,Mũ lông tuyết,Mũ lông trắng có quả bông
+MASK_KIEMKHACH,MAT_NA,ALL,,NEW,,PACK_LUANKIEM,ROLL,300,1,MASK_KIEMKHACH.png,Mặt nạ Kiếm Khách,"Mặt nạ bạc che nửa mặt, vết kiếm chéo; chỉ số ngẫu nhiên theo ROLL_MAT_NA"
+MASK_HOLY,MAT_NA,ALL,,NEW,,PACK_BOSS,ROLL,300,1,MASK_HOLY.png,Mặt nạ Tử Hồ,"Mặt nạ hồ ly tím, mắt xếch, tua đỏ; chỉ số ngẫu nhiên theo ROLL_MAT_NA"
+WSK_KIM_LOI,VU_KHI,ALL,,NEW,,PACK_BOSS,ROLL,200,2,WSK_KIM_LOI.png,Kiếm Lôi Vũ,"Kiếm có tia sét chạy dọc lưỡi, chuôi lông vũ; chỉ số ngẫu nhiên theo ROLL_VU_KHI"
+WSK_THO_THACHGIAP,VU_KHI,ALL,,NEW,,PACK_BOSS,ROLL,200,2,WSK_THO_THACHGIAP.png,Chùy Thạch Giáp,Chùy đá xám có vân giáp gấu; chỉ số ngẫu nhiên theo ROLL_VU_KHI
+WSK_MOC_COTHU,VU_KHI,ALL,,NEW,,PACK_TONG,ROLL,200,2,WSK_MOC_COTHU.png,Trượng Cổ Thụ,"Trượng gỗ già có rễ quấn, lá non trên đầu; chỉ số ngẫu nhiên theo ROLL_VU_KHI"
+LUNG_KIEMHOP,LUNG,ALL,,NEW,,PACK_TONG,,0,3,LUNG_KIEMHOP.png,Hộp kiếm,Hộp gỗ đen chứa 5 thanh kiếm nhỏ sau lưng
+WSK_HOA_VIEMLONG,VU_KHI,ALL,,NEW,,PACK_TONG,ROLL,200,2,WSK_HOA_VIEMLONG.png,Găng Viêm Long,Găng vàng đỏ chạm đầu rồng; chỉ số ngẫu nhiên theo ROLL_VU_KHI
+MNT_001,TOA_KY,ALL,,NEW,,PACK_COBAN,,0,12,MNT_001_<anim>.png,Lừa xám,Xem thẻ tồn tại
+MNT_002,TOA_KY,ALL,,NEW,,PACK_COBAN,,0,12,MNT_002_<anim>.png,Ngựa nâu tông môn,Xem thẻ tồn tại
+MNT_003,TOA_KY,ALL,,NEW,,PACK_COBAN,,0,12,MNT_003_<anim>.png,Phi kiếm gỗ,Xem thẻ tồn tại
+MNT_004,TOA_KY,ALL,,NEW,,PACK_COBAN,,0,12,MNT_004_<anim>.png,Phi kiếm phái,Xem thẻ tồn tại
+MNT_005,TOA_KY,ALL,,NEW,,PACK_COBAN,,0,12,MNT_005_<anim>.png,Bạch Hạc,Xem thẻ tồn tại
+MNT_006,TOA_KY,ALL,,NEW,,PACK_COBAN,,0,12,MNT_006_<anim>.png,Hỏa Lân,Xem thẻ tồn tại
+MNT_007,TOA_KY,ALL,,NEW,,PACK_COBAN,,0,12,MNT_007_<anim>.png,Mây Cân Đẩu,Xem thẻ tồn tại
+MNT_008,TOA_KY,ALL,,NEW,,PACK_COBAN,,0,12,MNT_008_<anim>.png,Ngựa Sắt Phun Lửa,Xem thẻ tồn tại
+ACC_LONGDEN,LUNG,ALL,,NEW,,PACK_TRUNGTHU,,0,3,ACC_LONGDEN.png,Lồng đèn ông sao,Xem thẻ tồn tại
+ACC_LONGMATRANG,LUNG,ALL,,NEW,,PACK_TRUNGTHU,,0,3,ACC_LONGMATRANG.png,Lồng Mặt Trăng,Xem thẻ tồn tại
+ACC_BANHCHUNG,LUNG,ALL,,NEW,,PACK_TET,,0,3,ACC_BANHCHUNG.png,Bánh chưng đeo lưng,Xem thẻ tồn tại
+ACC_PHAOHOA,LUNG,ALL,,NEW,,PACK_TET,,0,3,ACC_PHAOHOA.png,Que pháo hoa,Xem thẻ tồn tại
+ACC_TRONGDONG,LUNG,ALL,,NEW,,PACK_GIOTO,,0,3,ACC_TRONGDONG.png,Trống đồng mini,Xem thẻ tồn tại
+ACC_QUATGIAY,LUNG,ALL,,NEW,,PACK_HE,,0,3,ACC_QUATGIAY.png,Quạt mo,Xem thẻ tồn tại
+ACC_BINGO,LUNG,ALL,,NEW,,PACK_HALLOWEEN,,0,3,ACC_BINGO.png,Đèn bí ngô,Xem thẻ tồn tại
+ACC_NGUOITUYET,LUNG,ALL,,NEW,,PACK_NOEL,,0,3,ACC_NGUOITUYET.png,Người tuyết nhỏ,Xem thẻ tồn tại
+FAS_THANHGIONG,AO,ALL,,NEW,,PACK_GIOTO,ATK,300,20,FAS_THANHGIONG_<M|F>_<anim>.png,Bộ Thánh Gióng,Xem thẻ tồn tại
+FAS_HAIDAO,AO,ALL,,NEW,,PACK_HE,ATK,300,20,FAS_HAIDAO_<M|F>_<anim>.png,Bộ Hải Đảo,Xem thẻ tồn tại
+MNT_THUYENRONG,TOA_KY,ALL,,NEW,,PACK_HE,,0,12,MNT_THUYENRONG_<anim>.png,Thuyền Rồng Nhỏ,Xem thẻ tồn tại
+COS_HQ_SONGBIEN,HAO_QUANG_THAN,ALL,,NEW,,PACK_HE,,0,2,COS_HQ_SONGBIEN.png,Hào quang Sóng Biển,Xem thẻ tồn tại
+FAS_HANGNGA,AO,ALL,,NEW,,PACK_TRUNGTHU,ATK,300,20,FAS_HANGNGA_<M|F>_<anim>.png,Bộ Hằng Nga,Xem thẻ tồn tại
+FAS_CHUCUOI,AO,ALL,,NEW,,PACK_TRUNGTHU,ATK,300,20,FAS_CHUCUOI_<M|F>_<anim>.png,Bộ Chú Cuội,Xem thẻ tồn tại
+MNT_THONGOC,TOA_KY,ALL,,NEW,,PACK_TRUNGTHU,,0,12,MNT_THONGOC_<anim>.png,Thỏ Ngọc,Xem thẻ tồn tại
+COS_HQ_ANHTRANG,HAO_QUANG_THAN,ALL,,NEW,,PACK_TRUNGTHU,,0,2,COS_HQ_ANHTRANG.png,Hào quang Ánh Trăng,Xem thẻ tồn tại
+FAS_QUYMON,AO,ALL,,NEW,,PACK_HALLOWEEN,ATK,300,20,FAS_QUYMON_<M|F>_<anim>.png,Bộ Quỷ Môn,Xem thẻ tồn tại
+MNT_UHOA,TOA_KY,ALL,,NEW,,PACK_HALLOWEEN,,0,12,MNT_UHOA_<anim>.png,U Hỏa Liên Đài,Xem thẻ tồn tại
+COS_HQ_MATROI,HAO_QUANG_THAN,ALL,,NEW,,PACK_HALLOWEEN,,0,2,COS_HQ_MATROI.png,Hào quang Ma Trơi,Xem thẻ tồn tại
+FAS_TUYETLINH,AO,ALL,,NEW,,PACK_NOEL,ATK,300,20,FAS_TUYETLINH_<M|F>_<anim>.png,Bộ Tuyết Linh,Xem thẻ tồn tại
+MNT_TUYETLOC,TOA_KY,ALL,,NEW,,PACK_NOEL,,0,12,MNT_TUYETLOC_<anim>.png,Tuyết Linh Lộc,Xem thẻ tồn tại
+COS_HQ_TUYETROI,HAO_QUANG_THAN,ALL,,NEW,,PACK_NOEL,,0,2,COS_HQ_TUYETROI.png,Hào quang Tuyết Rơi,Xem thẻ tồn tại
+COS_VET_2,HAO_QUANG_CHAN,ALL,,NEW,,PACK_TET,,0,2,COS_VET_2.png,Vệt Hoa Đào,Xem thẻ tồn tại
+FAS_TANXUAN,AO,ALL,,NEW,,PACK_TET,ATK,300,20,FAS_TANXUAN_<M|F>_<anim>.png,Thời trang Tân Xuân,Xem thẻ tồn tại
+MNT_LANSU,TOA_KY,ALL,,NEW,,PACK_TET,,0,12,MNT_LANSU_<anim>.png,Lân Sư,Xem thẻ tồn tại
+FAS_SONTINH,AO,ALL,,NEW,,PACK_GIOTO,ATK,300,20,FAS_SONTINH_<M|F>_<anim>.png,Bộ Sơn Tinh,Xem thẻ tồn tại
+FAS_THUYTINH,AO,ALL,,NEW,,PACK_GIOTO,ATK,300,20,FAS_THUYTINH_<M|F>_<anim>.png,Bộ Thủy Tinh,Xem thẻ tồn tại
+OUTFIT_PHAM,AO,M;F,,NEW,,PACK_CANHGIOI,,0,16,CHR_ALL_M_T0_<anim>.png; CHR_ALL_F_T0_<anim>.png,OUTFIT_PHAM,"Áo vải thô nâu xám, quần ống túm, dép cỏ – mọi người chơi trước khi vào phái"
+OUTFIT_KIM_T1,AO,M;F,SECT_KIM,NEW,,PACK_CANHGIOI,,0,16,CHR_KIM_M_T1_<anim>.png; CHR_KIM_F_T1_<anim>.png,OUTFIT_KIM_T1,"Ngưng Khí – Thiên Phong Kiếm Tông: Áo vải trơn màu phái, đai vải, dáng gọn; dáng phái: kiếm khách áo trắng bạc, cổ áo đứng, bao kiếm sau lưng"
+OUTFIT_KIM_T2,AO,M;F,SECT_KIM,ACC,OUTFIT_KIM_T1,PACK_CANHGIOI,,0,6,CHR_KIM_M_T2_<anim>.png; CHR_KIM_F_T2_<anim>.png,OUTFIT_KIM_T2,"Trúc Cơ – Thiên Phong Kiếm Tông: Áo T1 thêm viền màu phụ, đai khóa kim loại, họa tiết hệ ở vạt; dáng phái: kiếm khách áo trắng bạc, cổ áo đứng, bao kiếm sau lưng"
+OUTFIT_KIM_T3,AO,M;F,SECT_KIM,NEW,,PACK_CANHGIOI,,0,16,CHR_KIM_M_T3_<anim>.png; CHR_KIM_F_T3_<anim>.png,OUTFIT_KIM_T3,"Kết Đan – Thiên Phong Kiếm Tông: Áo dài tay rộng nhiều lớp, vai giáp nhẹ hoặc khăn choàng theo phái; dáng phái: kiếm khách áo trắng bạc, cổ áo đứng, bao kiếm sau lưng"
+OUTFIT_KIM_T4,AO,M;F,SECT_KIM,ACC,OUTFIT_KIM_T3,PACK_CANHGIOI,,0,6,CHR_KIM_M_T4_<anim>.png; CHR_KIM_F_T4_<anim>.png,OUTFIT_KIM_T4,"Nguyên Anh – Thiên Phong Kiếm Tông: Áo T3 thêm áo khoác ngoài, hoa văn chỉ vàng; dáng phái: kiếm khách áo trắng bạc, cổ áo đứng, bao kiếm sau lưng"
+OUTFIT_KIM_T5,AO,M;F,SECT_KIM,NEW,,PACK_CANHGIOI,,0,16,CHR_KIM_M_T5_<anim>.png; CHR_KIM_F_T5_<anim>.png,OUTFIT_KIM_T5,"Hóa Thần – Thiên Phong Kiếm Tông: Pháp bào chạm gót, tay áo phấp phới, mũ/trâm cài; dáng phái: kiếm khách áo trắng bạc, cổ áo đứng, bao kiếm sau lưng"
+OUTFIT_KIM_T6,AO,M;F,SECT_KIM,ACC,OUTFIT_KIM_T5,PACK_CANHGIOI,,0,6,CHR_KIM_M_T6_<anim>.png; CHR_KIM_F_T6_<anim>.png,OUTFIT_KIM_T6,"Anh Biến – Thiên Phong Kiếm Tông: Áo T5 thêm vật phẩm bay quanh vai, viền ánh kim; dáng phái: kiếm khách áo trắng bạc, cổ áo đứng, bao kiếm sau lưng"
+OUTFIT_KIM_T7,AO,M;F,SECT_KIM,NEW,,PACK_CANHGIOI,,0,16,CHR_KIM_M_T7_<anim>.png; CHR_KIM_F_T7_<anim>.png,OUTFIT_KIM_T7,"Vấn Đỉnh – Thiên Phong Kiếm Tông: Bộ đỉnh: hoa văn phát sáng nhẹ, áo choàng dài, viền màu hệ; dáng phái: kiếm khách áo trắng bạc, cổ áo đứng, bao kiếm sau lưng"
+OUTFIT_KIM_T8,AO,M;F,SECT_KIM,NEW,,PACK_CANHGIOI,,0,16,CHR_KIM_M_T8_<anim>.png; CHR_KIM_F_T8_<anim>.png,OUTFIT_KIM_T8,"Tông bào chân truyền – Thiên Phong Kiếm Tông: Lễ phục tông môn: mặc thay trang phục cảnh giới, chỉ đệ tử chân truyền trở lên; dáng phái: kiếm khách áo trắng bạc, cổ áo đứng, bao kiếm sau lưng"
+OUTFIT_THO_T1,AO,M;F,SECT_THO,NEW,,PACK_CANHGIOI,,0,16,CHR_THO_M_T1_<anim>.png; CHR_THO_F_T1_<anim>.png,OUTFIT_THO_T1,"Ngưng Khí – Hậu Thổ Tông: Áo vải trơn màu phái, đai vải, dáng gọn; dáng phái: võ tăng áo nâu vàng, giáp ngực đá, tay quấn vải"
+OUTFIT_THO_T2,AO,M;F,SECT_THO,ACC,OUTFIT_THO_T1,PACK_CANHGIOI,,0,6,CHR_THO_M_T2_<anim>.png; CHR_THO_F_T2_<anim>.png,OUTFIT_THO_T2,"Trúc Cơ – Hậu Thổ Tông: Áo T1 thêm viền màu phụ, đai khóa kim loại, họa tiết hệ ở vạt; dáng phái: võ tăng áo nâu vàng, giáp ngực đá, tay quấn vải"
+OUTFIT_THO_T3,AO,M;F,SECT_THO,NEW,,PACK_CANHGIOI,,0,16,CHR_THO_M_T3_<anim>.png; CHR_THO_F_T3_<anim>.png,OUTFIT_THO_T3,"Kết Đan – Hậu Thổ Tông: Áo dài tay rộng nhiều lớp, vai giáp nhẹ hoặc khăn choàng theo phái; dáng phái: võ tăng áo nâu vàng, giáp ngực đá, tay quấn vải"
+OUTFIT_THO_T4,AO,M;F,SECT_THO,ACC,OUTFIT_THO_T3,PACK_CANHGIOI,,0,6,CHR_THO_M_T4_<anim>.png; CHR_THO_F_T4_<anim>.png,OUTFIT_THO_T4,"Nguyên Anh – Hậu Thổ Tông: Áo T3 thêm áo khoác ngoài, hoa văn chỉ vàng; dáng phái: võ tăng áo nâu vàng, giáp ngực đá, tay quấn vải"
+OUTFIT_THO_T5,AO,M;F,SECT_THO,NEW,,PACK_CANHGIOI,,0,16,CHR_THO_M_T5_<anim>.png; CHR_THO_F_T5_<anim>.png,OUTFIT_THO_T5,"Hóa Thần – Hậu Thổ Tông: Pháp bào chạm gót, tay áo phấp phới, mũ/trâm cài; dáng phái: võ tăng áo nâu vàng, giáp ngực đá, tay quấn vải"
+OUTFIT_THO_T6,AO,M;F,SECT_THO,ACC,OUTFIT_THO_T5,PACK_CANHGIOI,,0,6,CHR_THO_M_T6_<anim>.png; CHR_THO_F_T6_<anim>.png,OUTFIT_THO_T6,"Anh Biến – Hậu Thổ Tông: Áo T5 thêm vật phẩm bay quanh vai, viền ánh kim; dáng phái: võ tăng áo nâu vàng, giáp ngực đá, tay quấn vải"
+OUTFIT_THO_T7,AO,M;F,SECT_THO,NEW,,PACK_CANHGIOI,,0,16,CHR_THO_M_T7_<anim>.png; CHR_THO_F_T7_<anim>.png,OUTFIT_THO_T7,"Vấn Đỉnh – Hậu Thổ Tông: Bộ đỉnh: hoa văn phát sáng nhẹ, áo choàng dài, viền màu hệ; dáng phái: võ tăng áo nâu vàng, giáp ngực đá, tay quấn vải"
+OUTFIT_THO_T8,AO,M;F,SECT_THO,NEW,,PACK_CANHGIOI,,0,16,CHR_THO_M_T8_<anim>.png; CHR_THO_F_T8_<anim>.png,OUTFIT_THO_T8,"Tông bào chân truyền – Hậu Thổ Tông: Lễ phục tông môn: mặc thay trang phục cảnh giới, chỉ đệ tử chân truyền trở lên; dáng phái: võ tăng áo nâu vàng, giáp ngực đá, tay quấn vải"
+OUTFIT_HOA_T1,AO,M;F,SECT_HOA,NEW,,PACK_CANHGIOI,,0,16,CHR_HOA_M_T1_<anim>.png; CHR_HOA_F_T1_<anim>.png,OUTFIT_HOA_T1,"Ngưng Khí – Xích Viêm Môn: Áo vải trơn màu phái, đai vải, dáng gọn; dáng phái: võ sĩ áo đỏ đen, tay áo xắn, găng lửa"
+OUTFIT_HOA_T2,AO,M;F,SECT_HOA,ACC,OUTFIT_HOA_T1,PACK_CANHGIOI,,0,6,CHR_HOA_M_T2_<anim>.png; CHR_HOA_F_T2_<anim>.png,OUTFIT_HOA_T2,"Trúc Cơ – Xích Viêm Môn: Áo T1 thêm viền màu phụ, đai khóa kim loại, họa tiết hệ ở vạt; dáng phái: võ sĩ áo đỏ đen, tay áo xắn, găng lửa"
+OUTFIT_HOA_T3,AO,M;F,SECT_HOA,NEW,,PACK_CANHGIOI,,0,16,CHR_HOA_M_T3_<anim>.png; CHR_HOA_F_T3_<anim>.png,OUTFIT_HOA_T3,"Kết Đan – Xích Viêm Môn: Áo dài tay rộng nhiều lớp, vai giáp nhẹ hoặc khăn choàng theo phái; dáng phái: võ sĩ áo đỏ đen, tay áo xắn, găng lửa"
+OUTFIT_HOA_T4,AO,M;F,SECT_HOA,ACC,OUTFIT_HOA_T3,PACK_CANHGIOI,,0,6,CHR_HOA_M_T4_<anim>.png; CHR_HOA_F_T4_<anim>.png,OUTFIT_HOA_T4,"Nguyên Anh – Xích Viêm Môn: Áo T3 thêm áo khoác ngoài, hoa văn chỉ vàng; dáng phái: võ sĩ áo đỏ đen, tay áo xắn, găng lửa"
+OUTFIT_HOA_T5,AO,M;F,SECT_HOA,NEW,,PACK_CANHGIOI,,0,16,CHR_HOA_M_T5_<anim>.png; CHR_HOA_F_T5_<anim>.png,OUTFIT_HOA_T5,"Hóa Thần – Xích Viêm Môn: Pháp bào chạm gót, tay áo phấp phới, mũ/trâm cài; dáng phái: võ sĩ áo đỏ đen, tay áo xắn, găng lửa"
+OUTFIT_HOA_T6,AO,M;F,SECT_HOA,ACC,OUTFIT_HOA_T5,PACK_CANHGIOI,,0,6,CHR_HOA_M_T6_<anim>.png; CHR_HOA_F_T6_<anim>.png,OUTFIT_HOA_T6,"Anh Biến – Xích Viêm Môn: Áo T5 thêm vật phẩm bay quanh vai, viền ánh kim; dáng phái: võ sĩ áo đỏ đen, tay áo xắn, găng lửa"
+OUTFIT_HOA_T7,AO,M;F,SECT_HOA,NEW,,PACK_CANHGIOI,,0,16,CHR_HOA_M_T7_<anim>.png; CHR_HOA_F_T7_<anim>.png,OUTFIT_HOA_T7,"Vấn Đỉnh – Xích Viêm Môn: Bộ đỉnh: hoa văn phát sáng nhẹ, áo choàng dài, viền màu hệ; dáng phái: võ sĩ áo đỏ đen, tay áo xắn, găng lửa"
+OUTFIT_HOA_T8,AO,M;F,SECT_HOA,NEW,,PACK_CANHGIOI,,0,16,CHR_HOA_M_T8_<anim>.png; CHR_HOA_F_T8_<anim>.png,OUTFIT_HOA_T8,"Tông bào chân truyền – Xích Viêm Môn: Lễ phục tông môn: mặc thay trang phục cảnh giới, chỉ đệ tử chân truyền trở lên; dáng phái: võ sĩ áo đỏ đen, tay áo xắn, găng lửa"
+OUTFIT_THUY_T1,AO,M;F,SECT_THUY,NEW,,PACK_CANHGIOI,,0,16,CHR_THUY_M_T1_<anim>.png; CHR_THUY_F_T1_<anim>.png,OUTFIT_THUY_T1,"Ngưng Khí – Huyền Băng Cung: Áo vải trơn màu phái, đai vải, dáng gọn; dáng phái: nữ/nam tu áo lam băng, tay áo dài như nước, quạt ngọc"
+OUTFIT_THUY_T2,AO,M;F,SECT_THUY,ACC,OUTFIT_THUY_T1,PACK_CANHGIOI,,0,6,CHR_THUY_M_T2_<anim>.png; CHR_THUY_F_T2_<anim>.png,OUTFIT_THUY_T2,"Trúc Cơ – Huyền Băng Cung: Áo T1 thêm viền màu phụ, đai khóa kim loại, họa tiết hệ ở vạt; dáng phái: nữ/nam tu áo lam băng, tay áo dài như nước, quạt ngọc"
+OUTFIT_THUY_T3,AO,M;F,SECT_THUY,NEW,,PACK_CANHGIOI,,0,16,CHR_THUY_M_T3_<anim>.png; CHR_THUY_F_T3_<anim>.png,OUTFIT_THUY_T3,"Kết Đan – Huyền Băng Cung: Áo dài tay rộng nhiều lớp, vai giáp nhẹ hoặc khăn choàng theo phái; dáng phái: nữ/nam tu áo lam băng, tay áo dài như nước, quạt ngọc"
+OUTFIT_THUY_T4,AO,M;F,SECT_THUY,ACC,OUTFIT_THUY_T3,PACK_CANHGIOI,,0,6,CHR_THUY_M_T4_<anim>.png; CHR_THUY_F_T4_<anim>.png,OUTFIT_THUY_T4,"Nguyên Anh – Huyền Băng Cung: Áo T3 thêm áo khoác ngoài, hoa văn chỉ vàng; dáng phái: nữ/nam tu áo lam băng, tay áo dài như nước, quạt ngọc"
+OUTFIT_THUY_T5,AO,M;F,SECT_THUY,NEW,,PACK_CANHGIOI,,0,16,CHR_THUY_M_T5_<anim>.png; CHR_THUY_F_T5_<anim>.png,OUTFIT_THUY_T5,"Hóa Thần – Huyền Băng Cung: Pháp bào chạm gót, tay áo phấp phới, mũ/trâm cài; dáng phái: nữ/nam tu áo lam băng, tay áo dài như nước, quạt ngọc"
+OUTFIT_THUY_T6,AO,M;F,SECT_THUY,ACC,OUTFIT_THUY_T5,PACK_CANHGIOI,,0,6,CHR_THUY_M_T6_<anim>.png; CHR_THUY_F_T6_<anim>.png,OUTFIT_THUY_T6,"Anh Biến – Huyền Băng Cung: Áo T5 thêm vật phẩm bay quanh vai, viền ánh kim; dáng phái: nữ/nam tu áo lam băng, tay áo dài như nước, quạt ngọc"
+OUTFIT_THUY_T7,AO,M;F,SECT_THUY,NEW,,PACK_CANHGIOI,,0,16,CHR_THUY_M_T7_<anim>.png; CHR_THUY_F_T7_<anim>.png,OUTFIT_THUY_T7,"Vấn Đỉnh – Huyền Băng Cung: Bộ đỉnh: hoa văn phát sáng nhẹ, áo choàng dài, viền màu hệ; dáng phái: nữ/nam tu áo lam băng, tay áo dài như nước, quạt ngọc"
+OUTFIT_THUY_T8,AO,M;F,SECT_THUY,NEW,,PACK_CANHGIOI,,0,16,CHR_THUY_M_T8_<anim>.png; CHR_THUY_F_T8_<anim>.png,OUTFIT_THUY_T8,"Tông bào chân truyền – Huyền Băng Cung: Lễ phục tông môn: mặc thay trang phục cảnh giới, chỉ đệ tử chân truyền trở lên; dáng phái: nữ/nam tu áo lam băng, tay áo dài như nước, quạt ngọc"
+OUTFIT_MOC_T1,AO,M;F,SECT_MOC,NEW,,PACK_CANHGIOI,,0,16,CHR_MOC_M_T1_<anim>.png; CHR_MOC_F_T1_<anim>.png,OUTFIT_MOC_T1,"Ngưng Khí – Thanh Mộc Cốc: Áo vải trơn màu phái, đai vải, dáng gọn; dáng phái: dược sư áo xanh lục, khăn lá, túi thuốc bên hông"
+OUTFIT_MOC_T2,AO,M;F,SECT_MOC,ACC,OUTFIT_MOC_T1,PACK_CANHGIOI,,0,6,CHR_MOC_M_T2_<anim>.png; CHR_MOC_F_T2_<anim>.png,OUTFIT_MOC_T2,"Trúc Cơ – Thanh Mộc Cốc: Áo T1 thêm viền màu phụ, đai khóa kim loại, họa tiết hệ ở vạt; dáng phái: dược sư áo xanh lục, khăn lá, túi thuốc bên hông"
+OUTFIT_MOC_T3,AO,M;F,SECT_MOC,NEW,,PACK_CANHGIOI,,0,16,CHR_MOC_M_T3_<anim>.png; CHR_MOC_F_T3_<anim>.png,OUTFIT_MOC_T3,"Kết Đan – Thanh Mộc Cốc: Áo dài tay rộng nhiều lớp, vai giáp nhẹ hoặc khăn choàng theo phái; dáng phái: dược sư áo xanh lục, khăn lá, túi thuốc bên hông"
+OUTFIT_MOC_T4,AO,M;F,SECT_MOC,ACC,OUTFIT_MOC_T3,PACK_CANHGIOI,,0,6,CHR_MOC_M_T4_<anim>.png; CHR_MOC_F_T4_<anim>.png,OUTFIT_MOC_T4,"Nguyên Anh – Thanh Mộc Cốc: Áo T3 thêm áo khoác ngoài, hoa văn chỉ vàng; dáng phái: dược sư áo xanh lục, khăn lá, túi thuốc bên hông"
+OUTFIT_MOC_T5,AO,M;F,SECT_MOC,NEW,,PACK_CANHGIOI,,0,16,CHR_MOC_M_T5_<anim>.png; CHR_MOC_F_T5_<anim>.png,OUTFIT_MOC_T5,"Hóa Thần – Thanh Mộc Cốc: Pháp bào chạm gót, tay áo phấp phới, mũ/trâm cài; dáng phái: dược sư áo xanh lục, khăn lá, túi thuốc bên hông"
+OUTFIT_MOC_T6,AO,M;F,SECT_MOC,ACC,OUTFIT_MOC_T5,PACK_CANHGIOI,,0,6,CHR_MOC_M_T6_<anim>.png; CHR_MOC_F_T6_<anim>.png,OUTFIT_MOC_T6,"Anh Biến – Thanh Mộc Cốc: Áo T5 thêm vật phẩm bay quanh vai, viền ánh kim; dáng phái: dược sư áo xanh lục, khăn lá, túi thuốc bên hông"
+OUTFIT_MOC_T7,AO,M;F,SECT_MOC,NEW,,PACK_CANHGIOI,,0,16,CHR_MOC_M_T7_<anim>.png; CHR_MOC_F_T7_<anim>.png,OUTFIT_MOC_T7,"Vấn Đỉnh – Thanh Mộc Cốc: Bộ đỉnh: hoa văn phát sáng nhẹ, áo choàng dài, viền màu hệ; dáng phái: dược sư áo xanh lục, khăn lá, túi thuốc bên hông"
+OUTFIT_MOC_T8,AO,M;F,SECT_MOC,NEW,,PACK_CANHGIOI,,0,16,CHR_MOC_M_T8_<anim>.png; CHR_MOC_F_T8_<anim>.png,OUTFIT_MOC_T8,"Tông bào chân truyền – Thanh Mộc Cốc: Lễ phục tông môn: mặc thay trang phục cảnh giới, chỉ đệ tử chân truyền trở lên; dáng phái: dược sư áo xanh lục, khăn lá, túi thuốc bên hông"
+COS_TT_1,HAO_QUANG_THAN,ALL,,NEW,,PACK_COBAN,,0,2,COS_TT_1.png,Thiên tượng 1 phẩm,Hào quang Kết Đan phẩm cao
+COS_TT_2,HAO_QUANG_THAN,ALL,,NEW,,PACK_COBAN,,0,2,COS_TT_2.png,Thiên tượng 2 phẩm,Hào quang Kết Đan phẩm cao
+COS_TT_3,HAO_QUANG_THAN,ALL,,NEW,,PACK_COBAN,,0,2,COS_TT_3.png,Thiên tượng 3 phẩm,Hào quang Kết Đan phẩm cao

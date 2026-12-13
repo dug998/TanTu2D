@@ -1,0 +1,6 @@
+cap,than_mat_sau_ket,quyen_loi
+1,0,Cùng đội +5% chỉ số; Tâm Ý Tương Thông: dịch chuyển tới đạo lữ 3 lần/ngày; song tu +5% tu vi khi cùng đội cùng map và cả hai có thao tác trong 10 phút; nhẫn HP +1%
+2,2000,"Đồng Tâm Hộ: khi đạo lữ dưới 20% HP, mình chịu thay 30% sát thương của họ 5 giây, hồi 120 giây; nhẫn HP +2%, Công +1%"
+3,5000,"Song tu +10%; khung chat Đồng Tâm (COS_KC_2); nhẫn HP +3%, Công +1%"
+4,10000,"Hào quang Đồng Tâm (COS_HQT_DAOLU); nhẫn HP +4%, Công +2%"
+5,20000,"Song tu +15%; vào Động Phủ của nhau, cùng thiền +10% tu vi; nhẫn HP +5%, Công +3%"

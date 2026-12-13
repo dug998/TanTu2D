@@ -1,0 +1,6 @@
+khoa,gia_tri,ghi_chu
+mo_tu_realm,REALM_05,Mở ở Hóa Thần trong GĐ1 (file 04 §5 ghi 'bản sau' – v10.1 bật sớm làm hố tiêu)
+tang_moi_cap_bp,1000,Mỗi cấp tinh luyện +10% giá trị dòng phụ (cấp 5: +50%)
+dong_tham_chieu,30,Mô phỏng: 10 ô × 3 dòng (phẩm Bảo trung bình)
+pvp_he_so_bp,10000,Dòng phụ đã có trần PvP riêng (dong_phu_luat.tran_tong_pvp_bp); tinh luyện không giảm thêm
+phi,LT = giờ thu nhập cảnh giới hiện tại × gio_thu_nhap_moi_lan,Phí theo thu nhập nên luôn có ý nghĩa ở mọi cảnh giới

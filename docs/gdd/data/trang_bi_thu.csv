@@ -1,0 +1,21 @@
+tbt_id,_ten,o,bac,realm_yc,chi_so,gia_tri_bp,nguon,giao_dich
+TBT_YEN_1,Yên bậc 1,YEN,1,REALM_03,HP,40,Boss truyện Kết Đan; MAP_V01,GD
+TBT_CUONG_1,Cương bậc 1,CUONG,1,REALM_03,ATK,40,Boss truyện Kết Đan; MAP_V01,GD
+TBT_GIAP_THU_1,Giáp thú bậc 1,GIAP_THU,1,REALM_03,THU,40,Boss truyện Kết Đan; MAP_V01,GD
+TBT_LINH_DANG_1,Linh đang bậc 1,LINH_DANG,1,REALM_03,TOC_CHAY,200,Boss truyện Kết Đan; MAP_V01,GD
+TBT_YEN_2,Yên bậc 2,YEN,2,REALM_04,HP,70,MAP_V03 Bách Thảo Cốc; boss Nguyên Anh,GD
+TBT_CUONG_2,Cương bậc 2,CUONG,2,REALM_04,ATK,70,MAP_V03 Bách Thảo Cốc; boss Nguyên Anh,GD
+TBT_GIAP_THU_2,Giáp thú bậc 2,GIAP_THU,2,REALM_04,THU,70,MAP_V03 Bách Thảo Cốc; boss Nguyên Anh,GD
+TBT_LINH_DANG_2,Linh đang bậc 2,LINH_DANG,2,REALM_04,TOC_CHAY,400,MAP_V03 Bách Thảo Cốc; boss Nguyên Anh,GD
+TBT_YEN_3,Yên bậc 3,YEN,3,REALM_05,HP,100,MAP_V02 U Minh Quỷ Vực; map MAP_501–503,GD
+TBT_CUONG_3,Cương bậc 3,CUONG,3,REALM_05,ATK,100,MAP_V02 U Minh Quỷ Vực; map MAP_501–503,GD
+TBT_GIAP_THU_3,Giáp thú bậc 3,GIAP_THU,3,REALM_05,THU,100,MAP_V02 U Minh Quỷ Vực; map MAP_501–503,GD
+TBT_LINH_DANG_3,Linh đang bậc 3,LINH_DANG,3,REALM_05,TOC_CHAY,600,MAP_V02 U Minh Quỷ Vực; map MAP_501–503,GD
+TBT_YEN_4,Yên bậc 4,YEN,4,REALM_06,HP,130,Map MAP_601–603; boss Anh Biến,GD
+TBT_CUONG_4,Cương bậc 4,CUONG,4,REALM_06,ATK,130,Map MAP_601–603; boss Anh Biến,GD
+TBT_GIAP_THU_4,Giáp thú bậc 4,GIAP_THU,4,REALM_06,THU,130,Map MAP_601–603; boss Anh Biến,GD
+TBT_LINH_DANG_4,Linh đang bậc 4,LINH_DANG,4,REALM_06,TOC_CHAY,1000,Map MAP_601–603; boss Anh Biến,GD
+TBT_YEN_5,Yên bậc 5,YEN,5,REALM_07,HP,160,Map MAP_701–703; boss Vấn Đỉnh,GD
+TBT_CUONG_5,Cương bậc 5,CUONG,5,REALM_07,ATK,160,Map MAP_701–703; boss Vấn Đỉnh,GD
+TBT_GIAP_THU_5,Giáp thú bậc 5,GIAP_THU,5,REALM_07,THU,160,Map MAP_701–703; boss Vấn Đỉnh,GD
+TBT_LINH_DANG_5,Linh đang bậc 5,LINH_DANG,5,REALM_07,TOC_CHAY,1600,Map MAP_701–703; boss Vấn Đỉnh,GD

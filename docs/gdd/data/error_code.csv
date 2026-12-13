@@ -1,0 +1,32 @@
+code,nhom,vi,_ghi_chu
+OK,CHUNG,,Thành công
+QUA_NHANH,CHUNG,Thao tác quá nhanh,Vượt giới hạn tần suất lệnh (file 27 §1)
+PHIEN_BAN_CU,KET_NOI,Phiên bản cũ. Hãy cập nhật game,Client khác phiên bản giao thức
+SAI_DANG_NHAP,KET_NOI,Sai tài khoản hoặc mật khẩu,
+TAI_KHOAN_KHOA,KET_NOI,Tài khoản đang bị khóa,
+DA_DANG_NHAP,KET_NOI,Tài khoản đang đăng nhập ở nơi khác,Đá phiên cũ
+MAY_CHU_DAY,KET_NOI,Máy chủ đầy. Thử lại sau,
+TEN_TRUNG,NHAN_VAT,Tên đã có người dùng,
+TEN_SAI,NHAN_VAT,Tên không hợp lệ,Độ dài / ký tự / từ cấm
+DU_NHAN_VAT,NHAN_VAT,Đã đủ số nhân vật,
+KHONG_TOI,DI_CHUYEN,Không tới được chỗ này,Ô chặn / khác tầng không có lối nối
+CHUA_DU_CAP,DIEU_KIEN,Chưa đủ cảnh giới,
+CHUA_MO,DIEU_KIEN,Chức năng chưa mở,Theo unlock.csv
+DANG_HOI_CHIEU,CHIEN_DAU,Chiêu đang hồi,
+THIEU_LINH_LUC,CHIEN_DAU,Không đủ linh lực,
+NGOAI_TAM,CHIEN_DAU,Mục tiêu ở ngoài tầm,
+MUC_TIEU_SAI,CHIEN_DAU,Mục tiêu không hợp lệ,
+DANG_CHET,CHIEN_DAU,Đang trọng thương,
+INV_FULL,TUI,Túi đầy,file 27
+VAT_PHAM_KHOA,TUI,Vật phẩm đã khóa,Không bán / giao dịch / vứt
+KHONG_DU_TIEN,TIEN,Không đủ tiền,args: cur_id
+KHONG_DU_VAT_LIEU,CHE_TAO,Thiếu nguyên liệu,args: item_id
+CUONG_HOA_TOI_DA,CHE_TAO,Đã cường hóa tối đa,
+DA_BAN,GIAO_DICH,Đã bán,file 27
+DOI_DAY,DOI,Đội đã đủ người,
+KHONG_PHAI_DOI_TRUONG,DOI,Chỉ đội trưởng làm được,
+CHAT_GIAN_CACH,CHAT,Nói chậm lại một chút,Giãn cách kênh
+CHAT_BI_CAM,CHAT,Bạn đang bị cấm chat,
+KIEP_DANG_DIEN,KIEP,Đang độ kiếp,Khóa thao tác khác trong kiếp
+NHIEM_VU_CHUA_XONG,NHIEM_VU,Chưa đủ điều kiện trả nhiệm vụ,
+LOI_MAY_CHU,CHUNG,Có lỗi máy chủ. Thử lại sau,Ghi log server kèm request_seq

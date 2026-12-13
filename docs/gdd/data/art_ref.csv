@@ -1,0 +1,10 @@
+ref_id,art_id,mo_ta,duong_dan,trang_thai
+REF_CHR,CHR_BODY,Nhân vật mẫu đã duyệt (CHR_KIM_M_T1 theo asset_list) – chuẩn cho mọi sprite người,,DA_CO_TRONG_DU_AN
+REF_MOB,MOB,Quái đầu tiên được duyệt (đề xuất MOB_001 Thỏ hoang),,CHO_DIEN
+REF_BOSS,BOSS,Boss đầu tiên được duyệt (BOSS_001),,CHO_DIEN
+REF_MOUNT,MOUNT,Tọa kỵ đầu tiên được duyệt (MNT_001),,CHO_DIEN
+REF_ICON,ICON_ITEM,Icon đầu tiên được duyệt (ICO_PIL_HP_1),,CHO_DIEN
+REF_TILE,TILE_CLIFF,Tileset map demo nhiều tầng người dùng đã dựng (1–2 map đầu),,DA_CO_TRONG_DU_AN
+REF_VFX,VFX_SKILL,VFX kỹ năng đầu tiên được duyệt (VFX_SKL_KIM_A05),,CHO_DIEN
+REF_UI,UI_PANEL,Khung UI chuẩn file 22 mục 3,,CHO_DIEN
+REF_AURA,AURA,Hào quang đầu tiên được duyệt,,CHO_DIEN

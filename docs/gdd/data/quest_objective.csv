@@ -1,0 +1,137 @@
+quest_id,stt,loai,doi_tuong,so_luong,map_id,x,y,ti_le_roi_bp,_mo_ta
+QST_TT_01,1,TALK,NPC_004,1,MAP_001,22,16,,Nói chuyện với Tiểu Mao
+QST_TT_02,1,TALK,NPC_001,1,MAP_001,20,6,,Gặp Lão Lâm
+QST_TT_03,1,EQUIP_ANY,,2,,,,,Mặc trang bị (0/2)
+QST_TT_04,1,TALK,NPC_002,1,MAP_001,8,12,,Gặp Thiết Ngưu
+QST_TT_05,1,KILL,MOB_001,5,MAP_101,10,9,,Hạ Thỏ hoang (0/5)
+QST_TT_06,1,COLLECT_DROP,MAT_001,5,MAP_101,10,9,6000,Nhặt Cỏ Thỏ Tai (0/5)
+QST_TT_07,1,USE_ITEM,PIL_HP_1,1,,,,,Dùng Hồi Huyết Đan ở ô nhanh
+QST_TT_08,1,KILL,MOB_002,8,MAP_101,29,9,,Hạ Sói xám con (0/8)
+QST_TT_09,1,CHOOSE_SECT,,1,MAP_001,20,20,,Chọn tông phái
+QST_TT_10,1,TALK,NPC_001,1,MAP_001,20,6,,Gặp Lão Lâm
+QST_TT_11,1,MEDITATE,NPC_005,10,MAP_001,20,15,,Ngồi thiền cạnh giếng cổ (0/10 giây)
+QST_TT_12,1,BREAKTHROUGH,REALM_01,1,,,,,Đột phá vào Ngưng Khí
+QST_TT_12,2,TELEPORT,SECT_HOME,1,,,,,Về tông môn của mình
+QST_MAIN_101,1,TALK,NPCR_CHUONGMON,1,SECT_HOME,34,26,,Bái kiến chưởng môn
+QST_MAIN_102,1,TALK,NPCR_NHIEMVUDUONG,1,SECT_HOME,14,36,,Gặp Nhiệm Vụ Đường
+QST_MAIN_103,1,LEARN_SKILL,A03,1,SECT_HOME,22,26,,Học thần thông A03
+QST_MAIN_103,2,TALK,NPC_020,1,MAP_002,24,4,,Gặp Tiếp dẫn ở Hằng Nhạc Trấn
+QST_MAIN_104,1,JOIN_PARTY,,1,MAP_002,40,10,,Vào một tổ đội (tự ghép được)
+QST_MAIN_104,2,CLEAR_DUNGEON,ACT_LINHHUYET,1,MAP_002,40,10,,Qua bí cảnh Linh Huyệt
+QST_MAIN_105,1,COLLECT_DROP,MAT_003,10,MAP_103,,,4000,Ngưng Lộ Thảo (0/10)
+QST_MAIN_105,2,COLLECT_DROP,MAT_004,10,MAP_104,,,4000,Hắc Phong Thạch (0/10)
+QST_MAIN_105,3,DELIVER_ITEM,MAT_003:10;MAT_004:10,1,SECT_HOME,47,26,,Giao nguyên liệu cho Đan Phòng
+QST_MAIN_201,1,REACH,MAP_201,1,MAP_201,30,25,,Bay qua cầu treo Quyết Minh Cốc
+QST_MAIN_202,1,CAPTURE_PET,,1,,,,,Bắt 1 linh thú
+QST_MAIN_203,1,TOWER_FLOOR,ACT_THAP,10,MAP_002,40,26,,Qua tầng 10
+QST_MAIN_204,1,TALK,NPCR_TANGKINH,1,SECT_HOME,10,16,,Mang gương tới Tàng Kinh Các
+QST_MAIN_204,2,CUTSCENE,CS_GUONG_1,1,,,,,
+QST_MAIN_301,1,CLEAR_DUNGEON,ACT_KHAOHACH,1,,,,,Thắng phân thân trưởng lão
+QST_MAIN_301,2,CHOOSE_CHANTRUYEN,,1,,,,,Chọn Chân Truyền A hoặc B
+QST_MAIN_302,1,JOIN_GUILD,,1,MAP_002,26,6,,Lập hoặc vào gia tộc
+QST_MAIN_303,1,CRAFT_PILL,,1,,,,,Luyện 1 viên đan bất kỳ
+QST_MAIN_304,1,BOSS_PARTICIPATE,ACT_BOSS_TG,1,,,,,Gây ít nhất 1% HP boss
+QST_MAIN_305,1,COLLECT_DROP,MAT_011,15,MAP_303,,,3000,Hỏa Linh Tinh (0/15)
+QST_MAIN_305,2,COLLECT_DROP,MAT_012,15,MAP_304,,,3000,Long Quy Giáp (0/15)
+QST_MAIN_305,3,DELIVER_ITEM,MAT_011:15;MAT_012:15,1,SECT_HOME,47,26,,Giao nguyên liệu cho Đan Phòng
+QST_MAIN_401,1,REGISTER_EVENT,ACT_TONGCHIEN,1,MAP_009,50,36,,Đăng ký tông chiến
+QST_MAIN_402,1,CLEAR_DUNGEON,ACT_PHOBAN_NH,1,MAP_008,40,30,,Qua Ngũ Hành Huyễn Cảnh
+QST_MAIN_403,1,CUTSCENE,CS_GUONG_2,1,,,,,
+QST_MAIN_501,1,TALK,NPC_061,1,MAP_009,30,4,,Gặp Thừa Tướng
+QST_MAIN_502,1,HOLD_POINT,MAP_801,300,MAP_801,,,,Giữ cứ điểm (0/300 giây)
+QST_MAIN_503,1,REACH,MAP_V02,1,MAP_V02,,,,Vào U Minh Quỷ Vực
+QST_MAIN_601,1,SOCKET_PUNCH,,3,MAP_008,8,28,,Đục lỗ khảm thứ 3
+QST_MAIN_602,1,CUTSCENE,CS_GUONG_3,1,,,,,
+QST_MAIN_701,1,TALK,NPC_063,1,MAP_009,50,22,,Gặp Thiên Cơ Các Chủ
+QST_MAIN_709,1,CUTSCENE,CS_GUONG_4,1,,,,,
+QST_SECT_KIM_1,1,TALK,NPC_KIM_DAODIA,1,MAP_003,42,16,,Gặp Thủ Đạo Trưởng Lão
+QST_SECT_KIM_1,2,MEDITATE,SZ_KIM_DAODIA,300,MAP_003,42,18,,Ngồi thiền 5 phút trong Kiếm Trủng
+QST_SECT_KIM_2,1,TALK,NPC_KIM_TOSU,1,MAP_003,12,5,,Nghe lão bộc kể chuyện tổ sư
+QST_SECT_KIM_2,2,COLLECT_DROP,LORE_KIM,1,MAP_301,32,24,10000,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+QST_SECT_KIM_2,3,DELIVER_ITEM,LORE_KIM:1,1,MAP_003,12,5,,Đặt di cảo trước linh vị
+QST_SECT_KIM_3,1,MEDITATE,SZ_KIM_DAODIA,600,MAP_003,42,18,,Ngộ đạo 10 phút
+QST_SECT_KIM_3,2,TALK,NPC_KIM_CHUONGMON,1,MAP_003,34,26,,Trình chưởng môn di nguyện
+QST_SECT_THO_1,1,TALK,NPC_THO_DAODIA,1,MAP_004,42,16,,Gặp Thủ Đạo Trưởng Lão
+QST_SECT_THO_1,2,MEDITATE,SZ_THO_DAODIA,300,MAP_004,42,18,,Ngồi thiền 5 phút trong Trận Đài Cửu Cung
+QST_SECT_THO_2,1,TALK,NPC_THO_TOSU,1,MAP_004,12,5,,Nghe lão bộc kể chuyện tổ sư
+QST_SECT_THO_2,2,COLLECT_DROP,LORE_THO,1,MAP_302,32,24,10000,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+QST_SECT_THO_2,3,DELIVER_ITEM,LORE_THO:1,1,MAP_004,12,5,,Đặt di cảo trước linh vị
+QST_SECT_THO_3,1,MEDITATE,SZ_THO_DAODIA,600,MAP_004,42,18,,Ngộ đạo 10 phút
+QST_SECT_THO_3,2,TALK,NPC_THO_CHUONGMON,1,MAP_004,34,26,,Trình chưởng môn di nguyện
+QST_SECT_HOA_1,1,TALK,NPC_HOA_DAODIA,1,MAP_005,42,16,,Gặp Thủ Đạo Trưởng Lão
+QST_SECT_HOA_1,2,MEDITATE,SZ_HOA_DAODIA,300,MAP_005,42,18,,Ngồi thiền 5 phút trong Địa Hỏa Lô
+QST_SECT_HOA_2,1,TALK,NPC_HOA_TOSU,1,MAP_005,12,5,,Nghe lão bộc kể chuyện tổ sư
+QST_SECT_HOA_2,2,COLLECT_DROP,LORE_HOA,1,MAP_303,32,24,10000,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+QST_SECT_HOA_2,3,DELIVER_ITEM,LORE_HOA:1,1,MAP_005,12,5,,Đặt di cảo trước linh vị
+QST_SECT_HOA_3,1,MEDITATE,SZ_HOA_DAODIA,600,MAP_005,42,18,,Ngộ đạo 10 phút
+QST_SECT_HOA_3,2,TALK,NPC_HOA_CHUONGMON,1,MAP_005,34,26,,Trình chưởng môn di nguyện
+QST_SECT_THUY_1,1,TALK,NPC_THUY_DAODIA,1,MAP_006,42,16,,Gặp Thủ Đạo Trưởng Lão
+QST_SECT_THUY_1,2,MEDITATE,SZ_THUY_DAODIA,300,MAP_006,42,18,,Ngồi thiền 5 phút trong Băng Kính Hồ
+QST_SECT_THUY_2,1,TALK,NPC_THUY_TOSU,1,MAP_006,12,5,,Nghe lão bộc kể chuyện tổ sư
+QST_SECT_THUY_2,2,COLLECT_DROP,LORE_THUY,1,MAP_304,32,24,10000,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+QST_SECT_THUY_2,3,DELIVER_ITEM,LORE_THUY:1,1,MAP_006,12,5,,Đặt di cảo trước linh vị
+QST_SECT_THUY_3,1,MEDITATE,SZ_THUY_DAODIA,600,MAP_006,42,18,,Ngộ đạo 10 phút
+QST_SECT_THUY_3,2,TALK,NPC_THUY_CHUONGMON,1,MAP_006,34,26,,Trình chưởng môn di nguyện
+QST_SECT_MOC_1,1,TALK,NPC_MOC_DAODIA,1,MAP_007,42,16,,Gặp Thủ Đạo Trưởng Lão
+QST_SECT_MOC_1,2,MEDITATE,SZ_MOC_DAODIA,300,MAP_007,42,18,,Ngồi thiền 5 phút trong Vạn Mộc Linh Thụ
+QST_SECT_MOC_2,1,TALK,NPC_MOC_TOSU,1,MAP_007,12,5,,Nghe lão bộc kể chuyện tổ sư
+QST_SECT_MOC_2,2,COLLECT_DROP,LORE_MOC,1,MAP_301,32,24,10000,Hạ thủ lĩnh bãi để lấy di cảo tổ sư (chắc chắn rơi khi đang làm nhiệm vụ)
+QST_SECT_MOC_2,3,DELIVER_ITEM,LORE_MOC:1,1,MAP_007,12,5,,Đặt di cảo trước linh vị
+QST_SECT_MOC_3,1,MEDITATE,SZ_MOC_DAODIA,600,MAP_007,42,18,,Ngộ đạo 10 phút
+QST_SECT_MOC_3,2,TALK,NPC_MOC_CHUONGMON,1,MAP_007,34,26,,Trình chưởng môn di nguyện
+QST_DAO_1,1,TALK,NPCR_TANGKINH,1,SECT_HOME,10,16,,Hỏi Tàng Kinh Các về cảm giác 'thấy mà không nhìn'
+QST_DAO_1,2,MEDITATE,ANY,300,SECT_HOME,24,16,,Thiền 5 phút để thần thức mở
+QST_DAO_2,1,TALK,NPCR_DANPHONG,1,SECT_HOME,47,26,,Đan Phòng kể về bản mệnh pháp bảo
+QST_DAO_2,2,COLLECT_DROP,ITM_DIAHOA_TINH,3,MAP_303,,,3000,Lấy 3 Địa Hỏa Tinh ở Lưu Hỏa Nguyên
+QST_DAO_3,1,TALK,NPCR_TOSU,1,SECT_HOME,12,5,,Lão bộc từ đường kể chuyện hồn trong Linh Thụ
+QST_DAO_3,2,COLLECT_DROP,ITM_HONPHACH_1,5,MAP_402,,,5000,Thu 5 hồn phách ở U Lâm Cổ Mộ
+QST_DAO_4,1,TALK,NPCR_DAODIA,1,SECT_HOME,42,16,,Thủ Đạo Trưởng Lão giảng về ý cảnh
+QST_DAO_4,2,MEDITATE,ANY,600,SECT_HOME,42,16,,Ngộ đạo 10 phút ở đạo địa
+QST_DAO_5,1,TALK,NPCR_TRUONGLAO,1,SECT_HOME,44,5,,Đại Trưởng Lão đưa lên trận nhãn hộ sơn
+QST_DAO_5,2,JOIN_PARTY,ANY,3,,,,,Lập đội 3 người
+QST_DAO_5,3,HOLD_POINT,SZ_HOSON,60,SECT_HOME,28,4,,Cả đội đứng trận nhãn 60 giây
+QST_DAO_6,1,TALK,NPCR_TRUONGLAO,1,SECT_HOME,44,5,,Đại Trưởng Lão nói về phân thân
+QST_DAO_6,2,COLLECT_DROP,ITM_HONPHACH_3,1,MAP_703,,,2000,Lấy 1 hồn phách thượng ở Thái Cổ Chiến Trường
+QST_TAYDAN,1,DELIVER_ITEM,PIL_HOMACH:1,1,SECT_HOME,22,26,,Nộp 1 Hộ Mạch Đan
+QST_TAYDAN,2,BREAKTHROUGH,REALM_03,1,,,,,Độ lại 3 đợt sét cuối của kiếp Kết Đan trong tâm cảnh – lấy phẩm cao hơn trong 2 lần (KET_DAN_PHAM)
+QST_L1_01,1,TALK,NPC_PB_910,1,MAP_002,14,12,,Gặp Đan Phòng Quản Sự
+QST_L1_01,2,CLEAR_DUNGEON,ACT_PB_B101,1,MAP_910,,,,Bắt sư huynh tham đan ở hậu viện
+QST_L1_02,1,REACH,MAP_104,1,MAP_104,44,10,,Tới sân đá đỉnh hẻm Hắc Phong Cốc
+QST_L1_02,2,CLEAR_DUNGEON,ACT_B103,1,MAP_104,44,10,,Thắng đệ tử Huyền Đạo Tông (1 đấu 1)
+QST_L2_00,1,TALK,NPCR_TRUYENCONG,1,SECT_HOME,,,,Nghe Truyền Công trưởng lão
+QST_L2_00,2,CHOOSE_DAOTAM,,1,,,,,Chọn Thuận Tu hoặc Nghịch Tu
+QST_NGHICH_1,1,KILL,MOB_012,30,MAP_202,,,,Hạ Nham Thử lấy yêu khí (0/30)
+QST_NGHICH_1,2,MEDITATE,,1,SECT_HOME,,,,"Ngồi thiền ở tông, luyện hóa yêu khí"
+QST_L2_01,1,TALK,NPC_TRAM_202,1,MAP_202,27,3,,Nghe Thạch Đồng kể tin Hằng Nhạc
+QST_L2_01,2,KILL,MOB_011,20,MAP_202,,,,Dọn Thanh Thạch Hầu chặn đường (0/20)
+QST_L2_02,1,REACH,MAP_203,1,MAP_203,30,20,,Tới trạm gác Đằng gia bỏ hoang
+QST_L2_02,2,TALK,NPC_PB_911,1,MAP_203,52,8,,Nói chuyện với thôn dân chạy nạn
+QST_L2_03,1,CLEAR_DUNGEON,ACT_PB_B201,1,MAP_911,,,,Phục kích đoàn xe Đằng Lệ
+QST_L2_04,1,CUTSCENE,CS_DANGGIA,1,,,,,Xem: Đằng gia báo thù
+QST_L2_04,2,TALK,NPCR_CHUONGMON,1,SECT_HOME,,,,Về tông báo tin
+QST_L2_05,1,CLEAR_DUNGEON,ACT_B207,1,MAP_201,42,8,,Chạy tới khe nứt trong 90 giây (bóng lão tổ truy sát)
+QST_L2_06,1,CUTSCENE,CS_VUCNGOAI,1,,,,,Xem: rơi vào Vực Ngoại
+QST_L2_06,2,TALK,NPC_VUCNGOAI_002,1,MAP_002,30,18,,Chọn phe với Sứ Giả Chiến Trường (nhận lệnh bài phe)
+QST_L2_06,3,KILL,MOB_DUHON,20,MAP_802,,,,Diệt Du Hồn (0/20)
+QST_L2_06,4,TALK,NPC_TANHON_802,1,MAP_802,32,30,,Gặp tướng hồn dưới đài trung tâm
+QST_L2_07,1,TALK,NPC_TRAM_204,1,MAP_204,3,25,,Hỏi Thu Cốt Bà đường vào cổ mộ
+QST_L2_07,2,CLEAR_DUNGEON,ACT_PB_B202,1,MAP_912,,,,Hạ thi vương Thi Âm Tông
+QST_L2_08,1,BOSS_PARTICIPATE,ACT_HOATHU,1,MAP_920,,,,Đánh Hỏa Thú lão tổ (12h hoặc 20h)
+QST_L2_09,1,CUTSCENE,CS_TOAQUOC,1,,,,,Xem: Tỏa Quốc Đại Trận
+QST_L2_09,2,BREAKTHROUGH,REALM_03,1,,,,,Kết Đan
+QST_L2_10,1,REACH,MAP_008,1,MAP_008,26,20,,Qua đèo Lạc Hà tới thành ven biển
+QST_L2_10,2,TALK,NPC_COTRAN_008,1,MAP_008,28,18,,Hỏi Cổ Trận Thủ về Tu Ma Hải
+QST_L2_11,1,TALK,NPC_TRAM_301,1,MAP_301,29,3,,Nghe Độc Y Tán Nhân
+QST_L2_11,2,CLEAR_DUNGEON,ACT_PB_B301,1,MAP_913,,,,Diệt chưởng môn Đấu Tà Phái
+QST_L2_12,1,TALK,NPC_PB_914,1,MAP_302,28,26,,Nghe thanh kiếm gãy… chửi
+QST_L2_12,2,CLEAR_DUNGEON,ACT_PB_B302,1,MAP_914,,,,Hạ rồi thu phục kiếm linh
+QST_L2_13,1,REACH,MAP_304,1,MAP_304,38,12,,Tới bến thuyền Tu Ma Ngoại Hải
+QST_L2_13,2,TALK,NPC_TRAM_304,1,MAP_304,60,21,,Ngư Ông kể về lệnh truy sát trăm ngày
+QST_L2_13,3,KILL,MOB_023,30,MAP_304,,,,Dọn Thủy Quái quanh bến (0/30)
+QST_L2_14,1,TALK,NPC_COTHAN_304,1,MAP_304,34,28,,"Bị lão quái Nội Hải ""mời"" dẫn đường"
+QST_L2_14,2,CUTSCENE,CS_COTHAN,1,,,,,Xem: xác Cổ Thần
+QST_L2_14,3,CLEAR_DUNGEON,ACT_PB_B305,1,MAP_921,,,,Qua Thổ Hành Chi Địa
+QST_L2_15,1,CLEAR_DUNGEON,ACT_PB_B306,1,MAP_922,,,,Phá mê cung Cấm Chế Sơn
+QST_TH_2,1,TALK,NPC_TANHON_802,1,MAP_802,32,30,,Nghe tướng hồn nhờ
+QST_TH_2,2,REACH,MAP_304,1,MAP_304,12,24,,Tìm mộ tướng ở bờ Tây Tu Ma Ngoại Hải
+QST_TH_2,3,TALK,NPC_TANHON_802,1,MAP_802,32,30,,Báo lại tướng hồn

@@ -1,0 +1,58 @@
+unlock_id,level_yc,quest_yc,nut_hud,thong_bao,file_gdd,_ten
+FEAT_TUI,0,QST_TT_03,UI_BTN_TUI,1,02 mục 5; 07 mục 3b,Túi đồ
+FEAT_THUOC_NHANH,0,QST_TT_07,UI_BTN_THUOC,1,02 mục 5; 07 mục 3b,Ô thuốc nhanh
+FEAT_KYNANG,1,QST_TT_12,UI_BTN_KYNANG,1,02 mục 5; 07 mục 3b,Thần thông
+FEAT_TIEMNANG,1,QST_MAIN_101,UI_BTN_TIEMNANG,1,02 mục 5; 07 mục 3b,Cộng tiềm năng
+FEAT_BEQUAN,1,QST_TT_12,,1,02 mục 5; 07 mục 3b,Bế quan khi thoát game
+FEAT_NV_TONG,3,QST_MAIN_102,UI_BTN_NHIEMVU_NGAY,1,02 mục 5; 07 mục 3b,Nhiệm vụ tông môn
+FEAT_TREO_MAY,3,QST_MAIN_102,UI_BTN_TREO,1,02 mục 5; 07 mục 3b,Treo máy
+FEAT_VANDAP,3,QST_MAIN_102,,1,02 mục 5; 07 mục 3b,Vấn Đáp Tông Môn
+FEAT_TOAKY,5,QST_MAIN_103,UI_BTN_TOAKY,1,02 mục 5; 07 mục 3b,Tọa kỵ
+FEAT_CHO,5,QST_MAIN_103,UI_BTN_CHO,1,02 mục 5; 07 mục 3b,Chợ
+FEAT_GIAODICH,5,,,1,02 mục 5; 07 mục 3b,Giao dịch
+FEAT_TRUYNA,5,QST_MAIN_103,,1,02 mục 5; 07 mục 3b,Truy nã
+FEAT_BICANH,7,QST_MAIN_104,UI_BTN_HOATDONG,1,02 mục 5; 07 mục 3b,Bí cảnh Linh Huyệt
+FEAT_NV_TODOI,7,QST_MAIN_104,,1,02 mục 5; 07 mục 3b,Nhiệm vụ tổ đội
+FEAT_TODOI,7,,UI_BTN_DOI,1,02 mục 5; 07 mục 3b,Tổ đội
+FEAT_HUONGDAN_DOKIEP,9,QST_MAIN_105,,1,02 mục 5; 07 mục 3b,Hướng dẫn độ kiếp
+FEAT_PHIKIEM,10,QST_MAIN_201,,1,02 mục 5; 07 mục 3b,Phi kiếm
+FEAT_LUANKIEM,10,QST_MAIN_201,,1,02 mục 5; 07 mục 3b,Luận Kiếm Đài
+FEAT_PK,12,QST_MAIN_201,UI_BTN_PK,1,02 mục 5; 07 mục 3b,PK
+FEAT_LINHTHU,12,QST_MAIN_202,UI_BTN_LINHTHU,1,02 mục 5; 07 mục 3b,Linh thú
+FEAT_THAP,14,QST_MAIN_203,,1,02 mục 5; 07 mục 3b,Thông Thiên Tháp
+FEAT_CUONGHOA_8,14,QST_MAIN_203,,1,02 mục 5; 07 mục 3b,Cường hóa trên +8
+FEAT_CHANTRUYEN,19,QST_MAIN_301,,1,02 mục 5; 07 mục 3b,Chân Truyền
+FEAT_GIATOC,14,QST_MAIN_302,UI_BTN_GIATOC,1,02 mục 5; 07 mục 3b,Gia tộc
+FEAT_DONGPHU,20,QST_MAIN_303,UI_BTN_DONGPHU,1,02 mục 5; 07 mục 3b,Động phủ
+FEAT_LUYENDAN_2,20,QST_MAIN_303,,1,02 mục 5; 07 mục 3b,Luyện đan cấp 2
+FEAT_BOSS_TG,23,QST_MAIN_304,,1,02 mục 5; 07 mục 3b,Boss thế giới
+FEAT_TONGCHIEN,28,QST_MAIN_401,,1,02 mục 5; 07 mục 3b,Tông chiến
+FEAT_TRUONGLAO_GT,28,QST_MAIN_401,,1,02 mục 5; 07 mục 3b,Trưởng lão gia tộc
+FEAT_NGUHANH_PB,31,QST_MAIN_402,,1,02 mục 5; 07 mục 3b,Ngũ Hành Huyễn Cảnh
+FEAT_THIENDO,37,QST_MAIN_501,,1,02 mục 5; 07 mục 3b,Thiên Đô
+FEAT_CHIENVUC,39,QST_MAIN_502,,1,02 mục 5; 07 mục 3b,Huyết Hoang Chiến Vực
+FEAT_UMINH,41,QST_MAIN_503,,1,02 mục 5; 07 mục 3b,U Minh Quỷ Vực
+FEAT_KHAM_3,46,QST_MAIN_601,,1,02 mục 5; 07 mục 3b,Lỗ khảm thứ 3
+FEAT_BOSS_THIENKHIEN,55,QST_MAIN_701,,1,02 mục 5; 07 mục 3b,Boss Thiên Khiển
+FEAT_TIENDUYEN,63,QST_MAIN_709,,1,02 mục 5; 07 mục 3b,Tiên Duyên
+FEAT_NHAPMON_KIM,10,QST_SECT_KIM_1,,1,36 mục 4,Kiếm Ý Sơ Ngộ
+FEAT_NHAPMON_THO,10,QST_SECT_THO_1,,1,36 mục 4,Trận Văn Sơ Thức
+FEAT_NHAPMON_HOA,10,QST_SECT_HOA_1,,1,36 mục 4,Hỏa Luyện Sơ Pháp
+FEAT_NHAPMON_THUY,10,QST_SECT_THUY_1,,1,36 mục 4,Băng Tâm Sơ Thức
+FEAT_NHAPMON_MOC,10,QST_SECT_MOC_1,,1,36 mục 4,Mộc Linh Sơ Hóa
+FEAT_DIGUYEN_KIM,37,QST_SECT_KIM_3,,1,36 mục 6,Di nguyện tổ sư Thiên Phong Kiếm Tông: +1 cấp DAO_YCANH
+FEAT_DIGUYEN_THO,46,QST_SECT_THO_3,,1,36 mục 6,Di nguyện tổ sư Hậu Thổ Tông: +1 cấp DAO_CAMCHE
+FEAT_DIGUYEN_HOA,37,QST_SECT_HOA_3,,1,36 mục 6,Di nguyện tổ sư Xích Viêm Môn: +1 cấp DAO_PHAPBAO
+FEAT_DIGUYEN_THUY,37,QST_SECT_THUY_3,,1,36 mục 6,Di nguyện tổ sư Huyền Băng Cung: +1 cấp DAO_THANTHUC
+FEAT_DIGUYEN_MOC,55,QST_SECT_MOC_3,,1,36 mục 6,Di nguyện tổ sư Thanh Mộc Cốc: +1 cấp DAO_PHANTHAN
+FEAT_DAO_THANTHUC,10,QST_DAO_1,UI_BTN_DAO,1,37,Hệ Thần Thức
+FEAT_DAO_PHAPBAO,19,QST_DAO_2,UI_BTN_DAO,1,37,Hệ Luyện Hóa Pháp Bảo
+FEAT_DAO_LUYENHON,28,QST_DAO_3,UI_BTN_DAO,1,37,Hệ Luyện Hồn
+FEAT_DAO_YCANH,37,QST_DAO_4,UI_BTN_DAO,1,37,Hệ Ý Cảnh
+FEAT_DAO_CAMCHE,46,QST_DAO_5,UI_BTN_DAO,1,37,Hệ Cấm Chế & Trận Pháp
+FEAT_DAO_PHANTHAN,55,QST_DAO_6,UI_BTN_DAO,1,37,Hệ Phân Thân
+FEAT_DAOLU,19,,UI_BTN_DAOLU,1,19 mục 4; 38 mục 3,Đạo lữ
+FEAT_PHODIEN,10,,UI_BTN_PHODIEN,1,04 mục 10b; cosmetic.csv,Tủ phô diễn
+FEAT_VUCNGOAI,16,QST_L2_06,UI_BTN_VUCNGOAI,1,thiet_ke_lop2.md §3,Vực Ngoại Chiến Trường
+FEAT_DAOTAM,11,QST_L2_00,UI_BTN_DAOTAM,1,thiet_ke_lop2.md §2,Đạo tâm Thuận / Nghịch Tu
+FEAT_HONGLOI,19,QST_L2_09,,1,thiet_ke_lop2.md §2,Hồng Lôi Cực Cảnh (chỉ Nghịch Tu)

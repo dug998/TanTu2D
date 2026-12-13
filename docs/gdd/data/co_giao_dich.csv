@@ -1,0 +1,12 @@
+luat_id,khoa_mac_dinh,ap_cho,_mo_ta,quyet_dinh
+CHI_NGUON_MIEN_PHI,KHI_NHAN,item chỉ có nguồn ACTIVITY/QUEST/SYSTEM,Quà nhiệm vụ/hệ thống/hoạt động PvP khóa – chặn acc phụ dồn đồ,Q53;Q38
+CO_HAN_HOP,KHI_DUNG,THOI_TRANG/TOA_KY/PHU_KIEN/LINH_THU/PHO_DIEN có hạn,Hộp chưa mở giao dịch được; mở ra thì khóa,Q53
+VINH_VIEN_SHOP_LN,KHI_NHAN,ngoại hình vĩnh viễn bán bằng Linh Ngọc,Giữ giá trị nạp,Q53
+VINH_VIEN_SHOP,KHI_NHAN,ngoại hình vĩnh viễn mua shop khác,Giữ giá trị shop,Q53
+VINH_VIEN_SU_KIEN_BOSS,KHI_DUNG,ngoại hình vĩnh viễn từ sự kiện hiếm/boss,Hộp chưa mở giao dịch được,Q53
+SHOP_LN_CHUA_DUNG,KHI_DUNG,DAN/CHUC_NANG chỉ bán bằng Linh Ngọc,Bùa/vé/túi trữ vật chưa dùng giao dịch được; dùng thì khóa,Q53;Q55;Q70
+NPC_TIEU_HAO,KHI_NHAN,DAN/CHUC_NANG chỉ mua NPC (không chế được),Tránh mua đi bán lại; Tẩy Luyện Phù giữ giá tăng theo người,Q53
+NGUOI_CHOI_LAM_RA_HOAC_THO,KHONG,nguyên liệu/đá/sự kiện/xu/chiêu văn và đan phù có công thức chế,Thứ người chơi làm ra thì bán được,Q53;Q54
+LENH_BAI_LN,KHI_DUNG,ITM_LENHBAI_LN,Lệnh bài Linh Ngọc: khóa 7 ngày sau khi mua rồi bán được trên chợ thuế 10%,Q57
+KHOA_THEO_NGUON,KHI_NHAN,mọi bản sao nhận từ SHOP NPC/cống hiến/QUEST/SYSTEM/rương ngày,Cùng một mã có thể có bản khóa (nhận miễn phí) và bản giao dịch (tự chế/rơi): cờ khóa gắn theo bản sao lúc nhận,Q53
+TRAN_NGAY,KHI_NHAN,đồ rơi vượt trần không khóa/ngày/tài khoản,Trần 15 món/ngày (server_config.giao_dich); dưới Trúc Cơ mọi đồ nhận đều khóa,Q56;Q63
