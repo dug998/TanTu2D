@@ -19,9 +19,9 @@ Thư mục `Assets/_MainProject/Scripts/Shared/Combat/`, namespace `Game.Shared.
    - B4 E = ElementRules.RelationBp(…, Pvp)/10000; `bonus_hệ = clamp(1 + (ElemAtk − ElemRes[hệ công])/1000, 0.8, 1.5)` (hệ công None → 1).
    - B5 áp chế: d = AttackerRealm − DefenderRealm; d<0 → max(0.4, 1+0.15d); d>0 → min(1.3, 1+0.10d).
    - B6 bạo: tỉ lệ = clamp(Crit − CritRes, 0, 7500) bp; bạo → ×(1 + CritDmg/10000).
-   - B7 cuối = … × (1+DmgUp) × (1−min(DmgDown,4000)) × (Pvp ? 0.5 × PvpSectBp/10000 : 1) × ngẫu nhiên [0.95, 1.05); `max(1, floor)`. Lifesteal = floor(cuối × min(LS,1500)/10000), PvP chỉ một nửa.
+   - B7 cuối = … × (1+DmgUp) × (1−min(DmgDown,4000)) × (Pvp ? 0.5 × PvpSectBp/10000 : 1) × ngẫu nhiên [0.95, 1.05); `max(1, floor)`. Lifesteal = floor(cuối × min(LS,1500)/10000), PvP ×0,6 (TU_QUYET 13/12 soát #12).
    - Thứ tự rút số ngẫu nhiên cố định và ghi trong comment: (1) trúng nếu cần, (2) bạo, (3) dao động.
-   - Thêm `DotPerTick(...)` cho sát thương theo thời gian (mục 2b: qua B3, B4, B5; không bạo, không ngẫu nhiên) và `Heal(long atk, int coefBp, int healUpBp, int healDownBp, bool pvp, IRandom rng, int healerCritBp)` (bạo = ½ Crit người hồi, ×1,5; PvP ×0,7). Kẹp HP tối đa là việc của người gọi.
+   - Thêm `DotPerTick(...)` cho sát thương theo thời gian (mục 2b: qua B3, B4, B5; không bạo, không ngẫu nhiên) và `Heal(long atk, int coefBp, int healUpBp, int healDownBp, bool pvp, IRandom rng, int healerCritBp)` (bạo = ½ Crit người hồi, ×1,5; PvP ×0,5 – TU_QUYET 13/12 soát #12). Kẹp HP tối đa là việc của người gọi.
 8. `PvpCoef.cs` – `static int Interpolate(int level, (int level, int bp)[] marks)`: nội suy tuyến tính giữa mốc, ngoài khoảng lấy mốc gần nhất (theo cột ghi_chu pvp_he_so.csv). Không đọc file ở đây; người gọi truyền mốc.
 
 ## Test (tạo file mới) `server/Game.Tests/Combat/DamageCalculatorTests.cs` và `server/Game.Tests/Combat/PotentialRulesTests.cs`
@@ -30,7 +30,7 @@ xunit, namespace `Game.Tests.Combat`. Tạo `server/Game.Tests/Combat/FixedRando
 - Trúng: kẹp 60%/100%, AlwaysHit không rút số.
 - Khắc hệ PvE 1,25/0,75, PvP 1,10/0,90, None = 1.
 - Bạo kích kẹp 75%; không bạo ×1; bạo mặc định ×1,5.
-- Cuối luôn ≥ 1; PvP ×0,5 × hệ số phái; hút huyết kẹp 15%, PvP ½.
+- Cuối luôn ≥ 1; PvP ×0,5 × hệ số phái; hút huyết kẹp 15%, PvP ×0,6; hồi máu PvP ×0,5.
 - Tiềm năng: chặn 60%, tổng điểm Vấn Đỉnh 9 (level 63, 6 lần đột phá) = 395; Căn Cốt làm tròn xuống.
 - PvpCoef: giữa mốc nội suy, ngoài khoảng lấy mốc gần nhất.
 - Lực chiến: một ví dụ tính tay.

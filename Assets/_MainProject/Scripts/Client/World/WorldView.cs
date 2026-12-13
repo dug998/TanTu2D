@@ -27,6 +27,8 @@ namespace Game.Client.World
 
         private readonly Dictionary<long, EntityAvatar> _entities = new Dictionary<long, EntityAvatar>();
         private Transform _entityRoot;
+        private GameSession _session;
+        private NetClient _net;
         private SpriteRenderer _ground;
         private EntityAvatar _self;
         private Vector2 _mapSize;
@@ -50,20 +52,23 @@ namespace Game.Client.World
             _ground.sortingOrder = short.MinValue;
             _ground.gameObject.SetActive(false);
 
-            GameSession.Instance.Entered += OnEntered;
-            NetClient.Instance.PacketReceived += OnPacket;
+            _session = GameSession.Instance;
+            _net = NetClient.Instance;
+            _session.Entered += OnEntered;
+            _net.PacketReceived += OnPacket;
         }
 
         private void OnDestroy()
         {
-            if (GameSession.IsInitialized)
+            // Khi thoát ứng dụng Instance trả null; dùng tham chiếu giữ từ lúc đăng ký.
+            if (_session != null)
             {
-                GameSession.Instance.Entered -= OnEntered;
+                _session.Entered -= OnEntered;
             }
 
-            if (NetClient.IsInitialized)
+            if (_net != null)
             {
-                NetClient.Instance.PacketReceived -= OnPacket;
+                _net.PacketReceived -= OnPacket;
             }
         }
 

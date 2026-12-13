@@ -19,6 +19,7 @@ namespace Game.Client.Session
         private const string Tag = "Session";
         private const float MaxReconnectDelay = 10f;
 
+        private NetClient _net;
         private string _host;
         private int _port;
         private string _user;
@@ -74,21 +75,23 @@ namespace Game.Client.Session
         protected override void Awake()
         {
             base.Awake();
-            NetClient.Instance.Connected += OnConnected;
-            NetClient.Instance.Disconnected += OnDisconnected;
-            NetClient.Instance.PacketReceived += OnPacket;
+            _net = NetClient.Instance;
+            _net.Connected += OnConnected;
+            _net.Disconnected += OnDisconnected;
+            _net.PacketReceived += OnPacket;
         }
 
         private void OnDestroy()
         {
-            if (!NetClient.IsInitialized)
+            // Khi thoát ứng dụng Instance trả null; dùng tham chiếu giữ từ Awake.
+            if (_net == null)
             {
                 return;
             }
 
-            NetClient.Instance.Connected -= OnConnected;
-            NetClient.Instance.Disconnected -= OnDisconnected;
-            NetClient.Instance.PacketReceived -= OnPacket;
+            _net.Connected -= OnConnected;
+            _net.Disconnected -= OnDisconnected;
+            _net.PacketReceived -= OnPacket;
         }
 
         private void Update()
