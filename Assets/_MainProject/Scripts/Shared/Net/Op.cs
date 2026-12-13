@@ -19,6 +19,11 @@ namespace Game.Shared.Net
         public const string EntityDespawn = "ENTITY_DESPAWN";
         public const string MapChange = "MAP_CHANGE";
 
+        public const string Attack = "ATTACK";
+        public const string Damage = "DAMAGE";
+        public const string Death = "DEATH";
+        public const string Revive = "REVIVE";
+
         public const string Notice = "NOTICE";
         public const string Error = "ERROR";
         public const string GmCommand = "GM_COMMAND";

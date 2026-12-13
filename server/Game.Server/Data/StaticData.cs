@@ -15,8 +15,11 @@ namespace Game.Server.Data
         private readonly Dictionary<string, MapDef> _maps = new Dictionary<string, MapDef>();
         private readonly Dictionary<string, int> _sectSpeedBp = new Dictionary<string, int>();
         private readonly Dictionary<int, LevelStats> _levels = new Dictionary<int, LevelStats>();
+        private readonly Dictionary<string, MobDef> _mobs = new Dictionary<string, MobDef>();
+        private readonly Dictionary<string, List<SpawnDef>> _spawnsByMap = new Dictionary<string, List<SpawnDef>>();
 
         public int MapCount => _maps.Count;
+        public int MobCount => _mobs.Count;
 
         public static async Task<StaticData> LoadAsync(string connectionString)
         {
@@ -56,6 +59,54 @@ namespace Game.Server.Data
                 }
             }
 
+            const string mobSql = "SELECT mob_id, map_id, level, he, ai_profile, hp, cong, thu, tu_vi, kich_thuoc_bp, _ten FROM mob";
+            await using (var cmd = new MySqlCommand(mobSql, connection))
+            await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
+            {
+                while (await reader.ReadAsync())
+                {
+                    var def = new MobDef(
+                        ReadStringOrEmpty(reader, 0),
+                        ReadStringOrEmpty(reader, 1),
+                        ReadIntOrZero(reader, 2),
+                        ReadStringOrEmpty(reader, 3),
+                        ReadStringOrEmpty(reader, 4),
+                        ReadLongOrZero(reader, 5),
+                        ReadIntOrZero(reader, 6),
+                        ReadIntOrZero(reader, 7),
+                        ReadLongOrZero(reader, 8),
+                        ReadIntOrZero(reader, 9),
+                        ReadStringOrEmpty(reader, 10));
+                    data._mobs[def.Id] = def;
+                }
+            }
+
+            const string spawnSql = "SELECT map_id, khu, tam_x, tam_y, ban_kinh, mob_id, so_con, hoi_sinh_giay, tang FROM spawn";
+            await using (var cmd = new MySqlCommand(spawnSql, connection))
+            await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
+            {
+                while (await reader.ReadAsync())
+                {
+                    var def = new SpawnDef(
+                        ReadStringOrEmpty(reader, 0),
+                        ReadStringOrEmpty(reader, 1),
+                        ReadIntOrZero(reader, 2),
+                        ReadIntOrZero(reader, 3),
+                        ReadIntOrZero(reader, 4),
+                        ReadStringOrEmpty(reader, 5),
+                        ReadIntOrZero(reader, 6),
+                        ReadIntOrZero(reader, 7),
+                        ReadIntOrZero(reader, 8));
+                    if (!data._spawnsByMap.TryGetValue(def.MapId, out List<SpawnDef> list))
+                    {
+                        list = new List<SpawnDef>();
+                        data._spawnsByMap[def.MapId] = list;
+                    }
+
+                    list.Add(def);
+                }
+            }
+
             return data;
         }
 
@@ -63,11 +114,33 @@ namespace Game.Server.Data
 
         public bool TryGetLevel(int level, out LevelStats stats) => _levels.TryGetValue(level, out stats);
 
+        public bool TryGetMob(string id, out MobDef mob) => _mobs.TryGetValue(id ?? "", out mob);
+
+        /// <summary>Danh sách điểm sinh quái của bản đồ; trả danh sách rỗng nếu không có.</summary>
+        public IReadOnlyList<SpawnDef> SpawnsOf(string mapId)
+        {
+            if (_spawnsByMap.TryGetValue(mapId ?? "", out List<SpawnDef> list))
+            {
+                return list;
+            }
+
+            return Array.Empty<SpawnDef>();
+        }
+
         /// <summary>Tốc chạy (ô/giây) theo phái; chưa có phái dùng tốc gốc.</summary>
         public float SpeedForSect(string sectId)
         {
             int bp = sectId != null && _sectSpeedBp.TryGetValue(sectId, out int value) ? value : MoveRules.BasisPoints;
             return MoveRules.SpeedFromBp(bp);
         }
+
+        private static string ReadStringOrEmpty(MySqlDataReader reader, int ordinal)
+            => reader.IsDBNull(ordinal) ? "" : reader.GetString(ordinal);
+
+        private static int ReadIntOrZero(MySqlDataReader reader, int ordinal)
+            => reader.IsDBNull(ordinal) ? 0 : Convert.ToInt32(reader.GetValue(ordinal));
+
+        private static long ReadLongOrZero(MySqlDataReader reader, int ordinal)
+            => reader.IsDBNull(ordinal) ? 0L : Convert.ToInt64(reader.GetValue(ordinal));
     }
 }
