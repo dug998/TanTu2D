@@ -1,6 +1,6 @@
 # Hướng dẫn khách hàng – các lệnh cơ bản
 
-Bạn chỉ cần mở trợ lý AI **trong thư mục `D:\Ca_Nhan\TanTu`** rồi gõ một câu dưới đây. Trợ lý nào cũng làm được (Claude Code, Gemini/Antigravity…) vì luật nằm sẵn trong repo (`AGENTS.md`, `CLAUDE.md`, `docs/TIEN_DO.md`).
+Bạn chỉ cần mở trợ lý AI **trong thư mục `D:\Ca_Nhan\TanTu`** rồi gõ một câu dưới đây. Trợ lý nào cũng làm được (Claude Code, Gemini/Antigravity, Codex…) vì luật nằm sẵn trong repo (`AGENTS.md`, `CLAUDE.md`, `docs/TIEN_DO.md`).
 
 ## 1. Các câu gõ
 
@@ -26,6 +26,16 @@ Bạn chỉ cần mở trợ lý AI **trong thư mục `D:\Ca_Nhan\TanTu`** rồ
   ```
   rồi gõ câu ở bảng trên. Khi nó hỏi quyền chạy lệnh, cho phép các lệnh `dotnet`, `python`, `git` trong thư mục dự án.
 - Xem còn bao nhiêu lượt Gemini: `agy usage`.
+
+**Codex (ChatGPT Plus, khi Claude hết lượt):**
+- Cách 1 – VS Code: mở thư mục `D:\Ca_Nhan\TanTu`, bấm biểu tượng Codex ở thanh bên trái, gõ câu ở bảng trên.
+- Cách 2 – dòng lệnh: mở PowerShell rồi gõ
+  ```
+  cd D:\Ca_Nhan\TanTu
+  codex
+  ```
+  rồi gõ câu ở bảng trên. Codex tự đọc `AGENTS.md`.
+- Xem lượt còn lại: trong Codex gõ `/status`.
 
 ## 3. Quy trình đổi trợ lý (an toàn nhất)
 1. Trợ lý đang làm: gõ **Gửi bàn giao tiến độ** (nếu nó đã hết lượt giữa chừng thì bỏ qua bước này).
