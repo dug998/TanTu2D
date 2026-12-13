@@ -12,11 +12,23 @@ namespace Game.Client.World
 
         private static Sprite _tile;
         private static Sprite _shadow;
+        private static Sprite _whitePixelCenter;
+        private static Sprite _whitePixelLeft;
+        private static Sprite _targetRing;
 
         /// <summary>Ô 64×64 px trắng có viền mờ để thấy lưới ô.</summary>
         public static Sprite Tile => _tile ? _tile : _tile = MakeTile();
 
         public static Sprite Shadow => _shadow ? _shadow : _shadow = MakeEllipse(40, 14);
+
+        /// <summary>Ô 1×1 trắng (PPU 1, tâm giữa) để kéo thành nền thanh máu.</summary>
+        public static Sprite WhitePixelCenter => _whitePixelCenter ? _whitePixelCenter : _whitePixelCenter = MakeWhitePixel(new Vector2(0.5f, 0.5f));
+
+        /// <summary>Ô 1×1 trắng (PPU 1, tâm mép trái) để kéo thanh máu từ trái sang phải.</summary>
+        public static Sprite WhitePixelLeft => _whitePixelLeft ? _whitePixelLeft : _whitePixelLeft = MakeWhitePixel(new Vector2(0f, 0.5f));
+
+        /// <summary>Vòng tròn elip màu đỏ nhạt dưới chân quái đang nhắm làm mục tiêu.</summary>
+        public static Sprite TargetRing => _targetRing ? _targetRing : _targetRing = MakeTargetRing(48, 20);
 
         private static Sprite MakeTile()
         {
@@ -52,6 +64,40 @@ namespace Game.Client.World
                     float dy = (y + 0.5f - ry) / ry;
                     byte alpha = dx * dx + dy * dy <= 1f ? (byte)90 : (byte)0;
                     pixels[y * width + x] = new Color32(0, 0, 0, alpha);
+                }
+            }
+
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            return Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), PixelsPerUnit);
+        }
+
+        private static Sprite MakeWhitePixel(Vector2 pivot)
+        {
+            var texture = NewTexture(1, 1);
+            texture.SetPixel(0, 0, Color.white);
+            texture.Apply();
+            return Sprite.Create(texture, new Rect(0, 0, 1, 1), pivot, 1f, 0, SpriteMeshType.FullRect);
+        }
+
+        private static Sprite MakeTargetRing(int width, int height)
+        {
+            var texture = NewTexture(width, height);
+            var pixels = new Color32[width * height];
+            float rx = width / 2f;
+            float ry = height / 2f;
+            var ringColor = new Color32(255, 105, 95, 225);
+            var clear = new Color32(0, 0, 0, 0);
+
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float dx = (x + 0.5f - rx) / rx;
+                    float dy = (y + 0.5f - ry) / ry;
+                    float distSq = dx * dx + dy * dy;
+                    bool onRing = distSq <= 1f && distSq >= 0.62f;
+                    pixels[y * width + x] = onRing ? ringColor : clear;
                 }
             }
 

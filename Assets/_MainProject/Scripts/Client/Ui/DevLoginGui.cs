@@ -1,3 +1,4 @@
+using Game.Client.Combat;
 using Game.Client.Data;
 using Game.Client.Net;
 using Game.Client.Rig;
@@ -26,6 +27,7 @@ namespace Game.Client.Ui
         private bool _female;
         private int _hair;
         private RigShowcase _showcase;
+        private readonly GmConsoleGui _gm = new GmConsoleGui();
 
         private void Start()
         {
@@ -151,11 +153,41 @@ namespace Game.Client.Ui
             string map = _world != null ? ClientData.MapName(_world.MapId) : "";
             int count = _world != null ? _world.EntityCount : 0;
             int ping = NetClient.Instance.PingMs;
-            GUI.Label(new Rect(12f, 8f, 900f, 28f), $"{map} · {count} người · ping {(ping < 0 ? "-" : ping.ToString())} ms · WASD / mũi tên để đi");
+            GUI.Label(new Rect(12f, 8f, 980f, 28f), $"{map} · {count} thực thể · ping {(ping < 0 ? "-" : ping.ToString())} ms · WASD / mũi tên đi · J / Space đánh");
+
+            bool shakeOn = ScreenShake.Enabled.Value;
+            if (GUI.Button(new Rect(RefWidth - 190f, 8f, 178f, 32f), shakeOn ? "Rung màn: Bật" : "Rung màn: Tắt"))
+            {
+                ScreenShake.Enabled.Value = !shakeOn;
+            }
+
             if (!string.IsNullOrEmpty(session.Message))
             {
                 GUI.Label(new Rect(12f, 36f, 900f, 28f), session.Message);
             }
+
+            _gm.Draw(new Rect(12f, RefHeight - 76f, 520f, 68f));
+
+            if (_world != null && _world.IsSelfDead)
+            {
+                DrawReviveDialog();
+            }
+        }
+
+        private void DrawReviveDialog()
+        {
+            GUILayout.BeginArea(new Rect(RefWidth / 2f - 180f, RefHeight / 2f - 70f, 360f, 140f), GUI.skin.box);
+            GUILayout.Space(12f);
+            GUILayout.Label("Bạn đã tử vong");
+            GUILayout.Space(16f);
+            GUI.enabled = !_world.RevivePending;
+            if (GUILayout.Button(_world.RevivePending ? "Đang hồi sinh…" : "Về điểm hồi sinh", GUILayout.Height(46f)))
+            {
+                _world.RequestRevive();
+            }
+
+            GUI.enabled = true;
+            GUILayout.EndArea();
         }
 
         private static void DrawPanel(string title, string message)

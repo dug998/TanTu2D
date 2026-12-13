@@ -7,7 +7,7 @@
 - Unity: 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` (ổ C đầy) · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
 
 ## 2. Mốc
-- Mốc hiện tại: **A0 XONG (13/12/2026)**. Mốc kế: M1. Ảnh bộ áo thật từ Gemini thay người xám khi về (không chặn M1).
+- Mốc hiện tại: **M1 đang làm** (M1a–c xong 13/12/2026; kế: M1d cấp + tu vi). A0 XONG. Ảnh bộ áo thật từ Gemini thay người xám khi về (không chặn M1).
 
 ## 3. Đã xong
 - Nhận tài liệu v12, kiểm dữ liệu đạt (xem `docs/NHAT_KY.md`).
@@ -17,9 +17,9 @@
 
 ## 4. Bước tiếp theo
 1. M1 – chiến đấu + cảnh giới (`NHIEM_VU_LOP1.md` dòng M1; GDD 01, 02, 20, 33, 47; nghiệm thu CAM_GIAC A1–A5, A8, A9, D4). Chia bước:
-   - M1a công thức thuần `Shared/Combat/` + test (giao Gemini, đề `tools/de_bai/m1a_cong_thuc.md`) – ĐANG LÀM.
-   - M1b server: HP/MP thực thể, lệnh đánh thường (0,8 s, tầm 1,5/5 ô), quái cơ bản + AI (file 20), chết/hồi sinh (01 §4), hồi phục (01 §5).
-   - M1c client: nút đánh, vung tay ≤100 ms, khựng hình, giật lùi + chớp trắng, số bay, rung màn, âm tạm (A1–A5, A9).
+   - M1a công thức `Shared/Combat/` + 41 test – XONG (Gemini, Claude soát; PvP hồi ×0,5 hút ×0,6).
+   - M1b server – XONG: gói ATTACK/DAMAGE/DEATH/REVIVE; quái theo `spawn.csv` + AI `ai_profile.csv` (đứng/tuần/đuổi/đánh/quay về/chết 2 s/hồi sinh), đánh thường 0,8 s tầm 1,5/5 ô, chết mất 1% tu vi, về điểm hồi sinh 50% HP, hồi máu 5 giây (2% / 0,5% trong chiến đấu). 10 test `MobCombatTests`. Chưa: A* + dàn quanh mục tiêu (M4), lưu HP DB (M3), MP.
+   - M1c client – XONG (Gemini, Claude soát + thử Play Mode): phím J/Space, vung tay 0,2 ms, khựng hình, giật lùi + chớp trắng (`Resources/Shaders/SpriteFlash`), số bay, rung màn (tắt được), âm tạm, chết/hồi sinh. Ảnh `docs/video/20261213_M1_danh_quai.png`. Thử: đăng nhập `gm`, ô "Lệnh GM" góc dưới trái gõ `/tp MAP_101 14 8` (map có quái).
    - M1d cấp 1–10, tu vi từ quái, phá bình cảnh (file 02).
    - M1e Thiên Kiếp 6 đợt + thẻ (`thien_kiep*.csv`), D4 độ kiếp Trúc Cơ quay clip.
 2. Ảnh bộ áo (không chặn): báo khách gửi `docs/gdd/gemini/lop1/1_nhan_vat/lan_01.md` cho Gemini, kèm `ref/khuon/khuon_nv_bo_phan.png` + `docs/gdd/mau_chuan/phong_cach_kim.png`; ảnh về qua "Cập nhật asset" → `python tools/cat_bo_phan.py <ảnh> --khuon tools/khuon_nv.json` → đặt vào `Resources/Rig/BoPhan/`.

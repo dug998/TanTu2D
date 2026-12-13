@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Client.Combat;
 using Game.Client.Data;
 using Game.Client.Input;
 using Game.Client.Net;
@@ -7,6 +8,7 @@ using Game.Client.Session;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 using Game.Shared.Serialization;
+using GameUp.Core;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -18,10 +20,13 @@ namespace Game.Client.World
     /// </summary>
     public sealed class WorldView : MonoBehaviour
     {
+        private const string Tag = "World";
+
         /// <summary>Khung 1280×720 (Q102) với PPU 64: nửa chiều cao = 720 / 2 / 64.</summary>
         private const int RefWidth = 1280;
         private const int RefHeight = 720;
         private const float CameraOrthoSize = RefHeight / 2f / PlaceholderSprites.PixelsPerUnit;
+        private const float DeadDespawnFadeSeconds = 0.3f;
 
         private static readonly Color GroundColor = new Color(0.42f, 0.56f, 0.31f);
 
@@ -31,13 +36,18 @@ namespace Game.Client.World
         private NetClient _net;
         private SpriteRenderer _ground;
         private EntityAvatar _self;
+        private AttackInput _attackInput;
+        private CombatFeedback _combatFeedback;
         private Vector2 _mapSize;
         private float _selfSpeed;
         private byte _sentDir = MoveDir.Stop;
+        private bool _revivePending;
         private Camera _camera;
 
         public string MapId { get; private set; }
         public int EntityCount => _entities.Count;
+        public bool IsSelfDead => _self != null && _self.IsDead;
+        public bool RevivePending => _revivePending;
 
         private void Start()
         {
@@ -51,6 +61,13 @@ namespace Game.Client.World
             _ground.color = GroundColor;
             _ground.sortingOrder = short.MinValue;
             _ground.gameObject.SetActive(false);
+
+            var combatGo = new GameObject("ChienDau");
+            combatGo.transform.SetParent(transform, false);
+            _combatFeedback = combatGo.AddComponent<CombatFeedback>();
+            _combatFeedback.Init();
+            _attackInput = combatGo.AddComponent<AttackInput>();
+            _attackInput.Init(_combatFeedback.Sfx);
 
             _session = GameSession.Instance;
             _net = NetClient.Instance;
@@ -82,6 +99,19 @@ namespace Game.Client.World
             if (GameSession.Instance.Phase != SessionPhase.InWorld)
             {
                 _sentDir = MoveDir.Stop;
+                _attackInput.ClearTarget();
+                return;
+            }
+
+            if (_self.IsDead)
+            {
+                if (_sentDir != MoveDir.Stop)
+                {
+                    _sentDir = MoveDir.Stop;
+                    NetClient.Instance.Request(Op.MoveInput, new MoveInputReq { Dir = MoveDir.Stop }, null);
+                }
+
+                _attackInput.ClearTarget();
                 return;
             }
 
@@ -93,6 +123,7 @@ namespace Game.Client.World
             }
 
             _self.PredictLocal(dir, _selfSpeed, Time.deltaTime);
+            _attackInput.Tick(_self, _entities);
         }
 
         private void LateUpdate()
@@ -107,7 +138,20 @@ namespace Game.Client.World
             Vector2 p = _self.Position;
             float x = _mapSize.x > halfW * 2f ? Mathf.Clamp(p.x, halfW, _mapSize.x - halfW) : _mapSize.x / 2f;
             float y = _mapSize.y > halfH * 2f ? Mathf.Clamp(p.y, halfH, _mapSize.y - halfH) : _mapSize.y / 2f;
-            _camera.transform.position = new Vector3(x, y, -10f);
+            Vector2 shake = _combatFeedback != null ? _combatFeedback.EvaluateShakeOffset(Time.deltaTime) : Vector2.zero;
+            _camera.transform.position = new Vector3(x + shake.x, y + shake.y, -10f);
+        }
+
+        /// <summary>Gửi yêu cầu hồi sinh về điểm hồi sinh khi nhân vật chính đang tử vong.</summary>
+        public void RequestRevive()
+        {
+            if (!IsSelfDead || _revivePending)
+            {
+                return;
+            }
+
+            _revivePending = true;
+            NetClient.Instance.Request(Op.Revive, new ReviveReq { Mode = ReviveMode.DiemHoiSinh }, OnReviveReply);
         }
 
         private void OnEntered(EnterOk enter)
@@ -192,10 +236,27 @@ namespace Game.Client.World
 
                     break;
                 case Op.EntityDespawn:
-                    Despawn(PacketCodec.ReadBody<EntityDespawn>(body).EntityId);
+                {
+                    EntityDespawn despawn = PacketCodec.ReadBody<EntityDespawn>(body);
+                    Despawn(despawn.EntityId, despawn.Reason);
                     break;
+                }
                 case Op.MapChange:
                     ChangeMap(PacketCodec.ReadBody<MapEnter>(body));
+                    break;
+                case Op.Damage:
+                {
+                    DamageMsg damage = PacketCodec.ReadBody<DamageMsg>(body);
+                    if (_self != null && damage.DstId == _self.Id && damage.Kind == DamageKind.Hoi && damage.HpAfter > 0)
+                    {
+                        _revivePending = false;
+                    }
+
+                    _combatFeedback.HandleDamage(damage, _self, _entities);
+                    break;
+                }
+                case Op.Death:
+                    HandleDeath(PacketCodec.ReadBody<DeathMsg>(body));
                     break;
             }
         }
@@ -204,14 +265,25 @@ namespace Game.Client.World
         {
             if (_self != null && view.Id == _self.Id)
             {
+                _self.UpdateHealth(view.Hp, view.HpMax);
+                if (view.HpMax > 0 && view.Hp <= 0 && !_self.IsDead)
+                {
+                    _self.MarkDead();
+                }
+                else if (view.Hp > 0 && _self.IsDead)
+                {
+                    _revivePending = false;
+                    _self.Revive(view.Hp);
+                }
+
                 return;
             }
 
-            Despawn(view.Id);
+            Despawn(view.Id, DespawnReason.Out);
             _entities[view.Id] = EntityAvatar.Create(_entityRoot, view, false, _mapSize);
         }
 
-        private void Despawn(long id)
+        private void Despawn(long id, DespawnReason reason)
         {
             if (_self != null && id == _self.Id)
             {
@@ -221,7 +293,41 @@ namespace Game.Client.World
             if (_entities.TryGetValue(id, out EntityAvatar avatar))
             {
                 _entities.Remove(id);
-                Destroy(avatar.gameObject);
+                _attackInput.NotifyEntityRemoved(id);
+                if (reason == DespawnReason.Dead)
+                {
+                    avatar.FadeOutAndDestroy(DeadDespawnFadeSeconds);
+                }
+                else
+                {
+                    Destroy(avatar.gameObject);
+                }
+            }
+        }
+
+        private void HandleDeath(DeathMsg death)
+        {
+            if (_self != null && death.EntityId == _self.Id)
+            {
+                _revivePending = false;
+                if (_sentDir != MoveDir.Stop)
+                {
+                    _sentDir = MoveDir.Stop;
+                    NetClient.Instance.Request(Op.MoveInput, new MoveInputReq { Dir = MoveDir.Stop }, null);
+                }
+            }
+
+            _combatFeedback.HandleDeath(death, _self, _entities);
+            _attackInput.NotifyEntityRemoved(death.EntityId);
+        }
+
+        private void OnReviveReply(PacketHeader header, ByteBuffer body)
+        {
+            if (header.Op == Op.Error)
+            {
+                _revivePending = false;
+                ErrorMsg error = PacketCodec.ReadBody<ErrorMsg>(body);
+                GULogger.Warning(Tag, $"REVIVE lỗi: {error.Code}");
             }
         }
 
@@ -233,7 +339,7 @@ namespace Game.Client.World
                 _entities.Remove(self.Id);
             }
 
-            ClearEntities();
+            ClearEntities(self);
             ApplyMap(map.MapId);
             if (self != null)
             {
@@ -244,15 +350,27 @@ namespace Game.Client.World
             }
         }
 
-        private void ClearEntities()
+        private void ClearEntities(EntityAvatar keepSelf = null)
         {
-            foreach (EntityAvatar avatar in _entities.Values)
+            if (_entityRoot != null)
             {
-                Destroy(avatar.gameObject);
+                for (int i = _entityRoot.childCount - 1; i >= 0; i--)
+                {
+                    Transform child = _entityRoot.GetChild(i);
+                    if (keepSelf != null && child == keepSelf.transform)
+                    {
+                        continue;
+                    }
+
+                    Destroy(child.gameObject);
+                }
             }
 
             _entities.Clear();
             _self = null;
+            _revivePending = false;
+            _attackInput?.ClearTarget();
+            _combatFeedback?.ResetForMapChange();
         }
     }
 }

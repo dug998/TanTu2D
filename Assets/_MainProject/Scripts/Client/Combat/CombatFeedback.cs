@@ -1,0 +1,169 @@
+using System.Collections.Generic;
+using Game.Client.World;
+using Game.Shared.Net.Messages;
+using UnityEngine;
+
+namespace Game.Client.Combat
+{
+    /// <summary>
+    /// Xử lý phản hồi hình ảnh và âm thanh chiến đấu từ gói DAMAGE / DEATH (A2, A3, A4, A5, A9):
+    /// khựng hình, giật lùi, chớp trắng, hoạt ảnh Hurt/Die/hồi sinh, số bay, rung màn hình và âm thanh tạm.
+    /// </summary>
+    public sealed class CombatFeedback : MonoBehaviour
+    {
+        private const float NormalHitstopSeconds = 0.04f;
+        private const float CritHitstopSeconds = 0.09f;
+        private const float NormalKnockbackPixels = 3f;
+        private const float CritKnockbackPixels = 6f;
+        private const float KnockbackDurationSeconds = 0.08f;
+        private const int FlashFrames = 2;
+        private const float RemoteSfxVolumeScale = 0.5f;
+
+        private readonly ScreenShake _screenShake = new ScreenShake();
+        private FloatingNumberPool _floatingNumbers;
+        private CombatSfx _sfx;
+
+        public CombatSfx Sfx => _sfx;
+
+        /// <summary>Khởi tạo bể số bay và âm thanh tạm trên cùng đối tượng chiến đấu.</summary>
+        public void Init()
+        {
+            if (_sfx == null)
+            {
+                _sfx = gameObject.AddComponent<CombatSfx>();
+            }
+
+            if (_floatingNumbers == null)
+            {
+                var poolGo = new GameObject("SoBay");
+                poolGo.transform.SetParent(transform, false);
+                _floatingNumbers = poolGo.AddComponent<FloatingNumberPool>();
+                _floatingNumbers.Init();
+            }
+        }
+
+        /// <summary>Áp dụng gói DAMAGE lên các thực thể liên quan trên map.</summary>
+        public void HandleDamage(DamageMsg msg, EntityAvatar self, Dictionary<long, EntityAvatar> entities)
+        {
+            entities.TryGetValue(msg.SrcId, out EntityAvatar src);
+            entities.TryGetValue(msg.DstId, out EntityAvatar dst);
+
+            bool isSelfSrc = self != null && msg.SrcId == self.Id;
+            bool isSelfDst = self != null && msg.DstId == self.Id;
+
+            if (msg.Kind == DamageKind.Hoi)
+            {
+                HandleHeal(msg, dst, isSelfDst);
+                return;
+            }
+
+            // Người chơi khác hoặc quái ra đòn: quay mặt và phát clip Attack trên client.
+            if (src != null && !src.IsLocal && !src.IsDead && dst != null)
+            {
+                src.FaceToward(dst.Position);
+                src.PlayAttack();
+            }
+
+            if (msg.Kind == DamageKind.Ne)
+            {
+                if (dst != null)
+                {
+                    dst.SetHp(msg.HpAfter);
+                    _floatingNumbers?.ShowDamage(dst.Position, 0, DamageKind.Ne, isSelfDst);
+                }
+
+                return;
+            }
+
+            bool isCrit = msg.Kind == DamageKind.Bao;
+            float hitstop = isCrit ? CritHitstopSeconds : NormalHitstopSeconds;
+
+            if (dst != null)
+            {
+                dst.SetHp(msg.HpAfter);
+                dst.PlayHurtIfAllowed();
+
+                float knockPx = isCrit ? CritKnockbackPixels : NormalKnockbackPixels;
+                Vector2 srcPos = src != null ? src.Position : dst.Position;
+                dst.TriggerKnockback(srcPos, knockPx / PlaceholderSprites.PixelsPerUnit, KnockbackDurationSeconds);
+                dst.TriggerFlash(FlashFrames);
+
+                _floatingNumbers?.ShowDamage(dst.Position, msg.Value, msg.Kind, isSelfDst);
+            }
+
+            // Khựng hình cả người đánh lẫn người bị đánh (A2) bằng tạm dừng RigAnimator, không đụng Time.timeScale.
+            src?.TriggerHitstop(hitstop);
+            dst?.TriggerHitstop(hitstop);
+
+            // Rung màn hình (A5): chỉ khi chính mình gây hoặc nhận bạo kích.
+            if (isCrit && (isSelfSrc || isSelfDst))
+            {
+                _screenShake.TriggerCrit();
+            }
+
+            if (_sfx != null)
+            {
+                float scale = isSelfSrc || isSelfDst ? 1f : RemoteSfxVolumeScale;
+                if (isCrit)
+                {
+                    _sfx.PlayCrit(scale);
+                }
+                else
+                {
+                    _sfx.PlayHit(scale);
+                }
+            }
+        }
+
+        /// <summary>Áp dụng gói DEATH: chuyển thực thể sang trạng thái chết, phát clip Die và âm thanh chết.</summary>
+        public void HandleDeath(DeathMsg msg, EntityAvatar self, Dictionary<long, EntityAvatar> entities)
+        {
+            if (entities.TryGetValue(msg.EntityId, out EntityAvatar victim))
+            {
+                victim.MarkDead();
+            }
+
+            if (_sfx != null)
+            {
+                bool involved = self != null && (msg.EntityId == self.Id || msg.KillerId == self.Id);
+                _sfx.PlayDeath(involved ? 1f : RemoteSfxVolumeScale);
+            }
+        }
+
+        /// <summary>Lấy độ lệch rung camera (đã làm tròn 1/64 ô) cho WorldView.LateUpdate.</summary>
+        public Vector2 EvaluateShakeOffset(float dt)
+        {
+            return _screenShake.EvaluateOffset(dt);
+        }
+
+        /// <summary>Dọn số bay và dừng rung khi đổi map hoặc rời thế giới.</summary>
+        public void ResetForMapChange()
+        {
+            _screenShake.ResetShake();
+            _floatingNumbers?.ClearAll();
+        }
+
+        private void HandleHeal(DamageMsg msg, EntityAvatar dst, bool isSelfDst)
+        {
+            if (dst == null)
+            {
+                return;
+            }
+
+            if (dst.IsDead && msg.HpAfter > 0)
+            {
+                dst.Revive(msg.HpAfter);
+            }
+            else
+            {
+                dst.SetHp(msg.HpAfter);
+            }
+
+            // Tự hồi máu / hồi sinh (SrcId == DstId): chỉ cập nhật thanh máu, không hiện số.
+            if (msg.SrcId != msg.DstId)
+            {
+                _floatingNumbers?.ShowDamage(dst.Position, msg.Value, DamageKind.Hoi, isSelfDst);
+            }
+        }
+    }
+}

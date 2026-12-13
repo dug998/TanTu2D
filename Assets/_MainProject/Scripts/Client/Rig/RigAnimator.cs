@@ -53,9 +53,14 @@ namespace Game.Client.Rig
         private int _frame;
         private int _playVersion;
         private bool _finished;
+        private bool _paused;
+        private float _pauseRemaining;
 
         /// <summary>Tên clip đang phát; null nếu chưa phát clip nào.</summary>
         public string Current { get; private set; }
+
+        /// <summary>Đang tạm dừng (ví dụ khựng hình khi trúng đòn).</summary>
+        public bool IsPaused => _paused || _pauseRemaining > 0f;
 
         /// <summary>Bắn đúng một lần khi hoạt ảnh đi qua khung có sự kiện.</summary>
         public event Action<string> EventFired;
@@ -71,7 +76,36 @@ namespace Game.Client.Rig
             _frame = 0;
             _accumulator = 0f;
             _finished = false;
+            _paused = false;
+            _pauseRemaining = 0f;
             _frameDuration = anim != null && anim.fps > 0 ? 1f / anim.fps : 1f / DefaultFps;
+        }
+
+        /// <summary>Tạm dừng bộ phát hoạt ảnh (không ảnh hưởng Time.timeScale).</summary>
+        public void Pause()
+        {
+            _paused = true;
+        }
+
+        /// <summary>Tạm dừng bộ phát hoạt ảnh trong khoảng thời gian ngắn (khựng hình A2).</summary>
+        public void PauseFor(float seconds)
+        {
+            if (seconds <= 0f)
+            {
+                return;
+            }
+
+            if (seconds > _pauseRemaining)
+            {
+                _pauseRemaining = seconds;
+            }
+        }
+
+        /// <summary>Tiếp tục phát hoạt ảnh sau khi tạm dừng.</summary>
+        public void Resume()
+        {
+            _paused = false;
+            _pauseRemaining = 0f;
         }
 
         /// <summary>Phát một clip theo tên; nếu đang chạy cùng clip và restart=false thì giữ nguyên.</summary>
@@ -112,6 +146,22 @@ namespace Game.Client.Rig
             if (_activeClip == null || _finished)
             {
                 return;
+            }
+
+            if (_paused)
+            {
+                return;
+            }
+
+            if (_pauseRemaining > 0f)
+            {
+                _pauseRemaining -= Time.deltaTime;
+                if (_pauseRemaining > 0f)
+                {
+                    return;
+                }
+
+                _pauseRemaining = 0f;
             }
 
             _accumulator += Time.deltaTime;

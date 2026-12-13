@@ -14,6 +14,11 @@ namespace Game.Client.Rig
         public const float PixelsPerUnit = PartSheet.PixelsPerUnit;
 
         private const string Tag = "Rig";
+        private const string FlashShaderName = "TanTu/SpriteFlash";
+        private static readonly int FlashPropertyId = Shader.PropertyToID("_Flash");
+
+        private static Material _sharedFlashMaterial;
+        private static bool _flashShaderLookedUp;
 
         private struct BoneSlot
         {
@@ -35,11 +40,16 @@ namespace Game.Client.Rig
         private BoneSlot[] _boneSlots = Array.Empty<BoneSlot>();
         private PartSlot[] _partSlots = Array.Empty<PartSlot>();
         private PartSheet _currentSheet;
+        private MaterialPropertyBlock _propertyBlock;
         private Color _tint = Color.white;
+        private float _alpha = 1f;
+        private float _flashAmount;
         private int _sortingBase;
+        private bool _facingRight = true;
 
         public int SortingBase => _sortingBase;
         public int BoneCount => _boneSlots.Length;
+        public bool FacingRight => _facingRight;
 
         /// <summary>Dựng toàn bộ cây xương, bộ phận sprite và ổ gắn từ định nghĩa khuôn.</summary>
         public void Build(RigDef rig)
@@ -80,18 +90,55 @@ namespace Game.Client.Rig
         public void SetTint(Color color)
         {
             _tint = color;
-            for (int i = 0; i < _partSlots.Length; i++)
+            ApplyRendererColors();
+        }
+
+        /// <summary>Đặt độ mờ tổng cho mọi bộ phận (dùng khi quái chết mờ dần).</summary>
+        public void SetAlpha(float alpha)
+        {
+            _alpha = Mathf.Clamp01(alpha);
+            ApplyRendererColors();
+        }
+
+        /// <summary>Đặt mức chớp trắng (0–1) qua MaterialPropertyBlock, không tạo material mới.</summary>
+        public void SetFlash(float amount)
+        {
+            float clamped = Mathf.Clamp01(amount);
+            if (Mathf.Approximately(clamped, _flashAmount))
             {
-                if (_partSlots[i].Renderer != null)
+                return;
+            }
+
+            _flashAmount = clamped;
+
+            if (_sharedFlashMaterial != null)
+            {
+                if (_propertyBlock == null)
                 {
-                    _partSlots[i].Renderer.color = color;
+                    _propertyBlock = new MaterialPropertyBlock();
                 }
+
+                _propertyBlock.SetFloat(FlashPropertyId, _flashAmount);
+                for (int i = 0; i < _partSlots.Length; i++)
+                {
+                    SpriteRenderer sr = _partSlots[i].Renderer;
+                    if (sr != null)
+                    {
+                        sr.SetPropertyBlock(_propertyBlock);
+                    }
+                }
+            }
+            else
+            {
+                // Dự phòng nếu chưa tìm thấy shader TanTu/SpriteFlash: trộn trực tiếp màu phủ sang trắng.
+                ApplyRendererColors();
             }
         }
 
         /// <summary>Quay mặt sang phải (scale.x dương) hoặc trái (scale.x âm) ở gốc nhân vật.</summary>
         public void SetFacingRight(bool facingRight)
         {
+            _facingRight = facingRight;
             Vector3 scale = transform.localScale;
             float absX = Mathf.Abs(scale.x);
             if (absX < 0.0001f)
@@ -287,7 +334,13 @@ namespace Game.Client.Rig
                 partTf.localScale = Vector3.one;
 
                 SpriteRenderer sr = partGo.AddComponent<SpriteRenderer>();
-                sr.color = _tint;
+                Material flashMaterial = GetSharedFlashMaterial();
+                if (flashMaterial != null)
+                {
+                    sr.sharedMaterial = flashMaterial;
+                }
+
+                sr.color = ComputeEffectiveColor();
                 sr.sortingOrder = _sortingBase + def.z;
 
                 _partSlots[i] = new PartSlot
@@ -346,6 +399,61 @@ namespace Game.Client.Rig
             _sockets.Clear();
             _boneSlots = Array.Empty<BoneSlot>();
             _partSlots = Array.Empty<PartSlot>();
+        }
+
+        private void ApplyRendererColors()
+        {
+            Color color = ComputeEffectiveColor();
+            for (int i = 0; i < _partSlots.Length; i++)
+            {
+                if (_partSlots[i].Renderer != null)
+                {
+                    _partSlots[i].Renderer.color = color;
+                }
+            }
+        }
+
+        private Color ComputeEffectiveColor()
+        {
+            Color color = _tint;
+            if (_sharedFlashMaterial == null && _flashAmount > 0f)
+            {
+                color = Color.Lerp(color, Color.white, _flashAmount);
+            }
+
+            color.a = _tint.a * _alpha;
+            return color;
+        }
+
+        private static Material GetSharedFlashMaterial()
+        {
+            if (_sharedFlashMaterial != null)
+            {
+                return _sharedFlashMaterial;
+            }
+
+            if (_flashShaderLookedUp)
+            {
+                return null;
+            }
+
+            _flashShaderLookedUp = true;
+            Shader shader = Shader.Find(FlashShaderName);
+            if (shader == null)
+            {
+                GULogger.Warning(Tag, $"Không tìm thấy shader '{FlashShaderName}', dùng màu phủ tạm khi chớp trắng");
+                return null;
+            }
+
+            _sharedFlashMaterial = new Material(shader) { name = "TanTu_SpriteFlash_Shared" };
+            return _sharedFlashMaterial;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticCache()
+        {
+            _sharedFlashMaterial = null;
+            _flashShaderLookedUp = false;
         }
     }
 }

@@ -12,3 +12,7 @@
 - M0 XONG: build Windows thử 2 client trên 1 máy (`server/chay_2_client.cmd`); người dùng xác nhận 2 client đăng nhập, tạo nhân vật, thấy nhau đi lại bằng phím.
 - A0 ghép xương: runtime `Client/Rig/` (CharacterRig, RigAnimator 12 fps, SpringBone, PartSheet, AppearanceEffects, RigBuilder dùng chung), 8 hoạt ảnh `anim_nv.json`, 7 khuôn bộ phận (`ref/khuon/`), `tools/cat_bo_phan.py`. Nhân vật trong thế giới thay khối màu bằng người ghép xương xám (idle/run theo di chuyển, quay mặt). Pixel Perfect Camera (1280×720, PPU 64, Upscale RT). Màn đăng nhập tạm có nút "Xem ghép xương (A0)": 3 nhân vật chạy + chém, phím 1–8 thử 8 clip. Sửa lỗi RigShowcase nạp sai tên file khuôn.
 - A0 XONG: build Windows 0 lỗi; người dùng thử 2 client với nhân vật ghép xương, chạy ổn.
+- Soát GDD lớp 1–2 (Gemini): 65 mục ở `docs/SOAT_TAI_LIEU.md`; tự quyết các mục dính M1 (TU_QUYET).
+- M1a: công thức chiến đấu `Game.Shared.Combat` (chỉ số theo cấp, sát thương 8 bước, DoT, hồi máu, tiềm năng, lực chiến, hệ số PvP) + 41 test.
+- M1b: gói ATTACK/DAMAGE/DEATH/REVIVE; server nạp `mob`, `spawn`, `ai_profile`, phái (hệ, kiểu đánh, hệ số đánh thường), điểm hồi sinh; quái sinh theo khu, AI file 20, đánh thường, chết/hồi sinh, hồi máu mỗi 5 giây; 10 test.
+- M1c: client đánh thường (J/Space), thanh máu, khựng hình, giật lùi, chớp trắng, số bay, rung màn, âm tạm, chết/hồi sinh; ô lệnh GM tạm. Sửa lỗi NullReference khi thoát game.

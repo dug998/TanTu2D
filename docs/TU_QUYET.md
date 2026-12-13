@@ -48,3 +48,5 @@
 | 13/12/2026 | M1b – HP người chơi | HP giữ trong bộ nhớ, chưa lưu DB mỗi lần đổi; vào game với HP ≤ 0 thì đầy | Lưu HP/MP cùng túi đồ ở M3 | `World/GameWorld.cs` |
 | 13/12/2026 | M1b – hồi sinh | Chỉ có "về điểm hồi sinh" (NPC `RESPAWN_POINT` của map, 50% HP); "tại chỗ" trả lỗi tới khi có túi đồ (Hoàn Hồn Phù, M3). Mất 1% tu vi hiện có khi chết vì quái | file 01 §4 | `World/MapInstance.cs` |
 | 13/12/2026 | M1b – HP của chính mình | Server gửi `ENTITY_SPAWN` của chính người chơi cho họ sau khi vào map | `ENTER_OK` không có HP/HP tối đa; không đổi gói tin | `World/MapInstance.cs` |
+| 13/12/2026 | M1c – shader chớp trắng | Đặt ở `Resources/Shaders/SpriteFlash.shader` | Gọi bằng `Shader.Find`; bản build chỉ mang shader nằm trong Resources hoặc được tham chiếu | `Rig/CharacterRig.cs` |
+| 13/12/2026 | M1c – ô lệnh GM tạm | Ô IMGUI góc dưới trái gửi `GM_COMMAND`; server chỉ nhận từ tài khoản trong `GmAccounts` | Chưa có cổng nối map (M4) nên cần `/tp` để tới bãi quái thử M1 | `Ui/GmConsoleGui.cs` |
