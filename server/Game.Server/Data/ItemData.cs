@@ -10,6 +10,12 @@ namespace Game.Server.Data
     /// <summary>Dữ liệu tĩnh vật phẩm, trang bị, rơi đồ, shop NPC, tiền tệ và danh sách NPC đọc từ MySQL.</summary>
     public sealed class ItemData
     {
+        // Nguyên liệu map (ton_tai.csv: "viền phẩm Pháp", "bán NPC 2 LT"); item.csv chưa có dòng, stack theo nguyên liệu khác.
+        private const string MaterialLoai = "NGUYEN_LIEU";
+        private const int MaterialPham = 1;
+        private const int MaterialStackMax = 999;
+        private const long MaterialBanNpc = 2;
+
         private readonly Dictionary<string, ItemRow> _items = new Dictionary<string, ItemRow>(StringComparer.Ordinal);
         private readonly Dictionary<string, ItemEffectRow> _itemEffects = new Dictionary<string, ItemEffectRow>(StringComparer.Ordinal);
         private readonly Dictionary<string, List<ShopRow>> _shops = new Dictionary<string, List<ShopRow>>(StringComparer.Ordinal);
@@ -223,6 +229,21 @@ namespace Game.Server.Data
                 }
             }
 
+            // Nguyên liệu map MAT_001–025 chỉ có ở material.csv, chưa có dòng item.csv (TU_QUYET 14/12 M4).
+            const string materialSql = "SELECT mat_id, ten FROM material";
+            await using (var cmd = new MySqlCommand(materialSql, connection))
+            await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
+            {
+                while (await reader.ReadAsync())
+                {
+                    string matId = ReadString(reader, 0);
+                    if (!_items.ContainsKey(matId))
+                    {
+                        AddItem(MaterialItem(matId, ReadString(reader, 1)));
+                    }
+                }
+            }
+
             const string equipBaseSql =
                 "SELECT bac_do, level_tham_chieu, o, ten_o, chi_so, gia_tri_pham_trang FROM equip_base ORDER BY _row";
             await using (var cmd = new MySqlCommand(equipBaseSql, connection))
@@ -333,9 +354,10 @@ namespace Game.Server.Data
                 while (await reader.ReadAsync())
                 {
                     string dropItemId = ReadString(reader, 1);
-                    if (!dropItemId.StartsWith("EQ_", StringComparison.Ordinal) && !_items.ContainsKey(dropItemId))
+                    if (!dropItemId.StartsWith("EQ_", StringComparison.Ordinal) && !dropItemId.StartsWith("CUR_", StringComparison.Ordinal)
+                        && !_items.ContainsKey(dropItemId))
                     {
-                        // Mã chưa có trong item.csv (vd MAT_*): bỏ qua để không rơi đồ không nhặt được (TU_QUYET 14/12 M3).
+                        // Mã chưa có trong item hoặc material: bỏ qua để không rơi đồ không nhặt được (TU_QUYET 14/12 M3).
                         unknownDropItems.Add(dropItemId);
                         continue;
                     }
@@ -448,6 +470,26 @@ namespace Game.Server.Data
 
         private static string MakeDropMapKey(string mapId, string loaiQuai)
             => $"{mapId}|{loaiQuai}";
+
+        /// <summary>Dòng item cho nguyên liệu map: phẩm Pháp, bán NPC 2 LT, cộng dồn, giao dịch được (ton_tai.csv mục MAT_*).</summary>
+        public static ItemRow MaterialItem(string matId, string ten)
+        {
+            return new ItemRow
+            {
+                Id = matId,
+                Ten = ten,
+                Loai = MaterialLoai,
+                Pham = MaterialPham,
+                CanhGioiYc = 0,
+                PhaiYc = "",
+                StackMax = MaterialStackMax,
+                Khoa = "KHONG",
+                BanNpc = MaterialBanNpc,
+                VutDuoc = true,
+                KieuHan = "VINH_VIEN",
+                Icon = $"ICO_{matId}"
+            };
+        }
 
         private static string ReadString(MySqlDataReader reader, int ordinal)
             => reader.IsDBNull(ordinal) ? "" : Convert.ToString(reader.GetValue(ordinal)) ?? "";

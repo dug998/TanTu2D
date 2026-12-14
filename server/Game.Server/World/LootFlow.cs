@@ -29,6 +29,10 @@ namespace Game.Server.World
 
         private const string Tag = "ROI_DO";
 
+        // Mã tiền tệ trong drop_pool (CUR_LT_KHOA, CUR_LN_KHOA): cộng thẳng cho người hạ, không nằm đất.
+        private const string CurrencyPrefix = "CUR_";
+        private const string LockedLinhThachId = "CUR_LT_KHOA";
+
         /// <summary>Chuẩn hóa hạng quái sang khóa cột loai_quai của bảng drop_map.</summary>
         public static string NormalizeRank(string rank)
         {
@@ -95,6 +99,12 @@ namespace Game.Server.World
                 int qty = rolled[i].Value;
                 if (string.IsNullOrEmpty(itemId) || qty <= 0)
                 {
+                    continue;
+                }
+
+                if (itemId.StartsWith(CurrencyPrefix, StringComparison.Ordinal))
+                {
+                    GiveDroppedCurrency(data, killer, itemId, qty, mob.Def.Id);
                     continue;
                 }
 
@@ -302,6 +312,18 @@ namespace Game.Server.World
                 PickerId = player.Id
             }));
             return null;
+        }
+
+        private static void GiveDroppedCurrency(StaticData data, PlayerEntity killer, string currencyId, int qty, string sourceId)
+        {
+            if (currencyId == LockedLinhThachId)
+            {
+                PlayerItems.GiveLinhThach(data, killer, 0L, qty, sourceId);
+                return;
+            }
+
+            // Linh ngọc khóa chưa có ví ở lớp 1 (TU_QUYET 14/12 M4).
+            ServerLog.Info(Tag, $"{killer.Name} rơi {currencyId} x{qty} từ {sourceId}: chưa có ví, bỏ qua");
         }
 
         private static void PickDropPosition(MapInstance map, float originX, float originY, out float dropX, out float dropY)

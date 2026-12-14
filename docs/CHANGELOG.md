@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 14/12/2026
+- Bàn giao M4 đang làm. Sinh 12 bố cục map lớp 1, kiểm tra đủ tệp và kích thước theo map.csv. Server đọc nguyên liệu từ material và xử lý linh thạch khóa. Thêm migration 04 vào hướng dẫn khôi phục, xuất đủ 14 bảng test gồm player_shop_limit.
 - M3 Vật phẩm (Gemini viết 5 phần theo đề `tools/de_bai/m3_g1..g5`; Claude thiết kế đề, soát, sửa, thử):
   - `Shared/Item/`: túi đồ, ô trang bị (10 ô), sinh trang bị T0–T2 (dòng phụ theo phẩm, độ tinh 90–100, Hoàn Mỹ), chỉ số chính theo bậc / phẩm / độ tinh / cường hóa, luật cường hóa tới +8 theo `cuong_hoa.csv` (tỉ lệ, đá, phí, tích lũy +2% mỗi lần trượt, giữ / tụt cấp, mốc mở khóa theo cảnh giới), rơi đồ theo `drop_map` + `drop_pool`, linh thạch thường / khóa, tên trang bị theo bậc.
   - Gói `INV_FULL`, `INV_DELTA`, `ITEM_USE`, `ITEM_EQUIP`, `ITEM_UNEQUIP`, `ENHANCE`, `LOOT_SPAWN`, `LOOT_DESPAWN`, `LOOT_PICK`, `SHOP_OPEN`, `SHOP_BUY`, `NPC_SELL`, `CURRENCY_UPDATE`; `EntityView` thêm mức cường hóa và phẩm vũ khí; `NoticeKind.TheGioi`.
