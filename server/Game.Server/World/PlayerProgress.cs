@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Game.Server.Data;
 using Game.Server.Logging;
 using Game.Server.Net;
@@ -7,6 +8,7 @@ using Game.Shared.Combat;
 using Game.Shared.Cultivation;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
+using Game.Shared.Skill;
 
 namespace Game.Server.World
 {
@@ -19,14 +21,18 @@ namespace Game.Server.World
         private const string Tag = "CANH_GIOI";
         private const string RngSystem = "PHA_CHUONG";
 
-        /// <summary>Đặt lại chỉ số theo cấp (vào game, lên tầng, GM đổi cấp). HP không quá HP tối đa.</summary>
+        /// <summary>Đặt lại chỉ số theo cấp và công pháp bị động (vào game, chọn phái, lên tầng, GM đổi cấp). HP/MP kẹp ≤ tối đa.</summary>
         public static void ApplyLevelStats(StaticData data, PlayerEntity player)
         {
             int level = player.Record.Level;
             StatBlock stats = StatCalculator.CalculateBaseStats(level);
+            int mpRegenBonusBp = ApplyPassiveSkills(data, player, stats);
+
             player.Stats = stats;
             player.Level = level;
             player.HpMax = stats.Hp;
+            player.MpMax = stats.Mp;
+            player.MpRegenBonusBp = mpRegenBonusBp;
             if (data.TryGetLevel(level, out LevelStats row))
             {
                 player.RealmIndex = row.RealmIndex;
@@ -36,6 +42,11 @@ namespace Game.Server.World
             if (player.Hp > player.HpMax)
             {
                 player.Hp = player.HpMax;
+            }
+
+            if (player.Mp > player.MpMax)
+            {
+                player.Mp = player.MpMax;
             }
         }
 
@@ -145,14 +156,18 @@ namespace Game.Server.World
             SendCultivation(data, player, 0);
         }
 
-        /// <summary>Lên tầng: chỉ số mới, hồi đầy HP (file 02 §2). Gửi lại hình của mình để client có HP tối đa mới.</summary>
+        /// <summary>Lên tầng: mở chiêu mới theo cấp, tính chỉ số, hồi đầy HP/MP (file 02 §2), gửi gói cập nhật.</summary>
         private static void OnLevelUp(StaticData data, PlayerEntity player, int fromLevel)
         {
+            var learned = new List<SkillRow>();
+            PlayerSkills.SyncLearned(data, player, learned);
             ApplyLevelStats(data, player);
             long healed = player.HpMax - player.Hp;
             player.Hp = player.HpMax;
+            player.Mp = player.MpMax;
             ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) lên cấp {fromLevel} → {player.Level} ({player.RealmId})");
             player.Session.Send(Op.EntitySpawn, 0, new EntitySpawn { Entity = player.ToView() });
+            player.Session.Send(Op.MpUpdate, 0, new MpUpdate { Mp = player.Mp, MpMax = player.MpMax });
             if (healed > 0 && player.Map != null)
             {
                 player.Map.Broadcast(PacketCodec.Encode(Op.Damage, 0, ClientSession.NowMs(), new DamageMsg
@@ -164,6 +179,84 @@ namespace Game.Server.World
                     HpAfter = player.Hp
                 }));
             }
+
+            if (learned.Count > 0)
+            {
+                PlayerSkills.NotifyNewSkills(data, player, learned, ClientSession.NowMs());
+            }
+        }
+
+        private static int ApplyPassiveSkills(StaticData data, PlayerEntity player, StatBlock stats)
+        {
+            int atkBp = 0;
+            int defBp = 0;
+            int hpBp = 0;
+            int mpBp = 0;
+            int mpRegenBp = 0;
+
+            foreach (KeyValuePair<string, int> entry in player.SkillLevels)
+            {
+                if (!data.Skills.TryGetSkill(entry.Key, out SkillRow skill)
+                    || skill.Active
+                    || skill.EffectsBiDong == null)
+                {
+                    continue;
+                }
+
+                for (int i = 0; i < skill.EffectsBiDong.Length; i++)
+                {
+                    if (!data.Skills.TryGetEffect(skill.EffectsBiDong[i], out SkillEffectRow effect)
+                        || !string.Equals(effect.Loai, "STAT_MOD", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    int valueBp = SkillMath.Lerp(effect.GiaTriLv1, effect.GiaTriLv10, entry.Value);
+                    switch ((effect.ChiSo ?? "").ToUpperInvariant())
+                    {
+                        case "ATK":
+                            atkBp += valueBp;
+                            break;
+                        case "DEF":
+                            defBp += valueBp;
+                            break;
+                        case "HP":
+                            hpBp += valueBp;
+                            break;
+                        case "MP":
+                            mpBp += valueBp;
+                            break;
+                        case "CRIT":
+                            stats.CritBp += valueBp;
+                            break;
+                        case "MP_REGEN":
+                            mpRegenBp += valueBp;
+                            break;
+                    }
+                }
+            }
+
+            if (atkBp != 0)
+            {
+                stats.Atk = stats.Atk * (StatBlock.BaseBp + atkBp) / StatBlock.BaseBp;
+            }
+
+            if (defBp != 0)
+            {
+                stats.Def = stats.Def * (StatBlock.BaseBp + defBp) / StatBlock.BaseBp;
+            }
+
+            if (hpBp != 0)
+            {
+                stats.Hp = stats.Hp * (StatBlock.BaseBp + hpBp) / StatBlock.BaseBp;
+            }
+
+            if (mpBp != 0)
+            {
+                stats.Mp = stats.Mp * (StatBlock.BaseBp + mpBp) / StatBlock.BaseBp;
+            }
+
+            return mpRegenBp;
         }
     }
 }

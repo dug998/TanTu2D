@@ -35,17 +35,28 @@ namespace Game.Server.World
 
                     break;
                 case MobState.Idle:
-                    if (!TryAggroOnSight(mob, map, nowMs) && nowMs >= mob.StateUntilMs)
+                    if (!TryAggroOnSight(mob, map, nowMs) && !mob.Buffs.BlocksMove && nowMs >= mob.StateUntilMs)
                     {
                         StartPatrol(mob, map.Random);
                     }
 
                     break;
                 case MobState.Patrol:
-                    if (!TryAggroOnSight(mob, map, nowMs)
-                        && MoveToward(mob, mob.PatrolX, mob.PatrolY, mob.BaseSpeed, dt, 0f))
+                    if (!TryAggroOnSight(mob, map, nowMs))
                     {
-                        StartIdle(mob, map.Random, nowMs);
+                        if (mob.Buffs.BlocksMove)
+                        {
+                            Stop(mob);
+                        }
+                        else
+                        {
+                            float patrolSpeed = MapInstance.ComputeEffectiveSpeed(mob.BaseSpeed, mob.Buffs);
+                            mob.Speed = patrolSpeed;
+                            if (MoveToward(mob, mob.PatrolX, mob.PatrolY, patrolSpeed, dt, 0f))
+                            {
+                                StartIdle(mob, map.Random, nowMs);
+                            }
+                        }
                     }
 
                     break;
@@ -53,14 +64,22 @@ namespace Game.Server.World
                     TickEngaged(mob, map, nowMs, dt);
                     break;
                 case MobState.Return:
-                    float returnSpeed = mob.BaseSpeed * mob.Profile.ReturnSpeedBp / 10000f;
-                    if (MoveToward(mob, mob.HomeX, mob.HomeY, returnSpeed, dt, 0f))
+                    if (mob.Buffs.BlocksMove)
                     {
-                        mob.Speed = mob.BaseSpeed;
-                        mob.Aggro.Clear();
-                        mob.TargetId = 0;
-                        map.HealFull(mob, nowMs);
-                        StartIdle(mob, map.Random, nowMs);
+                        Stop(mob);
+                    }
+                    else
+                    {
+                        float returnSpeed = MapInstance.ComputeEffectiveSpeed(mob.BaseSpeed * mob.Profile.ReturnSpeedBp / 10000f, mob.Buffs);
+                        mob.Speed = returnSpeed;
+                        if (MoveToward(mob, mob.HomeX, mob.HomeY, returnSpeed, dt, 0f))
+                        {
+                            mob.Speed = mob.BaseSpeed;
+                            mob.Aggro.Clear();
+                            mob.TargetId = 0;
+                            map.HealFull(mob, nowMs);
+                            StartIdle(mob, map.Random, nowMs);
+                        }
                     }
 
                     break;
@@ -164,14 +183,22 @@ namespace Game.Server.World
             mob.TargetId = target.Id;
             float distance = mob.DistanceTo(target);
             float range = mob.Profile.AttackRange;
-            if (distance > range)
+            if (mob.Buffs.BlocksMove)
+            {
+                Stop(mob);
+            }
+            else if (distance > range)
             {
                 // Dừng hơi trong tầm để lần tick sau không lọt ra ngoài vì mục tiêu nhích.
-                MoveToward(mob, target.X, target.Y, mob.BaseSpeed, dt, range * 0.9f);
+                float chaseSpeed = MapInstance.ComputeEffectiveSpeed(mob.BaseSpeed, mob.Buffs);
+                mob.Speed = chaseSpeed;
+                MoveToward(mob, target.X, target.Y, chaseSpeed, dt, range * 0.9f);
             }
             else if (mob.Profile.KeepDistance > 0f && distance < mob.Profile.KeepDistance)
             {
-                MoveAway(mob, target.X, target.Y, mob.BaseSpeed, dt);
+                float kiteSpeed = MapInstance.ComputeEffectiveSpeed(mob.BaseSpeed, mob.Buffs);
+                mob.Speed = kiteSpeed;
+                MoveAway(mob, target.X, target.Y, kiteSpeed, dt);
             }
             else
             {
@@ -179,7 +206,7 @@ namespace Game.Server.World
                 Face(mob, target.X - mob.X, target.Y - mob.Y);
             }
 
-            if (distance <= range && nowMs >= mob.NextAttackMs)
+            if (!mob.Buffs.BlocksAttack && distance <= range && nowMs >= mob.NextAttackMs)
             {
                 mob.NextAttackMs = nowMs + mob.Profile.AttackCycleMs;
                 map.ResolveAttack(mob, target, StatBlock.BaseBp, nowMs);

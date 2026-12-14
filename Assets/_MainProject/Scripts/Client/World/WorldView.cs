@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Game.Client.Combat;
 using Game.Client.Data;
@@ -5,6 +6,8 @@ using Game.Client.Input;
 using Game.Client.Net;
 using Game.Client.Rig;
 using Game.Client.Session;
+using Game.Client.Skill;
+using Game.Client.Ui;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 using Game.Shared.Serialization;
@@ -28,6 +31,10 @@ namespace Game.Client.World
         private const float CameraOrthoSize = RefHeight / 2f / PlaceholderSprites.PixelsPerUnit;
         private const float DeadDespawnFadeSeconds = 0.3f;
         private const int LevelUpFlashFrames = 6;
+        private const float PreviewTargetDistanceTiles = 2f;
+        private const string DashShapeName = "VET_LUOT";
+        private const string OpCastOk = Op.Cast + Op.OkSuffix;
+        private const string OpSectChooseOk = Op.SectChoose + Op.OkSuffix;
 
         private static readonly Color GroundColor = new Color(0.42f, 0.56f, 0.31f);
 
@@ -38,11 +45,14 @@ namespace Game.Client.World
         private SpriteRenderer _ground;
         private EntityAvatar _self;
         private AttackInput _attackInput;
+        private SkillInput _skillInput;
+        private SkillVfx _skillVfx;
         private CombatFeedback _combatFeedback;
         private Vector2 _mapSize;
         private float _selfSpeed;
         private byte _sentDir = MoveDir.Stop;
         private bool _revivePending;
+        private bool _typingGm;
         private Camera _camera;
 
         public string MapId { get; private set; }
@@ -55,6 +65,12 @@ namespace Game.Client.World
 
         /// <summary>Trạng thái Thiên Kiếp phía client (cập nhật từ KIEP_WAVE / KIEP_RESULT).</summary>
         public KiepState Kiep { get; } = new KiepState();
+
+        /// <summary>Trạng thái tông phái, linh lực và 4 ô chiêu thức (A01–A04) phía client.</summary>
+        public SkillState Skills { get; } = new SkillState();
+
+        /// <summary>Hàng đợi dòng thông báo ngắn từ gói NOTICE (tối đa 3 dòng).</summary>
+        public NoticeQueue Notices { get; } = new NoticeQueue();
 
         private void Start()
         {
@@ -75,6 +91,13 @@ namespace Game.Client.World
             _combatFeedback.Init();
             _attackInput = combatGo.AddComponent<AttackInput>();
             _attackInput.Init(_combatFeedback.Sfx);
+            _skillInput = combatGo.AddComponent<SkillInput>();
+            _skillInput.Init(Skills, _attackInput);
+
+            var vfxGo = new GameObject("HieuUngChieu");
+            vfxGo.transform.SetParent(transform, false);
+            _skillVfx = vfxGo.AddComponent<SkillVfx>();
+            _skillVfx.Init();
 
             _session = GameSession.Instance;
             _net = NetClient.Instance;
@@ -107,6 +130,7 @@ namespace Game.Client.World
             {
                 _sentDir = MoveDir.Stop;
                 _attackInput.ClearTarget();
+                _skillInput.Tick(_self, _entities, true);
                 return;
             }
 
@@ -119,6 +143,7 @@ namespace Game.Client.World
                 }
 
                 _attackInput.ClearTarget();
+                _skillInput.Tick(_self, _entities, true);
                 return;
             }
 
@@ -131,6 +156,7 @@ namespace Game.Client.World
 
             _self.PredictLocal(dir, _selfSpeed, Time.deltaTime);
             _attackInput.Tick(_self, _entities);
+            _skillInput.Tick(_self, _entities, _typingGm || Kiep.Active);
         }
 
         private void LateUpdate()
@@ -161,6 +187,64 @@ namespace Game.Client.World
             NetClient.Instance.Request(Op.Revive, new ReviveReq { Mode = ReviveMode.DiemHoiSinh }, OnReviveReply);
         }
 
+        /// <summary>Đánh dấu người chơi đang gõ trong ô GM để chặn phím tắt tung chiêu.</summary>
+        public void SetTypingGm(bool typing)
+        {
+            _typingGm = typing;
+        }
+
+        /// <summary>Tung chiêu theo chỉ số ô 0..3 (A01..A04) khi người chơi bấm chuột trên HUD.</summary>
+        public void TryCastSkillSlot(int slotIndex)
+        {
+            _skillInput?.TryCastSlot(slotIndex);
+        }
+
+        /// <summary>Cập nhật phái và phát vòng sáng màu hệ quanh chân khi bái nhập thành công.</summary>
+        public void ApplySectChosen(SectChooseOk ok, Color elementColor)
+        {
+            Skills.ApplySectChoose(ok);
+            if (_self != null)
+            {
+                _skillVfx?.PlaySectJoinGlow(_self.transform, elementColor, _self.SortingOrder);
+            }
+        }
+
+        /// <summary>Diễn chiêu mẫu phía client (không gửi server, mục tiêu cách 2 ô trước mặt).</summary>
+        public void PlayPreviewSkill(string skillId)
+        {
+            if (_self == null || _skillVfx == null || string.IsNullOrEmpty(skillId))
+            {
+                return;
+            }
+
+            Vector2 from = _self.Position;
+            Vector2 dir = _self.FacingDirection;
+            if (dir.sqrMagnitude < 0.0001f)
+            {
+                dir = Vector2.right;
+            }
+
+            dir.Normalize();
+            Vector2 to = from + dir * PreviewTargetDistanceTiles;
+            var fake = new CastStart
+            {
+                CasterId = _self.Id,
+                SkillId = skillId,
+                TargetId = 0L,
+                FromX = from.x,
+                FromY = from.y,
+                ToX = to.x,
+                ToY = to.y,
+                DirX = dir.x,
+                DirY = dir.y,
+                CastMs = 0,
+                HitDelayMs = 0
+            };
+
+            _self.PlayAttack();
+            _skillVfx.Play(fake, true, _self.SortingOrder);
+        }
+
         private void HandleCultivation(CultivationUpdate update)
         {
             bool levelUp = Cultivation != null && update.Level > Cultivation.Level;
@@ -176,6 +260,8 @@ namespace Game.Client.World
         {
             Cultivation = null;
             Kiep.Reset();
+            Skills.ApplyEnter(enter.Player);
+            Notices.Clear();
             _selfSpeed = enter.Player.SpeedTilesPerSec;
             var selfView = new EntityView { Id = enter.Player.Id, Kind = EntityKind.Player, Name = enter.Player.Name, X = enter.Map.X, Y = enter.Map.Y, Dir = MoveDir.Stop };
             LoadMap(enter.Map.MapId);
@@ -295,7 +381,76 @@ namespace Game.Client.World
 
                     break;
                 }
+                case Op.CastStart:
+                    HandleCastStart(PacketCodec.ReadBody<CastStart>(body));
+                    break;
+                case Op.BuffUpdate:
+                    HandleBuffUpdate(PacketCodec.ReadBody<BuffUpdate>(body));
+                    break;
+                case Op.MpUpdate:
+                    Skills.ApplyMpUpdate(PacketCodec.ReadBody<MpUpdate>(body));
+                    break;
+                case Op.Notice:
+                    HandleNotice(PacketCodec.ReadBody<NoticeMsg>(body));
+                    break;
+                case OpSectChooseOk:
+                    Skills.ApplySectChoose(PacketCodec.ReadBody<SectChooseOk>(body));
+                    break;
+                case OpCastOk:
+                    Skills.ApplyCastOk(PacketCodec.ReadBody<CastOk>(body));
+                    break;
             }
+        }
+
+        private void HandleCastStart(CastStart msg)
+        {
+            _entities.TryGetValue(msg.CasterId, out EntityAvatar caster);
+            bool isSelf = _self != null && msg.CasterId == _self.Id;
+            int sortingOrder = caster != null ? caster.SortingOrder : -Mathf.RoundToInt(msg.FromY * 100f);
+
+            if (caster != null && !caster.IsDead)
+            {
+                var dir = new Vector2(msg.DirX, msg.DirY);
+                if (dir.sqrMagnitude > 0.0001f)
+                {
+                    caster.FaceDirection(dir);
+                }
+                else
+                {
+                    var to = new Vector2(msg.ToX, msg.ToY);
+                    if ((to - caster.Position).sqrMagnitude > 0.01f)
+                    {
+                        caster.FaceToward(to);
+                    }
+                }
+
+                caster.PlayAttack();
+            }
+
+            VfxSpecRow spec = _skillVfx != null ? _skillVfx.Play(msg, isSelf, sortingOrder) : null;
+            if (spec != null && string.Equals(spec.Hinh, DashShapeName, StringComparison.Ordinal) && caster != null)
+            {
+                caster.Snap(msg.ToX, msg.ToY);
+            }
+
+            if (isSelf && spec != null && (spec.HitStopMs > 0 || spec.RungManPx > 0))
+            {
+                _combatFeedback?.QueueSkillFeedback(spec.HitStopMs, spec.RungManPx);
+            }
+        }
+
+        private void HandleBuffUpdate(BuffUpdate msg)
+        {
+            if (_entities.TryGetValue(msg.EntityId, out EntityAvatar target))
+            {
+                target.ApplyBuffUpdate(msg);
+            }
+        }
+
+        private void HandleNotice(NoticeMsg msg)
+        {
+            string text = ClientData.TextOrRaw(msg.TextId, msg.Args);
+            Notices.Push(text);
         }
 
         private void Spawn(EntityView view)
@@ -408,6 +563,7 @@ namespace Game.Client.World
             _revivePending = false;
             _attackInput?.ClearTarget();
             _combatFeedback?.ResetForMapChange();
+            _skillVfx?.ClearAll();
         }
     }
 }

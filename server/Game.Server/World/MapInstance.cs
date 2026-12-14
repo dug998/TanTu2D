@@ -8,6 +8,7 @@ using Game.Shared.Model;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 using Game.Shared.Random;
+using Game.Shared.Skill;
 
 namespace Game.Server.World
 {
@@ -21,9 +22,11 @@ namespace Game.Server.World
         public const int RegenIntervalMs = 5000;
         private const string Tag = "MAP";
 
-        // Hồi máu mỗi 5 giây theo % HP tối đa (file 01 §5), đơn vị bp.
+        // Hồi máu và linh lực mỗi 5 giây theo % tối đa (file 01 §5), đơn vị bp.
         private const int RegenOutOfCombatBp = 200;
         private const int RegenInCombatBp = 50;
+        private const int MpRegenOutOfCombatBp = 300;
+        private const int MpRegenInCombatBp = 100;
 
         // Chết vì quái: mất 1% tu vi tầng hiện tại, hồi sinh tại điểm hồi sinh với 50% HP (file 01 §4).
         private const int DeathTuViLossBp = 100;
@@ -35,6 +38,13 @@ namespace Game.Server.World
         private readonly Dictionary<long, PlayerEntity> _playersById = new Dictionary<long, PlayerEntity>();
         private readonly List<MobEntity> _mobs = new List<MobEntity>();
         private readonly Dictionary<long, MobEntity> _mobsById = new Dictionary<long, MobEntity>();
+        private readonly List<BuffInstance> _dueBuffs = new List<BuffInstance>();
+        private readonly List<BuffInstance> _expiredBuffs = new List<BuffInstance>();
+        private readonly List<SkillZone> _zones = new List<SkillZone>();
+        private readonly List<MobEntity> _areaTargets = new List<MobEntity>(16);
+        private readonly List<float> _areaDistSq = new List<float>(16);
+        private readonly List<SkillEffectRow> _passiveEffects = new List<SkillEffectRow>();
+        private readonly List<int> _passiveLevels = new List<int>();
         private readonly StaticData _data;
         private long[] _idBuffer = new long[16];
         private long _nextRegenMs;
@@ -53,6 +63,13 @@ namespace Game.Server.World
         public IRandom Random { get; }
         public IReadOnlyList<PlayerEntity> Players => _players;
         public IReadOnlyList<MobEntity> Mobs => _mobs;
+        public IReadOnlyList<SkillZone> Zones => _zones;
+
+        internal List<MobEntity> AreaTargetBuffer => _areaTargets;
+        internal List<float> AreaDistSqBuffer => _areaDistSq;
+        internal List<SkillEffectRow> PassiveEffectBuffer => _passiveEffects;
+        internal List<int> PassiveLevelBuffer => _passiveLevels;
+        internal List<SkillZone> ActiveZones => _zones;
 
         public void Add(PlayerEntity player)
         {
@@ -90,10 +107,35 @@ namespace Game.Server.World
 
             _playersById.Remove(player.Id);
             player.Map = null;
+            RemoveZonesOfOwner(player.Id);
             Broadcast(PacketCodec.Encode(Op.EntityDespawn, 0, ClientSession.NowMs(), new EntityDespawn { EntityId = player.Id, Reason = reason }));
         }
 
         public bool TryGetPlayer(long id, out PlayerEntity player) => _playersById.TryGetValue(id, out player);
+
+        public bool TryGetMob(long id, out MobEntity mob) => _mobsById.TryGetValue(id, out mob);
+
+        /// <summary>Thêm vùng kỹ năng mới vào bản đồ để chạy theo nhịp.</summary>
+        public void AddZone(SkillZone zone)
+        {
+            if (zone != null)
+            {
+                _zones.Add(zone);
+            }
+        }
+
+        /// <summary>Tốc chạy thực tế sau khi tính buff/debuff MOVE_SPD (Chậm).</summary>
+        public static float ComputeEffectiveSpeed(float baseSpeed, BuffSet buffs)
+        {
+            int modBp = buffs.StatModBp("MOVE_SPD");
+            if (modBp == 0)
+            {
+                return baseSpeed;
+            }
+
+            int factorBp = Math.Max(0, StatBlock.BaseBp + modBp);
+            return baseSpeed * factorBp / StatBlock.BaseBp;
+        }
 
         /// <summary>Đặt hướng chạy; trả false nếu hướng không hợp lệ.</summary>
         public static bool SetInput(PlayerEntity player, byte dir)
@@ -103,7 +145,7 @@ namespace Game.Server.World
                 return false;
             }
 
-            if ((player.IsDead || player.Kiep != null) && dir != MoveDir.Stop)
+            if ((player.IsDead || player.Kiep != null || player.Buffs.BlocksMove) && dir != MoveDir.Stop)
             {
                 return false;
             }
@@ -133,14 +175,27 @@ namespace Game.Server.World
 
         public void Tick(float dt, long nowMs)
         {
+            for (int i = 0; i < _players.Count; i++)
+            {
+                TickBuffs(_players[i], nowMs);
+            }
+
+            for (int i = 0; i < _mobs.Count; i++)
+            {
+                TickBuffs(_mobs[i], nowMs);
+            }
+
+            SkillFlow.TickZones(this, _data, nowMs);
+
             foreach (PlayerEntity player in _players)
             {
-                if (player.Dir == MoveDir.Stop || player.IsDead)
+                if (player.Dir == MoveDir.Stop || player.IsDead || player.Buffs.BlocksMove)
                 {
                     continue;
                 }
 
-                Vec2 step = MoveDir.ToVector(player.Dir) * (player.Speed * dt);
+                float speed = ComputeEffectiveSpeed(player.Speed, player.Buffs);
+                Vec2 step = MoveDir.ToVector(player.Dir) * (speed * dt);
                 float x = ClampX(player.X + step.X);
                 float y = ClampY(player.Y + step.Y);
                 if (Math.Abs(x - player.X) > float.Epsilon || Math.Abs(y - player.Y) > float.Epsilon)
@@ -202,6 +257,11 @@ namespace Game.Server.World
                 return ErrorCode.KiepDangDien;
             }
 
+            if (player.Buffs.BlocksAttack)
+            {
+                return ErrorCode.BiKhongChe;
+            }
+
             // Lớp 1 chưa mở PK (FEAT_PK): chỉ đánh quái.
             if (!_mobsById.TryGetValue(targetId, out MobEntity mob) || mob.IsDead || !mob.Visible)
             {
@@ -230,8 +290,15 @@ namespace Game.Server.World
             return null;
         }
 
-        /// <summary>Một đòn đánh thường: tính sát thương (file 01 §2), trừ máu, phát DAMAGE, xử lý chết.</summary>
-        public void ResolveAttack(Combatant src, Combatant dst, int coefBp, long nowMs)
+        /// <summary>Một đòn đánh (thường hoặc kỹ năng): tính sát thương (file 01 §2), trừ máu, phát DAMAGE, xử lý chết.</summary>
+        public void ResolveAttack(
+            Combatant src,
+            Combatant dst,
+            int coefBp,
+            long nowMs,
+            int bonusBp = 0,
+            bool ignoreDef = false,
+            int boQuaThuBp = 0)
         {
             src.LastCombatMs = nowMs;
             if (dst.Immune)
@@ -242,8 +309,8 @@ namespace Game.Server.World
 
             var input = new DamageInput
             {
-                Attacker = src.Stats,
-                Defender = dst.Stats,
+                Attacker = BuildEffectiveAttackerStats(src, bonusBp),
+                Defender = BuildEffectiveDefenderStats(dst, ignoreDef, boQuaThuBp),
                 AttackerLevel = src.Level,
                 AttackerRealm = src.RealmIndex,
                 DefenderRealm = dst.RealmIndex,
@@ -303,6 +370,7 @@ namespace Game.Server.World
                 Teleport(player, Def.CsvToWorldX(csvX), Def.CsvToWorldY(csvY));
             }
 
+            player.Buffs.Clear();
             player.Hp = Math.Max(1L, player.HpMax * ReviveHpBp / StatBlock.BaseBp);
             player.LastCombatMs = long.MinValue / 2;
             BroadcastDamage(player, player, player.Hp, DamageKind.Hoi);
@@ -332,6 +400,7 @@ namespace Game.Server.World
         public void RespawnMob(MobEntity mob, long nowMs)
         {
             PlaceInZone(mob);
+            mob.Buffs.Clear();
             mob.Hp = mob.HpMax;
             mob.Aggro.Clear();
             mob.TargetId = 0;
@@ -367,6 +436,20 @@ namespace Game.Server.World
             }
         }
 
+        /// <summary>Phát cập nhật buff/debuff cho toàn bộ người chơi trong bản đồ.</summary>
+        public void BroadcastBuff(long entityId, string buffId, byte stack, int remainMs, BuffOp op, long nowMs)
+        {
+            var msg = new BuffUpdate
+            {
+                EntityId = entityId,
+                BuffId = buffId,
+                Stack = stack,
+                RemainMs = remainMs,
+                Op = op
+            };
+            Broadcast(PacketCodec.Encode(Op.BuffUpdate, 0, nowMs, msg));
+        }
+
         private static DamageKind KindOf(DamageResult result)
         {
             if (result.Crit)
@@ -386,6 +469,7 @@ namespace Game.Server.World
         {
             dead.Hp = 0;
             dead.Dir = MoveDir.Stop;
+            dead.Buffs.Clear();
             if (dead is MobEntity mob)
             {
                 mob.State = MobState.Dead;
@@ -425,6 +509,7 @@ namespace Game.Server.World
         {
             player.Hp = 0;
             player.Dir = MoveDir.Stop;
+            player.Buffs.Clear();
             player.MoveDirty = true;
             ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) bị Thiên Kiếp đánh chết ở {Def.Id}");
             Broadcast(PacketCodec.Encode(Op.Death, 0, nowMs,
@@ -433,6 +518,13 @@ namespace Game.Server.World
 
         private void Heal(Combatant target, long amount)
         {
+            int healModBp = target.Buffs.StatModBp("HEAL_RECV");
+            if (healModBp != 0)
+            {
+                int factorBp = Math.Max(0, StatBlock.BaseBp + healModBp);
+                amount = amount * factorBp / StatBlock.BaseBp;
+            }
+
             long healed = Math.Min(amount, target.HpMax - target.Hp);
             if (healed <= 0)
             {
@@ -443,18 +535,171 @@ namespace Game.Server.World
             BroadcastDamage(target, target, healed, DamageKind.Hoi);
         }
 
-        private void RegenPlayers(long nowMs)
+        private void TickBuffs(Combatant target, long nowMs)
         {
-            foreach (PlayerEntity player in _players)
+            if (target.IsDead || target.Buffs.Active.Count == 0)
             {
-                // Trong kiếp không hồi máu tự nhiên (file 02 §3.3).
-                if (player.Untargetable || player.Hp >= player.HpMax)
+                return;
+            }
+
+            _dueBuffs.Clear();
+            _expiredBuffs.Clear();
+            target.Buffs.Tick(nowMs, _dueBuffs, _expiredBuffs);
+
+            for (int i = 0; i < _dueBuffs.Count; i++)
+            {
+                if (target.IsDead)
+                {
+                    break;
+                }
+
+                BuffInstance inst = _dueBuffs[i];
+                if (inst.Row == null
+                    || !string.Equals(inst.Row.TickLoai, "DMG_PCT_ATK", StringComparison.OrdinalIgnoreCase)
+                    || target.Immune)
                 {
                     continue;
                 }
 
-                int rateBp = player.InCombat(nowMs) ? RegenInCombatBp : RegenOutOfCombatBp;
-                Heal(player, Math.Max(1L, player.HpMax * rateBp / StatBlock.BaseBp));
+                int stacks = Math.Max(1, inst.Stacks);
+                long rawDamage = inst.SourceAtk * inst.ValueBp * stacks / StatBlock.BaseBp;
+                long damage = Math.Max(1L, rawDamage);
+                long applied = Math.Min(damage, target.Hp);
+                target.Hp -= applied;
+                target.LastCombatMs = nowMs;
+
+                Combatant killer = FindCombatant(inst.SourceId) ?? target;
+                BroadcastDamage(killer, target, damage, DamageKind.Dot);
+
+                if (target is MobEntity targetMob)
+                {
+                    MobBrain.OnDamaged(targetMob, killer, applied, nowMs);
+                }
+
+                if (target.IsDead)
+                {
+                    Kill(target, killer, nowMs);
+                }
+            }
+
+            for (int i = 0; i < _expiredBuffs.Count; i++)
+            {
+                BuffRow row = _expiredBuffs[i].Row;
+                if (row != null)
+                {
+                    BroadcastBuff(target.Id, row.Id, 0, 0, BuffOp.Remove, nowMs);
+                }
+            }
+        }
+
+        private Combatant FindCombatant(long id)
+        {
+            if (_playersById.TryGetValue(id, out PlayerEntity player))
+            {
+                return player;
+            }
+
+            if (_mobsById.TryGetValue(id, out MobEntity mob))
+            {
+                return mob;
+            }
+
+            return null;
+        }
+
+        private void RemoveZonesOfOwner(long ownerId)
+        {
+            for (int i = _zones.Count - 1; i >= 0; i--)
+            {
+                if (_zones[i].OwnerId == ownerId)
+                {
+                    _zones.RemoveAt(i);
+                }
+            }
+        }
+
+        private static StatBlock BuildEffectiveAttackerStats(Combatant src, int bonusBp)
+        {
+            int atkModBp = src.Buffs.StatModBp("ATK");
+            if (atkModBp == 0 && bonusBp == 0)
+            {
+                return src.Stats;
+            }
+
+            StatBlock clone = src.Stats.Clone();
+            if (atkModBp != 0)
+            {
+                int factorBp = Math.Max(0, StatBlock.BaseBp + atkModBp);
+                clone.Atk = Math.Max(0L, clone.Atk * factorBp / StatBlock.BaseBp);
+            }
+
+            if (bonusBp != 0)
+            {
+                clone.DmgUpBp += bonusBp;
+            }
+
+            return clone;
+        }
+
+        private static StatBlock BuildEffectiveDefenderStats(Combatant dst, bool ignoreDef, int boQuaThuBp)
+        {
+            int defModBp = dst.Buffs.StatModBp("DEF");
+            if (defModBp == 0 && !ignoreDef && boQuaThuBp <= 0)
+            {
+                return dst.Stats;
+            }
+
+            StatBlock clone = dst.Stats.Clone();
+            if (defModBp != 0)
+            {
+                int factorBp = Math.Max(0, StatBlock.BaseBp + defModBp);
+                clone.Def = Math.Max(0L, clone.Def * factorBp / StatBlock.BaseBp);
+            }
+
+            if (ignoreDef)
+            {
+                clone.Def = 0L;
+            }
+            else if (boQuaThuBp > 0)
+            {
+                int remainBp = Math.Max(0, StatBlock.BaseBp - boQuaThuBp);
+                clone.Def = clone.Def * remainBp / StatBlock.BaseBp;
+            }
+
+            return clone;
+        }
+
+        private void RegenPlayers(long nowMs)
+        {
+            foreach (PlayerEntity player in _players)
+            {
+                // Chết hoặc đang độ kiếp không hồi tự nhiên (file 02 §3.3).
+                if (player.Untargetable)
+                {
+                    continue;
+                }
+
+                bool inCombat = player.InCombat(nowMs);
+                if (player.Hp < player.HpMax)
+                {
+                    int hpRateBp = inCombat ? RegenInCombatBp : RegenOutOfCombatBp;
+                    Heal(player, Math.Max(1L, player.HpMax * hpRateBp / StatBlock.BaseBp));
+                }
+
+                if (player.Mp < player.MpMax)
+                {
+                    int mpRateBp = (inCombat ? MpRegenInCombatBp : MpRegenOutOfCombatBp) + player.MpRegenBonusBp;
+                    if (mpRateBp > 0)
+                    {
+                        long gain = Math.Max(1L, player.MpMax * mpRateBp / StatBlock.BaseBp);
+                        long nextMp = Math.Min(player.MpMax, player.Mp + gain);
+                        if (nextMp != player.Mp)
+                        {
+                            player.Mp = nextMp;
+                            player.Session.Send(Op.MpUpdate, 0, new MpUpdate { Mp = player.Mp, MpMax = player.MpMax });
+                        }
+                    }
+                }
             }
         }
 

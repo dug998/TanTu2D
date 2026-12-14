@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Text;
+using Game.Client.Data;
 using Game.Client.Rig;
+using Game.Client.Skill;
 using Game.Shared.Model;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
@@ -20,16 +24,44 @@ namespace Game.Client.World
         private const float RunThresholdTilesPerSec = 0.3f;
         private const float MobScale = 0.85f;
         private const int LabelSortingOrder = short.MaxValue - 2;
+        private const int BurnParticleSortingOffset = 22;
+        private const float BurnPixelSize = 1f / PlaceholderSprites.PixelsPerUnit;
+        private const float MillisecondsPerSecond = 1000f;
+
+        private const string BuffThieu = "BUFF_THIEU";
+        private const string BuffCham = "BUFF_CHAM";
+        private const string BuffDongBang = "BUFF_DONGBANG";
+        private const string BuffPhaGiap = "BUFF_PHAGIAP";
+        private const string BuffGiamHoi = "BUFF_GIAM_HOI";
+        private const string BuffMienKc = "BUFF_MIEN_KC";
 
         private static readonly Color MobTint = new Color(0.68f, 0.32f, 0.24f, 1f);
         private static readonly Color SelfHpColor = new Color(0.24f, 0.82f, 0.36f, 1f);
         private static readonly Color MobHpColor = new Color(0.88f, 0.24f, 0.22f, 1f);
         private static readonly Color OtherHpColor = new Color(0.26f, 0.58f, 0.96f, 1f);
+        private static readonly Color SlowTintMultiply = new Color(0.70f, 0.88f, 1f, 1f);
+        private static readonly Color FreezeTintMultiply = new Color(0.36f, 0.70f, 1f, 1f);
+        private static readonly Color BurnColorPrimary = new Color(1f, 0.416f, 0.165f, 1f);
+        private static readonly Color BurnColorSecondary = new Color(1f, 0.824f, 0.247f, 1f);
+
+        private struct ActiveBuff
+        {
+            public string Id;
+            public float ExpireAt;
+        }
+
+        private readonly List<ActiveBuff> _buffs = new List<ActiveBuff>(6);
+        private readonly StringBuilder _buffTextBuilder = new StringBuilder(32);
 
         private SpriteRenderer _shadow;
         private CharacterRig _rig;
         private RigAnimator _animator;
         private HealthBarView _healthBar;
+        private ParticleSystem _burnParticles;
+        private ParticleSystemRenderer _burnRenderer;
+        private Color _baseTint = Color.white;
+        private Vector2 _facingDir = Vector2.right;
+        private bool _frozenPaused;
         private Vector2 _animLastPos;
         private int _sortingOrder = int.MinValue;
         private TextMesh _label;
@@ -57,6 +89,7 @@ namespace Game.Client.World
         public bool IsDead { get; private set; }
         public bool IsDespawning { get; private set; }
         public int SortingOrder => _sortingOrder;
+        public Vector2 FacingDirection => _facingDir;
 
         public static EntityAvatar Create(Transform parent, EntityView view, bool isLocal, Vector2 mapSize)
         {
@@ -120,13 +153,77 @@ namespace Game.Client.World
         /// <summary>Quay mặt về phía vị trí mục tiêu.</summary>
         public void FaceToward(Vector2 worldTarget)
         {
-            float dx = worldTarget.x - Position.x;
+            Vector2 delta = worldTarget - Position;
+            if (delta.sqrMagnitude > 0.0001f)
+            {
+                _facingDir = delta.normalized;
+            }
+
+            float dx = delta.x;
             if (Mathf.Abs(dx) <= 0.001f || _rig == null)
             {
                 return;
             }
 
             _rig.SetFacingRight(dx > 0f);
+        }
+
+        /// <summary>Quay mặt theo vector hướng cho trước.</summary>
+        public void FaceDirection(Vector2 dir)
+        {
+            if (dir.sqrMagnitude <= 0.0001f)
+            {
+                return;
+            }
+
+            _facingDir = dir.normalized;
+            if (Mathf.Abs(_facingDir.x) > 0.001f && _rig != null)
+            {
+                _rig.SetFacingRight(_facingDir.x > 0f);
+            }
+        }
+
+        /// <summary>Cập nhật trạng thái buff/debuff trên thực thể từ gói BUFF_UPDATE.</summary>
+        public void ApplyBuffUpdate(BuffUpdate msg)
+        {
+            if (msg == null || string.IsNullOrEmpty(msg.BuffId))
+            {
+                return;
+            }
+
+            bool freezeRemoved = false;
+            int existingIndex = FindBuffIndex(msg.BuffId);
+
+            if (msg.Op == BuffOp.Remove)
+            {
+                if (existingIndex >= 0)
+                {
+                    freezeRemoved = string.Equals(msg.BuffId, BuffDongBang, StringComparison.Ordinal);
+                    _buffs.RemoveAt(existingIndex);
+                }
+            }
+            else
+            {
+                float expireAt = msg.RemainMs > 0
+                    ? Time.time + msg.RemainMs / MillisecondsPerSecond
+                    : float.PositiveInfinity;
+                var entry = new ActiveBuff { Id = msg.BuffId, ExpireAt = expireAt };
+                if (existingIndex >= 0)
+                {
+                    _buffs[existingIndex] = entry;
+                }
+                else
+                {
+                    _buffs.Add(entry);
+                }
+            }
+
+            if (freezeRemoved)
+            {
+                SkillVfx.Current?.PlayIceShatter(Position, _sortingOrder);
+            }
+
+            RefreshBuffVisuals();
         }
 
         /// <summary>Phát ngay clip Attack từ khung đầu (A1).</summary>
@@ -140,10 +237,10 @@ namespace Game.Client.World
             _animator.Play(RigClipNames.Attack, true);
         }
 
-        /// <summary>Phát clip Hurt nếu thực thể không đang vung tay hoặc đã chết.</summary>
+        /// <summary>Phát clip Hurt nếu thực thể không đang vung tay, không đóng băng và chưa chết.</summary>
         public void PlayHurtIfAllowed()
         {
-            if (_animator == null || IsDead || IsDespawning)
+            if (_animator == null || IsDead || IsDespawning || _frozenPaused)
             {
                 return;
             }
@@ -203,6 +300,7 @@ namespace Game.Client.World
         public void MarkDead()
         {
             IsDead = true;
+            ClearBuffs();
             SetHp(0);
             if (_animator != null)
             {
@@ -214,6 +312,7 @@ namespace Game.Client.World
         public void Revive(long hpAfter)
         {
             IsDead = false;
+            ClearBuffs();
             SetHp(hpAfter);
             ResetVisualFeedback();
             if (_animator != null)
@@ -268,6 +367,7 @@ namespace Game.Client.World
         {
             UpdateFlash();
             UpdateKnockback();
+            UpdateBuffs();
 
             if (IsDespawning)
             {
@@ -320,11 +420,13 @@ namespace Game.Client.World
                 {
                     // Quái tạm dùng rig người tô nâu đỏ và scale 0,85; đổi sang khuôn quái khi có tờ bộ phận.
                     _rig.transform.localScale = new Vector3(MobScale, MobScale, 1f);
-                    _rig.SetTint(MobTint);
+                    _baseTint = MobTint;
+                    _rig.SetTint(_baseTint);
                 }
                 else
                 {
-                    _rig.SetTint(ColorFor(view.Id, isLocal));
+                    _baseTint = ColorFor(view.Id, isLocal);
+                    _rig.SetTint(_baseTint);
                 }
             }
 
@@ -376,6 +478,11 @@ namespace Game.Client.World
             {
                 _rig.SetSortingBase(order);
             }
+
+            if (_burnRenderer != null)
+            {
+                _burnRenderer.sortingOrder = order + BurnParticleSortingOffset;
+            }
         }
 
         private void Face(byte dir)
@@ -384,6 +491,12 @@ namespace Game.Client.World
             if (dir == MoveDir.Stop)
             {
                 return;
+            }
+
+            Vec2 v = MoveDir.ToVector(dir);
+            if (v.LengthSquared > 0.0001f)
+            {
+                _facingDir = new Vector2(v.X, v.Y);
             }
 
             if (_rig != null)
@@ -509,6 +622,201 @@ namespace Game.Client.World
             {
                 _label.color = _labelBaseColor;
             }
+        }
+
+        private void UpdateBuffs()
+        {
+            if (_buffs.Count == 0)
+            {
+                return;
+            }
+
+            float now = Time.time;
+            bool changed = false;
+            bool freezeExpired = false;
+
+            for (int i = _buffs.Count - 1; i >= 0; i--)
+            {
+                if (now >= _buffs[i].ExpireAt)
+                {
+                    if (string.Equals(_buffs[i].Id, BuffDongBang, StringComparison.Ordinal))
+                    {
+                        freezeExpired = true;
+                    }
+
+                    _buffs.RemoveAt(i);
+                    changed = true;
+                }
+            }
+
+            if (changed)
+            {
+                if (freezeExpired)
+                {
+                    SkillVfx.Current?.PlayIceShatter(Position, _sortingOrder);
+                }
+
+                RefreshBuffVisuals();
+            }
+        }
+
+        private void ClearBuffs()
+        {
+            if (_buffs.Count == 0 && !_frozenPaused)
+            {
+                return;
+            }
+
+            _buffs.Clear();
+            RefreshBuffVisuals();
+        }
+
+        private int FindBuffIndex(string buffId)
+        {
+            for (int i = 0; i < _buffs.Count; i++)
+            {
+                if (string.Equals(_buffs[i].Id, buffId, StringComparison.Ordinal))
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        private void RefreshBuffVisuals()
+        {
+            bool hasBurn = false;
+            bool hasSlow = false;
+            bool hasFreeze = false;
+
+            _buffTextBuilder.Clear();
+            for (int i = 0; i < _buffs.Count; i++)
+            {
+                string id = _buffs[i].Id;
+                if (string.Equals(id, BuffThieu, StringComparison.Ordinal))
+                {
+                    hasBurn = true;
+                }
+                else if (string.Equals(id, BuffCham, StringComparison.Ordinal))
+                {
+                    hasSlow = true;
+                }
+                else if (string.Equals(id, BuffDongBang, StringComparison.Ordinal))
+                {
+                    hasFreeze = true;
+                }
+                else if (IsLabelBuff(id))
+                {
+                    if (_buffTextBuilder.Length > 0)
+                    {
+                        _buffTextBuilder.Append(" · ");
+                    }
+
+                    _buffTextBuilder.Append(ClientData.BuffName(id));
+                }
+            }
+
+            if (_rig != null)
+            {
+                if (hasFreeze)
+                {
+                    _rig.SetTint(_baseTint * FreezeTintMultiply);
+                }
+                else if (hasSlow)
+                {
+                    _rig.SetTint(_baseTint * SlowTintMultiply);
+                }
+                else
+                {
+                    _rig.SetTint(_baseTint);
+                }
+            }
+
+            if (hasFreeze && !_frozenPaused)
+            {
+                _frozenPaused = true;
+                _animator?.Pause();
+            }
+            else if (!hasFreeze && _frozenPaused)
+            {
+                _frozenPaused = false;
+                _animator?.Resume();
+            }
+
+            UpdateBurnParticles(hasBurn);
+            _healthBar?.SetBuffText(_buffTextBuilder.Length > 0 ? _buffTextBuilder.ToString() : "");
+        }
+
+        private void UpdateBurnParticles(bool active)
+        {
+            if (active)
+            {
+                if (_burnParticles == null)
+                {
+                    CreateBurnParticles();
+                }
+
+                if (_burnRenderer != null)
+                {
+                    _burnRenderer.sortingOrder = _sortingOrder + BurnParticleSortingOffset;
+                }
+
+                if (!_burnParticles.isPlaying)
+                {
+                    _burnParticles.Play();
+                }
+            }
+            else if (_burnParticles != null && _burnParticles.isPlaying)
+            {
+                _burnParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
+        }
+
+        private void CreateBurnParticles()
+        {
+            var go = new GameObject("vfx_BUFF_THIEU");
+            go.transform.SetParent(transform, false);
+            go.transform.localPosition = new Vector3(0f, 0.42f, 0f);
+
+            _burnParticles = go.AddComponent<ParticleSystem>();
+            _burnParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            ParticleSystem.MainModule main = _burnParticles.main;
+            main.loop = true;
+            main.playOnAwake = false;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.35f, 0.58f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.05f, 0.14f);
+            main.startSize = new ParticleSystem.MinMaxCurve(BurnPixelSize * 1.5f, BurnPixelSize * 2.5f);
+            main.startColor = new ParticleSystem.MinMaxGradient(BurnColorPrimary, BurnColorSecondary);
+            main.maxParticles = 20;
+
+            ParticleSystem.EmissionModule emission = _burnParticles.emission;
+            emission.rateOverTime = 14f;
+
+            ParticleSystem.ShapeModule shape = _burnParticles.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(0.45f, 0.45f, 0f);
+
+            ParticleSystem.VelocityOverLifetimeModule velocity = _burnParticles.velocityOverLifetime;
+            velocity.enabled = true;
+            velocity.space = ParticleSystemSimulationSpace.Local;
+            velocity.x = new ParticleSystem.MinMaxCurve(-0.08f, 0.08f);
+            velocity.y = new ParticleSystem.MinMaxCurve(0.45f, 0.85f);
+            velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+            _burnRenderer = _burnParticles.GetComponent<ParticleSystemRenderer>();
+            _burnRenderer.sharedMaterial = SkillVfxMaterials.GetAdditiveMaterial();
+            _burnRenderer.sortingOrder = _sortingOrder + BurnParticleSortingOffset;
+        }
+
+        private static bool IsLabelBuff(string id)
+        {
+            return string.Equals(id, BuffPhaGiap, StringComparison.Ordinal)
+                || string.Equals(id, BuffGiamHoi, StringComparison.Ordinal)
+                || string.Equals(id, BuffMienKc, StringComparison.Ordinal);
         }
 
         private static bool IsActionClip(string clip)

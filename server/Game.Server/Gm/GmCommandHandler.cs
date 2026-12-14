@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using Game.Server.Data;
@@ -8,6 +9,7 @@ using Game.Server.World;
 using Game.Shared.Cultivation;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
+using Game.Shared.Skill;
 
 namespace Game.Server.Gm
 {
@@ -18,7 +20,7 @@ namespace Game.Server.Gm
     public sealed class GmCommandHandler
     {
         private const string Tag = "GM";
-        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /tuvi <tên> <số> · /hoi <tên> · /kick <tên> · /seed";
+        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /tuvi <tên> <số> · /hoi <tên> · /mp <tên> · /phai <tên> <KIM|HOA|THUY|NONE> · /kick <tên> · /seed";
 
         private readonly GameWorld _world;
 
@@ -55,6 +57,10 @@ namespace Game.Server.Gm
                     return GiveTuVi(args);
                 case "/hoi":
                     return HealFull(args);
+                case "/mp":
+                    return HealMp(args);
+                case "/phai":
+                    return SetSect(args);
                 case "/kick":
                     return Kick(args);
                 case "/seed":
@@ -138,6 +144,58 @@ namespace Game.Server.Gm
             return $"{target.Name} hồi đầy {target.HpMax} HP";
         }
 
+        private string HealMp(string[] args)
+        {
+            if (args.Length < 2 || !_world.TryFindPlayer(args[1], out PlayerEntity target))
+            {
+                return "Dùng: /mp <tên online>";
+            }
+
+            if (target.IsDead || target.Kiep != null)
+            {
+                return $"{target.Name} đang chết hoặc đang độ kiếp";
+            }
+
+            target.Mp = target.MpMax;
+            target.Session.Send(Op.MpUpdate, 0, new MpUpdate { Mp = target.Mp, MpMax = target.MpMax });
+            return $"{target.Name} hồi đầy {target.MpMax} MP";
+        }
+
+        private string SetSect(string[] args)
+        {
+            if (args.Length < 3)
+            {
+                return "Dùng: /phai <tên> <KIM|HOA|THUY|NONE>";
+            }
+
+            if (!_world.TryFindPlayer(args[1], out PlayerEntity target))
+            {
+                return $"Không thấy {args[1]} online";
+            }
+
+            string raw = args[2].Trim().ToUpperInvariant();
+            string sectId;
+            if (raw == "NONE")
+            {
+                sectId = null;
+            }
+            else
+            {
+                sectId = raw.StartsWith("SECT_", StringComparison.Ordinal) ? raw : $"SECT_{raw}";
+            }
+
+            string error = _world.ApplySectChoice(target, sectId, enforcePlayerRules: false, ClientSession.NowMs(), out SectChooseOk ok);
+            if (error != null)
+            {
+                return $"Không thể đặt phái {args[2]}: {error}";
+            }
+
+            target.Session.SendOk(Op.SectChoose, 0, ok);
+            return string.IsNullOrEmpty(sectId)
+                ? $"{target.Name} đã bỏ phái"
+                : $"{target.Name} → {sectId} ({ok.Skills.Length} chiêu)";
+        }
+
         private string SetLevel(string[] args)
         {
             if (args.Length < 3 || !int.TryParse(args[2], out int level))
@@ -161,9 +219,17 @@ namespace Game.Server.Gm
             state.TichTru = 0;
             state.PhaChuongTichLuyBp = 0;
             state.KiepThatBai = 0;
+            var learned = new List<SkillRow>();
+            PlayerSkills.SyncLearned(_world.Data, target, learned);
             PlayerProgress.ApplyLevelStats(_world.Data, target);
             target.SaveDirty = true;
             PlayerProgress.SendCultivation(_world.Data, target, 0);
+            target.Session.Send(Op.MpUpdate, 0, new MpUpdate { Mp = target.Mp, MpMax = target.MpMax });
+            if (learned.Count > 0)
+            {
+                PlayerSkills.NotifyNewSkills(_world.Data, target, learned, ClientSession.NowMs());
+            }
+
             return $"{target.Name} → cấp {level} ({stats.RealmId})";
         }
 

@@ -136,6 +136,13 @@ namespace Game.Server.Net
                     _world.Post(() => _world.Attack(session, seq, targetId));
                     return;
                 }
+                case Op.Cast:
+                {
+                    CastReq req = PacketCodec.ReadBody<CastReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.Cast(session, seq, req));
+                    return;
+                }
                 case Op.Revive:
                 {
                     ReviveMode mode = PacketCodec.ReadBody<ReviveReq>(body).Mode;
@@ -179,6 +186,13 @@ namespace Game.Server.Net
                     KiepPick pick = PacketCodec.ReadBody<KiepPick>(body);
                     int seq = header.Seq;
                     _world.Post(() => _world.KiepPick(session, seq, pick.Wave, pick.CardIndex));
+                    return;
+                }
+                case Op.SectChoose:
+                {
+                    SectChooseReq req = PacketCodec.ReadBody<SectChooseReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.SectChoose(session, seq, req));
                     return;
                 }
                 case Op.GmCommand:

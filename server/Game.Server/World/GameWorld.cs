@@ -25,6 +25,7 @@ namespace Game.Server.World
         private const string Tag = "THE_GIOI";
         private const byte DefaultChannel = 1;
         private const string CombatRngSystem = "CHIEN_DAU";
+        private const string SectChooseMapId = "MAP_002";
 
         private readonly ConcurrentQueue<Action> _inbox = new ConcurrentQueue<Action>();
         private readonly Dictionary<string, MapInstance> _maps = new Dictionary<string, MapInstance>();
@@ -123,6 +124,7 @@ namespace Game.Server.World
 
             if (_recentLeaves.Remove(record.PlayerId, out PlayerSave last))
             {
+                record.SectId = last.SectId;
                 record.MapId = last.MapId;
                 record.X = last.X;
                 record.Y = last.Y;
@@ -131,6 +133,18 @@ namespace Game.Server.World
                 record.Cultivation.TichTru = last.TichTru;
                 record.Cultivation.PhaChuongTichLuyBp = last.PhaChuongTichLuyBp;
                 record.Cultivation.KiepThatBai = last.KiepThatBai;
+                if (last.ClearSkills)
+                {
+                    record.Skills.Clear();
+                }
+
+                if (last.Skills != null)
+                {
+                    foreach (KeyValuePair<string, int> pair in last.Skills)
+                    {
+                        record.Skills[pair.Key] = pair.Value;
+                    }
+                }
             }
 
             if (!_data.TryGetMap(record.MapId, out MapDef def))
@@ -164,6 +178,8 @@ namespace Game.Server.World
             KiepFlow.FinishNow(_data, player, ClientSession.NowMs());
             _players.Remove(player.Id);
             PlayerSave save = player.ToSave();
+            player.SaveDirty = false;
+            player.SkillsDirty = false;
             player.Map?.Remove(player, DespawnReason.Leave);
             session.PlayerId = 0;
             _recentLeaves[save.PlayerId] = save;
@@ -202,6 +218,21 @@ namespace Game.Server.World
                 session.SendOk(Op.Attack, seq, null);
             }
             else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói CAST: thi triển kỹ năng.</summary>
+        public void Cast(ClientSession session, int seq, CastReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player) || player.Map == null)
+            {
+                return;
+            }
+
+            string error = SkillFlow.Cast(player.Map, _data, player, req, ClientSession.NowMs(), seq);
+            if (error != null)
             {
                 session.SendError(seq, error);
             }
@@ -260,8 +291,10 @@ namespace Game.Server.World
                 return;
             }
 
+            PlayerSave save = player.ToSave();
             player.SaveDirty = false;
-            SaveAsync(new List<PlayerSave> { player.ToSave() });
+            player.SkillsDirty = false;
+            SaveAsync(new List<PlayerSave> { save });
             session.SendOk(Op.PhaChuongDo, seq, result);
         }
 
@@ -311,6 +344,128 @@ namespace Game.Server.World
             {
                 session.SendOk(Op.KiepPick, seq, null);
             }
+        }
+
+        /// <summary>Gói SECT_CHOOSE: chọn tông phái tại bàn tuyển (MAP_002).</summary>
+        public void SectChoose(ClientSession session, int seq, SectChooseReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            string sectId = (req?.SectId ?? "").Trim();
+            string error = ApplySectChoice(player, sectId, enforcePlayerRules: true, ClientSession.NowMs(), out SectChooseOk ok);
+            if (error == null)
+            {
+                session.SendOk(Op.SectChoose, seq, ok);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>
+        /// Áp chọn/đổi/bỏ phái cho nhân vật (dùng chung cho SECT_CHOOSE và GM /phai). Trả mã lỗi, null = thành công.
+        /// </summary>
+        public string ApplySectChoice(PlayerEntity player, string sectId, bool enforcePlayerRules, long nowMs, out SectChooseOk ok)
+        {
+            ok = null;
+            if (enforcePlayerRules)
+            {
+                if (player.IsDead)
+                {
+                    return ErrorCode.KhongHopLe;
+                }
+
+                if (player.Kiep != null)
+                {
+                    return ErrorCode.KiepDangDien;
+                }
+
+                if (!string.IsNullOrEmpty(player.Record.SectId))
+                {
+                    return ErrorCode.DaCoPhai;
+                }
+
+                if (!_data.Skills.IsLayer1Sect(sectId))
+                {
+                    return ErrorCode.PhaiChuaMo;
+                }
+
+                if (player.Map == null || !string.Equals(player.Map.Def.Id, SectChooseMapId, StringComparison.Ordinal))
+                {
+                    return ErrorCode.XaBanTuyen;
+                }
+            }
+            else if (!string.IsNullOrEmpty(sectId) && !_data.Skills.IsLayer1Sect(sectId))
+            {
+                return ErrorCode.PhaiChuaMo;
+            }
+
+            string previousSect = player.Record.SectId;
+            bool clearSkillsInDb = false;
+            if (string.IsNullOrEmpty(sectId))
+            {
+                player.Record.SectId = null;
+                player.SkillLevels.Clear();
+                player.SkillReadyMs.Clear();
+                player.SkillsDirty = false;
+                clearSkillsInDb = true;
+            }
+            else
+            {
+                if (!string.IsNullOrEmpty(previousSect) && !string.Equals(previousSect, sectId, StringComparison.Ordinal))
+                {
+                    player.SkillLevels.Clear();
+                    player.SkillReadyMs.Clear();
+                    clearSkillsInDb = true;
+                }
+
+                player.Record.SectId = sectId;
+            }
+
+            ApplySect(player, player.Record.SectId);
+            if (!string.IsNullOrEmpty(player.Record.SectId))
+            {
+                PlayerSkills.SyncLearned(_data, player);
+            }
+
+            PlayerProgress.ApplyLevelStats(_data, player);
+            player.SaveDirty = true;
+
+            if (clearSkillsInDb)
+            {
+                PlayerSave save = player.ToSave(clearSkills: true);
+                player.SaveDirty = false;
+                player.SkillsDirty = false;
+                SaveAsync(new List<PlayerSave> { save });
+            }
+
+            if (player.Map != null)
+            {
+                player.Map.Broadcast(PacketCodec.Encode(Op.EntitySpawn, 0, nowMs, new EntitySpawn { Entity = player.ToView() }));
+            }
+
+            ok = new SectChooseOk
+            {
+                SectId = player.Record.SectId ?? "",
+                Skills = PlayerSkills.BuildSlots(_data, player, nowMs),
+                Mp = player.Mp,
+                MpMax = player.MpMax
+            };
+
+            if (string.IsNullOrEmpty(player.Record.SectId))
+            {
+                ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) bỏ phái");
+            }
+            else
+            {
+                ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) gia nhập {player.Record.SectId} · {ok.Skills.Length} chiêu");
+            }
+
+            return null;
         }
 
         public bool TryFindPlayer(string name, out PlayerEntity found)
@@ -365,6 +520,7 @@ namespace Game.Server.World
                     finished = true;
                     _kiepDone.Add(player.ToSave());
                     player.SaveDirty = false;
+                    player.SkillsDirty = false;
                 }
             }
 
@@ -377,24 +533,43 @@ namespace Game.Server.World
 
         private PlayerEntity CreatePlayer(ClientSession session, PlayerRecord record)
         {
-            var player = new PlayerEntity(session, record) { Speed = _data.SpeedForSect(record.SectId) };
-            if (_data.TryGetSect(record.SectId, out SectDef sect))
-            {
-                player.Element = sect.Element;
-                player.AttackRange = sect.Ranged ? PlayerEntity.RangedRange : PlayerEntity.MeleeRange;
-                player.NormalAttackBp = sect.NormalAttackBp;
-            }
+            var player = new PlayerEntity(session, record);
+            ApplySect(player, record.SectId);
+            PlayerSkills.SyncLearned(_data, player);
 
             player.Hp = record.Hp;
+            player.Mp = record.Mp;
             PlayerProgress.ApplyLevelStats(_data, player);
 
-            // HP chưa lưu DB (lưu cùng túi đồ ở M3); vào game với HP hỏng/0 thì cho đầy.
+            // HP/MP chưa lưu DB (lưu cùng túi đồ ở M3); vào game với HP/MP hỏng/0 thì cho đầy.
             if (player.Hp <= 0)
             {
                 player.Hp = player.HpMax;
             }
 
+            if (player.Mp <= 0)
+            {
+                player.Mp = player.MpMax;
+            }
+
             return player;
+        }
+
+        private void ApplySect(PlayerEntity player, string sectId)
+        {
+            player.Speed = _data.SpeedForSect(sectId);
+            if (_data.TryGetSect(sectId, out SectDef sect))
+            {
+                player.Element = sect.Element;
+                player.AttackRange = sect.Ranged ? PlayerEntity.RangedRange : PlayerEntity.MeleeRange;
+                player.NormalAttackBp = sect.NormalAttackBp;
+            }
+            else
+            {
+                player.Element = Element.None;
+                player.AttackRange = PlayerEntity.MeleeRange;
+                player.NormalAttackBp = StatBlock.BaseBp;
+            }
         }
 
         private MapInstance GetOrCreateMap(MapDef def)
@@ -409,7 +584,7 @@ namespace Game.Server.World
             return map;
         }
 
-        private static EnterOk BuildEnterOk(PlayerEntity player, MapInstance map)
+        private EnterOk BuildEnterOk(PlayerEntity player, MapInstance map)
         {
             PlayerRecord r = player.Record;
             return new EnterOk
@@ -423,7 +598,10 @@ namespace Game.Server.World
                     Sect = r.SectId,
                     Level = (byte)r.Level,
                     TuVi = r.TuVi,
-                    SpeedTilesPerSec = player.Speed
+                    SpeedTilesPerSec = player.Speed,
+                    Mp = player.Mp,
+                    MpMax = player.MpMax,
+                    Skills = PlayerSkills.BuildSlots(_data, player, ClientSession.NowMs())
                 },
                 Map = new MapEnter { MapId = map.Def.Id, Channel = map.Channel, X = player.X, Y = player.Y }
             };
@@ -449,10 +627,11 @@ namespace Game.Server.World
             var saves = new List<PlayerSave>();
             foreach (PlayerEntity player in _players.Values)
             {
-                if (player.SaveDirty)
+                if (player.SaveDirty || player.SkillsDirty)
                 {
-                    player.SaveDirty = false;
                     saves.Add(player.ToSave());
+                    player.SaveDirty = false;
+                    player.SkillsDirty = false;
                 }
             }
 
@@ -472,10 +651,17 @@ namespace Game.Server.World
 
         private void SaveAllNow()
         {
+            if (_store == null)
+            {
+                return;
+            }
+
             var saves = new List<PlayerSave>(_recentLeaves.Values);
             foreach (PlayerEntity player in _players.Values)
             {
                 saves.Add(player.ToSave());
+                player.SaveDirty = false;
+                player.SkillsDirty = false;
             }
 
             try
@@ -491,7 +677,7 @@ namespace Game.Server.World
 
         private void SaveAsync(List<PlayerSave> saves)
         {
-            if (saves.Count == 0)
+            if (_store == null || saves.Count == 0)
             {
                 return;
             }

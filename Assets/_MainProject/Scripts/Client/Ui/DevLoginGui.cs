@@ -30,12 +30,23 @@ namespace Game.Client.Ui
         private readonly GmConsoleGui _gm = new GmConsoleGui();
         private readonly CultivationGui _cultivation = new CultivationGui();
         private readonly KiepGui _kiep = new KiepGui();
+        private readonly SkillBarGui _skillBar = new SkillBarGui();
+        private readonly SectGui _sect = new SectGui();
 
         private void Start()
         {
             _world = FindFirstObjectByType<WorldView>();
             _user = PlayerPrefs.GetString("tantu.user", "");
             _host = PlayerPrefs.GetString("tantu.host", "127.0.0.1");
+        }
+
+        private void Update()
+        {
+            GameSession session = GameSession.Instance;
+            if (session != null && session.Phase == SessionPhase.InWorld && _world != null)
+            {
+                _sect.Tick(_world);
+            }
         }
 
         private void OnGUI()
@@ -168,13 +179,25 @@ namespace Game.Client.Ui
                 GUI.Label(new Rect(12f, 36f, 900f, 28f), session.Message);
             }
 
+            var gmRect = new Rect(12f, RefHeight - 76f, 460f, 68f);
+            if (Event.current.type == EventType.MouseDown && !gmRect.Contains(Event.current.mousePosition))
+            {
+                GUIUtility.keyboardControl = 0;
+            }
+
             if (_world != null)
             {
                 _cultivation.Draw(new Rect(12f, 64f, 620f, 120f), _world);
+                _skillBar.Draw(_world);
+                _sect.Draw(_world);
                 _kiep.Draw(_world);
             }
 
-            _gm.Draw(new Rect(12f, RefHeight - 76f, 520f, 68f));
+            _gm.Draw(gmRect);
+            if (_world != null)
+            {
+                _world.SetTypingGm(GUIUtility.keyboardControl != 0);
+            }
 
             if (_world != null && _world.IsSelfDead)
             {

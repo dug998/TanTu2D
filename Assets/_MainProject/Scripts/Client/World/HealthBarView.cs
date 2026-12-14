@@ -10,14 +10,21 @@ namespace Game.Client.World
         private const float BarWidth = 0.8f;
         private const float BarHeight = 6f / PlaceholderSprites.PixelsPerUnit;
         private const float BorderPixels = 1f / PlaceholderSprites.PixelsPerUnit;
+        private const float BuffLabelOffsetY = -0.07f;
+        private const float BuffLabelCharSize = 0.036f;
+        private const int BuffLabelFontSize = 36;
         private const int BackgroundOrder = short.MaxValue - 4;
         private const int FillOrder = short.MaxValue - 3;
+        private const int BuffLabelOrder = short.MaxValue - 2;
 
         private static readonly Color BackgroundColor = new Color(0.10f, 0.10f, 0.12f, 0.88f);
+        private static readonly Color BuffLabelColor = new Color(1f, 0.92f, 0.62f, 1f);
 
         private SpriteRenderer _background;
         private SpriteRenderer _fill;
+        private TextMesh _buffLabel;
         private Color _fillBaseColor;
+        private string _cachedBuffText = "";
         private float _ratio = 1f;
         private float _alpha = 1f;
 
@@ -38,6 +45,29 @@ namespace Game.Client.World
         {
             _ratio = hpMax > 0 ? Mathf.Clamp01((float)hp / hpMax) : 1f;
             ApplyFillWidth();
+        }
+
+        /// <summary>Cập nhật chữ trạng thái nhỏ dưới thanh máu (chỉ đổi khi chuỗi thật sự khác).</summary>
+        public void SetBuffText(string text)
+        {
+            string normalized = text ?? "";
+            if (string.Equals(_cachedBuffText, normalized, System.StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            _cachedBuffText = normalized;
+            if (_buffLabel == null)
+            {
+                return;
+            }
+
+            bool hasText = normalized.Length > 0;
+            _buffLabel.gameObject.SetActive(hasText);
+            if (hasText)
+            {
+                _buffLabel.text = normalized;
+            }
         }
 
         /// <summary>Đặt độ mờ cho cả nền và phần máu (dùng khi quái chết mờ dần).</summary>
@@ -64,6 +94,23 @@ namespace Game.Client.World
             _fill = fillGo.AddComponent<SpriteRenderer>();
             _fill.sprite = PlaceholderSprites.WhitePixelLeft;
             _fill.sortingOrder = FillOrder;
+
+            var buffGo = new GameObject("trang_thai");
+            buffGo.transform.SetParent(transform, false);
+            buffGo.transform.localPosition = new Vector3(0f, BuffLabelOffsetY, 0f);
+            _buffLabel = buffGo.AddComponent<TextMesh>();
+            _buffLabel.anchor = TextAnchor.UpperCenter;
+            _buffLabel.alignment = TextAlignment.Center;
+            _buffLabel.characterSize = BuffLabelCharSize;
+            _buffLabel.fontSize = BuffLabelFontSize;
+            _buffLabel.color = BuffLabelColor;
+            MeshRenderer buffRenderer = _buffLabel.GetComponent<MeshRenderer>();
+            if (buffRenderer != null)
+            {
+                buffRenderer.sortingOrder = BuffLabelOrder;
+            }
+
+            buffGo.SetActive(false);
 
             ApplyFillWidth();
             ApplyColors();
@@ -93,6 +140,13 @@ namespace Game.Client.World
                 Color fg = _fillBaseColor;
                 fg.a *= _alpha;
                 _fill.color = fg;
+            }
+
+            if (_buffLabel != null)
+            {
+                Color bc = BuffLabelColor;
+                bc.a *= _alpha;
+                _buffLabel.color = bc;
             }
         }
     }

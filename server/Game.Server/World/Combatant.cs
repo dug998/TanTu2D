@@ -1,6 +1,7 @@
 using Game.Shared.Combat;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
+using Game.Shared.Skill;
 
 namespace Game.Server.World
 {
@@ -35,6 +36,9 @@ namespace Game.Server.World
 
         public long Hp { get; set; }
         public long HpMax { get; set; }
+        public long Mp { get; set; }
+        public long MpMax { get; set; }
+        public BuffSet Buffs { get; } = new BuffSet();
         public StatBlock Stats { get; set; }
         public int Level { get; set; }
 

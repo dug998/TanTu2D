@@ -20,5 +20,12 @@ namespace Game.Shared.Net
         public const string KhongHopLe = "KHONG_HOP_LE";
         public const string LoiMayChu = "LOI_MAY_CHU";
         public const string KiepDangDien = "KIEP_DANG_DIEN";
+        public const string HoiChieu = "HOI_CHIEU";
+        public const string ThieuLinhLuc = "THIEU_LINH_LUC";
+        public const string BiKhongChe = "BI_KHONG_CHE";
+        public const string ChuaHocChieu = "CHUA_HOC_CHIEU";
+        public const string DaCoPhai = "DA_CO_PHAI";
+        public const string PhaiChuaMo = "PHAI_CHUA_MO";
+        public const string XaBanTuyen = "XA_BAN_TUYEN";
     }
 }

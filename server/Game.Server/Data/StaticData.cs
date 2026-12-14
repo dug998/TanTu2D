@@ -30,6 +30,9 @@ namespace Game.Server.Data
         /// <summary>Thiên Kiếp: thien_kiep + thien_kiep_the + effect EF_TK_*.</summary>
         public KiepData Kiep { get; } = new KiepData();
 
+        /// <summary>Kỹ năng, hiệu ứng, buff và tập nội dung lớp 1.</summary>
+        public SkillData Skills { get; } = new SkillData();
+
         public int MapCount => _maps.Count;
         public int MobCount => _mobs.Count;
 
@@ -142,6 +145,7 @@ namespace Game.Server.Data
             }
 
             await data.Kiep.LoadAsync(connection);
+            await data.Skills.LoadAsync(connection);
 
             const string mobSql = "SELECT mob_id, map_id, level, he, ai_profile, hp, cong, thu, tu_vi, kich_thuoc_bp, _ten FROM mob";
             await using (var cmd = new MySqlCommand(mobSql, connection))

@@ -168,6 +168,221 @@ namespace Game.Tests
         }
 
         [Fact]
+        public void RoundTrip_SkillMessages_PreserveAllFields()
+        {
+            var castReq = new CastReq
+            {
+                SkillId = "SKL_KIEM_01",
+                TargetId = 8_000_000_042L,
+                X = 15.5f,
+                Y = 27.25f,
+                Seq = 42
+            };
+            CastReq gotCastReq = DecodeRoundTrip(Op.Cast, castReq);
+            Assert.Equal(castReq.SkillId, gotCastReq.SkillId);
+            Assert.Equal(castReq.TargetId, gotCastReq.TargetId);
+            Assert.Equal(castReq.X, gotCastReq.X);
+            Assert.Equal(castReq.Y, gotCastReq.Y);
+            Assert.Equal(castReq.Seq, gotCastReq.Seq);
+
+            var castOk = new CastOk
+            {
+                Seq = 42,
+                SkillId = "SKL_KIEM_01",
+                CdMs = 3500,
+                Mp = 1_250_000_000L,
+                MpMax = 2_000_000_000L
+            };
+            CastOk gotCastOk = DecodeRoundTrip(Op.Ok(Op.Cast), castOk);
+            Assert.Equal(castOk.Seq, gotCastOk.Seq);
+            Assert.Equal(castOk.SkillId, gotCastOk.SkillId);
+            Assert.Equal(castOk.CdMs, gotCastOk.CdMs);
+            Assert.Equal(castOk.Mp, gotCastOk.Mp);
+            Assert.Equal(castOk.MpMax, gotCastOk.MpMax);
+
+            var castStart = new CastStart
+            {
+                CasterId = 1_000_000_001L,
+                SkillId = "SKL_KIEM_03",
+                TargetId = 8_000_000_042L,
+                FromX = 10.25f,
+                FromY = 20.5f,
+                ToX = 18.75f,
+                ToY = 24.125f,
+                DirX = 0.8f,
+                DirY = 0.6f,
+                CastMs = 600,
+                HitDelayMs = 250
+            };
+            CastStart gotCastStart = DecodeRoundTrip(Op.CastStart, castStart);
+            Assert.Equal(castStart.CasterId, gotCastStart.CasterId);
+            Assert.Equal(castStart.SkillId, gotCastStart.SkillId);
+            Assert.Equal(castStart.TargetId, gotCastStart.TargetId);
+            Assert.Equal(castStart.FromX, gotCastStart.FromX);
+            Assert.Equal(castStart.FromY, gotCastStart.FromY);
+            Assert.Equal(castStart.ToX, gotCastStart.ToX);
+            Assert.Equal(castStart.ToY, gotCastStart.ToY);
+            Assert.Equal(castStart.DirX, gotCastStart.DirX);
+            Assert.Equal(castStart.DirY, gotCastStart.DirY);
+            Assert.Equal(castStart.CastMs, gotCastStart.CastMs);
+            Assert.Equal(castStart.HitDelayMs, gotCastStart.HitDelayMs);
+
+            var buffCases = new[]
+            {
+                new BuffUpdate
+                {
+                    EntityId = 8_000_000_042L,
+                    BuffId = "BUF_CHOANG",
+                    Stack = 1,
+                    RemainMs = 2000,
+                    Op = BuffOp.Add
+                },
+                new BuffUpdate
+                {
+                    EntityId = 8_000_000_042L,
+                    BuffId = "BUF_TRUNG_DOC",
+                    Stack = 3,
+                    RemainMs = 5000,
+                    Op = BuffOp.Refresh
+                },
+                new BuffUpdate
+                {
+                    EntityId = 8_000_000_042L,
+                    BuffId = "BUF_CHOANG",
+                    Stack = 0,
+                    RemainMs = 0,
+                    Op = BuffOp.Remove
+                }
+            };
+            for (int i = 0; i < buffCases.Length; i++)
+            {
+                BuffUpdate sentBuff = buffCases[i];
+                BuffUpdate gotBuff = DecodeRoundTrip(Op.BuffUpdate, sentBuff);
+                Assert.Equal(sentBuff.EntityId, gotBuff.EntityId);
+                Assert.Equal(sentBuff.BuffId, gotBuff.BuffId);
+                Assert.Equal(sentBuff.Stack, gotBuff.Stack);
+                Assert.Equal(sentBuff.RemainMs, gotBuff.RemainMs);
+                Assert.Equal(sentBuff.Op, gotBuff.Op);
+            }
+
+            var mpUpdate = new MpUpdate
+            {
+                Mp = 3_400_000_000L,
+                MpMax = 5_000_000_000L
+            };
+            MpUpdate gotMp = DecodeRoundTrip(Op.MpUpdate, mpUpdate);
+            Assert.Equal(mpUpdate.Mp, gotMp.Mp);
+            Assert.Equal(mpUpdate.MpMax, gotMp.MpMax);
+
+            var sectReq = new SectChooseReq
+            {
+                SectId = "SECT_KIEM"
+            };
+            SectChooseReq gotSectReq = DecodeRoundTrip(Op.SectChoose, sectReq);
+            Assert.Equal(sectReq.SectId, gotSectReq.SectId);
+
+            var sectOk = new SectChooseOk
+            {
+                SectId = "SECT_KIEM",
+                Skills = new[]
+                {
+                    new SkillSlot { SkillId = "SKL_KIEM_01", Level = 1, CdRemainMs = 0 },
+                    new SkillSlot { SkillId = "SKL_KIEM_02", Level = 3, CdRemainMs = 1800 }
+                },
+                Mp = 500L,
+                MpMax = 500L
+            };
+            SectChooseOk gotSectOk = DecodeRoundTrip(Op.Ok(Op.SectChoose), sectOk);
+            Assert.Equal(sectOk.SectId, gotSectOk.SectId);
+            Assert.Equal(2, gotSectOk.Skills.Length);
+            Assert.Equal("SKL_KIEM_01", gotSectOk.Skills[0].SkillId);
+            Assert.Equal((byte)1, gotSectOk.Skills[0].Level);
+            Assert.Equal(0, gotSectOk.Skills[0].CdRemainMs);
+            Assert.Equal("SKL_KIEM_02", gotSectOk.Skills[1].SkillId);
+            Assert.Equal((byte)3, gotSectOk.Skills[1].Level);
+            Assert.Equal(1800, gotSectOk.Skills[1].CdRemainMs);
+            Assert.Equal(sectOk.Mp, gotSectOk.Mp);
+            Assert.Equal(sectOk.MpMax, gotSectOk.MpMax);
+
+            SectChooseOk gotEmptySectOk = DecodeRoundTrip(Op.Ok(Op.SectChoose), new SectChooseOk
+            {
+                SectId = "SECT_DAO",
+                Skills = null,
+                Mp = 100L,
+                MpMax = 200L
+            });
+            Assert.Equal("SECT_DAO", gotEmptySectOk.SectId);
+            Assert.Empty(gotEmptySectOk.Skills);
+            Assert.Equal(100L, gotEmptySectOk.Mp);
+            Assert.Equal(200L, gotEmptySectOk.MpMax);
+
+            var player = new PlayerInfo
+            {
+                Id = 9_000_000_007L,
+                Name = "Hàn Lập",
+                Gender = Gender.M,
+                HairColor = 2,
+                Sect = "SECT_KIEM",
+                Level = 15,
+                TuVi = 123_456_789L,
+                SpeedTilesPerSec = 5.25f,
+                Mp = 850L,
+                MpMax = 1200L,
+                Skills = new[]
+                {
+                    new SkillSlot { SkillId = "SKL_KIEM_01", Level = 5, CdRemainMs = 0 },
+                    new SkillSlot { SkillId = "SKL_KIEM_04", Level = 2, CdRemainMs = 4200 }
+                }
+            };
+            PlayerInfo gotPlayer = DecodeRoundTrip(Op.EnterOk, player);
+            Assert.Equal(player.Id, gotPlayer.Id);
+            Assert.Equal(player.Name, gotPlayer.Name);
+            Assert.Equal(player.Gender, gotPlayer.Gender);
+            Assert.Equal(player.HairColor, gotPlayer.HairColor);
+            Assert.Equal(player.Sect, gotPlayer.Sect);
+            Assert.Equal(player.Level, gotPlayer.Level);
+            Assert.Equal(player.TuVi, gotPlayer.TuVi);
+            Assert.Equal(player.SpeedTilesPerSec, gotPlayer.SpeedTilesPerSec);
+            Assert.Equal(player.Mp, gotPlayer.Mp);
+            Assert.Equal(player.MpMax, gotPlayer.MpMax);
+            Assert.Equal(2, gotPlayer.Skills.Length);
+            Assert.Equal("SKL_KIEM_01", gotPlayer.Skills[0].SkillId);
+            Assert.Equal((byte)5, gotPlayer.Skills[0].Level);
+            Assert.Equal(0, gotPlayer.Skills[0].CdRemainMs);
+            Assert.Equal("SKL_KIEM_04", gotPlayer.Skills[1].SkillId);
+            Assert.Equal((byte)2, gotPlayer.Skills[1].Level);
+            Assert.Equal(4200, gotPlayer.Skills[1].CdRemainMs);
+
+            var playerNullSkills = new PlayerInfo
+            {
+                Id = 9_000_000_008L,
+                Name = "Tán Tu",
+                Gender = Gender.F,
+                HairColor = 0,
+                Sect = "",
+                Level = 1,
+                TuVi = 0L,
+                SpeedTilesPerSec = 4.0f,
+                Mp = 100L,
+                MpMax = 100L,
+                Skills = null
+            };
+            PlayerInfo gotNullSkills = DecodeRoundTrip(Op.EnterOk, playerNullSkills);
+            Assert.Equal(playerNullSkills.Id, gotNullSkills.Id);
+            Assert.Equal(playerNullSkills.Name, gotNullSkills.Name);
+            Assert.Equal(playerNullSkills.Gender, gotNullSkills.Gender);
+            Assert.Equal(playerNullSkills.HairColor, gotNullSkills.HairColor);
+            Assert.Equal(playerNullSkills.Sect, gotNullSkills.Sect);
+            Assert.Equal(playerNullSkills.Level, gotNullSkills.Level);
+            Assert.Equal(playerNullSkills.TuVi, gotNullSkills.TuVi);
+            Assert.Equal(playerNullSkills.SpeedTilesPerSec, gotNullSkills.SpeedTilesPerSec);
+            Assert.Equal(playerNullSkills.Mp, gotNullSkills.Mp);
+            Assert.Equal(playerNullSkills.MpMax, gotNullSkills.MpMax);
+            Assert.NotNull(gotNullSkills.Skills);
+            Assert.Empty(gotNullSkills.Skills);
+        }
+
+        [Fact]
         public void RoundTrip_HelloReq_PreservesAllFields()
         {
             var sent = new HelloReq

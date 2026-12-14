@@ -18,10 +18,17 @@ namespace Game.Client.Combat
         private const float KnockbackDurationSeconds = 0.08f;
         private const int FlashFrames = 2;
         private const float RemoteSfxVolumeScale = 0.5f;
+        private const float SkillFeedbackWindowSeconds = 0.25f;
+        private const float BaseShakePixels = 2f;
 
         private readonly ScreenShake _screenShake = new ScreenShake();
         private FloatingNumberPool _floatingNumbers;
         private CombatSfx _sfx;
+        private bool _hasPendingSkillFeedback;
+        private float _pendingSkillHitstop;
+        private int _pendingSkillShakePx;
+        private float _pendingSkillExpireAt;
+        private float _shakeScale = 1f;
 
         public CombatSfx Sfx => _sfx;
 
@@ -77,6 +84,21 @@ namespace Game.Client.Combat
 
             bool isCrit = msg.Kind == DamageKind.Bao;
             float hitstop = isCrit ? CritHitstopSeconds : NormalHitstopSeconds;
+            int skillShakePx = 0;
+
+            if (isSelfSrc && _hasPendingSkillFeedback)
+            {
+                _hasPendingSkillFeedback = false;
+                if (Time.unscaledTime <= _pendingSkillExpireAt)
+                {
+                    if (_pendingSkillHitstop > hitstop)
+                    {
+                        hitstop = _pendingSkillHitstop;
+                    }
+
+                    skillShakePx = _pendingSkillShakePx;
+                }
+            }
 
             if (dst != null)
             {
@@ -95,9 +117,14 @@ namespace Game.Client.Combat
             src?.TriggerHitstop(hitstop);
             dst?.TriggerHitstop(hitstop);
 
-            // Rung màn hình (A5): chỉ khi chính mình gây hoặc nhận bạo kích.
-            if (isCrit && (isSelfSrc || isSelfDst))
+            // Rung màn hình (A5): khi chính mình gây/nhận bạo kích hoặc chiêu của mình có rung_man_px > 0.
+            if (skillShakePx > 0)
             {
+                TriggerSkillShake(skillShakePx);
+            }
+            else if (isCrit && (isSelfSrc || isSelfDst))
+            {
+                _shakeScale = 1f;
                 _screenShake.TriggerCrit();
             }
 
@@ -130,23 +157,61 @@ namespace Game.Client.Combat
             }
         }
 
-        /// <summary>Lấy độ lệch rung camera (đã làm tròn 1/64 ô) cho WorldView.LateUpdate.</summary>
+        /// <summary>Đăng ký khựng hình và rung màn từ vfx_spec.csv để áp lên gói DAMAGE đầu tiên của chính mình sau CAST_START.</summary>
+        public void QueueSkillFeedback(int hitStopMs, int shakePx)
+        {
+            if (hitStopMs <= 0 && shakePx <= 0)
+            {
+                return;
+            }
+
+            _hasPendingSkillFeedback = true;
+            _pendingSkillHitstop = hitStopMs > 0 ? hitStopMs / 1000f : 0f;
+            _pendingSkillShakePx = shakePx;
+            _pendingSkillExpireAt = Time.unscaledTime + SkillFeedbackWindowSeconds;
+        }
+
         /// <summary>Rung màn mạnh như bạo kích (sét Thiên Kiếp đánh trúng).</summary>
         public void ShakeStrong()
         {
+            _shakeScale = 1f;
             _screenShake.TriggerCrit();
         }
 
+        /// <summary>Lấy độ lệch rung camera (đã làm tròn 1/64 ô) cho WorldView.LateUpdate.</summary>
         public Vector2 EvaluateShakeOffset(float dt)
         {
-            return _screenShake.EvaluateOffset(dt);
+            Vector2 offset = _screenShake.EvaluateOffset(dt);
+            if (offset.sqrMagnitude <= 0f)
+            {
+                _shakeScale = 1f;
+                return Vector2.zero;
+            }
+
+            if (Mathf.Approximately(_shakeScale, 1f))
+            {
+                return offset;
+            }
+
+            float unitPerPx = 1f / PlaceholderSprites.PixelsPerUnit;
+            float sx = Mathf.Round(offset.x * _shakeScale / unitPerPx) * unitPerPx;
+            float sy = Mathf.Round(offset.y * _shakeScale / unitPerPx) * unitPerPx;
+            return new Vector2(sx, sy);
         }
 
         /// <summary>Dọn số bay và dừng rung khi đổi map hoặc rời thế giới.</summary>
         public void ResetForMapChange()
         {
+            _hasPendingSkillFeedback = false;
+            _shakeScale = 1f;
             _screenShake.ResetShake();
             _floatingNumbers?.ClearAll();
+        }
+
+        private void TriggerSkillShake(int shakePx)
+        {
+            _shakeScale = Mathf.Max(1f, shakePx / BaseShakePixels);
+            _screenShake.TriggerCrit();
         }
 
         private void HandleHeal(DamageMsg msg, EntityAvatar dst, bool isSelfDst)

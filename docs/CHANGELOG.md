@@ -1,6 +1,14 @@
 # CHANGELOG
 
 ## 14/12/2026
+- M2 3 phái, 6 chiêu mỗi phái (Gemini viết 5 phần theo đề `tools/de_bai/m2_g1..g5`; Claude thiết kế đề, soát, sửa, thử):
+  - `Shared/Skill/`: kiểu dòng `skill`, `effect`, `buff`; `SkillMath` (nội suy cấp 1→10, trần cấp theo cảnh giới, linh lực theo % MP tối đa); `SkillGeometry` (thẳng, nón, tròn, lướt dừng trước tường); `BuffSet` (luật gắn lại LAM_MOI / LAY_LON / CONG_TANG, giới hạn tổng, nhịp tick, chặn đi / đánh / chiêu); `BuffRules` (khống chế lên boss thành chậm 50%); `SkillConditions` (TARGET_HAS_BUFF, FIRST_HIT, BONUS_VS_BUFF).
+  - Gói `CAST`, `CAST_OK`, `CAST_START`, `BUFF_UPDATE`, `MP_UPDATE`, `SECT_CHOOSE`; `PlayerInfo` thêm linh lực và danh sách chiêu.
+  - Server: `SkillData` nạp chiêu / effect / buff / lop_noi_dung; chọn phái ở Hằng Nhạc Trấn, tự lĩnh ngộ chiêu lớp 1 theo tầng, lưu `player.sect_id` + `player_skill`; linh lực + hồi 5 giây; `SkillFlow` một bộ xử lý cho mỗi `effect.loai` (DAMAGE, APPLY_BUFF, CONSUME_BUFF, DASH, ZONE; bị động STAT_MOD, BONUS_VS_BUFF), combo nội phái (Phá Giáp, Thiêu – Kích Nổ, Vỡ Băng); buff chạy theo nhịp (Thiêu đốt mất máu mỗi giây, Chậm, Đóng băng chặn quái đi / đánh, Phá giáp giảm Thủ); vùng lửa / băng tồn tại theo thời gian; GM `/phai`, `/mp`.
+  - Client: thanh 4 chiêu (phím 1–4, bấm chuột, lớp phủ hồi chiêu, thiếu linh lực nháy đỏ), thanh linh lực, VFX chiêu bằng Particle System dựng bằng code + decal vùng đúng kích thước `vfx_spec.csv`, màu hệ; buff trên thân (lửa, tô xanh chậm, đóng băng dừng hoạt ảnh + vỡ băng, chữ buff dưới thanh máu); bàn tuyển đệ tử 3 phái có diễn chiêu mẫu + xác nhận bái nhập; dòng thông báo `NOTICE`. Mô tả chiêu lọc bỏ ghi chú nội bộ "(v9 …)".
+  - Test: 150/150 (thêm `SkillTests`, `SkillServerTests`, `SkillFlowTests`, round-trip gói chiêu).
+- Build Windows mới ở `D:\_build\TanTu_win` (0 lỗi, 0 cảnh báo).
+
 - M1e Thiên Kiếp 6 đợt + thẻ (Gemini làm gói tin, bộ máy, giao diện; Claude thiết kế, nối server, soát):
   - `Shared/Kiep/`: `KiepRun` (sét v10 theo máu gốc, roll ×0,6–1,8, 1–3 tia/đợt, chặn tia, 12 bộ xử lý `effect.loai` của thẻ, rút 4 thẻ có ≥1 An toàn + lọc giới hạn / đợt cấm / tâm ma, thẻ Gợi ý), `KiepSimulator` (khả năng vượt kiếp 500 lần).
   - Gói `KIEP_PREVIEW`, `KIEP_START`, `KIEP_WAVE`, `KIEP_PICK`, `KIEP_RESULT`.

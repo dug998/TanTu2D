@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Game.Server.Db;
 using Game.Server.Net;
 using Game.Shared.Combat;
@@ -22,6 +23,10 @@ namespace Game.Server.World
             Record = record;
             X = record.X;
             Y = record.Y;
+            foreach (KeyValuePair<string, int> pair in record.Skills)
+            {
+                SkillLevels[pair.Key] = pair.Value;
+            }
         }
 
         public ClientSession Session { get; }
@@ -43,6 +48,18 @@ namespace Game.Server.World
         /// <summary>Có đổi vị trí / tu vi từ lần lưu DB trước.</summary>
         public bool SaveDirty { get; set; }
 
+        /// <summary>Các chiêu đã học: skill_id → cấp (1–10).</summary>
+        public Dictionary<string, int> SkillLevels { get; } = new Dictionary<string, int>();
+
+        /// <summary>Mốc hết hồi chiêu (ms Unix) theo skill_id.</summary>
+        public Dictionary<string, long> SkillReadyMs { get; } = new Dictionary<string, long>();
+
+        /// <summary>Có chiêu mới hoặc lên cấp chiêu cần lưu DB.</summary>
+        public bool SkillsDirty { get; set; }
+
+        /// <summary>Tỉ lệ hồi linh lực cộng thêm từ công pháp bị động (bp mỗi 5 giây).</summary>
+        public int MpRegenBonusBp { get; set; }
+
         /// <summary>Phiên độ Thiên Kiếp đang chạy, null = không độ kiếp.</summary>
         public KiepSession Kiep { get; set; }
 
@@ -62,15 +79,19 @@ namespace Game.Server.World
                 Dir = FacingDir,
                 Hp = Hp,
                 HpMax = HpMax,
-                Level = (byte)Record.Level
+                Level = (byte)Record.Level,
+                Elem = (byte)Element
             };
         }
 
-        public PlayerSave ToSave()
+        public PlayerSave ToSave(bool clearSkills = false)
         {
             CultivationState c = Record.Cultivation;
+            IReadOnlyDictionary<string, int> skills = SkillsDirty
+                ? new Dictionary<string, int>(SkillLevels)
+                : null;
             return new PlayerSave(Id, Map?.Def.Id ?? Record.MapId, (int)System.MathF.Round(X), (int)System.MathF.Round(Y),
-                c.Level, RealmId, c.TuVi, c.TichTru, c.PhaChuongTichLuyBp, c.KiepThatBai);
+                c.Level, RealmId, c.TuVi, c.TichTru, c.PhaChuongTichLuyBp, c.KiepThatBai, Record.SectId, skills, clearSkills);
         }
     }
 }

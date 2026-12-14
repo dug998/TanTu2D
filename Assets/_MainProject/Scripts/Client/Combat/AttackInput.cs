@@ -26,6 +26,9 @@ namespace Game.Client.Combat
         private EntityAvatar _currentTarget;
         private float _nextAttackAt;
 
+        /// <summary>Mục tiêu quái đang được khóa hiện tại (null nếu không có).</summary>
+        public EntityAvatar CurrentTarget => _currentTarget;
+
         /// <summary>Gắn bộ phát âm thanh và tạo vòng tròn chọn mục tiêu dưới chân quái.</summary>
         public void Init(CombatSfx sfx)
         {
@@ -126,7 +129,7 @@ namespace Game.Client.Combat
                 }
             }
 
-            _currentTarget = FindNearestLivingMob(selfPos, entities);
+            _currentTarget = FindNearestLivingMob(selfPos, AcquireRangeTiles, entities);
         }
 
         private void UpdateTargetRing()
@@ -156,10 +159,16 @@ namespace Game.Client.Combat
             _targetRing.sortingOrder = _currentTarget.SortingOrder - 2;
         }
 
-        private static EntityAvatar FindNearestLivingMob(Vector2 selfPos, Dictionary<long, EntityAvatar> entities)
+        /// <summary>Tìm quái sống gần nhất trong tầm chỉ định tính theo ô.</summary>
+        public static EntityAvatar FindNearestLivingMob(Vector2 origin, float rangeTiles, Dictionary<long, EntityAvatar> entities)
         {
+            if (entities == null || rangeTiles <= 0f)
+            {
+                return null;
+            }
+
             EntityAvatar nearest = null;
-            float bestSqr = AcquireRangeTiles * AcquireRangeTiles;
+            float bestSqr = rangeTiles * rangeTiles;
 
             foreach (EntityAvatar avatar in entities.Values)
             {
@@ -168,7 +177,7 @@ namespace Game.Client.Combat
                     continue;
                 }
 
-                float sqrDist = (avatar.Position - selfPos).sqrMagnitude;
+                float sqrDist = (avatar.Position - origin).sqrMagnitude;
                 if (sqrDist <= bestSqr)
                 {
                     bestSqr = sqrDist;

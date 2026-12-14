@@ -84,8 +84,29 @@ namespace Game.Server.Db
             await using MySqlConnection connection = await OpenAsync();
             await using var cmd = new MySqlCommand($"SELECT {PlayerColumns} FROM player WHERE player_id = @p", connection);
             cmd.Parameters.AddWithValue("@p", playerId);
-            await using MySqlDataReader reader = await cmd.ExecuteReaderAsync();
-            return await reader.ReadAsync() ? ReadPlayer(reader) : null;
+            PlayerRecord record;
+            await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
+            {
+                record = await reader.ReadAsync() ? ReadPlayer(reader) : null;
+            }
+
+            if (record == null)
+            {
+                return null;
+            }
+
+            await using var skillCmd = new MySqlCommand(
+                "SELECT skill_id, cap FROM player_skill WHERE player_id = @p ORDER BY skill_id", connection);
+            skillCmd.Parameters.AddWithValue("@p", playerId);
+            await using (MySqlDataReader skillReader = await skillCmd.ExecuteReaderAsync())
+            {
+                while (await skillReader.ReadAsync())
+                {
+                    record.Skills[skillReader.GetString(0)] = skillReader.GetInt32(1);
+                }
+            }
+
+            return record;
         }
 
         /// <summary>Tạo nhân vật trong một giao dịch: đếm số nhân vật của tài khoản rồi chèn. Tên trùng → TEN_TRUNG.</summary>
@@ -131,7 +152,7 @@ namespace Game.Server.Db
             return new CreateCharResult { Player = player };
         }
 
-        /// <summary>Lưu vị trí, cấp, tu vi, tích trữ, tích lũy phá chướng của nhiều nhân vật trong một giao dịch.</summary>
+        /// <summary>Lưu vị trí, tông phái, cấp, tu vi, tích trữ, tích lũy phá chướng và kỹ năng của nhiều nhân vật trong một giao dịch.</summary>
         public async Task SavePlayersAsync(IReadOnlyList<PlayerSave> saves)
         {
             if (saves.Count == 0)
@@ -142,8 +163,9 @@ namespace Game.Server.Db
             await using MySqlConnection connection = await OpenAsync();
             await using MySqlTransaction tx = await connection.BeginTransactionAsync();
             await using var cmd = new MySqlCommand(
-                "UPDATE player SET map_id = @m, x = @x, y = @y, level = @l, realm_id = @r, tu_vi = @tv, tich_tru = @tt, " +
+                "UPDATE player SET sect_id = @s, map_id = @m, x = @x, y = @y, level = @l, realm_id = @r, tu_vi = @tv, tich_tru = @tt, " +
                 "pha_chuong_tich_luy_bp = @pc, kiep_that_bai = @kt, online_cuoi = UTC_TIMESTAMP(3) WHERE player_id = @p", connection, tx);
+            MySqlParameter sect = cmd.Parameters.Add("@s", MySqlDbType.VarChar);
             MySqlParameter map = cmd.Parameters.Add("@m", MySqlDbType.VarChar);
             MySqlParameter x = cmd.Parameters.Add("@x", MySqlDbType.Int32);
             MySqlParameter y = cmd.Parameters.Add("@y", MySqlDbType.Int32);
@@ -154,8 +176,21 @@ namespace Game.Server.Db
             MySqlParameter tichLuy = cmd.Parameters.Add("@pc", MySqlDbType.Int32);
             MySqlParameter kiep = cmd.Parameters.Add("@kt", MySqlDbType.Int32);
             MySqlParameter id = cmd.Parameters.Add("@p", MySqlDbType.Int64);
+
+            await using var deleteSkillCmd = new MySqlCommand(
+                "DELETE FROM player_skill WHERE player_id = @p", connection, tx);
+            MySqlParameter deleteSkillPlayer = deleteSkillCmd.Parameters.Add("@p", MySqlDbType.Int64);
+
+            await using var upsertSkillCmd = new MySqlCommand(
+                "INSERT INTO player_skill (player_id, skill_id, cap) VALUES (@p, @sk, @c) " +
+                "ON DUPLICATE KEY UPDATE cap = VALUES(cap)", connection, tx);
+            MySqlParameter skillPlayer = upsertSkillCmd.Parameters.Add("@p", MySqlDbType.Int64);
+            MySqlParameter skillId = upsertSkillCmd.Parameters.Add("@sk", MySqlDbType.VarChar);
+            MySqlParameter skillCap = upsertSkillCmd.Parameters.Add("@c", MySqlDbType.Int32);
+
             foreach (PlayerSave save in saves)
             {
+                sect.Value = string.IsNullOrEmpty(save.SectId) ? (object)DBNull.Value : save.SectId;
                 map.Value = save.MapId;
                 x.Value = save.X;
                 y.Value = save.Y;
@@ -167,6 +202,23 @@ namespace Game.Server.Db
                 kiep.Value = save.KiepThatBai;
                 id.Value = save.PlayerId;
                 await cmd.ExecuteNonQueryAsync();
+
+                if (save.ClearSkills)
+                {
+                    deleteSkillPlayer.Value = save.PlayerId;
+                    await deleteSkillCmd.ExecuteNonQueryAsync();
+                }
+
+                if (save.Skills != null && save.Skills.Count > 0)
+                {
+                    skillPlayer.Value = save.PlayerId;
+                    foreach (KeyValuePair<string, int> pair in save.Skills)
+                    {
+                        skillId.Value = pair.Key;
+                        skillCap.Value = pair.Value;
+                        await upsertSkillCmd.ExecuteNonQueryAsync();
+                    }
+                }
             }
 
             await tx.CommitAsync();

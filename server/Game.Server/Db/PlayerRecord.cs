@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Game.Shared.Cultivation;
 
 namespace Game.Server.Db
@@ -31,5 +32,8 @@ namespace Game.Server.Db
         public long Hp { get; set; }
         public long Mp { get; set; }
         public long LastLoginUnixMs { get; set; }
+
+        /// <summary>Các chiêu đã học từ bảng player_skill (skill_id → cấp).</summary>
+        public Dictionary<string, int> Skills { get; } = new Dictionary<string, int>();
     }
 }

@@ -1,0 +1,37 @@
+buff_id,nhom,tot_xau,tang_toi_da,luat_gan_lai,giai_tru_duoc,qua_chet,qua_offline,chan_di_chuyen,chan_danh_thuong,chan_than_thong,ngat_van_chieu,len_boss,giam_dan_pvp,chi_so,gioi_han_tong_bp,tick_ms,tick_loai,kieu_st,pvp_he_so_bp,trigger,trigger_effects,trigger_tham_so,icon,vfx,_ten,_mo_ta
+BUFF_CHOANG,KHONG_CHE,XAU,1,LAM_MOI,1,0,1,1,1,1,1,DOI_THANH_CHAM_50,1,,,,NONE,,,NONE,,,ICO_BUFF_CHOANG,VFX_BUFF_CHOANG,Choáng,"Không di chuyển, không đánh, không dùng chiêu"
+BUFF_DONGBANG,KHONG_CHE,XAU,1,LAM_MOI,1,0,1,1,1,1,1,DOI_THANH_CHAM_50,1,,,,NONE,,,NONE,,,ICO_BUFF_DONGBANG,VFX_BUFF_DONGBANG,Đóng băng,Như choáng; bị đánh vẫn giữ; hết thì vỡ vụn
+BUFF_TROI,KHONG_CHE,XAU,1,LAM_MOI,1,0,1,1,0,0,0,DOI_THANH_CHAM_50,1,,,,NONE,,,NONE,,,ICO_BUFF_TROI,VFX_BUFF_TROI,Trói chân,"Không di chuyển, không lướt; vẫn đánh và dùng chiêu"
+BUFF_KHIEUKHICH,KHONG_CHE,XAU,1,LAM_MOI,1,0,1,0,0,0,0,BINH_THUONG,0,,,,NONE,,,NONE,,,ICO_BUFF_KHIEUKHICH,,Khiêu khích,Quái buộc đánh người khiêu khích; không tác dụng lên người chơi
+BUFF_CHAM,GIAM,XAU,1,LAY_LON,1,0,1,0,0,0,0,BINH_THUONG,0,MOVE_SPD,7000,,NONE,,,NONE,,,ICO_BUFF_CHAM,,Làm chậm,Giảm tốc chạy
+BUFF_THIEU,GAY_HAI,XAU,1,LAM_MOI,1,0,1,0,0,0,0,BINH_THUONG,0,,,1000,DMG_PCT_ATK,DOT_THIEU,,NONE,,,ICO_BUFF_THIEU,,Thiêu đốt,Sát thương mỗi giây theo % Công người gắn
+BUFF_DOC_TANG,GAY_HAI,XAU,5,CONG_TANG,1,0,1,0,0,0,0,BINH_THUONG,0,,,1000,DMG_PCT_ATK,DOT_DOC,,NONE,,,ICO_BUFF_DOC_TANG,,Vạn Cổ,"Độc cộng tầng, tối đa 5 tầng; mỗi tầng gây % Công mỗi giây"
+BUFF_CHAYMAU,GAY_HAI,XAU,1,LAM_MOI,1,0,1,0,0,0,0,MIEN,0,,,1000,DMG_PCT_HPMAX,DOT_MAU,5000,NONE,,,ICO_BUFF_CHAYMAU,,Chảy máu,Mất % HP tối đa mỗi giây; không lên boss
+BUFF_PHAGIAP,GIAM,XAU,1,LAY_LON,1,0,1,0,0,0,0,BINH_THUONG,0,DEF,4000,,NONE,,,NONE,,,ICO_BUFF_PHAGIAP,,Phá giáp,Giảm Thủ
+BUFF_KHIEN,TANG,TOT,1,LAM_MOI,0,0,1,0,0,0,0,BINH_THUONG,0,,5000,,NONE,,,NONE,,,ICO_BUFF_KHIEN,,Khiên,Hấp thụ sát thương; tổng khiên tối đa 50% HP
+BUFF_KHIEN_BANG,TANG,TOT,1,LAM_MOI,0,0,1,0,0,0,0,BINH_THUONG,0,,5000,,NONE,,,ON_BREAK,EF_THUY_A05_VO,,ICO_BUFF_KHIEN_BANG,,Huyền Băng Thuẫn,Khiên; khi vỡ đóng băng kẻ địch quanh mình
+BUFF_TANG_THU,TANG,TOT,1,LAY_LON,1,0,1,0,0,0,0,BINH_THUONG,0,DEF,6000,,NONE,,,NONE,,,ICO_BUFF_TANG_THU,,Tăng Thủ,Tăng Thủ
+BUFF_KIEMTAM,TANG,TOT,1,LAY_LON,0,0,1,0,0,0,0,BINH_THUONG,0,CRIT,,,NONE,,,ON_BASIC_ATTACK,EF_KIM_A06a_PHU,,ICO_BUFF_KIEMTAM,,Kiếm Tâm Thông Minh,+Bạo kích; đánh thường chém thêm 1 nhát
+BUFF_KIMCANG,TANG,TOT,1,LAY_LON,0,0,1,0,0,0,0,BINH_THUONG,0,DMG_DOWN,,,NONE,,,NONE,,,ICO_BUFF_KIMCANG,,Kim Cang Bất Hoại,Giảm mạnh sát thương nhận
+BUFF_KETGIOI,TANG,TOT,1,LAM_MOI,0,0,0,0,0,0,0,BINH_THUONG,0,DMG_DOWN,,,NONE,,,NONE,,,ICO_BUFF_KETGIOI,,Hậu Thổ Kết Giới,Giảm sát thương nhận khi đứng trong kết giới
+BUFF_XICHVIEM,TANG,TOT,1,LAY_LON,1,0,1,0,0,0,0,BINH_THUONG,0,ATK,,,NONE,,,ON_HIT_TAKEN_MELEE,EF_HOA_A05_PHAN,,ICO_BUFF_XICHVIEM,,Xích Viêm Hộ Thể,+Công; kẻ đánh cận chiến vào mình bị thiêu
+BUFF_HOATHAN,TANG,TOT,1,LAY_LON,1,0,1,0,0,0,0,BINH_THUONG,0,DMG_UP,,,NONE,,,ON_BASIC_ATTACK,EF_HOA_A06a_NO,,ICO_BUFF_HOATHAN,,Hỏa Thần Giáng Thế,+Sát thương; đánh thường nổ lan
+BUFF_HOI_XUAN,TANG,TOT,1,LAM_MOI,1,0,1,0,0,0,0,BINH_THUONG,0,,,1000,HEAL_PCT_ATK,,,NONE,,,ICO_BUFF_HOI_XUAN,,Sinh Sinh Bất Tức,Hồi máu mỗi giây theo % Công người gắn
+BUFF_GIAM_HOI,GIAM,XAU,1,LAY_LON,1,0,1,0,0,0,0,BINH_THUONG,0,HEAL_RECV,,,NONE,,,NONE,,,ICO_BUFF_GIAM_HOI,,Mục rữa,Giảm hiệu quả hồi máu nhận
+BUFF_MIEN_KC,TANG,TOT,1,LAM_MOI,0,0,1,0,0,0,0,BINH_THUONG,0,,,,NONE,,,NONE,,,ICO_BUFF_MIEN_KC,,Miễn khống chế,Miễn khống chế
+BUFF_TUKHI_X2,DAC_BIET,TOT,1,LAY_LON,0,1,0,0,0,0,0,BINH_THUONG,0,EXP_GAIN,,,NONE,,,NONE,,,ICO_BUFF_TUKHI_X2,,Tụ Khí ×2,Tu vi nhận ×2
+BUFF_TUKHI_X3,DAC_BIET,TOT,1,LAY_LON,0,1,0,0,0,0,0,BINH_THUONG,0,EXP_GAIN,,,NONE,,,NONE,,,ICO_BUFF_TUKHI_X3,,Tụ Khí ×3,Tu vi nhận ×3
+BUFF_CANCO_BATON,DAC_BIET,XAU,1,LAY_LON,0,1,1,0,0,0,0,BINH_THUONG,0,EXP_GAIN,,,NONE,,,NONE,,,ICO_BUFF_CANCO_BATON,,Căn cơ bất ổn,−20% tu vi 60 phút
+BUFF_KHIHUYET_SUY,DAC_BIET,XAU,1,LAY_LON,0,1,1,0,0,0,0,BINH_THUONG,0,EXP_GAIN,,,NONE,,,NONE,,,ICO_BUFF_KHIHUYET_SUY,,Khí huyết suy,Thọ nguyên 80–99%: giảm tu vi (config tho_nguyen)
+BUFF_THO_TAN,DAC_BIET,XAU,1,LAY_LON,0,1,1,0,0,0,0,BINH_THUONG,0,EXP_GAIN,,,NONE,,,NONE,,,ICO_BUFF_THO_TAN,,Thọ tận,"Thọ nguyên ≥100%: giảm tu vi, phá chướng, kháng lôi; ±3% khi đánh người cùng đại cảnh giới (config)"
+BUFF_NGUHANH_TRAN,TANG,TOT,5,LAY_LON,0,1,1,0,0,0,0,BINH_THUONG,0,,,,NONE,,,NONE,,,ICO_BUFF_NGUHANH_TRAN,,Ngũ Hành Trận,Theo số hệ trong đội (file 19)
+BUFF_TONG_THANG,TANG,TOT,1,LAY_LON,0,1,1,0,0,0,0,BINH_THUONG,0,EXP_GAIN,,,NONE,,,NONE,,,ICO_BUFF_TONG_THANG,,Tông thắng,+tu vi treo cả tuần
+BUFF_THIENUY,DAC_BIET,XAU,1,LAY_LON,0,1,1,0,0,0,0,BINH_THUONG,0,EXP_GAIN,,,NONE,,,NONE,,,ICO_BUFF_THIENUY,,Thiên uy,−5% tu vi cả server
+BUFF_THIENAN,DAC_BIET,TOT,1,LAY_LON,0,1,1,0,0,0,0,BINH_THUONG,0,EXP_GAIN,,,NONE,,,NONE,,,ICO_BUFF_THIENAN,,Thiên ân,+5% tu vi cả server
+BUFF_UYAP,GIAM,XAU,1,LAY_LON,0,0,1,0,0,0,0,BINH_THUONG,0,MOVE_SPD,3000,,NONE,,,NONE,,,ICO_BUFF_UYAP,,Uy áp,−10% tốc chạy và tốc thi triển mỗi mức chênh (tối đa −30%)
+BUFF_THIENDAO_APCHE,DAC_BIET,XAU,1,LAY_LON,0,1,1,0,0,0,0,BINH_THUONG,0,,,,NONE,,,NONE,,,ICO_BUFF_THIENDAO_APCHE,,Thiên Đạo áp chế,"Ép chỉ số, rơi đồ còn 10% ở map thấp"
+BUFF_ME_HOAC,KHONG_CHE,XAU,1,LAM_MOI,1,0,1,0,0,0,0,BINH_THUONG,1,,,,NONE,,,NONE,,,ICO_BUFF_ME_HOAC,VFX_BUFF_ME_HOAC,Mê hoặc,Điều khiển di chuyển bị đảo ngược
+BUFF_BAY_MIEN,TANG,TOT,1,LAY_LON,0,0,1,0,0,0,0,BINH_THUONG,0,DMG_DOWN,,,NONE,,,NONE,,,ICO_BUFF_BAY_MIEN,,Bay lên,"Boss bay lên, miễn mọi sát thương"
+BUFF_KHIEN_NGUHANH,TANG,TOT,1,LAY_LON,0,0,1,0,0,0,0,BINH_THUONG,0,,,,NONE,,,NONE,,,ICO_BUFF_KHIEN_NGUHANH,,Khiên ngũ hành,Chỉ đòn hệ khắc với hệ của pha mới gây sát thương lên boss
+BUFF_CUONG_NO,TANG,TOT,99,CONG_TANG,0,0,1,0,0,0,0,BINH_THUONG,0,DMG_UP,,,NONE,,,NONE,,,ICO_BUFF_CUONG_NO,,Cuồng nộ,Boss tăng sát thương / tốc đánh
+BUFF_TIEN_GIAP_BOSS,TANG,TOT,1,LAY_LON,0,0,1,0,0,0,0,BINH_THUONG,0,DMG_DOWN,,,NONE,,,NONE,,,ICO_BUFF_TIEN_GIAP_BOSS,,Giáp đá,Boss giảm sát thương nhận
