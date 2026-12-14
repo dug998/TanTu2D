@@ -84,3 +84,5 @@
 
 | 14/12/2026 | M4 – nguyên liệu và tiền rơi | Giữ phần phiên trước dùng material khi thiếu item, phẩm Pháp, cộng dồn 999, bán 2 LT. CUR_LT_KHOA cộng thẳng, CUR_LN_KHOA ghi log và bỏ qua | 25 mã MAT chưa có trong item, chưa có ví linh ngọc khóa | ItemData.cs, LootFlow.cs |
 | 15/12/2026 | M3 – hiển thị nguyên liệu | Chép material.csv cho client, dùng chung ItemRow.CreateMaterial và ưu tiên item.csv | Đồ rơi hiện MAT_001 thay vì Cỏ Thỏ Tai, giá bán cần khớp server | ClientData.cs, ItemRow.cs, tools/chep_du_lieu_client.py |
+| 15/12/2026 | M4-G2 – đi lại | Cổng xét mỗi 200 ms trong 1,2 ô, lùi vào 2 ô, khóa lại 1,5 giây, nhắc thiếu cấp cách 3 giây. Truyền tống NPC miễn phí lớp 1. Khi đích bị chặn, tìm tâm ô trống gần nhất trên cả map | Tránh bật qua lại và kẹt sâu trong vách | GateFlow.cs, GridPathFinder.cs |
+| 15/12/2026 | M4-G2 – phó bản và quái | Mỗi người một bản, gỡ sau 60 giây trống, lưu điểm về khi thoát game. Hồi sinh quái đặc biệt chỉ lưu trong bộ nhớ, khởi động lại sẽ sinh ngay | Lớp 1 chưa ghép đội. EntityView đổi cấu trúc nên tăng giao thức lên 0.2.0 | GameWorld.Maps.cs, MapInstance.Spawns.cs, ProtocolInfo.cs |

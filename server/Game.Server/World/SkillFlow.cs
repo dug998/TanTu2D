@@ -357,7 +357,7 @@ namespace Game.Server.World
                     {
                         Vec2 dashDir = ComputeDashDirection(p, skill, dir);
                         float distance = SkillMath.Tiles(ef.KhoangCachX100);
-                        Vec2 rawEnd = SkillGeometry.ResolveDash(null, origin, dashDir, distance);
+                        Vec2 rawEnd = SkillGeometry.ResolveDash(map.Grid, origin, dashDir, distance);
                         map.ClampToMap(rawEnd.X, rawEnd.Y, out float endX, out float endY);
                         return new Vec2(endX, endY);
                     }
@@ -968,7 +968,7 @@ namespace Game.Server.World
             dashFrom = new Vec2(caster.X, caster.Y);
             Vec2 dashDir = ComputeDashDirection(caster, skill, castDir);
             float distance = SkillMath.Tiles(effect.KhoangCachX100);
-            Vec2 rawEnd = SkillGeometry.ResolveDash(null, dashFrom, dashDir, distance);
+            Vec2 rawEnd = SkillGeometry.ResolveDash(map.Grid, dashFrom, dashDir, distance);
             map.ClampToMap(rawEnd.X, rawEnd.Y, out float endX, out float endY);
             dashEnd = new Vec2(endX, endY);
             dashed = true;

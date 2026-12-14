@@ -1,5 +1,7 @@
 using System;
 using Game.Shared.Combat;
+using Game.Shared.Map;
+using Game.Shared.Model;
 using Game.Shared.Net;
 using Game.Shared.Random;
 
@@ -7,7 +9,7 @@ namespace Game.Server.World
 {
     /// <summary>
     /// AI quái thường (file 20 §2): đứng yên → đi tuần → đuổi/đánh → quay về; chết → nằm 2 giây → biến mất → hồi sinh.
-    /// Số liệu lấy từ ai_profile.csv. Chưa có lưới va chạm (M4) nên đi thẳng, chưa tìm đường A*.
+    /// Số liệu lấy từ ai_profile.csv. Đi vòng vách bằng A* khi đường thẳng bị chặn.
     /// </summary>
     public static class MobBrain
     {
@@ -37,7 +39,7 @@ namespace Game.Server.World
                 case MobState.Idle:
                     if (!TryAggroOnSight(mob, map, nowMs) && !mob.Buffs.BlocksMove && nowMs >= mob.StateUntilMs)
                     {
-                        StartPatrol(mob, map.Random);
+                        StartPatrol(mob);
                     }
 
                     break;
@@ -52,7 +54,7 @@ namespace Game.Server.World
                         {
                             float patrolSpeed = MapInstance.ComputeEffectiveSpeed(mob.BaseSpeed, mob.Buffs);
                             mob.Speed = patrolSpeed;
-                            if (MoveToward(mob, mob.PatrolX, mob.PatrolY, patrolSpeed, dt, 0f))
+                            if (MoveToward(mob, nowMs, mob.PatrolX, mob.PatrolY, patrolSpeed, dt, 0f))
                             {
                                 StartIdle(mob, map.Random, nowMs);
                             }
@@ -72,7 +74,7 @@ namespace Game.Server.World
                     {
                         float returnSpeed = MapInstance.ComputeEffectiveSpeed(mob.BaseSpeed * mob.Profile.ReturnSpeedBp / 10000f, mob.Buffs);
                         mob.Speed = returnSpeed;
-                        if (MoveToward(mob, mob.HomeX, mob.HomeY, returnSpeed, dt, 0f))
+                        if (MoveToward(mob, nowMs, mob.HomeX, mob.HomeY, returnSpeed, dt, 0f))
                         {
                             mob.Speed = mob.BaseSpeed;
                             mob.Aggro.Clear();
@@ -104,12 +106,13 @@ namespace Game.Server.World
 
         public static void StartIdle(MobEntity mob, IRandom random, long nowMs)
         {
+            mob.Path.Clear();
             mob.State = MobState.Idle;
             mob.StateUntilMs = nowMs + random.NextInt(mob.Profile.IdleMinMs, mob.Profile.IdleMaxMs + 1);
             Stop(mob);
         }
 
-        private static void StartPatrol(MobEntity mob, IRandom random)
+        private static void StartPatrol(MobEntity mob)
         {
             if (mob.Profile.PatrolRadius <= 0f)
             {
@@ -117,13 +120,9 @@ namespace Game.Server.World
                 return;
             }
 
-            double angle = random.NextFloat() * Math.PI * 2.0;
-            float radius = mob.Profile.PatrolRadius * MathF.Sqrt(random.NextFloat());
-            mob.PatrolX = mob.HomeX + radius * (float)Math.Cos(angle);
-            mob.PatrolY = mob.HomeY + radius * (float)Math.Sin(angle);
-            mob.Map.ClampToMap(mob.PatrolX, mob.PatrolY, out float x, out float y);
-            mob.PatrolX = x;
-            mob.PatrolY = y;
+            Vec2 patrol = mob.Map.ChoosePosition(mob.HomeX, mob.HomeY, mob.Profile.PatrolRadius);
+            mob.PatrolX = patrol.X;
+            mob.PatrolY = patrol.Y;
             mob.State = MobState.Patrol;
         }
 
@@ -163,6 +162,7 @@ namespace Game.Server.World
 
         private static void Engage(MobEntity mob, long nowMs)
         {
+            mob.Path.Clear();
             mob.State = MobState.Engaged;
             mob.LastDealtMs = nowMs;
             mob.Speed = mob.BaseSpeed;
@@ -180,7 +180,11 @@ namespace Game.Server.World
                 return;
             }
 
-            mob.TargetId = target.Id;
+            if (mob.TargetId != target.Id)
+            {
+                mob.Path.Clear();
+                mob.TargetId = target.Id;
+            }
             float distance = mob.DistanceTo(target);
             float range = mob.Profile.AttackRange;
             if (mob.Buffs.BlocksMove)
@@ -192,7 +196,7 @@ namespace Game.Server.World
                 // Dừng hơi trong tầm để lần tick sau không lọt ra ngoài vì mục tiêu nhích.
                 float chaseSpeed = MapInstance.ComputeEffectiveSpeed(mob.BaseSpeed, mob.Buffs);
                 mob.Speed = chaseSpeed;
-                MoveToward(mob, target.X, target.Y, chaseSpeed, dt, range * 0.9f);
+                MoveToward(mob, nowMs, target.X, target.Y, chaseSpeed, dt, range * 0.9f);
             }
             else if (mob.Profile.KeepDistance > 0f && distance < mob.Profile.KeepDistance)
             {
@@ -286,29 +290,68 @@ namespace Game.Server.World
 
         private static void StartReturn(MobEntity mob)
         {
+            mob.Path.Clear();
             mob.State = MobState.Return;
             mob.TargetId = 0;
             mob.Speed = mob.BaseSpeed * mob.Profile.ReturnSpeedBp / 10000f;
         }
 
         /// <summary>Đi về điểm (x, y), dừng khi còn cách stopDistance. Trả true khi đã tới.</summary>
-        private static bool MoveToward(MobEntity mob, float x, float y, float speed, float dt, float stopDistance)
+        private static bool MoveToward(MobEntity mob, long nowMs, float x, float y, float speed, float dt, float stopDistance)
         {
-            float dx = x - mob.X;
-            float dy = y - mob.Y;
-            float distance = MathF.Sqrt(dx * dx + dy * dy);
-            float remaining = distance - stopDistance;
-            if (remaining <= ArriveDistance)
+            var from = new Vec2(mob.X, mob.Y);
+            var target = new Vec2(x, y);
+            Vec2 delta = target - from;
+            float distance = delta.Length;
+            if (distance - stopDistance <= ArriveDistance)
             {
                 Stop(mob);
                 return true;
             }
 
-            float step = Math.Min(speed * dt, remaining);
-            mob.Map.ClampToMap(mob.X + dx / distance * step, mob.Y + dy / distance * step, out float nx, out float ny);
-            mob.X = nx;
-            mob.Y = ny;
-            SetDir(mob, MoveDir.FromVector(dx, dy));
+            float step = Math.Min(speed * dt, distance - stopDistance);
+            Vec2 desired = delta * (step / distance);
+            Vec2 next = mob.Map.Slide(from.X, from.Y, desired.X, desired.Y);
+            if (mob.Map.Grid != null)
+            {
+                if (mob.PathIndex < mob.Path.Count && (mob.Path[mob.PathIndex] - from).Length <= 0.01f)
+                {
+                    mob.PathIndex++;
+                }
+
+                bool blocked = (next - (from + desired)).LengthSquared > 0.000001f;
+                bool stale = mob.PathIndex < mob.Path.Count && (mob.Path[^1] - target).LengthSquared > 1f;
+                if ((blocked && mob.PathIndex >= mob.Path.Count || stale) && nowMs >= mob.NextPathMs)
+                {
+                    mob.NextPathMs = nowMs + 500;
+                    mob.PathIndex = 0;
+                    if (!GridPathFinder.TryFindPath(mob.Map.Grid, from, target, MoveCollision.BodyHalfExtent, mob.Path))
+                    {
+                        Stop(mob);
+                        if (mob.State == MobState.Engaged)
+                        {
+                            StartReturn(mob);
+                        }
+                        return mob.State == MobState.Patrol;
+                    }
+                }
+
+                if (mob.PathIndex < mob.Path.Count)
+                {
+                    delta = mob.Path[mob.PathIndex] - from;
+                    float length = delta.Length;
+                    Vec2 travel = length <= step ? delta : delta * (step / length);
+                    next = mob.Map.Slide(from.X, from.Y, travel.X, travel.Y);
+                    if (next == from)
+                    {
+                        mob.Path.Clear();
+                    }
+                }
+            }
+
+            mob.X = next.X;
+            mob.Y = next.Y;
+            SetDir(mob, MoveDir.FromVector(delta.X, delta.Y));
             return false;
         }
 
@@ -323,9 +366,9 @@ namespace Game.Server.World
                 distance = 1f;
             }
 
-            mob.Map.ClampToMap(mob.X + dx / distance * speed * dt, mob.Y + dy / distance * speed * dt, out float nx, out float ny);
-            mob.X = nx;
-            mob.Y = ny;
+            Vec2 next = mob.Map.Slide(mob.X, mob.Y, dx / distance * speed * dt, dy / distance * speed * dt);
+            mob.X = next.X;
+            mob.Y = next.Y;
             SetDir(mob, MoveDir.FromVector(dx, dy));
         }
 

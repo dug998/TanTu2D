@@ -12,7 +12,7 @@ namespace Game.Server.Data
     /// Dữ liệu tĩnh server cần, đọc từ MySQL (đã nạp bằng schema.sql + load_sql.py từ docs/gdd/data).
     /// Nạp một lần lúc khởi động; chỉ đọc sau đó nên dùng được từ mọi luồng.
     /// </summary>
-    public sealed class StaticData
+    public sealed partial class StaticData
     {
         private readonly Dictionary<string, MapDef> _maps = new Dictionary<string, MapDef>();
         private readonly Dictionary<string, SectDef> _sects = new Dictionary<string, SectDef>();
@@ -46,13 +46,13 @@ namespace Game.Server.Data
             await using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
 
-            await using (var cmd = new MySqlCommand("SELECT map_id, _ten, rong, cao, loai FROM map", connection))
+            await using (var cmd = new MySqlCommand("SELECT map_id, _ten, rong, cao, loai, level_min FROM map", connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {
                 while (await reader.ReadAsync())
                 {
                     var def = new MapDef(reader.GetString(0), reader.IsDBNull(1) ? "" : reader.GetString(1),
-                        Convert.ToInt32(reader.GetValue(2)), Convert.ToInt32(reader.GetValue(3))) { Loai = ReadStringOrEmpty(reader, 4) };
+                        Convert.ToInt32(reader.GetValue(2)), Convert.ToInt32(reader.GetValue(3))) { Loai = ReadStringOrEmpty(reader, 4), LevelMin = ReadIntOrZero(reader, 5) };
                     data.AddMap(def);
                 }
             }
@@ -162,6 +162,7 @@ namespace Game.Server.Data
             await data.Kiep.LoadAsync(connection);
             await data.Skills.LoadAsync(connection);
             await data.Items.LoadAsync(connection);
+            await data.LoadWorldAsync(connection);
 
             const string mobSql = "SELECT mob_id, map_id, level, he, ai_profile, hp, cong, thu, tu_vi, kich_thuoc_bp, _ten, lt_tb FROM mob";
             await using (var cmd = new MySqlCommand(mobSql, connection))
@@ -186,7 +187,7 @@ namespace Game.Server.Data
                 }
             }
 
-            const string spawnSql = "SELECT map_id, khu, tam_x, tam_y, ban_kinh, mob_id, so_con, hoi_sinh_giay, tang FROM spawn";
+            const string spawnSql = "SELECT map_id, khu, tam_x, tam_y, ban_kinh, mob_id, so_con, hoi_sinh_giay, tang FROM spawn ORDER BY map_id, khu";
             await using (var cmd = new MySqlCommand(spawnSql, connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {

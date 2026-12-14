@@ -1,0 +1,13 @@
+M4-G2 · 15/12/2026 · Trích log server và hai client TCP · giờ log UTC
+17:16:12.924 INFO [MAP] Đã nạp 12 bố cục map
+CHECK MAP_CHANGE MAP_001 39.5,15.5
+CHECK MAP_CHANGE MAP_101 2.5,15.5
+CHECK MAP_CHANGE MAP_002 24.5,19.5
+CHECK MAP_CHANGE MAP_102 3.5,19.5
+CHECK ranked: Hầu Vương Trúc Lâm:2:16000, Thanh Xà:1:13000, Linh Hầu:1:13000, Thanh Xà:1:13000
+CHECK MAP_CHANGE MAP_002 14.5,23.5
+17:16:19.818 INFO [THE_GIOI] mở map MAP_910 Đan Phòng Hậu Viện 32×24
+17:16:19.819 INFO [THE_GIOI] mở map MAP_910 Đan Phòng Hậu Viện 32×24
+CHECK MAP_CHANGE MAP_910 16,12
+CHECK MAP_CHANGE MAP_002 14.5,23.5
+CHECK PASS 2 TCP clients, isolated instances, return points

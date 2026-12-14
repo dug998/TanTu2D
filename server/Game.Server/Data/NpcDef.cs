@@ -9,6 +9,8 @@ namespace Game.Server.Data
         public string MapId { get; set; } = "";
         public int X { get; set; }
         public int Y { get; set; }
+        public string SectId { get; set; } = "";
+        public string VaiTro { get; set; } = "";
         public string ChucNang { get; set; } = "";
         public string ShopId { get; set; } = "";
         public string Ten { get; set; } = "";
@@ -19,7 +21,11 @@ namespace Game.Server.Data
 
         /// <summary>Kiểm tra cột tham_chieu/shop_id (tách theo ';') có khớp <paramref name="shopId"/> hay không.</summary>
         public bool HasShop(string shopId)
-            => ContainsToken(ShopId, shopId);
+            => HasReference(shopId);
+
+        // Cột tham_chieu cũng chứa mã map của NPC mở phó bản.
+        public bool HasReference(string id)
+            => ContainsToken(ShopId, id);
 
         private static bool ContainsToken(string list, string target)
         {

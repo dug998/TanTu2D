@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Game.Server.Data;
 using Game.Shared.Combat;
+using Game.Shared.Model;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 
@@ -13,7 +14,7 @@ namespace Game.Server.World
         private const long FirstMobId = 1L << 40;
         private static long _nextId = FirstMobId;
 
-        public MobEntity(MobDef def, AiProfileDef profile, SpawnDef spawn, float homeX, float homeY) : base(_nextId++)
+        public MobEntity(MobDef def, AiProfileDef profile, SpawnDef spawn, float homeX, float homeY, MobRankDef rank = null, string name = null) : base(_nextId++)
         {
             Def = def;
             Profile = profile;
@@ -22,28 +23,42 @@ namespace Game.Server.World
             HomeY = homeY;
             Level = def.Level;
             Element = ElementRules.Parse(def.He);
+            RankDef = rank;
+            Name = string.IsNullOrEmpty(name) ? def.Ten : name;
             Stats = BuildStats(def);
-            HpMax = def.Hp;
-            Hp = def.Hp;
+            if (rank != null)
+            {
+                Stats.Hp = Stats.Hp * rank.HpBp / StatBlock.BaseBp;
+                Stats.Atk = Stats.Atk * rank.AtkBp / StatBlock.BaseBp;
+                Stats.Def = Stats.Def * rank.DefBp / StatBlock.BaseBp;
+            }
+            TuVi = def.TuVi * (rank?.TuViBp ?? StatBlock.BaseBp) / StatBlock.BaseBp;
+            HpMax = Stats.Hp;
+            Hp = HpMax;
             BaseSpeed = MoveRules.SpeedFromBp(profile.SpeedBp);
             Speed = BaseSpeed;
-            Rank = string.IsNullOrWhiteSpace(def.Rank) ? "THUONG" : def.Rank;
+            Rank = rank?.Id ?? def.Rank;
         }
 
         public MobDef Def { get; }
         public AiProfileDef Profile { get; }
-        public SpawnDef Spawn { get; }
+        public SpawnDef Spawn { get; internal set; }
+        public MobRankDef RankDef { get; }
+        public long TuVi { get; }
+        internal List<Vec2> Path { get; } = new List<Vec2>();
+        internal int PathIndex { get; set; }
+        internal long NextPathMs { get; set; }
 
         /// <summary>Hạng quái tra bảng drop_map (mặc định "THUONG").</summary>
         public string Rank { get; set; }
 
         /// <summary>Tâm khu (tọa độ thế giới) – chỗ quay về và tâm đi tuần.</summary>
-        public float HomeX { get; }
+        public float HomeX { get; internal set; }
 
-        public float HomeY { get; }
+        public float HomeY { get; internal set; }
         public float BaseSpeed { get; }
         public override EntityKind Kind => EntityKind.Mob;
-        public override string Name => Def.Ten;
+        public override string Name { get; }
         public override bool Immune => State == MobState.Return;
 
         public MobState State { get; set; }
@@ -77,7 +92,9 @@ namespace Game.Server.World
                 Dir = FacingDir,
                 Hp = Hp,
                 HpMax = HpMax,
-                Level = (byte)Def.Level
+                Level = (byte)Def.Level,
+                Rank = Rank switch { "TINH_ANH" => 1, "THU_LINH" => 2, "BOSS" => 3, _ => 0 },
+                SizeBp = RankDef?.SizeBp ?? 10000
             };
         }
 

@@ -17,6 +17,7 @@ namespace Game.Shared.Net
         public const string EntityMove = "ENTITY_MOVE";
         public const string EntitySpawn = "ENTITY_SPAWN";
         public const string EntityDespawn = "ENTITY_DESPAWN";
+        public const string NpcTeleport = "NPC_TELEPORT";
         public const string MapChange = "MAP_CHANGE";
 
         public const string Attack = "ATTACK";

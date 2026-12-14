@@ -328,12 +328,16 @@ namespace Game.Server.World
 
         private static void PickDropPosition(MapInstance map, float originX, float originY, out float dropX, out float dropY)
         {
-            // Kẹp trong biên bản đồ; lưới ô Solid bổ sung khi dựng lưới va chạm (M4).
             double angle = map.Random.NextFloat() * Math.PI * 2.0;
             float radius = DropScatterRadius * MathF.Sqrt(map.Random.NextFloat());
             float rawX = originX + radius * (float)Math.Cos(angle);
             float rawY = originY + radius * (float)Math.Sin(angle);
             map.ClampToMap(rawX, rawY, out dropX, out dropY);
+            if (!Game.Shared.Map.MoveCollision.CanStand(map.Grid, dropX, dropY))
+            {
+                dropX = originX;
+                dropY = originY;
+            }
         }
     }
 }

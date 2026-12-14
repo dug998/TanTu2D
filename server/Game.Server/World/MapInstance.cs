@@ -4,6 +4,7 @@ using Game.Server.Data;
 using Game.Server.Logging;
 using Game.Server.Net;
 using Game.Shared.Combat;
+using Game.Shared.Map;
 using Game.Shared.Model;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
@@ -14,10 +15,10 @@ namespace Game.Server.World
 {
     /// <summary>
     /// Một map (một khu). Đơn vị xử lý độc lập (file 21 §9b): không dùng biến toàn cục giữa các map.
-    /// M0: tầm nhìn = cả map; va chạm chỉ giới hạn biên map (lưới va chạm thêm ở M4).
+    /// Tầm nhìn = cả map. Bố cục ô dùng chung với client khi có.
     /// M1: quái theo spawn.csv, đánh thường, chết/hồi sinh, hồi máu mỗi 5 giây (file 01 §4–5).
     /// </summary>
-    public sealed class MapInstance
+    public sealed partial class MapInstance
     {
         public const int RegenIntervalMs = 5000;
         private const string Tag = "MAP";
@@ -59,9 +60,24 @@ namespace Game.Server.World
             Channel = channel;
             _data = data;
             Random = random;
+            if (data.Layouts.TryGet(def.Id, out MapLayout layout))
+            {
+                if (layout.Width == def.Width && layout.Height == def.Height)
+                {
+                    Layout = layout;
+                    Grid = layout.ToCollisionGrid();
+                }
+                else
+                {
+                    ServerLog.Error(Tag, $"{def.Id}: kích thước bố cục khác bảng map");
+                }
+            }
             SpawnMobs();
         }
 
+        public CollisionGrid Grid { get; }
+        public MapLayout Layout { get; }
+        internal long? EmptySinceMs { get; set; }
         public MapDef Def { get; }
         public byte Channel { get; }
         public IRandom Random { get; }
@@ -79,8 +95,8 @@ namespace Game.Server.World
         public void Add(PlayerEntity player)
         {
             player.Map = this;
-            player.X = ClampX(player.X);
-            player.Y = ClampY(player.Y);
+            EmptySinceMs = null;
+            PlacePlayer(player, player.X, player.Y);
 
             byte[] spawnOfNew = PacketCodec.Encode(Op.EntitySpawn, 0, ClientSession.NowMs(), new EntitySpawn { Entity = player.ToView() });
             foreach (PlayerEntity other in _players)
@@ -100,6 +116,17 @@ namespace Game.Server.World
             // Gửi cả hình của chính mình để client biết HP / HP tối đa (ENTER_OK không có).
             player.Session.Send(spawnOfNew);
             LootFlow.SendExistingLoots(this, player, ClientSession.NowMs());
+            if (_players.Count == 0 && !_announced)
+            {
+                _announced = true;
+                foreach (MobEntity mob in _mobs)
+                {
+                    if (mob.Visible && mob.RankDef?.Announce == true)
+                    {
+                        player.Session.Send(Op.Notice, 0, SpawnNotice(mob));
+                    }
+                }
+            }
             _players.Add(player);
             _playersById[player.Id] = player;
         }
@@ -200,8 +227,7 @@ namespace Game.Server.World
         /// <summary>Dịch chuyển tức thời (GM /tp, cổng, hồi sinh): kéo vị trí về và báo mọi người.</summary>
         public void Teleport(PlayerEntity player, float x, float y)
         {
-            player.X = ClampX(x);
-            player.Y = ClampY(y);
+            PlacePlayer(player, x, y);
             player.MoveDirty = true;
             player.SaveDirty = true;
         }
@@ -230,8 +256,9 @@ namespace Game.Server.World
 
                 float speed = ComputeEffectiveSpeed(player.Speed, player.Buffs);
                 Vec2 step = MoveDir.ToVector(player.Dir) * (speed * dt);
-                float x = ClampX(player.X + step.X);
-                float y = ClampY(player.Y + step.Y);
+                Vec2 next = Slide(player.X, player.Y, step.X, step.Y);
+                float x = next.X;
+                float y = next.Y;
                 if (Math.Abs(x - player.X) > float.Epsilon || Math.Abs(y - player.Y) > float.Epsilon)
                 {
                     player.X = x;
@@ -239,6 +266,12 @@ namespace Game.Server.World
                     player.MoveDirty = true;
                     player.SaveDirty = true;
                 }
+            }
+
+            // Qua cổng xóa người chơi khỏi danh sách hiện tại.
+            for (int i = _players.Count - 1; i >= 0; i--)
+            {
+                GateFlow.Tick(_players[i], nowMs);
             }
 
             foreach (MobEntity mob in _mobs)
@@ -436,13 +469,19 @@ namespace Game.Server.World
         public void HideDeadMob(MobEntity mob, long nowMs)
         {
             mob.State = MobState.Gone;
-            mob.StateUntilMs = nowMs + mob.Spawn.HoiSinhGiay * 1000L;
+            // Đồng hồ hồi sinh hạng đặc biệt chỉ lưu trong RAM.
+            mob.StateUntilMs = nowMs + (mob.RankDef?.RespawnMs > 0 ? mob.RankDef.RespawnMs : mob.Spawn.HoiSinhGiay * 1000L);
             Broadcast(PacketCodec.Encode(Op.EntityDespawn, 0, nowMs, new EntityDespawn { EntityId = mob.Id, Reason = DespawnReason.Dead }));
         }
 
         /// <summary>Hồi sinh quái tại điểm ngẫu nhiên trong khu, đầy HP.</summary>
         public void RespawnMob(MobEntity mob, long nowMs)
         {
+            if (mob.Rank == "TINH_ANH")
+            {
+                SetHome(mob, RandomZone(mob.Def.Id));
+            }
+
             PlaceInZone(mob);
             mob.Buffs.Clear();
             mob.Hp = mob.HpMax;
@@ -453,6 +492,10 @@ namespace Game.Server.World
             mob.MoveDirty = false;
             MobBrain.StartIdle(mob, Random, nowMs);
             Broadcast(PacketCodec.Encode(Op.EntitySpawn, 0, nowMs, new EntitySpawn { Entity = mob.ToView() }));
+            if (mob.RankDef?.Announce == true)
+            {
+                Broadcast(PacketCodec.Encode(Op.Notice, 0, nowMs, SpawnNotice(mob)));
+            }
         }
 
         public void ClampToMap(float x, float y, out float clampedX, out float clampedY)
@@ -524,7 +567,7 @@ namespace Game.Server.World
                 if (killer is PlayerEntity hunter)
                 {
                     // Người ra đòn cuối nhận đủ tu vi của quái (chia tổ đội theo file 19 làm ở lớp sau).
-                    PlayerProgress.GainTuVi(_data, hunter, mob.Def.TuVi, mob.Def.Id);
+                    PlayerProgress.GainTuVi(_data, hunter, mob.TuVi, mob.Def.Id);
                     LootFlow.DropOnMobKilled(this, _data, mob, hunter, nowMs);
                 }
 
@@ -767,43 +810,24 @@ namespace Game.Server.World
             Broadcast(PacketCodec.Encode(Op.Damage, 0, ClientSession.NowMs(), msg));
         }
 
-        private void SpawnMobs()
+        internal Vec2 Slide(float x, float y, float dx, float dy)
         {
-            IReadOnlyList<SpawnDef> spawns = _data.SpawnsOf(Def.Id);
-            foreach (SpawnDef spawn in spawns)
-            {
-                if (!_data.TryGetMob(spawn.MobId, out MobDef def) || !_data.TryGetAiProfile(def.AiProfile, out AiProfileDef profile))
-                {
-                    ServerLog.Warn(Tag, $"{Def.Id} khu {spawn.Khu}: thiếu quái {spawn.MobId} hoặc AI của nó, bỏ qua");
-                    continue;
-                }
-
-                int realm = _data.TryGetLevel(def.Level, out LevelStats stats) ? stats.RealmIndex : 0;
-                float homeX = Def.CsvToWorldX(spawn.TamX);
-                float homeY = Def.CsvToWorldY(spawn.TamY);
-                for (int i = 0; i < spawn.SoCon; i++)
-                {
-                    var mob = new MobEntity(def, profile, spawn, homeX, homeY) { Map = this, RealmIndex = realm };
-                    PlaceInZone(mob);
-                    MobBrain.StartIdle(mob, Random, 0);
-                    _mobs.Add(mob);
-                    _mobsById[mob.Id] = mob;
-                }
-            }
-
-            if (_mobs.Count > 0)
-            {
-                ServerLog.Info(Tag, $"{Def.Id}: sinh {_mobs.Count} quái từ {spawns.Count} khu");
-            }
+            return Grid == null
+                ? new Vec2(ClampX(x + dx), ClampY(y + dy))
+                : MoveCollision.Slide(Grid, x, y, dx, dy);
         }
 
-        private void PlaceInZone(MobEntity mob)
+        internal void PlacePlayer(PlayerEntity player, float x, float y)
         {
-            double angle = Random.NextFloat() * Math.PI * 2.0;
-            float radius = mob.Spawn.BanKinh * MathF.Sqrt(Random.NextFloat());
-            mob.X = ClampX(mob.HomeX + radius * (float)Math.Cos(angle));
-            mob.Y = ClampY(mob.HomeY + radius * (float)Math.Sin(angle));
-            mob.FacingDir = (byte)Random.NextInt(0, MoveDir.Count);
+            Vec2 position = Standable(x, y);
+            player.X = position.X;
+            player.Y = position.Y;
+        }
+
+        private Vec2 Standable(float x, float y)
+        {
+            var p = new Vec2(ClampX(x), ClampY(y));
+            return Grid == null ? p : GridPathFinder.NearestStandable(Grid, p, MoveCollision.BodyHalfExtent);
         }
 
         private float ClampX(float x) => Math.Clamp(x, 0f, Def.Width);

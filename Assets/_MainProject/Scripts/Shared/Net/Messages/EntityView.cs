@@ -19,6 +19,8 @@ namespace Game.Shared.Net.Messages
         public int Flags;
         public byte WeaponEnhance;
         public byte WeaponPham;
+        public byte Rank;
+        public ushort SizeBp = 10000;
 
         public void Write(IByteWriter writer)
         {
@@ -36,6 +38,8 @@ namespace Game.Shared.Net.Messages
             writer.WriteInt32(Flags);
             writer.WriteByte(WeaponEnhance);
             writer.WriteByte(WeaponPham);
+            writer.WriteByte(Rank);
+            writer.WriteUInt16(SizeBp);
         }
 
         public void Read(IByteReader reader)
@@ -54,6 +58,8 @@ namespace Game.Shared.Net.Messages
             Flags = reader.ReadInt32();
             WeaponEnhance = reader.ReadByte();
             WeaponPham = reader.ReadByte();
+            Rank = reader.ReadByte();
+            SizeBp = reader.ReadUInt16();
         }
     }
 }

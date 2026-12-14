@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Game.Server.Data
 {
     /// <summary>Một dòng map.csv cần cho server: kích thước theo ô.</summary>
@@ -15,6 +17,10 @@ namespace Game.Server.Data
         public string Name { get; }
         public int Width { get; }
         public int Height { get; }
+        public int LevelMin { get; set; }
+        public string LeaderName { get; set; } = "";
+        public int LeaderTier { get; set; }
+        public List<GateDef> Gates { get; } = new List<GateDef>();
 
         /// <summary>Cột map.loai (THON, THANH, TONG, BAI…).</summary>
         public string Loai { get; set; } = "";

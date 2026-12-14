@@ -19,7 +19,7 @@ namespace Game.Server.World
     /// Luồng game: nhịp 20 lần/giây (file 21 §1). Mọi thay đổi trạng thái thế giới chạy ở đây qua <see cref="Post"/>;
     /// luồng mạng không chạm trực tiếp vào map/người chơi.
     /// </summary>
-    public sealed class GameWorld
+    public sealed partial class GameWorld
     {
         public const int TickHz = 20;
         private const string Tag = "THE_GIOI";
@@ -72,10 +72,7 @@ namespace Game.Server.World
             {
                 DrainInbox();
                 long tickNow = ClientSession.NowMs();
-                foreach (MapInstance map in _maps.Values)
-                {
-                    map.Tick(tickMs / 1000f, tickNow);
-                }
+                TickMaps(tickMs / 1000f, tickNow);
 
                 TickKieps(tickNow);
 
@@ -177,7 +174,7 @@ namespace Game.Server.World
                 }
             }
 
-            if (!_data.TryGetMap(record.MapId, out MapDef def))
+            if (!_data.TryGetMap(record.MapId, out MapDef def) || def.Loai == "INSTANCE")
             {
                 ServerLog.Warn(Tag, $"nhân vật {record.PlayerId} ở map lạ {record.MapId}, đưa về {fallbackMap}");
                 _data.TryGetMap(fallbackMap, out def);
@@ -191,7 +188,8 @@ namespace Game.Server.World
             session.PlayerId = player.Id;
             session.State = SessionState.InWorld;
 
-            MapInstance map = GetOrCreateMap(def);
+            MapInstance map = GetOrCreateMap(def, player.Id);
+            map.PlacePlayer(player, player.X, player.Y);
             session.Send(Op.EnterOk, seq, BuildEnterOk(player, map));
             map.Add(player);
             PlayerProgress.SendCultivation(_data, player, 0);
@@ -751,25 +749,6 @@ namespace Game.Server.World
 
         public bool TryGetPlayer(long playerId, out PlayerEntity player) => _players.TryGetValue(playerId, out player);
 
-        /// <summary>Chuyển map (GM /tp, sau này: cổng). Gọi trên luồng game.</summary>
-        public void ChangeMap(PlayerEntity player, MapDef def, float x, float y)
-        {
-            if (player.Map != null && player.Map.Def.Id == def.Id)
-            {
-                player.Map.Teleport(player, x, y);
-                return;
-            }
-
-            player.Map?.Remove(player, DespawnReason.Leave);
-            player.X = x;
-            player.Y = y;
-            player.Dir = MoveDir.Stop;
-            player.SaveDirty = true;
-            MapInstance map = GetOrCreateMap(def);
-            player.Session.Send(Op.MapChange, 0, new MapEnter { MapId = def.Id, Channel = map.Channel, X = x, Y = y });
-            map.Add(player);
-        }
-
         private void TickKieps(long nowMs)
         {
             bool finished = false;
@@ -839,12 +818,13 @@ namespace Game.Server.World
             }
         }
 
-        private MapInstance GetOrCreateMap(MapDef def)
+        private MapInstance GetOrCreateMap(MapDef def, long playerId)
         {
-            if (!_maps.TryGetValue(def.Id, out MapInstance map))
+            string key = def.Loai == "INSTANCE" ? $"{def.Id}#{playerId}" : def.Id;
+            if (!_maps.TryGetValue(key, out MapInstance map))
             {
                 map = new MapInstance(def, DefaultChannel, _data, Rng.StreamFor(CombatRngSystem));
-                _maps[def.Id] = map;
+                _maps[key] = map;
                 ServerLog.Info(Tag, $"mở map {def.Id} {def.Name} {def.Width}×{def.Height}");
             }
 

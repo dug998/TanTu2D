@@ -442,7 +442,7 @@ namespace Game.Server.Data
                 SetCurrencyMax(ltMax, ltKhoaMax);
             }
 
-            const string npcSql = "SELECT npc_id, map_id, x, y, chuc_nang, tham_chieu, _ten FROM npc ORDER BY npc_id";
+            const string npcSql = "SELECT npc_id, map_id, x, y, chuc_nang, tham_chieu, _ten, sect_id, vai_tro FROM npc ORDER BY npc_id";
             await using (var cmd = new MySqlCommand(npcSql, connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {
@@ -456,7 +456,9 @@ namespace Game.Server.Data
                         Y = ReadInt(reader, 3),
                         ChucNang = ReadString(reader, 4),
                         ShopId = ReadString(reader, 5),
-                        Ten = ReadString(reader, 6)
+                        Ten = ReadString(reader, 6),
+                        SectId = ReadString(reader, 7),
+                        VaiTro = ReadString(reader, 8)
                     });
                 }
             }

@@ -42,6 +42,12 @@ namespace Game.Server.World
         public PlayerRecord Record { get; }
 
         /// <summary>Thế giới đang chứa người chơi (dùng để phát thông báo kênh Thế giới).</summary>
+        public long NextGateMs { get; set; }
+        public long NextGateNoticeMs { get; set; }
+        public string ReturnMapId { get; set; }
+        public float ReturnX { get; set; }
+        public float ReturnY { get; set; }
+
         public GameWorld World { get; set; }
         public override EntityKind Kind => EntityKind.Player;
         public override string Name => Record.Name;
@@ -144,9 +150,9 @@ namespace Game.Server.World
 
             return new PlayerSave(
                 Id,
-                Map?.Def.Id ?? Record.MapId,
-                (int)System.MathF.Round(X),
-                (int)System.MathF.Round(Y),
+                ReturnMapId ?? Map?.Def.Id ?? Record.MapId,
+                (int)System.MathF.Round(ReturnMapId == null ? X : ReturnX),
+                (int)System.MathF.Round(ReturnMapId == null ? Y : ReturnY),
                 c.Level,
                 RealmId,
                 c.TuVi,

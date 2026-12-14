@@ -1,6 +1,9 @@
 # CHANGELOG
 
 ## 15/12/2026
+- M4-G2 kết nối bố cục với di chuyển, lướt, hồi sinh, dịch chuyển, đường đi A* của quái và vị trí đồ rơi. Thêm cổng hai chiều, truyền tống NPC, phó bản riêng và lưu điểm về.
+- Nạp hạng quái, chỉ số, hồi sinh và thông báo thủ lĩnh. Giao thức 0.2.0 thêm Rank và SizeBp vào EntityView, NPC_TELEPORT và mã CHUA_CO_PHAI. Cần build lại client Windows.
+- 15 ca kiểm thử M4-G2 mới, 218/218 qua. Hai client TCP chạy với MySQL riêng, xem docs/video/20261215_M4_G2_TCP.txt.
 - Kiểm thử M1–M3 với hai client Unity Windows và MySQL riêng. Clip trong docs/video/20261214_*.mp4, không ghi âm.
 - M1 D4 đạt. Lam vượt 6 đợt còn 177/983 HP rồi lên Trúc Cơ cấp 10. An nhận thay đổi máu. Ẩn ô GM khi độ kiếp. Thêm test máu người xem.
 - M2 D2 đạt. Nới thanh diễn chiêu để tên không bị cắt. Kiếm Tông bái nhập thành công. Đã thấy đòn thường, chiêu và buff ở MAP_101. A6 còn so sánh đủ ba phái.

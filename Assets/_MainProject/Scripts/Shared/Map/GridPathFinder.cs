@@ -47,7 +47,7 @@ namespace Game.Shared.Map
 
         /// <summary>
         /// Chỗ đứng được gần <paramref name="position"/> nhất: giữ nguyên nếu thân (nửa cạnh <paramref name="halfExtent"/>) không chạm ô đặc, không thì tâm ô trống
-        /// gần nhất (bán kính tìm 4 ô); không có ô trống thì giữ nguyên. Dùng khi vào map từ bản lưu mà bố cục map đã đổi (vị trí cũ nằm trong vách/cây).
+        /// gần nhất trên toàn bản đồ; không có ô trống thì giữ nguyên. Dùng khi vào map từ bản lưu mà bố cục map đã đổi (vị trí cũ nằm trong vách/cây).
         /// </summary>
         public static Vec2 NearestStandable(CollisionGrid grid, Vec2 position, float halfExtent)
         {
@@ -56,9 +56,31 @@ namespace Game.Shared.Map
                 return position;
             }
 
-            return TryFindFreeCell(grid, grid.WorldToCellX(position.X), grid.WorldToCellY(position.Y), out int freeX, out int freeY)
-                ? new Vec2(grid.CellMinX(freeX) + 0.5f, grid.CellMinY(freeY) + 0.5f)
-                : position;
+            // Điểm dịch chuyển có thể nằm sâu trong vách. Chỉ quét khi đích bị chặn,
+            // giữ giới hạn tìm ô gần cho các lần tính đường A* thường xuyên.
+            Vec2 nearest = position;
+            float best = float.PositiveInfinity;
+            for (int y = 0; y < grid.Height; y++)
+            {
+                for (int x = 0; x < grid.Width; x++)
+                {
+                    if (grid.IsSolid(x, y))
+                    {
+                        continue;
+                    }
+
+                    var center = new Vec2(grid.CellMinX(x) + 0.5f, grid.CellMinY(y) + 0.5f);
+                    float dx = center.X - position.X, dy = center.Y - position.Y;
+                    float distance = dx * dx + dy * dy;
+                    if (distance < best && !IsBodyBlocked(grid, center, halfExtent))
+                    {
+                        best = distance;
+                        nearest = center;
+                    }
+                }
+            }
+
+            return nearest;
         }
 
         private static bool TryFindFreeCell(CollisionGrid grid, int cellX, int cellY, out int freeX, out int freeY)

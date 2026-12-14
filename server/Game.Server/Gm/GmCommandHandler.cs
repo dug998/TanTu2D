@@ -112,7 +112,7 @@ namespace Game.Server.Gm
             }
 
             _world.ChangeMap(target, def, x, y);
-            return $"{target.Name} → {def.Id} ({x:0.#},{y:0.#})";
+            return $"{target.Name} → {def.Id} ({target.X:0.#},{target.Y:0.#})";
         }
 
         private string GiveTuVi(string[] args)

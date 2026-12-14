@@ -188,6 +188,13 @@ namespace Game.Server.Net
                     _world.Post(() => _world.KiepPick(session, seq, pick.Wave, pick.CardIndex));
                     return;
                 }
+                case Op.NpcTeleport:
+                {
+                    NpcTeleportReq req = PacketCodec.ReadBody<NpcTeleportReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.NpcTeleport(session, seq, req));
+                    return;
+                }
                 case Op.SectChoose:
                 {
                     SectChooseReq req = PacketCodec.ReadBody<SectChooseReq>(body);

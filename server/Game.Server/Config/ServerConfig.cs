@@ -24,6 +24,7 @@ namespace Game.Server.Config
         public int SpawnY { get; set; } = 8;
         public int MaxCharsPerAccount { get; set; } = 3;
         public int SavePositionSeconds { get; set; } = 30;
+        public string MapsDir { get; set; } = "";
         public string LogDir { get; set; } = "logs";
 
         /// <summary>0 = lấy theo giờ khởi động (ghi vào log để tái hiện).</summary>

@@ -150,7 +150,7 @@ namespace Game.Shared.Skill
 
             int cx = grid.WorldToCellX(pos.X);
             int cy = grid.WorldToCellY(pos.Y);
-            return !grid.IsSolid(cx, cy);
+            return !grid.IsSolid(cx, cy) && MoveCollision.CanStand(grid, pos.X, pos.Y);
         }
     }
 }
