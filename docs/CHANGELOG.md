@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 14/12/2026
+- M1d cấp + tu vi + phá bình cảnh:
+  - `Shared/Cultivation/`: bảng cảnh giới (level_exp + realm.kiep + pha_chuong), luật tự lên tầng, 3 điểm chặn, kho tích trữ, tràn, phá chướng (tỉ lệ gốc + tích lũy, thất bại giữ 90% thanh).
+  - Gói `CULTIVATION_UPDATE`, `PHACHUONG_PREVIEW`, `PHACHUONG_DO`.
+  - Server: giết quái cộng tu vi cho người ra đòn cuối; lên tầng hồi đầy HP; lưu cấp / tu vi / tích trữ / tích lũy (`server/sql/02_player_canh_gioi.sql`); nhân vật mới ở cấp 0 Phàm nhân; lệnh GM `/tuvi`; log mọi lần phá chướng.
+  - Client: khung tu vi tạm (cảnh giới, thanh, tích trữ, báo tràn, nút + popup phá bình cảnh), vòng sáng + chớp khi lên tầng. Chép thêm `realm.csv` cho client.
+  - Test: 110/110 (thêm `LevelUpTests` 9 ca, round-trip gói tu vi).
+
 ## 13/12/2026
 - Nhận tài liệu GDD v12.0 vào `docs/gdd/`; chép `tools/`, lệnh, skill `tt-*`, 5 subagent; gộp `CLAUDE.md`; `.gitignore`, `.gitattributes`.
 - T0: soát dự án cũ `nso_clone` (chỉ đọc) → `docs/PHAN_TICH_HIEN_TRANG.md`, `docs/BANG_DOI_TEN.md`; 5 dòng TU_QUYET.

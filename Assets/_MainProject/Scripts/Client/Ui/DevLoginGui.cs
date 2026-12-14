@@ -28,6 +28,7 @@ namespace Game.Client.Ui
         private int _hair;
         private RigShowcase _showcase;
         private readonly GmConsoleGui _gm = new GmConsoleGui();
+        private readonly CultivationGui _cultivation = new CultivationGui();
 
         private void Start()
         {
@@ -164,6 +165,11 @@ namespace Game.Client.Ui
             if (!string.IsNullOrEmpty(session.Message))
             {
                 GUI.Label(new Rect(12f, 36f, 900f, 28f), session.Message);
+            }
+
+            if (_world != null)
+            {
+                _cultivation.Draw(new Rect(12f, 64f, 620f, 120f), _world);
             }
 
             _gm.Draw(new Rect(12f, RefHeight - 76f, 520f, 68f));

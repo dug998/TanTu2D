@@ -18,6 +18,7 @@ namespace Game.Client.Data
         private static TextTable _errors;
         private static Dictionary<string, Vector2Int> _mapSizes;
         private static Dictionary<string, string> _mapNames;
+        private static TextTable _realmNames;
 
         /// <summary>Chữ theo text ID (text.csv).</summary>
         public static string Text(string textId)
@@ -39,6 +40,13 @@ namespace Game.Client.Data
             return _mapSizes.TryGetValue(mapId ?? "", out Vector2Int size) ? size : new Vector2Int(40, 30);
         }
 
+        /// <summary>Tên cảnh giới (realm.csv cột ten); thiếu thì trả mã.</summary>
+        public static string RealmName(string realmId)
+        {
+            EnsureLoaded();
+            return _realmNames.Contains(realmId) ? _realmNames.Get(realmId) : realmId;
+        }
+
         public static string MapName(string mapId)
         {
             EnsureLoaded();
@@ -54,6 +62,7 @@ namespace Game.Client.Data
 
             _texts = new TextTable(ReadPairs("text", "key", "vi"));
             _errors = new TextTable(ReadPairs("error_code", "code", "vi"));
+            _realmNames = new TextTable(ReadPairs("realm", "realm_id", "ten"));
             _mapSizes = new Dictionary<string, Vector2Int>();
             _mapNames = new Dictionary<string, string>();
             List<List<string>> rows = ReadRows("map");

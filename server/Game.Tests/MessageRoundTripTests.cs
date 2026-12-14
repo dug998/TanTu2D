@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Shared.Cultivation;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 using Game.Shared.Serialization;
@@ -28,6 +29,35 @@ namespace Game.Tests
             T got = PacketCodec.ReadBody<T>(body);
             Assert.Equal(0, body.Remaining);
             return got;
+        }
+
+        [Fact]
+        public void RoundTrip_CultivationMessages_PreserveAllFields()
+        {
+            var update = new CultivationUpdate
+            {
+                Level = 3, TuVi = 5870, TichTru = 6_000_000_000L, Tuoi = 18, Block = CultivationBlock.PhaChuong,
+                TuViCan = 5870, RealmId = "REALM_01", TichLuyBp = 800, Tran = 12
+            };
+            CultivationUpdate u = DecodeRoundTrip(Op.CultivationUpdate, update);
+            Assert.Equal((3, 5870L, 6_000_000_000L, 18, CultivationBlock.PhaChuong), (u.Level, u.TuVi, u.TichTru, u.Tuoi, u.Block));
+            Assert.Equal((5870L, "REALM_01", 800, 12L), (u.TuViCan, u.RealmId, u.TichLuyBp, u.Tran));
+
+            var preview = new PhaChuongPreviewOk
+            {
+                TiLeGocBp = 9500,
+                CacDong = new[] { new PhaChuongLine { Ten = PhaChuongLine.TichLuy, Bp = 800 } },
+                TiLeCuoiBp = 10000
+            };
+            PhaChuongPreviewOk p = DecodeRoundTrip(Op.Ok(Op.PhaChuongPreview), preview);
+            Assert.Equal(9500, p.TiLeGocBp);
+            Assert.Equal(PhaChuongLine.TichLuy, Assert.Single(p.CacDong).Ten);
+            Assert.Equal(800, p.CacDong[0].Bp);
+            Assert.Equal(10000, p.TiLeCuoiBp);
+
+            Assert.True(DecodeRoundTrip(Op.PhaChuongDo, new PhaChuongDoReq { UseNgungKhi = true }).UseNgungKhi);
+            PhaChuongDoOk d = DecodeRoundTrip(Op.Ok(Op.PhaChuongDo), new PhaChuongDoOk { ThanhCong = true, Level = 4, TichLuyBp = 0 });
+            Assert.Equal((true, (byte)4, 0), (d.ThanhCong, d.Level, d.TichLuyBp));
         }
 
         [Fact]

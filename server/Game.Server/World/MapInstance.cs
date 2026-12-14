@@ -388,6 +388,12 @@ namespace Game.Server.World
                 mob.Aggro.Clear();
                 mob.TargetId = 0;
                 Broadcast(PacketCodec.Encode(Op.Death, 0, nowMs, new DeathMsg { EntityId = mob.Id, KillerId = killer.Id }));
+                if (killer is PlayerEntity hunter)
+                {
+                    // Người ra đòn cuối nhận đủ tu vi của quái (chia tổ đội theo file 19 làm ở lớp sau).
+                    PlayerProgress.GainTuVi(_data, hunter, mob.Def.TuVi, mob.Def.Id);
+                }
+
                 return;
             }
 
@@ -399,6 +405,8 @@ namespace Game.Server.World
                 {
                     loss = player.Record.TuVi * DeathTuViLossBp / StatBlock.BaseBp;
                     player.Record.TuVi -= loss;
+                    player.SaveDirty = true;
+                    PlayerProgress.SendCultivation(_data, player, 0);
                 }
 
                 ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) chết bởi {killer.Name} ở {Def.Id}, mất {loss} tu vi");

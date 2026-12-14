@@ -9,3 +9,5 @@
 - 13/12/2026 · Gemini (agy) · A0: ve_khuon.py, 5 khuôn quái, runtime Rig Unity, anim_nv.json, cat_bo_phan.py · Claude soát: biên dịch 0 lỗi/0 cảnh báo, test cắt 5/5, cắt khuôn thật 16/16, 7/7 khuôn đạt
 - 13/12/2026 · Claude · A0 gắn vào thế giới + Pixel Perfect Camera + nút xem · Play Mode: 3 nhân vật xám chạy/chém, +8 đúng tay, không trôi pixel; vào thế giới với server + bot: bot phát run, mình idle, 17 renderer/nhân vật · console 0 lỗi
 - 13/12/2026 · A0 xong · build Windows 0 lỗi/0 cảnh báo · 2 client + server trên 1 máy: người dùng xác nhận chạy ổn.
+- 14/12/2026 · Nhận bàn giao e6d1334 (cùng máy) · test 100/100 khớp · DB còn 171 bảng
+- 14/12/2026 · M1d · unit 110/110 · Unity biên dịch 0 lỗi/0 cảnh báo · Play Mode với server + MySQL: giết Thỏ hoang lên cấp 0→1, /tuvi 30000 → cấp 3 đầy thanh, tích trữ 6.750, tràn 7.830, phá chướng 95% thành công → cấp 5, DB lưu đúng · console 0 lỗi · ảnh `docs/video/20261214_M1d_pha_chuong.png`

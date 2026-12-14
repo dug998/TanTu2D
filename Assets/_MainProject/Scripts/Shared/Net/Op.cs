@@ -24,6 +24,10 @@ namespace Game.Shared.Net
         public const string Death = "DEATH";
         public const string Revive = "REVIVE";
 
+        public const string CultivationUpdate = "CULTIVATION_UPDATE";
+        public const string PhaChuongPreview = "PHACHUONG_PREVIEW";
+        public const string PhaChuongDo = "PHACHUONG_DO";
+
         public const string Notice = "NOTICE";
         public const string Error = "ERROR";
         public const string GmCommand = "GM_COMMAND";

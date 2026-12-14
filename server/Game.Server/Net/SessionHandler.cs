@@ -143,6 +143,20 @@ namespace Game.Server.Net
                     _world.Post(() => _world.Revive(session, seq, mode));
                     return;
                 }
+                case Op.PhaChuongPreview:
+                {
+                    int seq = header.Seq;
+                    _world.Post(() => _world.PhaChuongPreview(session, seq));
+                    return;
+                }
+                case Op.PhaChuongDo:
+                {
+                    // use_ngungkhi bỏ qua tới khi có túi đồ (M3).
+                    PacketCodec.ReadBody<PhaChuongDoReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.PhaChuongDo(session, seq));
+                    return;
+                }
                 case Op.GmCommand:
                 {
                     if (!session.IsGm)
@@ -274,10 +288,10 @@ namespace Game.Server.Net
                 return;
             }
 
-            const int startLevel = 1;
+            const int startLevel = 0; // Phàm nhân REALM_00 (TU_QUYET soát #1)
             if (!_data.TryGetLevel(startLevel, out LevelStats stats))
             {
-                ServerLog.Error(Tag, "thiếu base_stats / level_exp cho cấp 1");
+                ServerLog.Error(Tag, "thiếu base_stats cho cấp khởi đầu");
                 session.SendError(seq, ErrorCode.LoiMayChu);
                 return;
             }

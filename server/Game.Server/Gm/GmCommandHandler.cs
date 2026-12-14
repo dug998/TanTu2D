@@ -1,24 +1,24 @@
 using System;
 using System.Globalization;
 using System.Text;
-using System.Threading.Tasks;
 using Game.Server.Data;
 using Game.Server.Logging;
 using Game.Server.Net;
 using Game.Server.World;
+using Game.Shared.Cultivation;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 
 namespace Game.Server.Gm
 {
     /// <summary>
-    /// Lệnh GM (file 21 §7), phần có ở M0: /who, /tp, /setlevel, /kick, /seed. Chạy trên luồng game. Mọi lệnh ghi log.
+    /// Lệnh GM (file 21 §7), phần có ở M0–M1: /who, /tp, /setlevel, /tuvi, /kick, /seed. Chạy trên luồng game. Mọi lệnh ghi log.
     /// Các lệnh /give, /currency, /mute, /ban, /event, /config, /mail, /rollback thêm khi có hệ thống tương ứng (M3, M6, M7).
     /// </summary>
     public sealed class GmCommandHandler
     {
         private const string Tag = "GM";
-        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /kick <tên> · /seed";
+        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /tuvi <tên> <số> · /kick <tên> · /seed";
 
         private readonly GameWorld _world;
 
@@ -51,6 +51,8 @@ namespace Game.Server.Gm
                     return Teleport(session, args);
                 case "/setlevel":
                     return SetLevel(args);
+                case "/tuvi":
+                    return GiveTuVi(args);
                 case "/kick":
                     return Kick(args);
                 case "/seed":
@@ -100,6 +102,23 @@ namespace Game.Server.Gm
             return $"{target.Name} → {def.Id} ({x:0.#},{y:0.#})";
         }
 
+        private string GiveTuVi(string[] args)
+        {
+            if (args.Length < 3 || !long.TryParse(args[2], out long amount) || amount <= 0)
+            {
+                return "Dùng: /tuvi <tên> <số>";
+            }
+
+            if (!_world.TryFindPlayer(args[1], out PlayerEntity target))
+            {
+                return $"Không thấy {args[1]} online";
+            }
+
+            PlayerProgress.GainTuVi(_world.Data, target, amount, "GM");
+            CultivationState state = target.Record.Cultivation;
+            return $"{target.Name} +{amount} tu vi → cấp {state.Level}, thanh {state.TuVi}, tích trữ {state.TichTru}";
+        }
+
         private string SetLevel(string[] args)
         {
             if (args.Length < 3 || !int.TryParse(args[2], out int level))
@@ -117,20 +136,14 @@ namespace Game.Server.Gm
                 return $"Cấp {level} không có trong level_exp";
             }
 
-            target.Record.Level = level;
-            _world.ApplyLevelStats(target);
-            long playerId = target.Id;
-            Task.Run(async () =>
-            {
-                try
-                {
-                    await _world.Store.SetLevelAsync(playerId, level, stats.RealmId);
-                }
-                catch (Exception ex)
-                {
-                    ServerLog.Error(Tag, $"lưu cấp cho #{playerId} lỗi", ex);
-                }
-            });
+            CultivationState state = target.Record.Cultivation;
+            state.Level = level;
+            state.TuVi = 0;
+            state.TichTru = 0;
+            state.PhaChuongTichLuyBp = 0;
+            PlayerProgress.ApplyLevelStats(_world.Data, target);
+            target.SaveDirty = true;
+            PlayerProgress.SendCultivation(_world.Data, target, 0);
             return $"{target.Name} → cấp {level} ({stats.RealmId})";
         }
 

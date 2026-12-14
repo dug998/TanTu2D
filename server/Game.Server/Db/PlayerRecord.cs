@@ -1,6 +1,8 @@
+using Game.Shared.Cultivation;
+
 namespace Game.Server.Db
 {
-    /// <summary>Các cột bảng player server dùng ở M0.</summary>
+    /// <summary>Các cột bảng player server dùng. Cấp, tu vi, tích trữ nằm trong <see cref="Cultivation"/>.</summary>
     public sealed class PlayerRecord
     {
         public long PlayerId { get; set; }
@@ -9,8 +11,20 @@ namespace Game.Server.Db
         public string Gender { get; set; }
         public int HairColor { get; set; }
         public string SectId { get; set; }
-        public int Level { get; set; }
-        public long TuVi { get; set; }
+        public CultivationState Cultivation { get; } = new CultivationState();
+
+        public int Level
+        {
+            get => Cultivation.Level;
+            set => Cultivation.Level = value;
+        }
+
+        public long TuVi
+        {
+            get => Cultivation.TuVi;
+            set => Cultivation.TuVi = value;
+        }
+
         public string MapId { get; set; }
         public int X { get; set; }
         public int Y { get; set; }

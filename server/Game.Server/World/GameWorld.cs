@@ -31,7 +31,7 @@ namespace Game.Server.World
         private readonly Dictionary<long, PlayerEntity> _players = new Dictionary<long, PlayerEntity>();
 
         // Vị trí cuối của người vừa rời mà DB có thể chưa lưu xong: vào lại ngay (mất mạng, đăng nhập máy khác) thì dùng bản này.
-        private readonly Dictionary<long, PositionSave> _recentLeaves = new Dictionary<long, PositionSave>();
+        private readonly Dictionary<long, PlayerSave> _recentLeaves = new Dictionary<long, PlayerSave>();
         private readonly StaticData _data;
         private readonly PlayerStore _store;
         private readonly int _saveIntervalMs;
@@ -118,11 +118,15 @@ namespace Game.Server.World
                 Leave(_players[record.PlayerId].Session);
             }
 
-            if (_recentLeaves.Remove(record.PlayerId, out PositionSave last))
+            if (_recentLeaves.Remove(record.PlayerId, out PlayerSave last))
             {
                 record.MapId = last.MapId;
                 record.X = last.X;
                 record.Y = last.Y;
+                record.Level = last.Level;
+                record.TuVi = last.TuVi;
+                record.Cultivation.TichTru = last.TichTru;
+                record.Cultivation.PhaChuongTichLuyBp = last.PhaChuongTichLuyBp;
             }
 
             if (!_data.TryGetMap(record.MapId, out MapDef def))
@@ -141,6 +145,7 @@ namespace Game.Server.World
             MapInstance map = GetOrCreateMap(def);
             session.Send(Op.EnterOk, seq, BuildEnterOk(player, map));
             map.Add(player);
+            PlayerProgress.SendCultivation(_data, player, 0);
             ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) vào {def.Id} ({player.X:0.#},{player.Y:0.#}) · online {_players.Count}");
         }
 
@@ -153,11 +158,11 @@ namespace Game.Server.World
             }
 
             _players.Remove(player.Id);
-            PositionSave save = player.ToSave();
+            PlayerSave save = player.ToSave();
             player.Map?.Remove(player, DespawnReason.Leave);
             session.PlayerId = 0;
             _recentLeaves[save.PlayerId] = save;
-            SaveAsync(new List<PositionSave> { save });
+            SaveAsync(new List<PlayerSave> { save });
             ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) rời game · online {_players.Count}");
         }
 
@@ -216,19 +221,43 @@ namespace Game.Server.World
             }
         }
 
-        /// <summary>Đặt lại chỉ số theo cấp (vào game, GM đổi cấp). HP giữ tỉ lệ cũ, không quá HP tối đa.</summary>
-        public void ApplyLevelStats(PlayerEntity player)
+        /// <summary>Gói PHACHUONG_PREVIEW: tỉ lệ phá bình cảnh hiện tại.</summary>
+        public void PhaChuongPreview(ClientSession session, int seq)
         {
-            PlayerRecord record = player.Record;
-            StatBlock stats = StatCalculator.CalculateBaseStats(record.Level);
-            player.Stats = stats;
-            player.Level = record.Level;
-            player.HpMax = stats.Hp;
-            player.RealmIndex = _data.TryGetLevel(record.Level, out LevelStats level) ? level.RealmIndex : 0;
-            if (player.Hp > player.HpMax)
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
             {
-                player.Hp = player.HpMax;
+                return;
             }
+
+            string error = PlayerProgress.PreviewPhaChuong(_data, player, out PhaChuongPreviewOk preview);
+            if (error == null)
+            {
+                session.SendOk(Op.PhaChuongPreview, seq, preview);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói PHACHUONG_DO: thử phá bình cảnh, lưu DB ngay.</summary>
+        public void PhaChuongDo(ClientSession session, int seq)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            string error = PlayerProgress.DoPhaChuong(_data, player, Rng, out PhaChuongDoOk result);
+            if (error != null)
+            {
+                session.SendError(seq, error);
+                return;
+            }
+
+            player.SaveDirty = false;
+            SaveAsync(new List<PlayerSave> { player.ToSave() });
+            session.SendOk(Op.PhaChuongDo, seq, result);
         }
 
         public bool TryFindPlayer(string name, out PlayerEntity found)
@@ -278,7 +307,7 @@ namespace Game.Server.World
             }
 
             player.Hp = record.Hp;
-            ApplyLevelStats(player);
+            PlayerProgress.ApplyLevelStats(_data, player);
 
             // HP chưa lưu DB (lưu cùng túi đồ ở M3); vào game với HP hỏng/0 thì cho đầy.
             if (player.Hp <= 0)
@@ -338,7 +367,7 @@ namespace Game.Server.World
 
         private void SaveDirtyPositions()
         {
-            var saves = new List<PositionSave>();
+            var saves = new List<PlayerSave>();
             foreach (PlayerEntity player in _players.Values)
             {
                 if (player.SaveDirty)
@@ -351,11 +380,11 @@ namespace Game.Server.World
             SaveAsync(saves);
         }
 
-        private void ForgetSaved(List<PositionSave> saves)
+        private void ForgetSaved(List<PlayerSave> saves)
         {
-            foreach (PositionSave save in saves)
+            foreach (PlayerSave save in saves)
             {
-                if (_recentLeaves.TryGetValue(save.PlayerId, out PositionSave pending) && pending.Equals(save))
+                if (_recentLeaves.TryGetValue(save.PlayerId, out PlayerSave pending) && pending.Equals(save))
                 {
                     _recentLeaves.Remove(save.PlayerId);
                 }
@@ -364,7 +393,7 @@ namespace Game.Server.World
 
         private void SaveAllNow()
         {
-            var saves = new List<PositionSave>(_recentLeaves.Values);
+            var saves = new List<PlayerSave>(_recentLeaves.Values);
             foreach (PlayerEntity player in _players.Values)
             {
                 saves.Add(player.ToSave());
@@ -372,7 +401,7 @@ namespace Game.Server.World
 
             try
             {
-                _store.SavePositionsAsync(saves).GetAwaiter().GetResult();
+                _store.SavePlayersAsync(saves).GetAwaiter().GetResult();
                 ServerLog.Info(Tag, $"tắt server: đã lưu {saves.Count} nhân vật");
             }
             catch (Exception ex)
@@ -381,7 +410,7 @@ namespace Game.Server.World
             }
         }
 
-        private void SaveAsync(List<PositionSave> saves)
+        private void SaveAsync(List<PlayerSave> saves)
         {
             if (saves.Count == 0)
             {
@@ -392,7 +421,7 @@ namespace Game.Server.World
             {
                 try
                 {
-                    await _store.SavePositionsAsync(saves);
+                    await _store.SavePlayersAsync(saves);
                     Post(() => ForgetSaved(saves));
                 }
                 catch (Exception ex)

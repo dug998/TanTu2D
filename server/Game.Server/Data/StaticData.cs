@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Game.Shared.Combat;
+using Game.Shared.Cultivation;
 using Game.Shared.Net;
 using MySqlConnector;
 
@@ -22,6 +23,9 @@ namespace Game.Server.Data
         private readonly Dictionary<int, LevelStats> _levels = new Dictionary<int, LevelStats>();
         private readonly Dictionary<string, MobDef> _mobs = new Dictionary<string, MobDef>();
         private readonly Dictionary<string, List<SpawnDef>> _spawnsByMap = new Dictionary<string, List<SpawnDef>>();
+
+        /// <summary>Bảng cảnh giới: level_exp + realm.kiep + pha_chuong.</summary>
+        public CultivationTable Cultivation { get; } = new CultivationTable();
 
         public int MapCount => _maps.Count;
         public int MobCount => _mobs.Count;
@@ -98,15 +102,39 @@ namespace Game.Server.Data
             }
 
             // Cấp 0 (Phàm nhân) có ở base_stats nhưng không có ở level_exp → LEFT JOIN, cảnh giới mặc định REALM_00.
-            const string levelSql = "SELECT b.level, b.hp, b.linh_luc, COALESCE(e.realm_id, 'REALM_00') FROM base_stats b LEFT JOIN level_exp e ON e.level = b.level";
+            const string levelSql = "SELECT b.level, b.hp, b.linh_luc, COALESCE(e.realm_id, 'REALM_00'), COALESCE(e.tang, 0), COALESCE(e.tu_vi_can, 0) " +
+                                    "FROM base_stats b LEFT JOIN level_exp e ON e.level = b.level";
             await using (var cmd = new MySqlCommand(levelSql, connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {
                 while (await reader.ReadAsync())
                 {
                     int level = Convert.ToInt32(reader.GetValue(0));
+                    string realmId = reader.GetString(3);
                     data.AddLevel(new LevelStats(level, Convert.ToInt64(reader.GetValue(1)),
-                        Convert.ToInt64(reader.GetValue(2)), reader.GetString(3)));
+                        Convert.ToInt64(reader.GetValue(2)), realmId));
+                    data.Cultivation.AddLevel(new LevelRow(level, realmId, Convert.ToInt32(reader.GetValue(4)), Convert.ToInt64(reader.GetValue(5))));
+                }
+            }
+
+            const string kiepSql = "SELECT realm_id FROM realm WHERE kiep IS NOT NULL AND kiep <> ''";
+            await using (var cmd = new MySqlCommand(kiepSql, connection))
+            await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
+            {
+                while (await reader.ReadAsync())
+                {
+                    data.Cultivation.AddKiepRealm(reader.GetString(0));
+                }
+            }
+
+            const string phaChuongSql = "SELECT realm_id, dan, ti_le_3_4_bp, ti_le_6_7_bp, tich_luy_moi_lan_bp, tich_luy_max_bp, giu_thanh_khi_that_bai_bp FROM pha_chuong";
+            await using (var cmd = new MySqlCommand(phaChuongSql, connection))
+            await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
+            {
+                while (await reader.ReadAsync())
+                {
+                    data.Cultivation.AddPhaChuong(new PhaChuongRow(ReadStringOrEmpty(reader, 0), ReadStringOrEmpty(reader, 1),
+                        ReadIntOrZero(reader, 2), ReadIntOrZero(reader, 3), ReadIntOrZero(reader, 4), ReadIntOrZero(reader, 5), ReadIntOrZero(reader, 6)));
                 }
             }
 

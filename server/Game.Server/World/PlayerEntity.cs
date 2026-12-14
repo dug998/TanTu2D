@@ -1,6 +1,7 @@
 using Game.Server.Db;
 using Game.Server.Net;
 using Game.Shared.Combat;
+using Game.Shared.Cultivation;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 
@@ -36,7 +37,10 @@ namespace Game.Server.World
 
         public long NextAttackMs { get; set; }
 
-        /// <summary>Có đổi vị trí từ lần lưu DB trước.</summary>
+        /// <summary>Cảnh giới của cấp hiện tại (level_exp.realm_id), đặt ở <see cref="PlayerProgress.ApplyLevelStats"/>.</summary>
+        public string RealmId { get; set; } = "REALM_00";
+
+        /// <summary>Có đổi vị trí / tu vi từ lần lưu DB trước.</summary>
         public bool SaveDirty { get; set; }
 
         public override EntityView ToView()
@@ -56,9 +60,11 @@ namespace Game.Server.World
             };
         }
 
-        public PositionSave ToSave()
+        public PlayerSave ToSave()
         {
-            return new PositionSave(Id, Map?.Def.Id ?? Record.MapId, (int)System.MathF.Round(X), (int)System.MathF.Round(Y));
+            CultivationState c = Record.Cultivation;
+            return new PlayerSave(Id, Map?.Def.Id ?? Record.MapId, (int)System.MathF.Round(X), (int)System.MathF.Round(Y),
+                c.Level, RealmId, c.TuVi, c.TichTru, c.PhaChuongTichLuyBp);
         }
     }
 }

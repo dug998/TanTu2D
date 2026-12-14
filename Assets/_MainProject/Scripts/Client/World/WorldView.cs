@@ -27,6 +27,7 @@ namespace Game.Client.World
         private const int RefHeight = 720;
         private const float CameraOrthoSize = RefHeight / 2f / PlaceholderSprites.PixelsPerUnit;
         private const float DeadDespawnFadeSeconds = 0.3f;
+        private const int LevelUpFlashFrames = 6;
 
         private static readonly Color GroundColor = new Color(0.42f, 0.56f, 0.31f);
 
@@ -48,6 +49,9 @@ namespace Game.Client.World
         public int EntityCount => _entities.Count;
         public bool IsSelfDead => _self != null && _self.IsDead;
         public bool RevivePending => _revivePending;
+
+        /// <summary>Gói CULTIVATION_UPDATE mới nhất của nhân vật chính (null trước khi server gửi).</summary>
+        public CultivationUpdate Cultivation { get; private set; }
 
         private void Start()
         {
@@ -154,8 +158,20 @@ namespace Game.Client.World
             NetClient.Instance.Request(Op.Revive, new ReviveReq { Mode = ReviveMode.DiemHoiSinh }, OnReviveReply);
         }
 
+        private void HandleCultivation(CultivationUpdate update)
+        {
+            bool levelUp = Cultivation != null && update.Level > Cultivation.Level;
+            Cultivation = update;
+            if (levelUp && _self != null)
+            {
+                _self.TriggerFlash(LevelUpFlashFrames);
+                LevelUpGlow.Play(_self.transform, _self.SortingOrder);
+            }
+        }
+
         private void OnEntered(EnterOk enter)
         {
+            Cultivation = null;
             _selfSpeed = enter.Player.SpeedTilesPerSec;
             var selfView = new EntityView { Id = enter.Player.Id, Kind = EntityKind.Player, Name = enter.Player.Name, X = enter.Map.X, Y = enter.Map.Y, Dir = MoveDir.Stop };
             LoadMap(enter.Map.MapId);
@@ -257,6 +273,9 @@ namespace Game.Client.World
                 }
                 case Op.Death:
                     HandleDeath(PacketCodec.ReadBody<DeathMsg>(body));
+                    break;
+                case Op.CultivationUpdate:
+                    HandleCultivation(PacketCodec.ReadBody<CultivationUpdate>(body));
                     break;
             }
         }

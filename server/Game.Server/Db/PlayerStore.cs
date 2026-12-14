@@ -13,7 +13,7 @@ namespace Game.Server.Db
     public sealed class PlayerStore
     {
         private const int DuplicateKeyError = 1062;
-        private const string PlayerColumns = "player_id, account_id, ten, gioi, sect_id, level, tu_vi, map_id, x, y, hp, mp, online_cuoi, toc_mau";
+        private const string PlayerColumns = "player_id, account_id, ten, gioi, sect_id, level, tu_vi, map_id, x, y, hp, mp, online_cuoi, toc_mau, tich_tru, pha_chuong_tich_luy_bp";
 
         private readonly string _connectionString;
 
@@ -131,7 +131,8 @@ namespace Game.Server.Db
             return new CreateCharResult { Player = player };
         }
 
-        public async Task SavePositionsAsync(IReadOnlyList<PositionSave> saves)
+        /// <summary>Lưu vị trí, cấp, tu vi, tích trữ, tích lũy phá chướng của nhiều nhân vật trong một giao dịch.</summary>
+        public async Task SavePlayersAsync(IReadOnlyList<PlayerSave> saves)
         {
             if (saves.Count == 0)
             {
@@ -141,31 +142,32 @@ namespace Game.Server.Db
             await using MySqlConnection connection = await OpenAsync();
             await using MySqlTransaction tx = await connection.BeginTransactionAsync();
             await using var cmd = new MySqlCommand(
-                "UPDATE player SET map_id = @m, x = @x, y = @y, online_cuoi = UTC_TIMESTAMP(3) WHERE player_id = @p", connection, tx);
+                "UPDATE player SET map_id = @m, x = @x, y = @y, level = @l, realm_id = @r, tu_vi = @tv, tich_tru = @tt, " +
+                "pha_chuong_tich_luy_bp = @pc, online_cuoi = UTC_TIMESTAMP(3) WHERE player_id = @p", connection, tx);
             MySqlParameter map = cmd.Parameters.Add("@m", MySqlDbType.VarChar);
             MySqlParameter x = cmd.Parameters.Add("@x", MySqlDbType.Int32);
             MySqlParameter y = cmd.Parameters.Add("@y", MySqlDbType.Int32);
+            MySqlParameter level = cmd.Parameters.Add("@l", MySqlDbType.Int32);
+            MySqlParameter realm = cmd.Parameters.Add("@r", MySqlDbType.VarChar);
+            MySqlParameter tuVi = cmd.Parameters.Add("@tv", MySqlDbType.Int64);
+            MySqlParameter tichTru = cmd.Parameters.Add("@tt", MySqlDbType.Int64);
+            MySqlParameter tichLuy = cmd.Parameters.Add("@pc", MySqlDbType.Int32);
             MySqlParameter id = cmd.Parameters.Add("@p", MySqlDbType.Int64);
-            foreach (PositionSave save in saves)
+            foreach (PlayerSave save in saves)
             {
                 map.Value = save.MapId;
                 x.Value = save.X;
                 y.Value = save.Y;
+                level.Value = save.Level;
+                realm.Value = save.RealmId;
+                tuVi.Value = save.TuVi;
+                tichTru.Value = save.TichTru;
+                tichLuy.Value = save.PhaChuongTichLuyBp;
                 id.Value = save.PlayerId;
                 await cmd.ExecuteNonQueryAsync();
             }
 
             await tx.CommitAsync();
-        }
-
-        public async Task SetLevelAsync(long playerId, int level, string realmId)
-        {
-            await using MySqlConnection connection = await OpenAsync();
-            await using var cmd = new MySqlCommand("UPDATE player SET level = @l, realm_id = @r WHERE player_id = @p", connection);
-            cmd.Parameters.AddWithValue("@l", level);
-            cmd.Parameters.AddWithValue("@r", realmId);
-            cmd.Parameters.AddWithValue("@p", playerId);
-            await cmd.ExecuteNonQueryAsync();
         }
 
         private async Task<MySqlConnection> OpenAsync()
@@ -177,7 +179,7 @@ namespace Game.Server.Db
 
         private static PlayerRecord ReadPlayer(MySqlDataReader reader)
         {
-            return new PlayerRecord
+            var record = new PlayerRecord
             {
                 PlayerId = reader.GetInt64(0),
                 AccountId = reader.GetInt64(1),
@@ -194,6 +196,9 @@ namespace Game.Server.Db
                 LastLoginUnixMs = reader.IsDBNull(12) ? 0 : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(12), DateTimeKind.Utc)).ToUnixTimeMilliseconds(),
                 HairColor = reader.GetInt32(13)
             };
+            record.Cultivation.TichTru = reader.GetInt64(14);
+            record.Cultivation.PhaChuongTichLuyBp = reader.GetInt32(15);
+            return record;
         }
     }
 }
