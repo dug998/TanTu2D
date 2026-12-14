@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Game.Shared.Cultivation;
 using Game.Shared.Net;
@@ -58,6 +59,112 @@ namespace Game.Tests
             Assert.True(DecodeRoundTrip(Op.PhaChuongDo, new PhaChuongDoReq { UseNgungKhi = true }).UseNgungKhi);
             PhaChuongDoOk d = DecodeRoundTrip(Op.Ok(Op.PhaChuongDo), new PhaChuongDoOk { ThanhCong = true, Level = 4, TichLuyBp = 0 });
             Assert.Equal((true, (byte)4, 0), (d.ThanhCong, d.Level, d.TichLuyBp));
+        }
+
+        [Fact]
+        public void RoundTrip_KiepMessages_PreserveAllFields()
+        {
+            var req = new KiepSupportReq { SupportItems = new[] { "ITEM_DAN_TRUC_CO", "ITEM_PHU_LOI" } };
+            KiepSupportReq gotReq = DecodeRoundTrip(Op.KiepPreview, req);
+            Assert.Equal(req.SupportItems, gotReq.SupportItems);
+
+            KiepSupportReq emptyReq = DecodeRoundTrip(Op.KiepStart, new KiepSupportReq { SupportItems = null });
+            Assert.Empty(emptyReq.SupportItems);
+
+            var preview = new KiepPreviewOk
+            {
+                DuDan = true,
+                KhaNangBp = 7850,
+                HoTro = new[] { "PHU_LOI", "TRAN_PHAP" },
+                DanId = "ITEM_DAN_TRUC_CO",
+                SoDot = 3,
+                KhangLoiBp = 1500
+            };
+            KiepPreviewOk gotPreview = DecodeRoundTrip(Op.Ok(Op.KiepPreview), preview);
+            Assert.Equal(preview.DuDan, gotPreview.DuDan);
+            Assert.Equal(preview.KhaNangBp, gotPreview.KhaNangBp);
+            Assert.Equal(preview.HoTro, gotPreview.HoTro);
+            Assert.Equal(preview.DanId, gotPreview.DanId);
+            Assert.Equal(preview.SoDot, gotPreview.SoDot);
+            Assert.Equal(preview.KhangLoiBp, gotPreview.KhangLoiBp);
+
+            var wave = new KiepWave
+            {
+                Wave = 2,
+                Hp = 4_500_000_000L,
+                HpMax = 6_000_000_000L,
+                DmgMin = 800_000_000L,
+                DmgMax = 1_250_000_000L,
+                Danger = KiepDanger.RatNguyHiem,
+                Cards = new[]
+                {
+                    new KiepCardOffer { CardId = "CARD_HO_THAN", Recommended = true },
+                    new KiepCardOffer { CardId = "CARD_DAN_LOI", Recommended = false }
+                },
+                DeadlineMs = 8000,
+                Effects = new[] { "EFF_KHIEN_LOI", "EFF_HOI_PHUC" },
+                TotalWaves = 9,
+                Bolts = 3
+            };
+            KiepWave gotWave = DecodeRoundTrip(Op.KiepWave, wave);
+            Assert.Equal(wave.Wave, gotWave.Wave);
+            Assert.Equal(wave.Hp, gotWave.Hp);
+            Assert.Equal(wave.HpMax, gotWave.HpMax);
+            Assert.Equal(wave.DmgMin, gotWave.DmgMin);
+            Assert.Equal(wave.DmgMax, gotWave.DmgMax);
+            Assert.Equal(wave.Danger, gotWave.Danger);
+            Assert.Equal(2, gotWave.Cards.Length);
+            Assert.Equal("CARD_HO_THAN", gotWave.Cards[0].CardId);
+            Assert.True(gotWave.Cards[0].Recommended);
+            Assert.Equal("CARD_DAN_LOI", gotWave.Cards[1].CardId);
+            Assert.False(gotWave.Cards[1].Recommended);
+            Assert.Equal(wave.DeadlineMs, gotWave.DeadlineMs);
+            Assert.Equal(wave.Effects, gotWave.Effects);
+            Assert.Equal(wave.TotalWaves, gotWave.TotalWaves);
+            Assert.Equal(wave.Bolts, gotWave.Bolts);
+
+            var pick = new KiepPick { Wave = 2, CardIndex = 1 };
+            KiepPick gotPick = DecodeRoundTrip(Op.KiepPick, pick);
+            Assert.Equal(pick.Wave, gotPick.Wave);
+            Assert.Equal(pick.CardIndex, gotPick.CardIndex);
+
+            var result = new KiepResult
+            {
+                Wave = 2,
+                Hits = new[] { 900_000_000L, 1_100_000_000L, 0L },
+                HpAfter = 2_500_000_000L,
+                Log = "Đỡ trọn tia sét thứ ba nhờ Hộ Thân Phù",
+                Finished = false,
+                Success = false,
+                Blocked = 1
+            };
+            KiepResult gotResult = DecodeRoundTrip(Op.KiepResult, result);
+            Assert.Equal(result.Wave, gotResult.Wave);
+            Assert.Equal(result.Hits, gotResult.Hits);
+            Assert.Equal(result.HpAfter, gotResult.HpAfter);
+            Assert.Equal(result.Log, gotResult.Log);
+            Assert.Equal(result.Finished, gotResult.Finished);
+            Assert.Equal(result.Success, gotResult.Success);
+            Assert.Equal(result.Blocked, gotResult.Blocked);
+
+            var emptyHitsResult = new KiepResult
+            {
+                Wave = 9,
+                Hits = Array.Empty<long>(),
+                HpAfter = 2_500_000_000L,
+                Log = "Độ kiếp thành công",
+                Finished = true,
+                Success = true,
+                Blocked = 3
+            };
+            KiepResult gotEmpty = DecodeRoundTrip(Op.KiepResult, emptyHitsResult);
+            Assert.Equal(emptyHitsResult.Wave, gotEmpty.Wave);
+            Assert.Empty(gotEmpty.Hits);
+            Assert.Equal(emptyHitsResult.HpAfter, gotEmpty.HpAfter);
+            Assert.Equal(emptyHitsResult.Log, gotEmpty.Log);
+            Assert.Equal(emptyHitsResult.Finished, gotEmpty.Finished);
+            Assert.Equal(emptyHitsResult.Success, gotEmpty.Success);
+            Assert.Equal(emptyHitsResult.Blocked, gotEmpty.Blocked);
         }
 
         [Fact]

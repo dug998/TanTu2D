@@ -13,5 +13,8 @@ namespace Game.Shared.Cultivation
 
         /// <summary>Tích lũy phá chướng ở bình cảnh đang đứng, về 0 khi thành công.</summary>
         public int PhaChuongTichLuyBp;
+
+        /// <summary>Số lần độ kiếp thất bại ở cảnh giới đang chờ (kinh nghiệm độ kiếp, file 02 §3.4), về 0 khi thành công.</summary>
+        public int KiepThatBai;
     }
 }

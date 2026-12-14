@@ -19,5 +19,6 @@ namespace Game.Shared.Net
         public const string DangChet = "DANG_CHET";
         public const string KhongHopLe = "KHONG_HOP_LE";
         public const string LoiMayChu = "LOI_MAY_CHU";
+        public const string KiepDangDien = "KIEP_DANG_DIEN";
     }
 }

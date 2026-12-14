@@ -5,6 +5,14 @@ namespace Game.Shared.Cultivation
     {
         public const int FullBp = 10000;
 
+        /// <summary>kiep_fail_penalty = BAR_70 (server_config.json, file 02 §3.7): thất bại thì thanh tầng 9 còn 70%.</summary>
+        public const int KiepFailKeepBp = 7000;
+
+        /// <summary>Kinh nghiệm độ kiếp: mỗi lần thất bại kháng lôi +4%, tối đa 5 lần (file 33 §4.2).</summary>
+        public const int KiepKinhNghiemBp = 400;
+
+        public const int KiepKinhNghiemMaxLan = 5;
+
         /// <summary>
         /// Cộng tu vi: lên lần lượt từng tầng, dừng ở điểm chặn đầu tiên. Bị chặn thì đầy thanh rồi vào kho tích trữ
         /// (tối đa <see cref="CultivationTable.StoreCap"/>); dư nữa là tràn.
@@ -85,5 +93,39 @@ namespace Game.Shared.Cultivation
             state.TichTru = 0;
             return 1 + AddTuVi(table, state, stored).LevelsGained;
         }
+
+        /// <summary>Đầy thanh tầng 9 và cảnh giới kế cần độ kiếp.</summary>
+        public static bool CanDoKiep(CultivationTable table, CultivationState state)
+        {
+            return table.BlockAt(state.Level) == CultivationBlock.DoKiep && state.TuVi >= table.NeedToNext(state.Level);
+        }
+
+        /// <summary>Kháng lôi từ kinh nghiệm độ kiếp (bp).</summary>
+        public static int GetKiepKinhNghiemBp(CultivationState state)
+        {
+            return System.Math.Min(state.KiepThatBai, KiepKinhNghiemMaxLan) * KiepKinhNghiemBp;
+        }
+
+        /// <summary>
+        /// Áp kết quả độ kiếp (file 02 §3.7). Thành công: lên tầng 1 cảnh giới mới, kinh nghiệm về 0, kho tích trữ đổ vào.
+        /// Thất bại: thanh còn 70%, kinh nghiệm +1 lần. Trả số tầng lên được.
+        /// </summary>
+        public static int ResolveDoKiep(CultivationTable table, CultivationState state, bool success)
+        {
+            if (!success)
+            {
+                state.TuVi = table.NeedToNext(state.Level) * KiepFailKeepBp / FullBp;
+                state.KiepThatBai = System.Math.Min(KiepKinhNghiemMaxLan, state.KiepThatBai + 1);
+                return 0;
+            }
+
+            state.Level++;
+            state.TuVi = 0;
+            state.KiepThatBai = 0;
+            long stored = state.TichTru;
+            state.TichTru = 0;
+            return 1 + AddTuVi(table, state, stored).LevelsGained;
+        }
+
     }
 }

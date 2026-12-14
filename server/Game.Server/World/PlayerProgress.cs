@@ -128,6 +128,23 @@ namespace Game.Server.World
             return null;
         }
 
+        /// <summary>Áp kết quả độ kiếp lên tu vi (file 02 §3.7): thành công lên cảnh giới mới + hồi đầy, thất bại thanh còn 70%.</summary>
+        public static void ResolveDoKiep(StaticData data, PlayerEntity player, bool success)
+        {
+            CultivationState state = player.Record.Cultivation;
+            int before = state.Level;
+            int gained = CultivationRules.ResolveDoKiep(data.Cultivation, state, success);
+            player.SaveDirty = true;
+            ServerLog.Info(Tag, $"độ kiếp {player.Name} (#{player.Id}) cấp {before}: {(success ? "THÀNH CÔNG" : "thất bại")}, " +
+                                $"cấp {state.Level}, kinh nghiệm độ kiếp {state.KiepThatBai} lần");
+            if (gained > 0)
+            {
+                OnLevelUp(data, player, before);
+            }
+
+            SendCultivation(data, player, 0);
+        }
+
         /// <summary>Lên tầng: chỉ số mới, hồi đầy HP (file 02 §2). Gửi lại hình của mình để client có HP tối đa mới.</summary>
         private static void OnLevelUp(StaticData data, PlayerEntity player, int fromLevel)
         {

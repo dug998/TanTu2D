@@ -16,6 +16,9 @@ namespace Game.Server.Data
         public int Width { get; }
         public int Height { get; }
 
+        /// <summary>Cột map.loai (THON, THANH, TONG, BAI…).</summary>
+        public string Loai { get; set; } = "";
+
         /// <summary>Tâm ô theo trục X từ tọa độ CSV (ô nguyên, gốc trên-trái).</summary>
         public float CsvToWorldX(int csvX) => csvX + 0.5f;
 

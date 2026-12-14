@@ -27,6 +27,9 @@ namespace Game.Server.Data
         /// <summary>Bảng cảnh giới: level_exp + realm.kiep + pha_chuong.</summary>
         public CultivationTable Cultivation { get; } = new CultivationTable();
 
+        /// <summary>Thiên Kiếp: thien_kiep + thien_kiep_the + effect EF_TK_*.</summary>
+        public KiepData Kiep { get; } = new KiepData();
+
         public int MapCount => _maps.Count;
         public int MobCount => _mobs.Count;
 
@@ -36,13 +39,13 @@ namespace Game.Server.Data
             await using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
 
-            await using (var cmd = new MySqlCommand("SELECT map_id, _ten, rong, cao FROM map", connection))
+            await using (var cmd = new MySqlCommand("SELECT map_id, _ten, rong, cao, loai FROM map", connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {
                 while (await reader.ReadAsync())
                 {
                     var def = new MapDef(reader.GetString(0), reader.IsDBNull(1) ? "" : reader.GetString(1),
-                        Convert.ToInt32(reader.GetValue(2)), Convert.ToInt32(reader.GetValue(3)));
+                        Convert.ToInt32(reader.GetValue(2)), Convert.ToInt32(reader.GetValue(3))) { Loai = ReadStringOrEmpty(reader, 4) };
                     data.AddMap(def);
                 }
             }
@@ -137,6 +140,8 @@ namespace Game.Server.Data
                         ReadIntOrZero(reader, 2), ReadIntOrZero(reader, 3), ReadIntOrZero(reader, 4), ReadIntOrZero(reader, 5), ReadIntOrZero(reader, 6)));
                 }
             }
+
+            await data.Kiep.LoadAsync(connection);
 
             const string mobSql = "SELECT mob_id, map_id, level, he, ai_profile, hp, cong, thu, tu_vi, kich_thuoc_bp, _ten FROM mob";
             await using (var cmd = new MySqlCommand(mobSql, connection))

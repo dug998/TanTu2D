@@ -32,6 +32,7 @@ namespace Game.Server.World
 
         // Vị trí cuối của người vừa rời mà DB có thể chưa lưu xong: vào lại ngay (mất mạng, đăng nhập máy khác) thì dùng bản này.
         private readonly Dictionary<long, PlayerSave> _recentLeaves = new Dictionary<long, PlayerSave>();
+        private readonly List<PlayerSave> _kiepDone = new List<PlayerSave>();
         private readonly StaticData _data;
         private readonly PlayerStore _store;
         private readonly int _saveIntervalMs;
@@ -70,6 +71,8 @@ namespace Game.Server.World
                 {
                     map.Tick(tickMs / 1000f, tickNow);
                 }
+
+                TickKieps(tickNow);
 
                 tickIndex++;
                 if (tickIndex % broadcastEvery == 0)
@@ -127,6 +130,7 @@ namespace Game.Server.World
                 record.TuVi = last.TuVi;
                 record.Cultivation.TichTru = last.TichTru;
                 record.Cultivation.PhaChuongTichLuyBp = last.PhaChuongTichLuyBp;
+                record.Cultivation.KiepThatBai = last.KiepThatBai;
             }
 
             if (!_data.TryGetMap(record.MapId, out MapDef def))
@@ -157,6 +161,7 @@ namespace Game.Server.World
                 return;
             }
 
+            KiepFlow.FinishNow(_data, player, ClientSession.NowMs());
             _players.Remove(player.Id);
             PlayerSave save = player.ToSave();
             player.Map?.Remove(player, DespawnReason.Leave);
@@ -260,6 +265,54 @@ namespace Game.Server.World
             session.SendOk(Op.PhaChuongDo, seq, result);
         }
 
+        /// <summary>Gói KIEP_PREVIEW: dự báo khả năng vượt kiếp (mô phỏng 500 lần).</summary>
+        public void KiepPreview(ClientSession session, int seq)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            string error = KiepFlow.Preview(_data, player, Rng, out KiepPreviewOk preview);
+            if (error == null)
+            {
+                session.SendOk(Op.KiepPreview, seq, preview);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói KIEP_START: mở phiên độ kiếp, server tự đẩy KIEP_WAVE / KIEP_RESULT.</summary>
+        public void KiepStart(ClientSession session, int seq)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            string error = KiepFlow.Start(_data, player, Rng, ClientSession.NowMs());
+            if (error == null)
+            {
+                session.SendOk(Op.KiepStart, seq, null);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói KIEP_PICK: chọn thẻ. Sai thì bỏ qua, không báo lỗi (file 33 §4.4).</summary>
+        public void KiepPick(ClientSession session, int seq, int wave, int cardIndex)
+        {
+            if (_players.TryGetValue(session.PlayerId, out PlayerEntity player)
+                && KiepFlow.Pick(player, wave, cardIndex, ClientSession.NowMs()))
+            {
+                session.SendOk(Op.KiepPick, seq, null);
+            }
+        }
+
         public bool TryFindPlayer(string name, out PlayerEntity found)
         {
             foreach (PlayerEntity player in _players.Values)
@@ -294,6 +347,32 @@ namespace Game.Server.World
             MapInstance map = GetOrCreateMap(def);
             player.Session.Send(Op.MapChange, 0, new MapEnter { MapId = def.Id, Channel = map.Channel, X = x, Y = y });
             map.Add(player);
+        }
+
+        private void TickKieps(long nowMs)
+        {
+            bool finished = false;
+            foreach (PlayerEntity player in _players.Values)
+            {
+                if (player.Kiep == null)
+                {
+                    continue;
+                }
+
+                KiepFlow.Tick(_data, player, nowMs);
+                if (player.Kiep == null)
+                {
+                    finished = true;
+                    _kiepDone.Add(player.ToSave());
+                    player.SaveDirty = false;
+                }
+            }
+
+            if (finished)
+            {
+                SaveAsync(new List<PlayerSave>(_kiepDone));
+                _kiepDone.Clear();
+            }
         }
 
         private PlayerEntity CreatePlayer(ClientSession session, PlayerRecord record)

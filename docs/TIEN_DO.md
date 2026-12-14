@@ -3,15 +3,15 @@
 > Người nhận: đọc file này sau `CLAUDE.md`. Làm tiếp đúng mục 4, không hỏi khách hàng.
 
 ## 1. Thời điểm và phiên bản
-- Cập nhật 14/12/2026: M1d xong (xem mục 3 và CHANGELOG).
+- Cập nhật 14/12/2026: M1d, M1e xong (xem mục 3 và CHANGELOG).
 - Bàn giao lúc: 13/12/2026 ~23:10
 - Bản tài liệu đang dùng: v12.0 – 13/12/2026 19:00 (Q108)
 - Quyết định mới nhất đã áp dụng: Q108 (+ tự quyết trong `docs/TU_QUYET.md`)
 - Unity 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
 
 ## 2. Mốc
-- Mốc hiện tại: **M1 – chiến đấu + cảnh giới, đang làm**. M0 xong, A0 xong. Trong M1: M1a–M1d xong; còn M1e (Thiên Kiếp).
-- Tiêu chí M1 (`NHIEM_VU_LOP1.md`): A1–A5, A8, A9 đã có trong game; D4 (độ kiếp Trúc Cơ quay clip) chưa có, thuộc M1e.
+- Mốc hiện tại: **M1 – chiến đấu + cảnh giới, đang làm**. M0 xong, A0 xong. Trong M1: M1a–M1e xong; còn build Windows + thử 2 client.
+- Tiêu chí M1 (`NHIEM_VU_LOP1.md`): A1–A5, A8, A9 đã có trong game; D4 (độ kiếp Trúc Cơ) đã chạy trong Play Mode, có ảnh; clip quay khi thử bản build.
 - Checklist `CAM_GIAC_LOP1.md` đã qua khi thử Play Mode (13/12):
   - A1: vung tay trễ 0,2 ms.
   - A2–A5: khựng hình, giật lùi + chớp trắng, số bay, rung màn.
@@ -39,12 +39,13 @@
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
 1. ~~M1d~~ xong 14/12 (CHANGELOG). Thử: tài khoản `gm`, `/setlevel <tên> 0`, `/tuvi <tên> 30000` → nút "Phá bình cảnh" ở khung tu vi góc trên trái.
-2. **M1e – Thiên Kiếp 6 đợt + thẻ** (`02_canh_gioi.md` §3; `thien_kiep.csv`, `thien_kiep_the.csv`; TU_QUYET soát #9–#11): server chạy từng đợt sét, chọn thẻ 15 giây, kết quả. Client làm `UI_DOKIEP` tạm bằng IMGUI. Xong thì quay clip D4.
-3. Build Windows mới (`D:\_build\TanTu_win`) rồi thử 2 client đánh quái trên `MAP_101`. Xong thì đánh dấu M1 trong CHANGELOG và mục này.
+2. ~~M1e~~ xong 14/12 (CHANGELOG). Thử: `gm`, `/tp MAP_001 20 15` (độ kiếp chỉ ở thôn / thành / tông môn), `/setlevel <tên> 9`, `/tuvi <tên> 27000`, `/hoi <tên>` → nút "Độ Thiên Kiếp" dưới khung tu vi. Cân bằng lệch mục tiêu, xem TU_QUYET "đo cân bằng".
+3. Build Windows mới (`D:\_build\TanTu_win`) rồi thử 2 client: đánh quái trên `MAP_101`, độ kiếp ở `MAP_001` (client kia đứng xem thanh máu tụt), quay clip D4 10–20 giây. Xong thì đánh dấu M1 trong CHANGELOG và mục này.
+   - Lưu ý: ô lệnh GM tạm đè lên góc trái khung thẻ kiếp (cả hai là IMGUI tạm, thay ở M5).
 4. Ảnh bộ áo (không chặn): khách hàng gửi `docs/gdd/gemini/lop1/1_nhan_vat/lan_01.md` cho Gemini, đính kèm `ref/khuon/khuon_nv_bo_phan.png` và `docs/gdd/mau_chuan/phong_cach_kim.png`. Ảnh về thì chạy "Cập nhật asset", rồi `python tools/cat_bo_phan.py <ảnh> --khuon tools/khuon_nv.json`.
 
 ## 5. Việc dở dang
-- Không dở. M1e chưa bắt đầu.
+- Không dở. Bước kế: build Windows + thử 2 client (mục 4.3).
 - Phần làm tạm, sẽ thay ở mốc sau:
   - Màn đăng nhập, nút hồi sinh, ô GM đang là IMGUI; thay ở M5.
   - Quái đang mượn rig người tô nâu đỏ; đổi khi có khuôn và tờ bộ phận quái.
@@ -61,13 +62,13 @@
 - Chưa thử bằng mắt cảnh mình bị quái đánh chết rồi bấm hồi sinh trong game, vì quái cấp 0 chỉ gây 1 máu mỗi đòn. Phía server đã có test.
 
 ## 7. Kết quả test lúc bàn giao
-- Unit test server: **110/110** (`D:\dotnet8\dotnet.exe test server/Game.Tests`).
-- Unity: biên dịch 0 lỗi. Play Mode với server và MySQL thật: 48 quái ở `MAP_101`, đánh trúng, quái chết rồi hồi sinh, quái đánh trả, console 0 lỗi.
+- Unit test server: **127/127** (`D:\dotnet8\dotnet.exe test server/Game.Tests`).
+- Unity: biên dịch 0 lỗi. Play Mode với server và MySQL thật: 48 quái ở `MAP_101`, đánh trúng, quái chết rồi hồi sinh, quái đánh trả, console 0 lỗi. M1e: độ kiếp Trúc Cơ 6 đợt chạy hết, cả thất bại lẫn thành công.
 - `validate_data`: không đổi CSV trong phiên này (lần chạy gần nhất 0 lỗi, xem `docs/NHAT_KY.md`).
 
 ## 8. Cách chạy
 1. MySQL: `D:\mysql8\bin\mysqld.exe --defaults-file=D:\mysql8\my.ini --console`. Mật khẩu root ở `server/appsettings.Local.json` (không lên git).
-   - Nạp lại DB theo thứ tự: `docs/gdd/sql/schema.sql`, rồi `python tools/load_sql.py --password <...>`, rồi `docs/gdd/sql/player_schema.sql`, rồi `server/sql/*.sql` theo số thứ tự (01, 02), rồi `sql/dump_nguoi_choi.sql` (dữ liệu người chơi test).
+   - Nạp lại DB theo thứ tự: `docs/gdd/sql/schema.sql`, rồi `python tools/load_sql.py --password <...>`, rồi `docs/gdd/sql/player_schema.sql`, rồi `server/sql/*.sql` theo số thứ tự (01, 02, 03), rồi `sql/dump_nguoi_choi.sql` (dữ liệu người chơi test).
 2. Server: `server\chay_server.cmd` (tự bật MySQL nếu chưa chạy).
 3. Client:
    - Unity: Play, đăng nhập. Thử M1: tài khoản `gm`, ô "Lệnh GM" góc dưới trái gõ `/tp MAP_101 14 8`, đánh bằng J hoặc Space.

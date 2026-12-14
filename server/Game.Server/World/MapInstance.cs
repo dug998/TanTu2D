@@ -103,7 +103,7 @@ namespace Game.Server.World
                 return false;
             }
 
-            if (player.IsDead && dir != MoveDir.Stop)
+            if ((player.IsDead || player.Kiep != null) && dir != MoveDir.Stop)
             {
                 return false;
             }
@@ -195,6 +195,11 @@ namespace Game.Server.World
             if (player.IsDead)
             {
                 return ErrorCode.DangChet;
+            }
+
+            if (player.Kiep != null)
+            {
+                return ErrorCode.KiepDangDien;
             }
 
             // Lớp 1 chưa mở PK (FEAT_PK): chỉ đánh quái.
@@ -415,6 +420,17 @@ namespace Game.Server.World
             }
         }
 
+        /// <summary>Bị sét đánh chết khi độ kiếp thất bại (file 02 §3.7): không mất tu vi theo luật chết thường.</summary>
+        public void KillByKiep(PlayerEntity player, long nowMs)
+        {
+            player.Hp = 0;
+            player.Dir = MoveDir.Stop;
+            player.MoveDirty = true;
+            ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) bị Thiên Kiếp đánh chết ở {Def.Id}");
+            Broadcast(PacketCodec.Encode(Op.Death, 0, nowMs,
+                new DeathMsg { EntityId = player.Id, KillerId = player.Id, ReviveOptions = PlayerReviveOptions }));
+        }
+
         private void Heal(Combatant target, long amount)
         {
             long healed = Math.Min(amount, target.HpMax - target.Hp);
@@ -431,7 +447,8 @@ namespace Game.Server.World
         {
             foreach (PlayerEntity player in _players)
             {
-                if (player.IsDead || player.Hp >= player.HpMax)
+                // Trong kiếp không hồi máu tự nhiên (file 02 §3.3).
+                if (player.Untargetable || player.Hp >= player.HpMax)
                 {
                     continue;
                 }

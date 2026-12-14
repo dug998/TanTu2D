@@ -1,6 +1,13 @@
 # CHANGELOG
 
 ## 14/12/2026
+- M1e Thiên Kiếp 6 đợt + thẻ (Gemini làm gói tin, bộ máy, giao diện; Claude thiết kế, nối server, soát):
+  - `Shared/Kiep/`: `KiepRun` (sét v10 theo máu gốc, roll ×0,6–1,8, 1–3 tia/đợt, chặn tia, 12 bộ xử lý `effect.loai` của thẻ, rút 4 thẻ có ≥1 An toàn + lọc giới hạn / đợt cấm / tâm ma, thẻ Gợi ý), `KiepSimulator` (khả năng vượt kiếp 500 lần).
+  - Gói `KIEP_PREVIEW`, `KIEP_START`, `KIEP_WAVE`, `KIEP_PICK`, `KIEP_RESULT`.
+  - Server: `KiepFlow` + `KiepSession` (nơi độ kiếp, 15 giây chọn thẻ rồi tự chọn Gợi ý, tia cách 600 ms, thành công lên Trúc Cơ, thất bại thanh 70% + chết + kinh nghiệm độ kiếp), trong kiếp quái không nhắm, không hồi máu; thoát giữa kiếp chạy nốt bằng Gợi ý; `KiepData` nạp `thien_kiep`, `thien_kiep_the`, effect `EF_TK_*`; cột `player.kiep_that_bai` (`server/sql/03_player_kiep.sql`); GM `/hoi`.
+  - Client: `UI_DOKIEP` tạm (nút, popup dự báo, cảnh báo dưới 30%), HUD kiếp (6 chấm, thanh máu 3 màu, sét tới min–max + nhãn nguy hiểm, 4 thẻ + Gợi ý, đếm ngược, log), màn tối, tia sét + chớp màn + rung, chữ kết quả.
+  - Test: 127/127 (thêm `KiepTests` 10 ca, `KiepFlowTests` 6 ca, round-trip gói kiếp).
+- Sửa lỗi từ M1c: `FloatingNumberPool` báo NullReference khi dừng Play Mode.
 - M1d cấp + tu vi + phá bình cảnh:
   - `Shared/Cultivation/`: bảng cảnh giới (level_exp + realm.kiep + pha_chuong), luật tự lên tầng, 3 điểm chặn, kho tích trữ, tràn, phá chướng (tỉ lệ gốc + tích lũy, thất bại giữ 90% thanh).
   - Gói `CULTIVATION_UPDATE`, `PHACHUONG_PREVIEW`, `PHACHUONG_DO`.

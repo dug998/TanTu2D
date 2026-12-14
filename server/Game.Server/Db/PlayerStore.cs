@@ -13,7 +13,7 @@ namespace Game.Server.Db
     public sealed class PlayerStore
     {
         private const int DuplicateKeyError = 1062;
-        private const string PlayerColumns = "player_id, account_id, ten, gioi, sect_id, level, tu_vi, map_id, x, y, hp, mp, online_cuoi, toc_mau, tich_tru, pha_chuong_tich_luy_bp";
+        private const string PlayerColumns = "player_id, account_id, ten, gioi, sect_id, level, tu_vi, map_id, x, y, hp, mp, online_cuoi, toc_mau, tich_tru, pha_chuong_tich_luy_bp, kiep_that_bai";
 
         private readonly string _connectionString;
 
@@ -143,7 +143,7 @@ namespace Game.Server.Db
             await using MySqlTransaction tx = await connection.BeginTransactionAsync();
             await using var cmd = new MySqlCommand(
                 "UPDATE player SET map_id = @m, x = @x, y = @y, level = @l, realm_id = @r, tu_vi = @tv, tich_tru = @tt, " +
-                "pha_chuong_tich_luy_bp = @pc, online_cuoi = UTC_TIMESTAMP(3) WHERE player_id = @p", connection, tx);
+                "pha_chuong_tich_luy_bp = @pc, kiep_that_bai = @kt, online_cuoi = UTC_TIMESTAMP(3) WHERE player_id = @p", connection, tx);
             MySqlParameter map = cmd.Parameters.Add("@m", MySqlDbType.VarChar);
             MySqlParameter x = cmd.Parameters.Add("@x", MySqlDbType.Int32);
             MySqlParameter y = cmd.Parameters.Add("@y", MySqlDbType.Int32);
@@ -152,6 +152,7 @@ namespace Game.Server.Db
             MySqlParameter tuVi = cmd.Parameters.Add("@tv", MySqlDbType.Int64);
             MySqlParameter tichTru = cmd.Parameters.Add("@tt", MySqlDbType.Int64);
             MySqlParameter tichLuy = cmd.Parameters.Add("@pc", MySqlDbType.Int32);
+            MySqlParameter kiep = cmd.Parameters.Add("@kt", MySqlDbType.Int32);
             MySqlParameter id = cmd.Parameters.Add("@p", MySqlDbType.Int64);
             foreach (PlayerSave save in saves)
             {
@@ -163,6 +164,7 @@ namespace Game.Server.Db
                 tuVi.Value = save.TuVi;
                 tichTru.Value = save.TichTru;
                 tichLuy.Value = save.PhaChuongTichLuyBp;
+                kiep.Value = save.KiepThatBai;
                 id.Value = save.PlayerId;
                 await cmd.ExecuteNonQueryAsync();
             }
@@ -198,6 +200,7 @@ namespace Game.Server.Db
             };
             record.Cultivation.TichTru = reader.GetInt64(14);
             record.Cultivation.PhaChuongTichLuyBp = reader.GetInt32(15);
+            record.Cultivation.KiepThatBai = reader.GetInt32(16);
             return record;
         }
     }

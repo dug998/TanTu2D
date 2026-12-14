@@ -1,0 +1,248 @@
+effect_id,loai,muc_tieu,gia_tri_lv1,gia_tri_lv10,thoi_gian_lv1_ms,thoi_gian_lv10_ms,ti_le_bp,so_lan,chu_ky_ms,ban_kinh_x100,khoang_cach_x100,chi_so,buff_id,kieu_st,bo_qua_thu_bp,zone_hinh,bam_theo,con,dieu_kien,dieu_kien_tham_so,tham_chieu,hoi_noi_ms,so_dot,tre_dot,khong_len_boss,_mo_ta
+EF_KIM_A01_1,DAMAGE,TARGET,12000,16500,,,,,,,,,,,,,,,,,,,,,,Sát thương 120→165% Công
+EF_KIM_A02_1,DAMAGE,AREA_ENEMY,11400,16300,,,,,,,,,,,,,,,,,,,,,,Sát thương 114→163% Công (v9 chỉnh ×0.81 theo mô phỏng)
+EF_KIM_A03_1,DASH,SELF,,,,,,,,,400,,,,,,,,,,,,,,,Lướt 4 ô
+EF_KIM_A03_2,APPLY_BUFF,SELF,,,300,,,,,,,,BUFF_MIEN_KC,,,,,,,,,,,,,Miễn khống chế trong lúc lướt
+EF_KIM_A03_3,DAMAGE,TARGET,10000,14500,,,,,,,,,,,,,,,FIRST_HIT,,,,,,,Sát thương 100→145% Công
+EF_KIM_A04_1,DAMAGE,TARGET,18000,26000,,,,,,,,,,,,,,,,,,,,,,Sát thương 180→260% Công
+EF_KIM_A04_2,APPLY_BUFF,TARGET,1500,2500,6000,,,,,,,,BUFF_PHAGIAP,,,,,,,,,,,,,Giảm Thủ 15→25% 6 giây
+EF_KIM_A05_1,DAMAGE,AREA_ENEMY,3300,4700,,,,5,200,,,,,,,,,,,,,,,,,Sát thương 33→47% Công (v9 chỉnh ×0.81 theo mô phỏng)
+EF_KIM_A06a_1,APPLY_BUFF,SELF,2000,2000,8000,,,,,,,,BUFF_KIEMTAM,,,,,,,,,,,,,"8 giây +20% Bạo kích, đánh thường chém thêm 1 lần"
+EF_KIM_A06a_PHU,DAMAGE,TARGET,5000,8000,,,,,,,,,,,,,,,,,,,,,,Nhát chém phụ của Kiếm Tâm 50→80% (cấp lấy theo SKL_KIM_A06a)
+EF_KIM_A06b_1,ZONE,AREA_ENEMY,,,6000,,,,1000,300,,,,,,TRON_QUANH,1,EF_KIM_A06b_2,,,,,,,,"Trận kiếm theo người 6 giây, mỗi giây 1 lần"
+EF_KIM_A06b_2,DAMAGE,AREA_ENEMY,4900,7300,,,,,,,,,,,,,,,,,,,,,,Sát thương 49→73% Công (v9 chỉnh ×0.81 theo mô phỏng)
+EF_KIM_A07_1,DAMAGE,TARGET,35000,50000,,,,,,,,,,,3000,,,,,,,,,,,Sát thương 350→500% Công
+EF_KIM_A08_1,DAMAGE,AREA_ENEMY,21200,30900,,,,,,,,,,,,,,,,,,,,,,Sát thương 212→309% Công (v9 chỉnh ×0.81 theo mô phỏng)
+EF_KIM_A08_2,APPLY_BUFF,AREA_ENEMY,300,300,5000,,,,,,,,BUFF_CHAYMAU,,,,,,,,,,,,1,Chảy máu 3% HP tối đa/giây 5 giây
+EF_KIM_P01_1,STAT_MOD,SELF,200,1200,,,,,,,,ATK,,,,,,,,,,,,,,ATK +200→1200 bp
+EF_KIM_P02_1,STAT_MOD,SELF,100,800,,,,,,,,CRIT,,,,,,,,,,,,,,CRIT +100→800 bp
+EF_KIM_P03a_1,STAT_MOD,SELF,2000,4000,,,,,,,,CRIT_DMG,,,,,,,,,,,,,,CRIT_DMG +2000→4000 bp
+EF_KIM_P03b_1,STAT_MOD,SELF,1000,2500,,,,,,,,AOE_DMG_UP,,,,,,,,,,,,,,AOE_DMG_UP +1000→2500 bp
+EF_KIM_P04_1,STAT_MOD,SELF,300,1500,,,,,,,,PEN,,,,,,,,,,,,,,PEN +300→1500 bp
+EF_THO_A01_1,DAMAGE,TARGET,7600,10400,,,,,,,,,,,,,,,,,,,,,,Sát thương 76→104% Công (v9 chỉnh ×0.69 theo mô phỏng)
+EF_THO_A01_2,APPLY_BUFF,TARGET,,,3000,,,,,,,,BUFF_KHIEUKHICH,,,,,,,,,,,,,Khiêu khích quái 3 giây
+EF_THO_A02_1,DAMAGE,AREA_ENEMY,9700,13400,,,,,,,,,,,,,,,,,,,,,,Sát thương 97→134% Công (v9 chỉnh ×0.74 theo mô phỏng)
+EF_THO_A02_2,APPLY_BUFF,AREA_ENEMY,3000,3000,2000,,,,,,,,BUFF_CHAM,,,,,,,,,,,,,Gắn BUFF_CHAM
+EF_THO_A03_1,DASH,SELF,,,,,,,,,400,,,,,,,,,,,,,,,Lao 4 ô
+EF_THO_A03_2,DAMAGE,TARGET,8300,11800,,,,,,,,,,,,,,,FIRST_HIT,,,,,,,Sát thương 83→118% Công (v9 chỉnh ×0.69 theo mô phỏng)
+EF_THO_A03_3,KNOCKBACK,TARGET,,,,,,,,,100,,,,,,,,FIRST_HIT,,,,,,,Đẩy lùi 1 ô
+EF_THO_A03_4,APPLY_BUFF,TARGET,,,1000,1500,,,,,,,BUFF_CHOANG,,,,,,FIRST_HIT,,,,,,,Gắn BUFF_CHOANG
+EF_THO_A04_1,APPLY_BUFF,SELF,2000,4000,8000,,,,,,,,BUFF_TANG_THU,,,,,,,,,,,,,Gắn BUFF_TANG_THU
+EF_THO_A05_1,ZONE,AREA_ALLY,,,8000,,,,500,300,,,,,,TRON_QUANH,0,EF_THO_A05_2,,,,,,,,Kết giới cố định 8 giây
+EF_THO_A05_2,APPLY_BUFF,AREA_ALLY,1000,2000,600,,,,,,,,BUFF_KETGIOI,,,,,,,,,,,,,Giảm 10→20% sát thương nhận khi đứng trong kết giới
+EF_THO_A06a_1,APPLY_BUFF,SELF,4000,6000,6000,,,,,,,,BUFF_KIMCANG,,,,,,,,,,,,,Gắn BUFF_KIMCANG
+EF_THO_A06a_2,APPLY_BUFF,AREA_ENEMY,,,3000,,,,,400,,,BUFF_KHIEUKHICH,,,,,,,,,,,,,Gắn BUFF_KHIEUKHICH
+EF_THO_A06b_1,ZONE,AREA_ENEMY,,,7000,,,,1000,300,,,,,,TRON_DIEM,,EF_THO_A06b_2;EF_THO_A06b_3,,,,,,,,Trận đá 7 giây
+EF_THO_A06b_2,DAMAGE,AREA_ENEMY,3700,5900,,,,,,,,,,,,,,,,,,,,,,Sát thương 37→59% Công (v9 chỉnh ×0.74 theo mô phỏng)
+EF_THO_A06b_3,APPLY_BUFF,AREA_ENEMY,4000,4000,1100,,,,,,,,BUFF_CHAM,,,,,,,,,,,,,Gắn BUFF_CHAM
+EF_THO_A07_1,DAMAGE,AREA_ENEMY,20800,29700,,,,,,,,,,,,,,,,,,,,,,Sát thương 208→297% Công (v9 chỉnh ×0.74 theo mô phỏng)
+EF_THO_A07_2,APPLY_BUFF,AREA_ENEMY,,,1000,,,,,,,,BUFF_CHOANG,,,,,,,,,,,,,Gắn BUFF_CHOANG
+EF_THO_A08_1,LEAP,SELF,,,,,,,,,500,,,,,,,,,,,,,,,Nhảy tới điểm chọn
+EF_THO_A08_2,DAMAGE,AREA_ENEMY,23800,33400,,,,,,,,,,,,,,,,,,,,,,Sát thương 238→334% Công (v9 chỉnh ×0.74 theo mô phỏng)
+EF_THO_A08_3,APPLY_BUFF,AREA_ENEMY,,,1500,,,,,,,,BUFF_CHOANG,,,,,,,,,,,,,Gắn BUFF_CHOANG
+EF_THO_P01_1,STAT_MOD,SELF,800,2500,,,,,,,,DEF,,,,,,,,,,,,,,DEF +300→1500 bp (v9: Thổ phải chịu đòn tốt nhất: Thủ +8→25% (cũ 3→15%))
+EF_THO_P02_1,STAT_MOD,SELF,800,2000,,,,,,,,HP,,,,,,,,,,,,,,HP +200→1000 bp (v9: HP +8→20% (cũ 2→10%))
+EF_THO_P03a_1,STAT_MOD,SELF,500,1500,,,,,,,,DMG_DOWN,,,,,,,,,,,,,,DMG_DOWN +500→1500 bp
+EF_THO_P03b_1,STAT_MOD,SELF,1500,3000,,,,,,,,CC_DUR_UP,,,,,,,,,,,,,,CC_DUR_UP +1500→3000 bp
+EF_THO_P03b_2,STAT_MOD,SELF,50,50,,,,,,,,ZONE_RADIUS_UP,,,,,,,,,,,,,,"Trận +0,5 ô bán kính"
+EF_THO_P04_1,STAT_MOD,SELF,500,2000,,,,,,,,REFLECT_MELEE,,,,,,,,,,,,,,REFLECT_MELEE +500→2000 bp
+EF_HOA_A01_1,DAMAGE,TARGET,9100,12700,,,,,,,,,,,,,,,,,,,,,,Sát thương 91→127% Công (v9 chỉnh ×0.79 theo mô phỏng)
+EF_HOA_A02_1,DAMAGE,AREA_ENEMY,14000,19500,,,,,,,,,,,,,,,,,,,,,,Sát thương 140→195% Công
+EF_HOA_A02_2,APPLY_BUFF,AREA_ENEMY,2000,3500,3000,,,,,,,,BUFF_THIEU,,,,,,,,,,,,,Thiêu 20→35% Công mỗi giây 3 giây
+EF_HOA_A03_1,DASH,SELF,,,,,,,,,400,,,,,,,,,,,,,,,Lướt 4 ô
+EF_HOA_A03_2,ZONE,AREA_ENEMY,,,3000,,,,1000,50,,,,,,DUONG_LUOT,,EF_HOA_A03_3,,,,,,,,Vệt lửa trên đường lướt 3 giây
+EF_HOA_A03_3,DAMAGE,AREA_ENEMY,3000,4500,,,,,,,,,,DOT_THIEU,,,,,,,,,,,,Sát thương 30→45% Công
+EF_HOA_A04_1,DAMAGE,AREA_ENEMY,17000,24000,,,,,,,,,,,,,,,,,,,,,,Sát thương 170→240% Công
+EF_HOA_A05_1,APPLY_BUFF,SELF,1000,2000,10000,,,,,,,,BUFF_XICHVIEM,,,,,,,,,,,,,Gắn BUFF_XICHVIEM
+EF_HOA_A05_PHAN,APPLY_BUFF,ATTACKER,4000,6000,2000,,,,,,,,BUFF_THIEU,,,,,,,,,,,,,Kẻ đánh cận chiến bị thiêu 40→60% Công/giây 2 giây (cấp theo SKL_HOA_A05)
+EF_HOA_A06a_1,APPLY_BUFF,SELF,2500,4000,8000,,,,,,,,BUFF_HOATHAN,,,,,,,,,,,,,Gắn BUFF_HOATHAN
+EF_HOA_A06a_NO,DAMAGE,AREA_ENEMY,10000,,,,,,,100,,,,,,,,,,,,,,,,"Đánh thường nổ bán kính 1 ô quanh mục tiêu, 100% Công, không trúng lại mục tiêu chính"
+EF_HOA_A06b_1,DAMAGE,AREA_ENEMY,15000,22000,,,,,,150,,,,,,,,,,,,,,,,Sát thương 150→220% Công
+EF_HOA_A07_1,ZONE,AREA_ENEMY,,,4000,,,,500,200,,,,,,TRON_QUANH,1,EF_HOA_A07_2;EF_HOA_A07_3,,,,,,,,"Lốc lửa theo người 4 giây, 0,5 giây/lần"
+EF_HOA_A07_2,DAMAGE,AREA_ENEMY,5000,7000,,,,,,,,,,,,,,,,,,,,,,Sát thương 50→70% Công
+EF_HOA_A07_3,PULL,AREA_ENEMY,,,,,,,,,30,,,,,,,,,,,,,,,"Kéo 0,3 ô về tâm mỗi lần"
+EF_HOA_A08_1,LEAP,SELF,,,,,,,,,400,,,,,,,,,,,,,,,Nhảy vọt tới điểm
+EF_HOA_A08_2,DAMAGE,AREA_ENEMY,35000,50000,,,,,,,,,,,,,,,,,,,,,,Sát thương 350→500% Công
+EF_HOA_A08_3,ZONE,AREA_ENEMY,,,4000,,,,1000,300,,,,,,TRON_DIEM,,EF_HOA_A08_4,,,,,,,,Biển lửa 4 giây
+EF_HOA_A08_4,DAMAGE,AREA_ENEMY,4000,4000,,,,,,,,,,DOT_THIEU,,,,,,,,,,,,Sát thương 40→40% Công
+EF_HOA_P01_1,STAT_MOD,SELF,200,1200,,,,,,,,ATK,,,,,,,,,,,,,,ATK +200→1200 bp
+EF_HOA_P02_1,BONUS_VS_BUFF,SELF,500,1500,,,,,,,,,BUFF_THIEU,,,,,,,,,,,,,Mục tiêu đang bị thiêu nhận thêm 5→15% sát thương từ mình
+EF_HOA_P03a_1,STAT_MOD,SELF,300,1200,,,,,,,,CRIT,,,,,,,,,,,,,,CRIT +300→1200 bp
+EF_HOA_P03a_2,STAT_MOD,SELF,1000,2500,,,,,,,,CRIT_DMG,,,,,,,,,,,,,,CRIT_DMG +1000→2500 bp
+EF_HOA_P03b_THIEU,APPLY_BUFF,AREA_ENEMY,2500,,2000,,,,,,,,BUFF_THIEU,,,,,,,,,,,,,Phù gây thiêu 25% Công/giây 2 giây
+EF_HOA_P03b_1,STAT_MOD,SELF,100,100,,,,,,,,RANGE_UP,,,,,,,,,,,,,,Kỹ năng tầm xa +1 ô
+EF_HOA_P03b_2,SKILL_ADD_EFFECT,SELF,,,,,,,,,,,,,,,,EF_HOA_P03b_THIEU,,,SKL_HOA_A06b,,,,,Thêm thiêu đốt cho Thiên Hỏa Phù Trận
+EF_HOA_P04_1,STAT_MOD,SELF,200,600,,,,,,,,LIFESTEAL,,,,,,,,,,,,,,LIFESTEAL +200→600 bp
+EF_THUY_A01_1,DAMAGE,TARGET,7500,10600,,,,,,,,,,,,,,,,,,,,,,Sát thương 75→106% Công (v9 chỉnh ×0.68 theo mô phỏng)
+EF_THUY_A02_1,DAMAGE,AREA_ENEMY,14000,19400,,,,,,,,,,,,,,,,,,,,,,Sát thương 140→194% Công (v9 chỉnh ×1.08 theo mô phỏng)
+EF_THUY_A02_2,APPLY_BUFF,AREA_ENEMY,2500,2500,2000,,,,,,,,BUFF_CHAM,,,,,,,,,,,,,Gắn BUFF_CHAM
+EF_THUY_A03_1,DASH,SELF,,,,,,,,,400,,,,,,,,,,,,,,,Lùi 4 ô
+EF_THUY_A03_2,ZONE,AREA_ENEMY,,,3000,,,,500,150,,,,,,DIEM_BAT_DAU,,EF_THUY_A03_3,,,,,,,,Vùng băng tại điểm xuất phát 3 giây
+EF_THUY_A03_3,APPLY_BUFF,AREA_ENEMY,4000,4000,600,,,,,,,,BUFF_CHAM,,,,,,,,,,,,,Gắn BUFF_CHAM
+EF_THUY_A04_1,DAMAGE,TARGET,10200,14300,,,,,,,,,,,,,,,,,,,,,,Sát thương 102→143% Công (v9 chỉnh ×0.68 theo mô phỏng)
+EF_THUY_A04_2,APPLY_BUFF,TARGET,,,2000,2800,,,,,,,BUFF_DONGBANG,,,,,,,,,,,,,"Gắn BUFF_DONGBANG (v9: Thủy là phái khống chế số 1: đóng băng 2→2,8 giây (cũ 1,5→2,5))"
+EF_THUY_A05_1,SHIELD,SELF,25000,38000,8000,,,,,,,,BUFF_KHIEN_BANG,,,,,,,,,,,,,Khiên 250→380% Công 8 giây; vỡ thì đóng băng xung quanh
+EF_THUY_A05_VO,APPLY_BUFF,AREA_ENEMY,,,1000,,,,,150,,,BUFF_DONGBANG,,,,,,,,,,,,,"Khiên vỡ: đóng băng kẻ địch trong 1,5 ô 1 giây"
+EF_THUY_A06a_1,ZONE,AREA_ENEMY,,,5000,,,,1000,300,,,,,,TRON_DIEM,,EF_THUY_A06a_2,,,,,,,,Mưa băng 5 giây
+EF_THUY_A06a_2,DAMAGE,AREA_ENEMY,7500,11300,,,,,,,,,,,,,,,,,,,,,,Sát thương 75→113% Công (v9 chỉnh ×1.08 theo mô phỏng)
+EF_THUY_A06b_1,SUMMON,SELF,,,4000,,,,,,,,,,,,,,,,SUM_THUYKINH,,,,,2 ảo ảnh hút quái 4 giây
+EF_THUY_A06b_2,ZONE,AREA_ALLY,,,4000,,,,1000,400,,,,,,TRON_QUANH,1,EF_THUY_A06b_3,,,,,,,,Đồng đội trong 4 ô hồi 3% Linh lực/giây
+EF_THUY_A06b_3,HEAL_MP_MAX,AREA_ALLY,300,,,,,,,,,,,,,,,,,,,,,,,Hồi 3% Linh lực tối đa
+EF_THUY_A07_1,DAMAGE,AREA_ENEMY,32300,46300,,,,,,,,,,,,,,,,,,,,,,Sát thương 323→463% Công (v9 chỉnh ×1.08 theo mô phỏng)
+EF_THUY_A07_2,APPLY_BUFF,AREA_ENEMY,5000,5000,4000,4000,,,,,,,BUFF_CHAM,,,,,,,,,,,,,Gắn BUFF_CHAM (v9: Băng Long Ngâm làm chậm 4 giây (cũ 3))
+EF_THUY_A08_1,DAMAGE,AREA_ENEMY,30200,43100,,,,,,,,,,,,,,,,,,,,,,Sát thương 302→431% Công (v9 chỉnh ×1.08 theo mô phỏng)
+EF_THUY_A08_2,APPLY_BUFF,AREA_ENEMY,,,2000,3000,,,,,,,BUFF_DONGBANG,,,,,,,,,,,,,"Gắn BUFF_DONGBANG (v9: Vạn Lý Băng Phong đóng băng 2→3 giây (cũ 1,5))"
+EF_THUY_P01_1,STAT_MOD,SELF,300,1500,,,,,,,,MP,,,,,,,,,,,,,,MP +300→1500 bp
+EF_THUY_P01_2,STAT_MOD,SELF,100,500,,,,,,,,MP_REGEN,,,,,,,,,,,,,,MP_REGEN +100→500 bp
+EF_THUY_P02_1,BONUS_VS_BUFF,SELF,500,1500,,,,,,,,,BUFF_CHAM,,,,,,,BUFF_CHAM;BUFF_DONGBANG,,,,,,Mục tiêu đang chậm/đóng băng nhận thêm 5→15% sát thương
+EF_THUY_P03a_1,STAT_MOD,SELF,1000,2500,,,,,,,,AOE_DMG_UP,,,,,,,,,,,,,,AOE_DMG_UP +1000→2500 bp
+EF_THUY_P03b_1,STAT_MOD,SELF,1500,3000,,,,,,,,CC_DUR_UP,,,,,,,,,,,,,,CC_DUR_UP +1500→3000 bp
+EF_THUY_P03b_2,STAT_MOD,SELF,1000,1000,,,,,,,,CD_REDUCE,,,,,,,,,,,,,,CD_REDUCE +1000→1000 bp
+EF_THUY_P04_KHIEN,SHIELD_MAXHP,SELF,1500,3000,8000,,,,,,,,BUFF_KHIEN,,,,,,,,,,,,,Khiên 15→30% HP tối đa 8 giây (cấp theo SKL_THUY_P04)
+EF_THUY_P04_1,PASSIVE_TRIGGER,SELF,,,,,,,,,,,,,,,,EF_THUY_P04_KHIEN,HP_BELOW,3000,ON_HP_BELOW,90000,,,,"HP dưới 30% thì tự tạo khiên, hồi 90 giây"
+EF_MOC_A01_1,DAMAGE,TARGET,8000,11300,,,,,,,,,,,,,,,,,,,,,,Sát thương 80→113% Công (v9 chỉnh ×0.73 theo mô phỏng)
+EF_MOC_A02_1,HEAL,ALLY_SINGLE,15000,25000,,,,,,,,,,,,,,,,,,,,,,Hồi 150→250% Công
+EF_MOC_A03_1,DAMAGE,TARGET,7300,10200,,,,,,,,,,,,,,,,,,,,,,Sát thương 73→102% Công (v9 chỉnh ×0.73 theo mô phỏng)
+EF_MOC_A03_2,APPLY_BUFF,TARGET,,,2000,3000,,,,,,,BUFF_TROI,,,,,,,,,,,,,Gắn BUFF_TROI
+EF_MOC_A04_1,ZONE,AREA_ENEMY,,,6000,,,,1000,200,,,,,,TRON_DIEM,,EF_MOC_A04_2,,,,,,,,Vùng độc 6 giây
+EF_MOC_A04_2,DAMAGE,AREA_ENEMY,2800,4400,,,,,,,,,,DOT_DOC,,,,,,,,,,,,Sát thương 28→44% Công (v9 chỉnh ×0.80 theo mô phỏng)
+EF_MOC_A05_1,SHIELD,AREA_ALLY,20000,32000,8000,,,,,400,,,BUFF_KHIEN,,,,,,,,,,,,,"Khiên 200→320% Công cho cả đội trong 4 ô, 8 giây"
+EF_MOC_A06a_1,APPLY_BUFF,AREA_ALLY,4000,6500,10000,,,,,500,,,BUFF_HOI_XUAN,,,,,,,,,,,,,Hồi 40→65% Công mỗi giây 10 giây
+EF_MOC_A06b_1,APPLY_BUFF,TARGET,2000,3000,8000,,,,,,,,BUFF_DOC_TANG,,,,,,,,,,,,,"Gắn 1 tầng độc (tối đa 5), mỗi tầng 20→30% Công/giây"
+EF_MOC_A06b_2,SKILL_ADD_EFFECT,SELF,,,,,,,,,,,,,,,,EF_MOC_A06b_3,,,BASIC_ATTACK,,,,,Đánh thường cộng 1 tầng lên mục tiêu đang có độc của mình
+EF_MOC_A06b_3,APPLY_BUFF,TARGET,2000,3000,8000,,,,,,,,BUFF_DOC_TANG,,,,,,TARGET_HAS_BUFF,BUFF_DOC_TANG,,,,,,Cộng 1 tầng Vạn Cổ (cấp theo SKL_MOC_A06b)
+EF_MOC_A07_1,SUMMON,SELF,,,15000,,,,,,,,,,,,,,,,SUM_MOCLINH,,,,,Mộc linh 15 giây
+EF_MOC_A08_1,REVIVE,DEAD_ALLY,3000,5000,,,,,,,,,,,,,,,,,,,,,,Hồi sinh với 30→50% HP
+EF_MOC_A08_2,HEAL_MAXHP,SELF,3000,,,,,,,,,,,,,,,,NO_DEAD_ALLY,,,,,,,Không có ai ngã: hồi bản thân 30% HP
+EF_MOC_P01_1,STAT_MOD,SELF,300,1500,,,,,,,,HEAL_UP,,,,,,,,,,,,,,HEAL_UP +300→1500 bp
+EF_MOC_P02_1,STAT_MOD,SELF,30,150,,,,,,,,HP_REGEN_COMBAT,,,,,,,,,,,,,,"Hồi thêm 0,3→1,5% HP mỗi 5 giây trong chiến đấu"
+EF_MOC_P03a_1,STAT_MOD,SELF,1500,3000,,,,,,,,HEAL_UP,,,,,,,,,,,,,,HEAL_UP +1500→3000 bp
+EF_MOC_P03b_1,STAT_MOD,SELF,1500,3500,,,,,,,,DOT_DMG_UP,,,,,,,,,,,,,,DOT_DMG_UP +1500→3500 bp
+EF_MOC_P03b_2,STAT_MOD,SELF,2000,2000,,,,,,,,POISON_HEAL_CUT,,,,,,,,,,,,,,POISON_HEAL_CUT +2000→2000 bp
+EF_MOC_P04_1,STAT_MOD,SELF,400,2000,,,,,,,,HP,,,,,,,,,,,,,,HP +400→2000 bp
+EF_TK_01_1,HEAL_MAXHP,SELF,800,,,,,,,,,,,,,,,,,,,,,,,Hồi 8% HP tối đa
+EF_TK_02_1,KIEP_BLOCK_BOLT,SELF,1,,,,,,,,,,,,,,,,,,,,1,,,Chặn 1 tia đợt kế
+EF_TK_03_1,STAT_MOD,SELF,400,,,,,,,,,DEF,,,,,,,,,,,0,,,+4% Thủ đến hết kiếp
+EF_TK_04_1,KIEP_HOPHAP_DMG_DOWN,SELF,150,,,,,5,,,,,,,,,,,,,,,2,,,"2 đợt kế: mỗi người hộ pháp −1,5% sát thương, tối đa 7,5%"
+EF_TK_05_1,HEAL_MAXHP,SELF,1000,,,,,,,,,,,,,,,,HP_BELOW,5000,,,,,,HP dưới 50%: hồi 10%
+EF_TK_05_2,HEAL_MAXHP,SELF,300,,,,,,,,,,,,,,,,HP_NOT_BELOW,5000,,,,,,HP từ 50%: hồi 3%
+EF_TK_06_1,KIEP_CHARGE_NEXT,SELF,15000,,,,,,,,,,,,,,,,,,,,,,,"Thẻ lượt sau ×1,5"
+EF_TK_07_1,KIEP_HP_COST_MAX,SELF,300,,,,,,,,,,,,,,,,,,,,,,,Mất 3% HP tối đa
+EF_TK_07_2,KIEP_REROLL,SELF,4,,,,,,,,,,,,,,,,,,,,,,,Rút lại 4 thẻ
+EF_TK_08_1,KIEP_WAVE_DMG_MOD,SELF,1000,,,,,,,,,,,,,,,,,,,,1,,,Đợt kế +10% sát thương
+EF_TK_08_2,KIEP_PERMA_HPMAX,SELF,100,,,,,,,,,,,,,,,,ON_KIEP_SUCCESS,,,,,,,Vượt kiếp: +1% HP tối đa vĩnh viễn
+EF_TK_09_1,KIEP_LAST_STAND,SELF,2000,,,,,,,,,,,,,,,,HP_BELOW,1500,,,0,,,Một lần: HP dưới 15% hồi 20% HP tối đa
+EF_TK_09_2,KIEP_WAVE_DMG_MOD,SELF,1000,,,,,,,,,,,,,,,,,,,,1,,,Đợt kế +10%
+EF_TK_10_1,KIEP_HP_COST_CUR,SELF,1000,,,,,,,,,,,,,,,,,,,,,,,Mất 10% HP hiện tại
+EF_TK_10_2,STAT_MOD,SELF,800,,,,,,,,,DEF,,,,,,,,,,,0,,,+8% Thủ đến hết kiếp
+EF_TK_11_1,KIEP_GAMBLE,SELF,2500,,,,5000,,,,,,,,,,,,,,,,1,,,50%: đợt kế −25%; 50%: +25%
+EF_TK_12_1,KIEP_WAVE_DMG_MOD,SELF,1500,,,,,,,,,,,,,,,,,,,,1,,,Đợt kế +15%
+EF_TK_12_2,KIEP_WAVE_DMG_MOD,SELF,-1200,,,,,,,,,,,,,,,,,,,,2,1,,2 đợt sau đó mỗi đợt −12%
+EF_MSK_LAOTOI,DAMAGE,AREA_ENEMY,15000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 150% Công boss/quái
+EF_MSK_VUNG_THULINH,DAMAGE,AREA_ENEMY,20000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 200% Công boss/quái
+EF_B001_DAPDAT_1,DAMAGE,AREA_ENEMY,20000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 200% Công boss/quái
+EF_B001_DAPDAT_2,APPLY_BUFF,AREA_ENEMY,,,1000,,,,,,,,BUFF_CHOANG,,,,,,,,,,,,,Choáng 1 giây
+EF_B001_NEMDA,DAMAGE,AREA_ENEMY,25000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 250% Công boss/quái
+EF_B001_GIAP,APPLY_BUFF,SELF,5000,,10000,,,,,,,,BUFF_TIEN_GIAP_BOSS,,,,,,,,,,,,,Giáp đá: giảm 50% sát thương nhận 10 giây
+EF_B002_QUAT,DAMAGE,AREA_ENEMY,22000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 220% Công boss/quái
+EF_B002_PHUN,ZONE,AREA_ENEMY,,,5000,,,,1000,200,,,,,,TRON_DIEM,,EF_B002_PHUN_ST,,,,,,,,Vùng độc 5 giây
+EF_B002_PHUN_ST,DAMAGE,AREA_ENEMY,6000,,,,,,,,,,,DOT_DOC,,,,,,,,,,,,Sát thương 60% Công boss/quái
+EF_B002_KEO,PULL,AREA_ENEMY,,,,,,,,,300,,,,,,,,,,,,,,,Hút người trong 4 ô vào tâm
+EF_B002_CUON,DAMAGE,AREA_ENEMY,15000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 150% Công boss/quái
+EF_B003_HOHOA,DAMAGE,AREA_ENEMY,12000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 120% Công boss/quái
+EF_B003_MEHOAC,APPLY_BUFF,AREA_ENEMY,,,2000,,,,,,,,BUFF_ME_HOAC,,,,,,,,,,,,,Đảo hướng 2 giây
+EF_B004_LOIVU,DAMAGE,AREA_ENEMY,15000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 150% Công boss/quái
+EF_B004_LAOBO,DAMAGE,AREA_ENEMY,30000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 300% Công boss/quái
+EF_B004_BAY,APPLY_BUFF,SELF,10000,,5000,,,,,,,,BUFF_BAY_MIEN,,,,,,,,,,,,,Bay lên miễn sát thương 5 giây
+EF_B005_DAM,DAMAGE,AREA_ENEMY,15000,,,,,3,600,,,,,,,,,,,,,,,,,Sát thương 150% Công boss/quái
+EF_B005_NHAY,DAMAGE,AREA_ENEMY,35000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 350% Công boss/quái
+EF_B005_CUONGNO,STAT_MOD,SELF,10000,,,,,,,,,CAST_SPD,,,,,,,,,,,,,,Cuồng nộ: tốc đánh ×2
+EF_B006_THIENPHAT,DAMAGE,AREA_ENEMY,30000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 300% Công boss/quái
+EF_B007_HOITHO,DAMAGE,AREA_ENEMY,18000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 180% Công boss/quái
+EF_B007_GIAMHOI,APPLY_BUFF,AREA_ENEMY,5000,,8000,,,,,,,,BUFF_GIAM_HOI,,,,,,,,,,,,,Giảm 50% hồi máu nhận 8 giây
+EF_B008_LUOIHAI,DAMAGE,AREA_ENEMY,25000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 250% Công boss/quái
+EF_B008_HUT,DAMAGE,AREA_ENEMY,10000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 100% Công boss/quái
+EF_B008_HUT_HOI,HEAL_MAXHP,SELF,100,,,,,,,,,,,,,,,,,,,,,,,Boss hồi 1% HP mỗi người trúng
+EF_B008_MATROI,DAMAGE,AREA_ENEMY,12000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 120% Công boss/quái
+EF_B009_RUNG,DAMAGE,AREA_ENEMY,18000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 180% Công boss/quái
+EF_B009_RUNG2,DAMAGE,AREA_ENEMY,18000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 180% Công boss/quái
+EF_B010_CHEM,DAMAGE,AREA_ENEMY,20000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 200% Công boss/quái
+EF_B010_KHIEN,APPLY_BUFF,SELF,,,0,,,,,,,,BUFF_KHIEN_NGUHANH,,,,,,,,,,,,,Khiên ngũ hành của pha
+EF_KIM_A04_3,APPLY_BUFF,TARGET,3000,4000,6000,6000,,,,,,,BUFF_GIAM_HOI,,,,,,,,,,,,,"Mục rữa: mục tiêu nhận hồi máu −30→40% 6 giây (v9: kiếm tu săn người hồi máu, Kim khắc Mộc phải thắng được)"
+EF_KIM_A07_0,DASH,SELF,,,,,,,,,600,,,,,,,,,,,,,,,Phi thân 6 ô tới mục tiêu trước khi chém (v9: đòn đột kích thứ hai cho kiếm tu)
+EF_MOC_A04_3,APPLY_BUFF,AREA_ENEMY,1000,1500,6000,6000,,,,,,,BUFF_CHAM,,,,,,,,,,,,,Kẻ đứng trong chướng độc chậm 10→15% (v9: thêm để Mộc có khống chế diện rộng nhẹ)
+EF_PIL_HP_1,HEAL_FLAT,SELF,300,300,,,,,,,,,,,,,,,,,,,,,,Hồi 300 HP (v9: đưa từ file 04 vào dữ liệu)
+EF_PIL_MP_1,HEAL_MP_FLAT,SELF,150,150,,,,,,,,,,,,,,,,,,,,,,Hồi 150 Linh lực (v9: đưa từ file 04 vào dữ liệu)
+EF_PIL_HP_2,HEAL_FLAT,SELF,1200,1200,,,,,,,,,,,,,,,,,,,,,,Hồi 1200 HP (v9: đưa từ file 04 vào dữ liệu)
+EF_PIL_MP_2,HEAL_MP_FLAT,SELF,600,600,,,,,,,,,,,,,,,,,,,,,,Hồi 600 Linh lực (v9: đưa từ file 04 vào dữ liệu)
+EF_PIL_HP_3,HEAL_FLAT,SELF,3500,3500,,,,,,,,,,,,,,,,,,,,,,Hồi 3500 HP (v9: đưa từ file 04 vào dữ liệu)
+EF_PIL_MP_3,HEAL_MP_FLAT,SELF,1800,1800,,,,,,,,,,,,,,,,,,,,,,Hồi 1800 Linh lực (v9: đưa từ file 04 vào dữ liệu)
+EF_PIL_HP_4,HEAL_FLAT,SELF,8000,8000,,,,,,,,,,,,,,,,,,,,,,Hồi 8000 HP (v9: đưa từ file 04 vào dữ liệu)
+EF_PIL_MP_4,HEAL_MP_FLAT,SELF,4000,4000,,,,,,,,,,,,,,,,,,,,,,Hồi 4000 Linh lực (v9: đưa từ file 04 vào dữ liệu)
+EF_PIL_HP_5,HEAL_FLAT,SELF,15000,15000,,,,,,,,,,,,,,,,,,,,,,Hồi 15000 HP (v9: đưa từ file 04 vào dữ liệu)
+EF_PIL_MP_5,HEAL_MP_FLAT,SELF,7500,7500,,,,,,,,,,,,,,,,,,,,,,Hồi 7500 Linh lực (v9: đưa từ file 04 vào dữ liệu)
+EF_CB_KIM_1,DAMAGE,TARGET,20000,33300,,,,,,,,,,,,,,,TARGET_HAS_BUFF,BUFF_PHAGIAP,,,,,,v9 combo Phá Giáp – Phá Không: thêm 200→333% khi mục tiêu có BUFF_PHAGIAP
+EF_CB_KIM_2,DAMAGE,AREA_ENEMY,21300,35500,,,,,,,,,,,,,,,SELF_HAS_BUFF,BUFF_KIEMTAM,,,,,,v9 combo Kiếm Tâm – Vạn Kiếm: thêm 213→355% khi bản thân có BUFF_KIEMTAM
+EF_CB_THO_1,DAMAGE,AREA_ENEMY,29300,48900,,,,,,,,,,,,,,,TARGET_HAS_BUFF,BUFF_CHAM,,,,,,v9 combo Địa Chấn – Thái Sơn: thêm 293→489% khi mục tiêu có BUFF_CHAM
+EF_CB_THO_2,SHIELD_MAXHP,SELF,800,1500,4000,,,,,,,,BUFF_KHIEN,,,,,,SELF_HAS_BUFF,BUFF_TANG_THU,,,,,,v9 combo Thạch Giáp – Sơn Hà Xung: khiên 8→15% khi bản thân có BUFF_TANG_THU
+EF_CB_HOA_1,DAMAGE,AREA_ENEMY,7100,11800,,,,,,,,,,TRUE,,,,,TARGET_HAS_BUFF,BUFF_THIEU,,,,,,v9 combo Thiêu – Kích Nổ: thêm 71→118% khi mục tiêu có BUFF_THIEU
+EF_CB_HOA_1_TH,CONSUME_BUFF,AREA_ENEMY,,,,,,,,,,,BUFF_THIEU,,,,,,TARGET_HAS_BUFF,BUFF_THIEU,,,,,,v9 combo Thiêu – Kích Nổ: xóa BUFF_THIEU sau đòn (tiêu hao)
+EF_CB_HOA_2,DAMAGE,AREA_ENEMY,19700,32800,,,,,,,,,,,,,,,SELF_HAS_BUFF,BUFF_HOATHAN,,,,,,v9 combo Hỏa Thần – Hỏa Long: thêm 197→328% khi bản thân có BUFF_HOATHAN
+EF_CB_THUY_1,DAMAGE,TARGET,8200,13600,,,,,,,,,,,,,,,TARGET_HAS_BUFF,BUFF_DONGBANG,,,,,,v9 combo Băng Phong – Vỡ Băng: thêm 82→136% khi mục tiêu có BUFF_DONGBANG
+EF_CB_THUY_1_TH,CONSUME_BUFF,TARGET,,,,,,,,,,,BUFF_DONGBANG,,,,,,TARGET_HAS_BUFF,BUFF_DONGBANG,,,,,,v9 combo Băng Phong – Vỡ Băng: xóa BUFF_DONGBANG sau đòn (tiêu hao)
+EF_CB_THUY_2,DAMAGE,AREA_ENEMY,9500,15900,,,,,,,,,,,,,,,TARGET_HAS_BUFF,BUFF_CHAM,,,,,,v9 combo Hàn Băng – Băng Long: thêm 95→159% khi mục tiêu có BUFF_CHAM
+EF_CB_MOC_1,APPLY_BUFF,TARGET,2000,3000,8000,,,,,,,,BUFF_DOC_TANG,,,,,,TARGET_HAS_BUFF,BUFF_CHAM,,,,,,v9 combo Vạn Độc – Vạn Cổ: thêm 20→30% khi mục tiêu có BUFF_CHAM
+EF_CB_MOC_2,DAMAGE,TARGET,6200,10400,,,,,,,,,,,,,,,TARGET_HAS_BUFF,BUFF_TROI,,,,,,v9 combo Triền Đằng – Thanh Đằng: thêm 62→104% khi mục tiêu có BUFF_TROI
+EF_CB_NH_THO_KIM,BONUS_VS_BUFF,TARGET,1500,1500,,,,,,,,DMG_UP,BUFF_CHOANG,,,,,,TARGET_HAS_BUFF_ALLY,BUFF_CHOANG;BUFF_CHAM,,,,,,"v9 ngũ hành tương sinh Thạch Ma Kiếm: Thổ khống chế, Kim chém: sát thương Kim +15% lên mục tiêu choáng/chậm do đồng đội Thổ gây"
+EF_CB_NH_KIM_THUY,BONUS_VS_BUFF,TARGET,3000,3000,,,,,,,,CC_DUR_UP,BUFF_PHAGIAP,,,,,,TARGET_HAS_BUFF_ALLY,BUFF_PHAGIAP,,,,,,"v9 ngũ hành tương sinh Hàn Kim: Kim phá giáp, Thủy đóng băng: thời gian đóng băng/chậm của Thủy +30% lên mục tiêu bị Kim phá giáp"
+EF_CB_NH_THUY_MOC,BONUS_VS_BUFF,TARGET,2000,2000,,,,,,,,DOT_DMG_UP,BUFF_CHAM,,,,,,TARGET_HAS_BUFF_ALLY,BUFF_CHAM;BUFF_DONGBANG,,,,,,"v9 ngũ hành tương sinh Thủy Dưỡng Mộc: Thủy làm chậm, độc Mộc ngấm sâu: sát thương độc của Mộc +20% lên mục tiêu chậm/đóng băng"
+EF_CB_NH_MOC_HOA,BONUS_VS_BUFF,TARGET,2000,2000,,,,,,,,DOT_DMG_UP,BUFF_DOC_TANG,,,,,,TARGET_HAS_BUFF_ALLY,BUFF_DOC_TANG,,,,,,v9 ngũ hành tương sinh Mộc Dẫn Hỏa: Độc Mộc bén lửa: thiêu của Hỏa +20% lên mục tiêu đang trúng Vạn Cổ
+EF_CB_NH_HOA_THO,BONUS_VS_BUFF,TARGET,2500,2500,,,,,,,,CC_DUR_UP,BUFF_THIEU,,,,,,TARGET_HAS_BUFF_ALLY,BUFF_THIEU,,,,,,v9 ngũ hành tương sinh Hỏa Luyện Thổ: Lửa nung đất: choáng của Thổ +25% lên mục tiêu đang bị thiêu
+EF_TK_13_1,STAT_MOD,TAM_MA,-800,-800,,,,,,,,ALL_CORE,,,,,,,,,,,,,,"v10 Định Tâm: bóng Tâm Ma −8% HP/Công/Thủ, tối đa 2 lần"
+EF_TK_14_1,HEAL_MAXHP,SELF,1500,1500,,,,,,,,,,,,,,,,,,,,,,v10 Ma Niệm: hồi 15% HP tối đa ngay
+EF_TK_14_2,STAT_MOD,TAM_MA,1000,1000,,,,,,,,ALL_CORE,,,,,,,,,,,,,,v10 Ma Niệm: bóng Tâm Ma +10% HP/Công/Thủ
+EF_B101_CHEM,DAMAGE,AREA_ENEMY,15000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 150% Công boss/quái
+EF_B101_NEM,DAMAGE,AREA_ENEMY,18000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 180% Công boss/quái
+EF_B101_HOI,HEAL_MAXHP,SELF,500,,,,,,,,,,,,,,,,,,,,,,,Hồi 5% HP tối đa; bị ngắt nếu nhận ≥ 3 đòn trong lúc cảnh báo
+EF_B102_VO,DAMAGE,AREA_ENEMY,16000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 160% Công boss/quái
+EF_B102_HU,DAMAGE,AREA_ENEMY,8000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 80% Công boss/quái
+EF_B102_HU_CHAM,APPLY_BUFF,AREA_ENEMY,3000,,3000,,,,,,,,BUFF_CHAM,,,,,,,,,,,,,Chậm 30% 3 giây
+EF_B103_KIEM,DAMAGE,AREA_ENEMY,14000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 140% Công boss/quái
+EF_B103_LUOT,DAMAGE,AREA_ENEMY,12000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 120% Công boss/quái
+EF_B103_KHIEN,SHIELD_MAXHP,SELF,1500,,6000,,,,,,,,BUFF_KHIEN,,,,,,,,,,,,,Khiên 15% HP tối đa 6 giây
+EF_B201_QUAT,DAMAGE,AREA_ENEMY,17000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 170% Công boss/quái
+EF_B201_HOA,DAMAGE,AREA_ENEMY,20000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 200% Công boss/quái
+EF_B201_THIEU,APPLY_BUFF,AREA_ENEMY,,,4000,,,,,,,,BUFF_THIEU,,,,,,,,,,,,,Thiêu 4 giây
+EF_B202_VUOT,DAMAGE,AREA_ENEMY,16000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 160% Công boss/quái
+EF_B202_DOC,APPLY_BUFF,AREA_ENEMY,,,5000,,,,,,,,BUFF_DOC_TANG,,,,,,,,,,,,,Độc cộng dồn 5 giây
+EF_B202_THIKHI,DAMAGE,AREA_ENEMY,22000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 220% Công boss/quái
+EF_B203_TRAO,DAMAGE,AREA_ENEMY,18000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 180% Công boss/quái
+EF_B203_PHONG,DAMAGE,AREA_ENEMY,6000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 60% Công boss/quái
+EF_B203_DAY,KNOCKBACK,AREA_ENEMY,,,,,,,,,600,,,,,,,,,,,,,,,Đẩy lùi 6 ô theo hướng gió
+EF_B203_NO,STAT_MOD,SELF,3000,,,,,,,,,CAST_SPD,,,,,,,,,,,,,,Dưới 40%: tốc đánh +30%
+EF_B204_TRAM,DAMAGE,AREA_ENEMY,20000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 200% Công boss/quái
+EF_B204_HIEU,APPLY_BUFF,AREA_ALLY,2000,,10000,,,,,,,,BUFF_CUONG_NO,,,,,,,,,,,,,Lính phe mình +20% công 10 giây
+EF_B205_PHUN,DAMAGE,AREA_ENEMY,25000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 250% Công boss/quái
+EF_B205_THIEU,APPLY_BUFF,AREA_ENEMY,,,5000,,,,,,,,BUFF_THIEU,,,,,,,,,,,,,Thiêu 5 giây
+EF_B205_VUOT,DAMAGE,AREA_ENEMY,22000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 220% Công boss/quái
+EF_B206_DAY,KNOCKBACK,AREA_ENEMY,,,,,,,,,400,,,,,,,,,,,,,,,Đẩy người đang kênh ra 4 ô
+EF_B207_VO,DAMAGE_MAXHP_PCT,AREA_ENEMY,2000,,,,,,,,,,,,,,,,,,,,,,,"Trúng: mất 20% HP tối đa, bỏ qua thủ (xem CHAY_THOAT)"
+EF_B207_DAY,KNOCKBACK,AREA_ENEMY,,,,,,,,,300,,,,,,,,,,,,,,,Đẩy lùi 3 ô
+EF_B301_TRAO,DAMAGE,AREA_ENEMY,18000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 180% Công boss/quái
+EF_B301_HUT,DAMAGE,TARGET,300,,,,,6,1000,,,,,DOT_MAU,,,,,,,,,,,,"Hút 3% HP tối đa mỗi giây trong 6 giây, hồi cho boss bằng lượng hút (xem HUT_MAU_DAY)"
+EF_B301_TRAN,DAMAGE,AREA_ENEMY,26000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 260% Công boss/quái
+EF_B302_VU,DAMAGE,AREA_ENEMY,16000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 160% Công boss/quái
+EF_B302_XUYEN,DAMAGE,AREA_ENEMY,24000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 240% Công boss/quái
+EF_B302_CHOANG,APPLY_BUFF,AREA_ENEMY,,,1500,,,,,,,,BUFF_CHOANG,,,,,,,,,,,,,"Choáng 1,5 giây – kiếm linh mắng người chơi (thoại hài, dong_hanh_loi)"
+EF_B303_DINH,DAMAGE,AREA_ENEMY,23000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 230% Công boss/quái
+EF_B303_SONG,DAMAGE,AREA_ENEMY,15000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 150% Công boss/quái
+EF_B303_KEO,PULL,AREA_ENEMY,,,,,,,,,300,,,,,,,,,,,,,,,Kéo vào tâm 3 ô
+EF_B304_MATHU,DAMAGE_MAXHP_PCT,AREA_ENEMY,4000,,,,,,,,,,,,,,,,,,,,,,,"Trúng: mất 40% HP tối đa, bỏ qua thủ (xem TRUY_SAT)"
+EF_B305_DAM,DAMAGE,AREA_ENEMY,20000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 200% Công boss/quái
+EF_B305_NEM,DAMAGE,AREA_ENEMY,22000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 220% Công boss/quái
+EF_B305_GIAP,APPLY_BUFF,SELF,5000,,10000,,,,,,,,BUFF_TIEN_GIAP_BOSS,,,,,,,,,,,,,Giáp đất giảm 50% sát thương 10 giây
+EF_B306_KIM,DAMAGE,AREA_ENEMY,18000,,,,,,,,,,,,,,,,,,,,,,,Sát thương 180% Công boss/quái
+EF_B306_TROI,APPLY_BUFF,AREA_ENEMY,,,2000,,,,,,,,BUFF_TROI,,,,,,,,,,,,,Trói 2 giây
+EF_B306_MIEN,APPLY_BUFF,SELF,,,3600000,,,,,,,,BUFF_BAY_MIEN,,,,,,,,,,,,,Miễn sát thương tới khi 4 trận nhãn vỡ (ME_CUNG)
+EF_HONGLOI_1,DAMAGE,TARGET,40000,,,,,,,,,,,TRUE,,,,,,,TRAN_HP_MUC_TIEU_BP=2500,,,,,"Hồng Lôi: 400% Công, sát thương chuẩn; lên người chơi tối đa 25% HP tối đa mục tiêu (không giết một đòn, Q39). Hồi chiêu 180 giây"
+EF_HONGLOI_2,APPLY_BUFF,SELF,,,8000,,,,,,,,BUFF_KHIHUYET_SUY,,,,,,,,,,,,,Phản phệ: bản thân suy khí huyết 8 giây sau khi dùng

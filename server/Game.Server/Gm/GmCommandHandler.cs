@@ -18,7 +18,7 @@ namespace Game.Server.Gm
     public sealed class GmCommandHandler
     {
         private const string Tag = "GM";
-        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /tuvi <tên> <số> · /kick <tên> · /seed";
+        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /tuvi <tên> <số> · /hoi <tên> · /kick <tên> · /seed";
 
         private readonly GameWorld _world;
 
@@ -53,6 +53,8 @@ namespace Game.Server.Gm
                     return SetLevel(args);
                 case "/tuvi":
                     return GiveTuVi(args);
+                case "/hoi":
+                    return HealFull(args);
                 case "/kick":
                     return Kick(args);
                 case "/seed":
@@ -119,6 +121,23 @@ namespace Game.Server.Gm
             return $"{target.Name} +{amount} tu vi → cấp {state.Level}, thanh {state.TuVi}, tích trữ {state.TichTru}";
         }
 
+        private string HealFull(string[] args)
+        {
+            if (args.Length < 2 || !_world.TryFindPlayer(args[1], out PlayerEntity target))
+            {
+                return "Dùng: /hoi <tên online>";
+            }
+
+            if (target.IsDead || target.Kiep != null)
+            {
+                return $"{target.Name} đang chết hoặc đang độ kiếp";
+            }
+
+            target.Hp = target.HpMax;
+            target.Session.Send(Op.EntitySpawn, 0, new EntitySpawn { Entity = target.ToView() });
+            return $"{target.Name} hồi đầy {target.HpMax} HP";
+        }
+
         private string SetLevel(string[] args)
         {
             if (args.Length < 3 || !int.TryParse(args[2], out int level))
@@ -141,6 +160,7 @@ namespace Game.Server.Gm
             state.TuVi = 0;
             state.TichTru = 0;
             state.PhaChuongTichLuyBp = 0;
+            state.KiepThatBai = 0;
             PlayerProgress.ApplyLevelStats(_world.Data, target);
             target.SaveDirty = true;
             PlayerProgress.SendCultivation(_world.Data, target, 0);

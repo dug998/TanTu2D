@@ -53,6 +53,9 @@ namespace Game.Client.World
         /// <summary>Gói CULTIVATION_UPDATE mới nhất của nhân vật chính (null trước khi server gửi).</summary>
         public CultivationUpdate Cultivation { get; private set; }
 
+        /// <summary>Trạng thái Thiên Kiếp phía client (cập nhật từ KIEP_WAVE / KIEP_RESULT).</summary>
+        public KiepState Kiep { get; } = new KiepState();
+
         private void Start()
         {
             _entityRoot = new GameObject("ThucThe").transform;
@@ -172,6 +175,7 @@ namespace Game.Client.World
         private void OnEntered(EnterOk enter)
         {
             Cultivation = null;
+            Kiep.Reset();
             _selfSpeed = enter.Player.SpeedTilesPerSec;
             var selfView = new EntityView { Id = enter.Player.Id, Kind = EntityKind.Player, Name = enter.Player.Name, X = enter.Map.X, Y = enter.Map.Y, Dir = MoveDir.Stop };
             LoadMap(enter.Map.MapId);
@@ -277,6 +281,20 @@ namespace Game.Client.World
                 case Op.CultivationUpdate:
                     HandleCultivation(PacketCodec.ReadBody<CultivationUpdate>(body));
                     break;
+                case Op.KiepWave:
+                    Kiep.ApplyWave(PacketCodec.ReadBody<KiepWave>(body));
+                    break;
+                case Op.KiepResult:
+                {
+                    KiepResult result = PacketCodec.ReadBody<KiepResult>(body);
+                    Kiep.ApplyResult(result);
+                    if (result.Hits.Length > result.Blocked)
+                    {
+                        _combatFeedback.ShakeStrong();
+                    }
+
+                    break;
+                }
             }
         }
 

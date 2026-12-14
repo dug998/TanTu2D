@@ -29,6 +29,7 @@ namespace Game.Client.Ui
         private RigShowcase _showcase;
         private readonly GmConsoleGui _gm = new GmConsoleGui();
         private readonly CultivationGui _cultivation = new CultivationGui();
+        private readonly KiepGui _kiep = new KiepGui();
 
         private void Start()
         {
@@ -170,6 +171,7 @@ namespace Game.Client.Ui
             if (_world != null)
             {
                 _cultivation.Draw(new Rect(12f, 64f, 620f, 120f), _world);
+                _kiep.Draw(_world);
             }
 
             _gm.Draw(new Rect(12f, RefHeight - 76f, 520f, 68f));

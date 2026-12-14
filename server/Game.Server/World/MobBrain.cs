@@ -119,7 +119,7 @@ namespace Game.Server.World
             float best = mob.Profile.DetectRange;
             foreach (PlayerEntity player in map.Players)
             {
-                if (player.IsDead)
+                if (player.Untargetable)
                 {
                     continue;
                 }
@@ -192,7 +192,7 @@ namespace Game.Server.World
             PlayerEntity current = null;
             double currentPoints = 0;
             if (mob.TargetId != 0 && mob.Aggro.TryGetValue(mob.TargetId, out double points)
-                && map.TryGetPlayer(mob.TargetId, out PlayerEntity player) && !player.IsDead)
+                && map.TryGetPlayer(mob.TargetId, out PlayerEntity player) && !player.Untargetable)
             {
                 current = player;
                 currentPoints = points;
@@ -202,7 +202,7 @@ namespace Game.Server.World
             double bestPoints = 0;
             foreach (var pair in mob.Aggro)
             {
-                if (pair.Key == mob.TargetId || !map.TryGetPlayer(pair.Key, out PlayerEntity candidate) || candidate.IsDead)
+                if (pair.Key == mob.TargetId || !map.TryGetPlayer(pair.Key, out PlayerEntity candidate) || candidate.Untargetable)
                 {
                     continue;
                 }
@@ -246,7 +246,7 @@ namespace Game.Server.World
             for (int i = 0; i < count; i++)
             {
                 long id = ids[i];
-                if (!map.TryGetPlayer(id, out PlayerEntity player) || player.IsDead)
+                if (!map.TryGetPlayer(id, out PlayerEntity player) || player.Untargetable)
                 {
                     mob.Aggro.Remove(id);
                 }

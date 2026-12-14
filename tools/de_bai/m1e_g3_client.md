@@ -1,0 +1,33 @@
+# Việc G3: giao diện Thiên Kiếp TẠM bằng IMGUI (client Unity)
+
+Thiết kế: `docs/gdd/02_canh_gioi.md` §3.5–3.7 (UI_DOKIEP, UI_HUD_THIENKIEP), `docs/gdd/GOI_LOP1/CAM_GIAC_LOP1.md` dòng D4 ("Mây, 6 đợt sét, 4 thẻ, ánh vàng khi qua"). Đây là màn TẠM (thay ở M5) nên chữ viết thẳng tiếng Việt, không qua text ID.
+Mẫu phải đọc trước và chép phong cách: `Assets/_MainProject/Scripts/Client/Ui/CultivationGui.cs` (popup IMGUI, `NetClient.Instance.Request`, đọc lỗi bằng `ClientData.Error`), `Assets/_MainProject/Scripts/Client/World/WorldView.cs` (hàm `OnPacket`, `HandleCultivation`), `Assets/_MainProject/Scripts/Client/Ui/DevLoginGui.cs` (chỗ gọi `_cultivation.Draw`), `Assets/_MainProject/Scripts/Client/Data/ClientData.cs` (`ReadPairs`, `ReadRows`, `EnsureLoaded`), `tools/chep_du_lieu_client.py`.
+Gói tin (đã có, KHÔNG sửa): `Assets/_MainProject/Scripts/Shared/Net/Messages/KiepSupportReq.cs, KiepPreviewOk.cs, KiepWave.cs, KiepPick.cs, KiepResult.cs, KiepCardOffer.cs, KiepDanger.cs`; `Op.KiepPreview/KiepStart/KiepWave/KiepPick/KiepResult` trong `Shared/Net/Op.cs`.
+
+## Luồng server (đã chốt, bạn chỉ làm client theo)
+1. Client gửi `Request(Op.KiepPreview, new KiepSupportReq(), cb)` → trả `KIEP_PREVIEW_OK` (`KiepPreviewOk`) hoặc `Op.Error` (`ErrorMsg`).
+2. Client gửi `Request(Op.KiepStart, new KiepSupportReq(), cb)` → trả `KIEP_START_OK` (thân rỗng) hoặc lỗi.
+3. Server đẩy (seq 0) `KIEP_WAVE` trước mỗi đợt (cũng đẩy lại khi rút lại thẻ cùng đợt). `DeadlineMs` = số ms còn lại để chọn (thường 15000). `Bolts` = số tia của đợt.
+4. Client gửi `Request(Op.KiepPick, new KiepPick { Wave, CardIndex }, cb)` (cb rỗng, chỉ để bỏ qua phản hồi; server bỏ qua pick sai đợt).
+5. Server đẩy `KIEP_RESULT` sau khi đợt giáng: `Hits` từng tia (0 = bị chặn), `HpAfter`, `Log`, `Finished`, `Success`. Server chờ khoảng Bolts×600 ms + 1000 ms rồi mới gửi KIEP_WAVE đợt sau. Khi Finished: thành công thì server gửi thêm CULTIVATION_UPDATE (lên cấp – WorldView đã có ánh vàng LevelUpGlow), thất bại thì gửi DEATH như chết thường (hộp hồi sinh đã có).
+6. Log rút lại thẻ (thẻ Chuyển Vận) đến trong `KiepWave.Effects`? KHÔNG – log thẻ nằm ở `KiepResult.Log`; `KiepWave.Effects` là danh sách chuỗi hiệu ứng đang có hiệu lực (hiện thẳng).
+
+## Việc cần làm
+1. `tools/chep_du_lieu_client.py`: thêm `'thien_kiep_the.csv', 'effect.csv'` vào `DANH_SACH`.
+2. `ClientData.cs`: thêm 2 hàm public `KiepCardName(string cardId)` (cột `_ten` của thien_kiep_the), `KiepCardKind(string cardId)` (cột `loai`: AN_TOAN → "An toàn", CHIEN_LUOC → "Chiến lược", MAO_HIEM → "Mạo hiểm"), `KiepCardRare(string cardId)` (cột `hiem` == "1"), `KiepCardText(string cardId)` (nối `_mo_ta` của các effect trong cột `effects` – tách bằng ';' – bằng ". "). Nạp lười trong `EnsureLoaded` theo kiểu sẵn có. Không tìm thấy thì trả cardId / "".
+3. Tạo `Assets/_MainProject/Scripts/Client/World/KiepState.cs` (namespace `Game.Client.World`, class thường, không MonoBehaviour): giữ trạng thái kiếp phía client: `KiepWave Wave` (gói mới nhất), `float DeadlineAt` (Time.unscaledTime + DeadlineMs/1000), `bool Active`, `bool Picked` (đã gửi chọn cho Wave.Wave hiện tại), `List<string> Log` (tối đa 5 dòng mới nhất), `KiepResult LastResult`, `float ResultAt`, `bool Finished`, `bool Success`, `float FinishedAt`. Hàm `ApplyWave(KiepWave)`, `ApplyResult(KiepResult)`, `Reset()`.
+4. `WorldView.cs`: thêm `public KiepState Kiep { get; } = new KiepState();`; trong `OnPacket` thêm case `Op.KiepWave` → `Kiep.ApplyWave(...)`, case `Op.KiepResult` → `Kiep.ApplyResult(...)` và nếu có tia trúng (>0) gọi rung màn giống khi bị đánh nếu có sẵn hàm phù hợp trong `_combatFeedback` (đọc `CombatFeedback`/tên tương ứng trong thư mục Client trước; không có thì bỏ qua); trong `OnEntered` gọi `Kiep.Reset()`.
+5. Tạo `Assets/_MainProject/Scripts/Client/Ui/KiepGui.cs` (namespace `Game.Client.Ui`, class thường giống CultivationGui), hàm `public void Draw(WorldView world)` vẽ trên khung 1280×720:
+   - Khi `world.Cultivation` có `Block == CultivationBlock.DoKiep` và `TuVi >= TuViCan` và chưa trong kiếp: nút "Độ Thiên Kiếp" ở (12, 150, 200, 32) → gửi KIEP_PREVIEW.
+   - Popup dự báo (giữa màn, ~420×280): "Độ Thiên Kiếp → <ClientData.RealmName(cảnh giới kế: không có sẵn thì bỏ)>", "Đan độ kiếp: có/thiếu" (DuDan), "Kháng lôi: x%" (KhangLoiBp), "Số đợt: n", "Khả năng vượt kiếp: x%" (KhaNangBp). Nếu KhaNangBp < 3000: dòng đỏ "Khả năng vượt kiếp thấp" + 2 nút "Chuẩn bị thêm" (đóng) / "Vẫn bắt đầu"; còn lại 2 nút "Hoãn" / "Bắt đầu độ kiếp". Bắt đầu → gửi KIEP_START; lỗi thì hiện chữ lỗi.
+   - Khi `Kiep.Active`:
+     * Phủ tối cả màn (màu đen alpha 0,45) – "mây".
+     * Khung trên (giữa, rộng 520): "Thiên kiếp · Đợt n/TotalWaves", 6 chấm (đã qua = vàng, hiện tại = trắng, chưa = xám), thanh máu Hp/HpMax (xanh > 50%, vàng 20–50%, đỏ < 20%), dòng Effects nối bằng " · ".
+     * Khung dưới (giữa, rộng 900, cao ~250, đáy cách 20 px): "Đợt n/N sắp giáng · chọn 1", đếm ngược giây còn lại (làm tròn lên, không âm), "Sét tới ≈ DmgMin–DmgMax" (định dạng N0) + nhãn nguy hiểm màu (AnToan "Tương đối an toàn" xanh lá; NguyHiem "Nguy hiểm: bạo phát có thể kết liễu" cam; RatNguyHiem "Rất nguy hiểm: có thể tử vong" đỏ), 4 nút thẻ ngang nhau: tên (+ " ★" nếu hiếm), nhãn loại, mô tả (word wrap), nhãn "Gợi ý" nếu Recommended. Bấm → gửi KIEP_PICK, `Picked = true`, khóa các nút tới khi có KIEP_WAVE mới. Hết giờ client KHÔNG tự gửi (server tự chọn Gợi ý).
+     * Dòng log (tối đa 3 dòng mới nhất) ngay trên khung dưới.
+     * Hiệu ứng sét: trong Bolts×600 ms sau `ResultAt`, mỗi tia i (bắt đầu i×0,6 s) vẽ 1 tia dọc trắng-vàng rộng 10 px từ đỉnh màn xuống giữa màn (x = 640 ± lệch nhỏ theo i) trong 0,15 s, kèm chớp trắng toàn màn alpha giảm dần 0,3→0; tia bị chặn (Hits[i] == 0) vẽ màu xanh lam và chữ "Chặn!" ; tia trúng hiện số "-N0" đỏ cạnh giữa màn.
+     * Kết thúc: Success → chữ vàng lớn "Vượt kiếp thành công!" giữa màn 3 giây; thất bại → chữ đỏ "Độ kiếp thất bại" 3 giây; sau đó `Active = false`.
+   - Mọi màu là `static readonly Color` đặt tên rõ, không số ma thuật rải rác (hằng có tên).
+6. `DevLoginGui.cs`: thêm field `private readonly KiepGui _kiep = new KiepGui();` và gọi `_kiep.Draw(_world)` ngay sau `_cultivation.Draw(...)` (trong cùng khối `if (_world != null)`).
+
+Luật: dùng `GULogger` nếu cần log (không `Debug`), không `using` thừa, không hàm lồng, field private `_camelCase`, mỗi public type 1 file. Không cấp phát trong OnGUI nếu tránh được (cache chuỗi khi gói thay đổi là tốt; không bắt buộc). Chỉ sửa/tạo: `tools/chep_du_lieu_client.py`, `ClientData.cs`, `WorldView.cs`, `DevLoginGui.cs`, `KiepState.cs` (mới), `KiepGui.cs` (mới). Không tạo .meta, không chạy python.

@@ -43,6 +43,12 @@ namespace Game.Server.World
         /// <summary>Có đổi vị trí / tu vi từ lần lưu DB trước.</summary>
         public bool SaveDirty { get; set; }
 
+        /// <summary>Phiên độ Thiên Kiếp đang chạy, null = không độ kiếp.</summary>
+        public KiepSession Kiep { get; set; }
+
+        /// <summary>Quái không nhắm tới: đã chết hoặc đang độ kiếp (miễn mọi sát thương ngoài sét, file 33 §4.4).</summary>
+        public bool Untargetable => IsDead || Kiep != null;
+
         public override EntityView ToView()
         {
             return new EntityView
@@ -64,7 +70,7 @@ namespace Game.Server.World
         {
             CultivationState c = Record.Cultivation;
             return new PlayerSave(Id, Map?.Def.Id ?? Record.MapId, (int)System.MathF.Round(X), (int)System.MathF.Round(Y),
-                c.Level, RealmId, c.TuVi, c.TichTru, c.PhaChuongTichLuyBp);
+                c.Level, RealmId, c.TuVi, c.TichTru, c.PhaChuongTichLuyBp, c.KiepThatBai);
         }
     }
 }

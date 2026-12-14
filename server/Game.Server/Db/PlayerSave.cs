@@ -10,5 +10,6 @@ namespace Game.Server.Db
         string RealmId,
         long TuVi,
         long TichTru,
-        int PhaChuongTichLuyBp);
+        int PhaChuongTichLuyBp,
+        int KiepThatBai);
 }

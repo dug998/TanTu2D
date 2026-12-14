@@ -131,6 +131,12 @@ namespace Game.Client.Combat
         }
 
         /// <summary>Lấy độ lệch rung camera (đã làm tròn 1/64 ô) cho WorldView.LateUpdate.</summary>
+        /// <summary>Rung màn mạnh như bạo kích (sét Thiên Kiếp đánh trúng).</summary>
+        public void ShakeStrong()
+        {
+            _screenShake.TriggerCrit();
+        }
+
         public Vector2 EvaluateShakeOffset(float dt)
         {
             return _screenShake.EvaluateOffset(dt);

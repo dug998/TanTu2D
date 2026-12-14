@@ -15,7 +15,7 @@ namespace Game.Tests
     /// <summary>M1d: tu vi, lên tầng, điểm chặn, kho tích trữ, phá bình cảnh (file 02 §2, §2.1, §2.2). Số lấy từ level_exp/pha_chuong.csv.</summary>
     public class LevelUpTests
     {
-        private const string MapId = "MAP_T";
+        internal const string MapId = "MAP_T";
 
         // level_exp.csv cấp 0–11: (cấp, cảnh giới, tầng, tu_vi_can).
         private static readonly (int Level, string Realm, int Tang, long Can)[] Levels =
@@ -191,7 +191,7 @@ namespace Game.Tests
 
         private static CultivationTable CreateTable() => CreateData().Cultivation;
 
-        private static StaticData CreateData()
+        internal static StaticData CreateData()
         {
             var data = new StaticData();
             data.AddMap(new MapDef(MapId, "Thử", 40, 30));
@@ -211,7 +211,7 @@ namespace Game.Tests
             return data;
         }
 
-        private static PlayerEntity AddPlayer(StaticData data, MapInstance map, int level)
+        internal static PlayerEntity AddPlayer(StaticData data, MapInstance map, int level)
         {
             var record = new PlayerRecord { PlayerId = 7, Name = "Thử", Gender = "M", Level = level, MapId = MapId };
             var player = new PlayerEntity(new ClientSession(new TcpClient(), null), record) { Speed = 4f };

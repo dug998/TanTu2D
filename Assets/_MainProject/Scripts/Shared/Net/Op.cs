@@ -27,6 +27,11 @@ namespace Game.Shared.Net
         public const string CultivationUpdate = "CULTIVATION_UPDATE";
         public const string PhaChuongPreview = "PHACHUONG_PREVIEW";
         public const string PhaChuongDo = "PHACHUONG_DO";
+        public const string KiepPreview = "KIEP_PREVIEW";
+        public const string KiepStart = "KIEP_START";
+        public const string KiepWave = "KIEP_WAVE";
+        public const string KiepPick = "KIEP_PICK";
+        public const string KiepResult = "KIEP_RESULT";
 
         public const string Notice = "NOTICE";
         public const string Error = "ERROR";

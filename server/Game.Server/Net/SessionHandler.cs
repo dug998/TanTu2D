@@ -157,6 +157,30 @@ namespace Game.Server.Net
                     _world.Post(() => _world.PhaChuongDo(session, seq));
                     return;
                 }
+                case Op.KiepPreview:
+                case Op.KiepStart:
+                {
+                    // support_items bỏ qua tới khi có túi đồ (M3).
+                    PacketCodec.ReadBody<KiepSupportReq>(body);
+                    int seq = header.Seq;
+                    if (header.Op == Op.KiepPreview)
+                    {
+                        _world.Post(() => _world.KiepPreview(session, seq));
+                    }
+                    else
+                    {
+                        _world.Post(() => _world.KiepStart(session, seq));
+                    }
+
+                    return;
+                }
+                case Op.KiepPick:
+                {
+                    KiepPick pick = PacketCodec.ReadBody<KiepPick>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.KiepPick(session, seq, pick.Wave, pick.CardIndex));
+                    return;
+                }
                 case Op.GmCommand:
                 {
                     if (!session.IsGm)

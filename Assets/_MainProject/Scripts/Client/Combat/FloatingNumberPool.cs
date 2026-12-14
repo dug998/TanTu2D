@@ -27,6 +27,7 @@ namespace Game.Client.Combat
         private static readonly Color HealColor = new Color(0.32f, 0.92f, 0.42f, 1f);
 
         private readonly List<FloatingNumber> _active = new List<FloatingNumber>(MaxActiveCount);
+        private bool _quitting;
         private FloatingNumber _template;
         private int _staggerIndex;
 
@@ -104,9 +105,18 @@ namespace Game.Client.Combat
             }
         }
 
+        private void OnApplicationQuit()
+        {
+            _quitting = true;
+        }
+
         private void OnDestroy()
         {
-            ClearAll();
+            // Khi thoát game GUPoolers đã bị hủy, không trả về pool nữa (tránh NullReference lúc dừng Play Mode).
+            if (!_quitting)
+            {
+                ClearAll();
+            }
         }
 
         private void OnNumberCompleted(FloatingNumber number)
