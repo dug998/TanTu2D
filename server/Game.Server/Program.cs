@@ -38,10 +38,13 @@ namespace Game.Server
                 return 1;
             }
 
-            ServerLog.Info(Tag, $"dữ liệu tĩnh: {data.MapCount} map");
+            ServerLog.Info(Tag, $"dữ liệu tĩnh: {data.MapCount} map, {data.Items.ItemCount} vật phẩm");
             uint seed = config.RngMasterSeed != 0 ? config.RngMasterSeed : (uint)Environment.TickCount;
             var store = new PlayerStore(connectionString);
-            var world = new GameWorld(data, store, new RngService(seed), config.SavePositionSeconds);
+            long maxItemUid = await store.LoadMaxItemUidAsync();
+            var itemUids = new ItemUidSource(maxItemUid);
+            ItemUidSource.SetShared(itemUids);
+            var world = new GameWorld(data, store, new RngService(seed), config.SavePositionSeconds, itemUids);
             var handler = new SessionHandler(config, data, store, world, new GmCommandHandler(world));
 
             using var cts = new CancellationTokenSource();

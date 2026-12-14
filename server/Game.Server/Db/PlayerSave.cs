@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using Game.Shared.Item;
 
 namespace Game.Server.Db
 {
-    /// <summary>Ảnh chụp vị trí, tu vi, tông phái và kỹ năng để lưu DB ngoài luồng game.</summary>
+    /// <summary>Ảnh chụp vị trí, HP/MP, tu vi, tông phái, kỹ năng, túi đồ và tiền tệ để lưu DB ngoài luồng game.</summary>
     public readonly record struct PlayerSave(
         long PlayerId,
         string MapId,
@@ -16,5 +17,13 @@ namespace Game.Server.Db
         int KiepThatBai,
         string SectId = null,
         IReadOnlyDictionary<string, int> Skills = null,
-        bool ClearSkills = false);
+        bool ClearSkills = false,
+        long Hp = 0,
+        long Mp = 0,
+        bool SaveItems = false,
+        int BagCapacity = PlayerRecord.DefaultBagCapacity,
+        long Lt = 0,
+        long LtKhoa = 0,
+        IReadOnlyList<ItemInstance> Items = null,
+        IReadOnlyDictionary<string, (long ky, int daMua)> ShopBought = null);
 }

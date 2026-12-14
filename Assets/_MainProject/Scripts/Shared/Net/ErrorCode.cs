@@ -27,5 +27,21 @@ namespace Game.Shared.Net
         public const string DaCoPhai = "DA_CO_PHAI";
         public const string PhaiChuaMo = "PHAI_CHUA_MO";
         public const string XaBanTuyen = "XA_BAN_TUYEN";
+        public const string TuiDay = "TUI_DAY";
+        public const string ThieuTien = "THIEU_TIEN";
+        public const string ThieuDa = "THIEU_DA";
+        public const string CanhGioiThap = "CANH_GIOI_THAP";
+        public const string SaiPhai = "SAI_PHAI";
+        public const string ChuaMo = "CHUA_MO";
+        public const string KhongDungDuoc = "KHONG_DUNG_DUOC";
+        public const string ChuaDuocNhat = "CHUA_DUOC_NHAT";
+        public const string XaVatPham = "XA_VAT_PHAM";
+        public const string HetGioiHan = "HET_GIOI_HAN";
+        public const string GiaDoi = "GIA_DOI";
+        public const string KhongBanDuoc = "KHONG_BAN_DUOC";
+        public const string XaNpc = "XA_NPC";
+        public const string DaToiDa = "DA_TOI_DA";
+        public const string KhongCoVatPham = "KHONG_CO_VAT_PHAM";
+        public const string ThieuDan = "THIEU_DAN";
     }
 }

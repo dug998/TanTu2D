@@ -32,6 +32,9 @@ namespace Game.Client.Ui
         private readonly KiepGui _kiep = new KiepGui();
         private readonly SkillBarGui _skillBar = new SkillBarGui();
         private readonly SectGui _sect = new SectGui();
+        private readonly BagGui _bag = new BagGui();
+        private readonly ShopGui _shop = new ShopGui();
+        private readonly EnhanceGui _enhance = new EnhanceGui();
 
         private void Start()
         {
@@ -46,6 +49,15 @@ namespace Game.Client.Ui
             if (session != null && session.Phase == SessionPhase.InWorld && _world != null)
             {
                 _sect.Tick(_world);
+                _bag.Tick(_world);
+                _shop.Tick(_world);
+                _enhance.Tick(_world);
+            }
+            else
+            {
+                _bag.Close();
+                _shop.Close();
+                _enhance.Close();
             }
         }
 
@@ -166,7 +178,7 @@ namespace Game.Client.Ui
             string map = _world != null ? ClientData.MapName(_world.MapId) : "";
             int count = _world != null ? _world.EntityCount : 0;
             int ping = NetClient.Instance.PingMs;
-            GUI.Label(new Rect(12f, 8f, 980f, 28f), $"{map} · {count} thực thể · ping {(ping < 0 ? "-" : ping.ToString())} ms · WASD / mũi tên đi · J / Space đánh");
+            GUI.Label(new Rect(12f, 8f, 1050f, 28f), $"{map} · {count} thực thể · ping {(ping < 0 ? "-" : ping.ToString())} ms · WASD đi · J/Space đánh · B túi · F nhặt");
 
             bool shakeOn = ScreenShake.Enabled.Value;
             if (GUI.Button(new Rect(RefWidth - 190f, 8f, 178f, 32f), shakeOn ? "Rung màn: Bật" : "Rung màn: Tắt"))
@@ -188,8 +200,12 @@ namespace Game.Client.Ui
             if (_world != null)
             {
                 _cultivation.Draw(new Rect(12f, 64f, 620f, 120f), _world);
+                _bag.DrawCurrencyHud(_world);
                 _skillBar.Draw(_world);
                 _sect.Draw(_world);
+                _shop.Draw(_world, _bag, _enhance);
+                _enhance.Draw(_world, _shop);
+                _bag.Draw(_world, _shop.IsOpen);
                 _kiep.Draw(_world);
             }
 

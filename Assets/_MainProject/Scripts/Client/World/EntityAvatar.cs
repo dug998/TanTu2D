@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Game.Client.Data;
+using Game.Client.Item;
 using Game.Client.Rig;
 using Game.Client.Skill;
 using Game.Shared.Model;
@@ -25,8 +26,12 @@ namespace Game.Client.World
         private const float MobScale = 0.85f;
         private const int LabelSortingOrder = short.MaxValue - 2;
         private const int BurnParticleSortingOffset = 22;
+        private const int WeaponGlowSortingOffset = 16;
+        private const int WeaponParticleSortingOffset = 17;
         private const float BurnPixelSize = 1f / PlaceholderSprites.PixelsPerUnit;
         private const float MillisecondsPerSecond = 1000f;
+        private const float WeaponPulsePeriodSeconds = 1.5f;
+        private const string WeaponSocketName = "O_VU_KHI";
 
         private const string BuffThieu = "BUFF_THIEU";
         private const string BuffCham = "BUFF_CHAM";
@@ -59,6 +64,11 @@ namespace Game.Client.World
         private HealthBarView _healthBar;
         private ParticleSystem _burnParticles;
         private ParticleSystemRenderer _burnRenderer;
+        private SpriteRenderer _weaponGlowRenderer;
+        private ParticleSystem _weaponParticles;
+        private ParticleSystemRenderer _weaponParticleRenderer;
+        private byte _weaponEnhance;
+        private Color _weaponGlowBaseColor = Color.white;
         private Color _baseTint = Color.white;
         private Vector2 _facingDir = Vector2.right;
         private bool _frozenPaused;
@@ -181,6 +191,62 @@ namespace Game.Client.World
             {
                 _rig.SetFacingRight(_facingDir.x > 0f);
             }
+        }
+
+        /// <summary>Cập nhật hiệu ứng phát sáng vũ khí theo mức cường hóa và hệ phái (file 04 §3.5).</summary>
+        public void UpdateWeaponVisual(byte weaponEnhance, byte weaponPham, byte elem)
+        {
+            if (Kind == EntityKind.Mob)
+            {
+                return;
+            }
+
+            _weaponEnhance = weaponEnhance;
+            _weaponGlowBaseColor = elem != 0
+                ? ItemColors.GetElementColor(elem)
+                : (weaponPham > 0 ? ItemColors.GetPhamColor(weaponPham) : ItemColors.HoanMyGold);
+
+            if (weaponEnhance >= 16)
+            {
+                _weaponGlowBaseColor = Color.Lerp(_weaponGlowBaseColor, Color.white, 0.25f);
+            }
+
+            if (weaponEnhance < 8)
+            {
+                if (_weaponGlowRenderer != null)
+                {
+                    _weaponGlowRenderer.gameObject.SetActive(false);
+                }
+
+                if (_weaponParticles != null && _weaponParticles.isPlaying)
+                {
+                    _weaponParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                }
+
+                return;
+            }
+
+            EnsureWeaponGlowRenderer();
+            if (_weaponGlowRenderer != null)
+            {
+                _weaponGlowRenderer.gameObject.SetActive(true);
+                if (weaponEnhance >= 16)
+                {
+                    _weaponGlowRenderer.transform.localScale = new Vector3(1.18f, 1.32f, 1f);
+                }
+                else if (weaponEnhance >= 12)
+                {
+                    _weaponGlowRenderer.transform.localScale = new Vector3(0.88f, 1.06f, 1f);
+                }
+                else
+                {
+                    _weaponGlowRenderer.transform.localScale = new Vector3(0.85f, 1.05f, 1f);
+                }
+
+                _weaponGlowRenderer.sortingOrder = _sortingOrder + WeaponGlowSortingOffset;
+            }
+
+            UpdateWeaponParticles(weaponEnhance >= 12, weaponEnhance >= 16);
         }
 
         /// <summary>Cập nhật trạng thái buff/debuff trên thực thể từ gói BUFF_UPDATE.</summary>
@@ -368,6 +434,7 @@ namespace Game.Client.World
             UpdateFlash();
             UpdateKnockback();
             UpdateBuffs();
+            UpdateWeaponGlowPulse();
 
             if (IsDespawning)
             {
@@ -449,6 +516,7 @@ namespace Game.Client.World
             _label.GetComponent<MeshRenderer>().sortingOrder = LabelSortingOrder;
 
             UpdateHealth(view.Hp, view.HpMax);
+            UpdateWeaponVisual(view.WeaponEnhance, view.WeaponPham, view.Elem);
             Face(view.Dir);
             Snap(view.X, view.Y);
             _animLastPos = Position;
@@ -482,6 +550,16 @@ namespace Game.Client.World
             if (_burnRenderer != null)
             {
                 _burnRenderer.sortingOrder = order + BurnParticleSortingOffset;
+            }
+
+            if (_weaponGlowRenderer != null)
+            {
+                _weaponGlowRenderer.sortingOrder = order + WeaponGlowSortingOffset;
+            }
+
+            if (_weaponParticleRenderer != null)
+            {
+                _weaponParticleRenderer.sortingOrder = order + WeaponParticleSortingOffset;
             }
         }
 
@@ -588,6 +666,13 @@ namespace Game.Client.World
                 Color c = _labelBaseColor;
                 c.a *= alpha;
                 _label.color = c;
+            }
+
+            if (_weaponGlowRenderer != null && _weaponGlowRenderer.gameObject.activeSelf)
+            {
+                Color w = _weaponGlowBaseColor;
+                w.a *= alpha;
+                _weaponGlowRenderer.color = w;
             }
 
             if (_fadeElapsed >= _fadeDuration)
@@ -810,6 +895,134 @@ namespace Game.Client.World
             _burnRenderer = _burnParticles.GetComponent<ParticleSystemRenderer>();
             _burnRenderer.sharedMaterial = SkillVfxMaterials.GetAdditiveMaterial();
             _burnRenderer.sortingOrder = _sortingOrder + BurnParticleSortingOffset;
+        }
+
+        private void UpdateWeaponGlowPulse()
+        {
+            if (_weaponEnhance < 8 || _weaponGlowRenderer == null || !_weaponGlowRenderer.gameObject.activeSelf || IsDespawning)
+            {
+                return;
+            }
+
+            float wave = 0.5f + 0.5f * Mathf.Sin(Time.time * (Mathf.PI * 2f / WeaponPulsePeriodSeconds));
+            float minAlpha;
+            float maxAlpha;
+            if (_weaponEnhance >= 16)
+            {
+                minAlpha = 0.72f;
+                maxAlpha = 1.0f;
+            }
+            else if (_weaponEnhance >= 12)
+            {
+                minAlpha = 0.50f;
+                maxAlpha = 0.90f;
+            }
+            else
+            {
+                minAlpha = 0.55f;
+                maxAlpha = 0.95f;
+            }
+
+            Color c = _weaponGlowBaseColor;
+            c.a = Mathf.Lerp(minAlpha, maxAlpha, wave);
+            _weaponGlowRenderer.color = c;
+        }
+
+        private void EnsureWeaponGlowRenderer()
+        {
+            if (_weaponGlowRenderer != null)
+            {
+                return;
+            }
+
+            Transform socket = _rig != null ? _rig.GetSocket(WeaponSocketName) : null;
+            Transform parent = socket != null ? socket : (_rig != null ? _rig.transform : transform);
+            var go = new GameObject("SangVuKhi");
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localRotation = Quaternion.identity;
+
+            _weaponGlowRenderer = go.AddComponent<SpriteRenderer>();
+            _weaponGlowRenderer.sprite = PlaceholderSprites.WeaponGlow;
+            _weaponGlowRenderer.sortingOrder = _sortingOrder + WeaponGlowSortingOffset;
+        }
+
+        private void UpdateWeaponParticles(bool active, bool strong)
+        {
+            if (!active)
+            {
+                if (_weaponParticles != null && _weaponParticles.isPlaying)
+                {
+                    _weaponParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                }
+
+                return;
+            }
+
+            if (_weaponParticles == null)
+            {
+                CreateWeaponParticles();
+            }
+
+            ParticleSystem.MainModule main = _weaponParticles.main;
+            Color subCol = Color.Lerp(_weaponGlowBaseColor, Color.white, 0.55f);
+            main.startColor = new ParticleSystem.MinMaxGradient(_weaponGlowBaseColor, subCol);
+            main.startSize = strong
+                ? new ParticleSystem.MinMaxCurve(BurnPixelSize * 1.8f, BurnPixelSize * 3.0f)
+                : new ParticleSystem.MinMaxCurve(BurnPixelSize * 1.3f, BurnPixelSize * 2.2f);
+
+            ParticleSystem.EmissionModule emission = _weaponParticles.emission;
+            emission.rateOverTime = strong ? 20f : 10f;
+
+            if (_weaponParticleRenderer != null)
+            {
+                _weaponParticleRenderer.sortingOrder = _sortingOrder + WeaponParticleSortingOffset;
+            }
+
+            if (!_weaponParticles.isPlaying)
+            {
+                _weaponParticles.Play();
+            }
+        }
+
+        private void CreateWeaponParticles()
+        {
+            Transform socket = _rig != null ? _rig.GetSocket(WeaponSocketName) : null;
+            Transform parent = socket != null ? socket : (_rig != null ? _rig.transform : transform);
+            var go = new GameObject("HatVuKhi");
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = new Vector3(0f, 0.14f, 0f);
+
+            _weaponParticles = go.AddComponent<ParticleSystem>();
+            _weaponParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            ParticleSystem.MainModule main = _weaponParticles.main;
+            main.loop = true;
+            main.playOnAwake = false;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.32f, 0.55f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.08f, 0.22f);
+            main.startSize = new ParticleSystem.MinMaxCurve(BurnPixelSize * 1.3f, BurnPixelSize * 2.2f);
+            main.maxParticles = 24;
+
+            ParticleSystem.EmissionModule emission = _weaponParticles.emission;
+            emission.rateOverTime = 10f;
+
+            ParticleSystem.ShapeModule shape = _weaponParticles.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Circle;
+            shape.radius = 0.14f;
+
+            ParticleSystem.VelocityOverLifetimeModule vel = _weaponParticles.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.Local;
+            vel.x = new ParticleSystem.MinMaxCurve(-0.15f, 0.15f);
+            vel.y = new ParticleSystem.MinMaxCurve(0.18f, 0.48f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+            _weaponParticleRenderer = _weaponParticles.GetComponent<ParticleSystemRenderer>();
+            _weaponParticleRenderer.sharedMaterial = SkillVfxMaterials.GetAdditiveMaterial();
+            _weaponParticleRenderer.sortingOrder = _sortingOrder + WeaponParticleSortingOffset;
         }
 
         private static bool IsLabelBuff(string id)

@@ -195,6 +195,62 @@ namespace Game.Server.Net
                     _world.Post(() => _world.SectChoose(session, seq, req));
                     return;
                 }
+                case Op.ItemEquip:
+                {
+                    ItemEquipReq req = PacketCodec.ReadBody<ItemEquipReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.ItemEquip(session, seq, req));
+                    return;
+                }
+                case Op.ItemUnequip:
+                {
+                    ItemUnequipReq req = PacketCodec.ReadBody<ItemUnequipReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.ItemUnequip(session, seq, req));
+                    return;
+                }
+                case Op.ItemUse:
+                {
+                    ItemUseReq req = PacketCodec.ReadBody<ItemUseReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.ItemUse(session, seq, req));
+                    return;
+                }
+                case Op.ShopOpen:
+                {
+                    ShopOpenReq req = PacketCodec.ReadBody<ShopOpenReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.ShopOpen(session, seq, req));
+                    return;
+                }
+                case Op.ShopBuy:
+                {
+                    ShopBuyReq req = PacketCodec.ReadBody<ShopBuyReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.ShopBuy(session, seq, req));
+                    return;
+                }
+                case Op.NpcSell:
+                {
+                    NpcSellReq req = PacketCodec.ReadBody<NpcSellReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.NpcSell(session, seq, req));
+                    return;
+                }
+                case Op.LootPick:
+                {
+                    LootPickReq req = PacketCodec.ReadBody<LootPickReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.LootPick(session, seq, req));
+                    return;
+                }
+                case Op.Enhance:
+                {
+                    EnhanceReq req = PacketCodec.ReadBody<EnhanceReq>(body);
+                    int seq = header.Seq;
+                    _world.Post(() => _world.Enhance(session, seq, req));
+                    return;
+                }
                 case Op.GmCommand:
                 {
                     if (!session.IsGm)

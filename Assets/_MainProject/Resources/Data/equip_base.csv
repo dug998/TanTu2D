@@ -1,0 +1,129 @@
+bac_do,level_tham_chieu,o,ten_o,chi_so,gia_tri_pham_trang
+0,0,VK,Vũ khí,atk,14
+0,0,HU,Hộ uyển,atk,4
+0,0,NH,Nhẫn,atk,3
+0,0,DC,Dây chuyền,atk,3
+0,0,MU,Mũ,hp,60
+0,0,AO,Áo,hp,70
+0,0,QU,Quần,hp,70
+0,0,DA,Đai,hp,40
+0,0,MU,Mũ,df,4
+0,0,AO,Áo,df,6
+0,0,QU,Quần,df,3
+0,0,GI,Giày,df,2
+0,0,GI,Giày,eva,15
+0,0,NB,Ngọc bội,mp,40
+0,0,DA,Đai,mp,20
+0,0,HU,Hộ uyển,hit,25
+1,5,VK,Vũ khí,atk,40
+1,5,HU,Hộ uyển,atk,11
+1,5,NH,Nhẫn,atk,8
+1,5,DC,Dây chuyền,atk,8
+1,5,MU,Mũ,hp,172
+1,5,AO,Áo,hp,201
+1,5,QU,Quần,hp,201
+1,5,DA,Đai,hp,115
+1,5,MU,Mũ,df,11
+1,5,AO,Áo,df,17
+1,5,QU,Quần,df,8
+1,5,GI,Giày,df,5
+1,5,GI,Giày,eva,19
+1,5,NB,Ngọc bội,mp,90
+1,5,DA,Đai,mp,45
+1,5,HU,Hộ uyển,hit,31
+2,14,VK,Vũ khí,atk,113
+2,14,HU,Hộ uyển,atk,32
+2,14,NH,Nhẫn,atk,24
+2,14,DC,Dây chuyền,atk,24
+2,14,MU,Mũ,hp,488
+2,14,AO,Áo,hp,569
+2,14,QU,Quần,hp,569
+2,14,DA,Đai,hp,325
+2,14,MU,Mũ,df,32
+2,14,AO,Áo,df,48
+2,14,QU,Quần,df,24
+2,14,GI,Giày,df,16
+2,14,GI,Giày,eva,27
+2,14,NB,Ngọc bội,mp,230
+2,14,DA,Đai,mp,115
+2,14,HU,Hộ uyển,hit,42
+3,23,VK,Vũ khí,atk,221
+3,23,HU,Hộ uyển,atk,63
+3,23,NH,Nhẫn,atk,47
+3,23,DC,Dây chuyền,atk,47
+3,23,MU,Mũ,hp,950
+3,23,AO,Áo,hp,1108
+3,23,QU,Quần,hp,1108
+3,23,DA,Đai,hp,633
+3,23,MU,Mũ,df,63
+3,23,AO,Áo,df,95
+3,23,QU,Quần,df,47
+3,23,GI,Giày,df,31
+3,23,GI,Giày,eva,35
+3,23,NB,Ngọc bội,mp,435
+3,23,DA,Đai,mp,217
+3,23,HU,Hộ uyển,hit,53
+4,32,VK,Vũ khí,atk,363
+4,32,HU,Hộ uyển,atk,103
+4,32,NH,Nhẫn,atk,77
+4,32,DC,Dây chuyền,atk,77
+4,32,MU,Mũ,hp,1557
+4,32,AO,Áo,hp,1817
+4,32,QU,Quần,hp,1817
+4,32,DA,Đai,hp,1038
+4,32,MU,Mũ,df,103
+4,32,AO,Áo,df,155
+4,32,QU,Quần,df,77
+4,32,GI,Giày,df,51
+4,32,GI,Giày,eva,43
+4,32,NB,Ngọc bội,mp,705
+4,32,DA,Đai,mp,352
+4,32,HU,Hộ uyển,hit,65
+5,41,VK,Vũ khí,atk,539
+5,41,HU,Hộ uyển,atk,154
+5,41,NH,Nhẫn,atk,115
+5,41,DC,Dây chuyền,atk,115
+5,41,MU,Mũ,hp,2310
+5,41,AO,Áo,hp,2696
+5,41,QU,Quần,hp,2696
+5,41,DA,Đai,hp,1540
+5,41,MU,Mũ,df,154
+5,41,AO,Áo,df,231
+5,41,QU,Quần,df,115
+5,41,GI,Giày,df,77
+5,41,GI,Giày,eva,51
+5,41,NB,Ngọc bội,mp,1040
+5,41,DA,Đai,mp,520
+5,41,HU,Hộ uyển,hit,76
+6,50,VK,Vũ khí,atk,749
+6,50,HU,Hộ uyển,atk,214
+6,50,NH,Nhẫn,atk,160
+6,50,DC,Dây chuyền,atk,160
+6,50,MU,Mũ,hp,3210
+6,50,AO,Áo,hp,3744
+6,50,QU,Quần,hp,3744
+6,50,DA,Đai,hp,2140
+6,50,MU,Mũ,df,214
+6,50,AO,Áo,df,321
+6,50,QU,Quần,df,160
+6,50,GI,Giày,df,107
+6,50,GI,Giày,eva,60
+6,50,NB,Ngọc bội,mp,1440
+6,50,DA,Đai,mp,720
+6,50,HU,Hộ uyển,hit,87
+7,59,VK,Vũ khí,atk,992
+7,59,HU,Hộ uyển,atk,283
+7,59,NH,Nhẫn,atk,212
+7,59,DC,Dây chuyền,atk,212
+7,59,MU,Mũ,hp,4254
+7,59,AO,Áo,hp,4964
+7,59,QU,Quần,hp,4964
+7,59,DA,Đai,hp,2836
+7,59,MU,Mũ,df,283
+7,59,AO,Áo,df,425
+7,59,QU,Quần,df,212
+7,59,GI,Giày,df,141
+7,59,GI,Giày,eva,68
+7,59,NB,Ngọc bội,mp,1904
+7,59,DA,Đai,mp,952
+7,59,HU,Hộ uyển,hit,98

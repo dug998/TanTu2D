@@ -20,7 +20,8 @@ namespace Game.Server.Gm
     public sealed class GmCommandHandler
     {
         private const string Tag = "GM";
-        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /tuvi <tên> <số> · /hoi <tên> · /mp <tên> · /phai <tên> <KIM|HOA|THUY|NONE> · /kick <tên> · /seed";
+        private const string ItemRngSystem = "VAT_PHAM";
+        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /tuvi <tên> <số> · /hoi <tên> · /mp <tên> · /phai <tên> <KIM|HOA|THUY|NONE> · /give <tên> <item_id> [sl] · /lt <tên> <số> · /kick <tên> · /seed";
 
         private readonly GameWorld _world;
 
@@ -61,6 +62,10 @@ namespace Game.Server.Gm
                     return HealMp(args);
                 case "/phai":
                     return SetSect(args);
+                case "/give":
+                    return GiveItem(args);
+                case "/lt":
+                    return GiveLinhThach(args);
                 case "/kick":
                     return Kick(args);
                 case "/seed":
@@ -194,6 +199,63 @@ namespace Game.Server.Gm
             return string.IsNullOrEmpty(sectId)
                 ? $"{target.Name} đã bỏ phái"
                 : $"{target.Name} → {sectId} ({ok.Skills.Length} chiêu)";
+        }
+
+        private string GiveItem(string[] args)
+        {
+            if (args.Length < 3)
+            {
+                return "Dùng: /give <tên> <item_id> [sl]";
+            }
+
+            int qty = 1;
+            if (args.Length >= 4 && (!int.TryParse(args[3], out qty) || qty <= 0))
+            {
+                return "Dùng: /give <tên> <item_id> [sl]";
+            }
+
+            if (!_world.TryFindPlayer(args[1], out PlayerEntity target))
+            {
+                return $"Không thấy {args[1]} online";
+            }
+
+            string itemId = args[2].Trim().ToUpperInvariant();
+            if (!PlayerItems.TryParseEquipSpec(itemId, out _, out _, out _)
+                && !_world.Data.Items.TryGetItem(itemId, out _))
+            {
+                return $"Không có vật phẩm {itemId}";
+            }
+
+            bool added = PlayerItems.GiveItem(
+                _world.Data,
+                target,
+                itemId,
+                qty,
+                "GM",
+                _world.Rng.StreamFor(ItemRngSystem),
+                _world.ItemUids);
+            if (!added)
+            {
+                return $"Túi của {target.Name} đã đầy";
+            }
+
+            return $"{target.Name} +{itemId} x{qty}";
+        }
+
+        private string GiveLinhThach(string[] args)
+        {
+            if (args.Length < 3 || !long.TryParse(args[2], out long amount) || amount == 0L)
+            {
+                return "Dùng: /lt <tên> <số>";
+            }
+
+            if (!_world.TryFindPlayer(args[1], out PlayerEntity target))
+            {
+                return $"Không thấy {args[1]} online";
+            }
+
+            PlayerItems.GiveLinhThach(_world.Data, target, amount, 0L, "GM");
+            return $"{target.Name} {amount:+#;-#;0} LT → LT={target.Lt}, LT khóa={target.LtKhoa}";
         }
 
         private string SetLevel(string[] args)

@@ -1,0 +1,8 @@
+khoa,gia_tri,ghi_chu
+so_dong_theo_pham,PHAM:0;PHAP:1;LINH:2;BAO:3;TIEN:4,File 04 §2.4; Tiên thêm 1 dòng đặc biệt
+gia_tri,max × ngẫu nhiên 40–100%,Bậc 2–6 nội suy tuyến tính bậc 1 → bậc 7
+tay_vat_pham,ITM_TAYLUYEN,Tẩy Luyện Phù rút lại loại + giá trị 1 dòng; ITM_KHOA_DONG khóa giữ dòng khác
+gia_tay_gio,0.5,"v10.1: Tẩy Luyện Phù ở Luyện Khí Sư giá = 0,5 giờ thu nhập cảnh giới × 1,12^(số phù đã mua trong tuần), tối thiểu 5.000 LT"
+tang_moi_luot,1.12,Giá tăng 12% mỗi phù trong tuần; reset 0:00 thứ Hai
+giu_cu_moi,1,v10.1: sau mỗi lần tẩy được chọn giữ dòng cũ hay mới
+tran_tong_pvp_bp,1500,Tổng Công%/HP%/Thủ%/Tăng ST/Giảm ST từ dòng phụ tính trong PvP tối đa +15% mỗi loại

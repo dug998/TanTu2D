@@ -40,6 +40,17 @@ namespace Game.Shared.Serialization
             _position = 0;
         }
 
+        /// <summary>Đưa con trỏ đọc về vị trí đã ghi nhớ trước đó (vd đầu phần thân gói, sau phần đầu gói).</summary>
+        public void SeekRead(int position)
+        {
+            if (position < 0 || position > _length)
+            {
+                throw new ArgumentOutOfRangeException(nameof(position));
+            }
+
+            _position = position;
+        }
+
         /// <summary>Thay nội dung bằng bản sao của source và đưa con trỏ đọc về đầu.</summary>
         public void Load(byte[] source)
         {

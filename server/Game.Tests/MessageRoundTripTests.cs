@@ -383,6 +383,420 @@ namespace Game.Tests
         }
 
         [Fact]
+        public void RoundTrip_ItemMessages_PreserveAllFields()
+        {
+            var weapon = new ItemView
+            {
+                Uid = 5_000_000_001L,
+                ItemId = "EQ_T2_PHAM3",
+                Qty = 1,
+                Loc = 1,
+                Slot = 0,
+                Locked = true,
+                EqSlot = "VK",
+                Bac = 2,
+                Pham = 3,
+                Quality = 100,
+                Enhance = 9,
+                EnhanceAccumBp = 600,
+                Subs = new[]
+                {
+                    new SubStatView { Id = "ATK_PCT", Value = 450, Elem = 1 },
+                    new SubStatView { Id = "CRIT_BP", Value = 210, Elem = 0 }
+                }
+            };
+            var pill = new ItemView
+            {
+                Uid = 5_000_000_002L,
+                ItemId = "PIL_HP_1",
+                Qty = 45,
+                Loc = 0,
+                Slot = 4,
+                Locked = false,
+                EqSlot = "",
+                Bac = 0,
+                Pham = 0,
+                Quality = 0,
+                Enhance = 0,
+                EnhanceAccumBp = 0,
+                Subs = null
+            };
+            var invFull = new InvFull
+            {
+                Capacity = 36,
+                Lt = 250_000L,
+                LtKhoa = 125_500L,
+                Items = new[] { weapon, pill }
+            };
+            InvFull gotInvFull = DecodeRoundTrip(Op.InvFull, invFull);
+            Assert.Equal(invFull.Capacity, gotInvFull.Capacity);
+            Assert.Equal(invFull.Lt, gotInvFull.Lt);
+            Assert.Equal(invFull.LtKhoa, gotInvFull.LtKhoa);
+            Assert.Equal(2, gotInvFull.Items.Length);
+
+            ItemView gotWeapon = gotInvFull.Items[0];
+            Assert.Equal(weapon.Uid, gotWeapon.Uid);
+            Assert.Equal(weapon.ItemId, gotWeapon.ItemId);
+            Assert.Equal(weapon.Qty, gotWeapon.Qty);
+            Assert.Equal(weapon.Loc, gotWeapon.Loc);
+            Assert.Equal(weapon.Slot, gotWeapon.Slot);
+            Assert.Equal(weapon.Locked, gotWeapon.Locked);
+            Assert.Equal(weapon.EqSlot, gotWeapon.EqSlot);
+            Assert.Equal(weapon.Bac, gotWeapon.Bac);
+            Assert.Equal(weapon.Pham, gotWeapon.Pham);
+            Assert.Equal(weapon.Quality, gotWeapon.Quality);
+            Assert.Equal(weapon.Enhance, gotWeapon.Enhance);
+            Assert.Equal(weapon.EnhanceAccumBp, gotWeapon.EnhanceAccumBp);
+            Assert.Equal(2, gotWeapon.Subs.Length);
+            Assert.Equal(weapon.Subs[0].Id, gotWeapon.Subs[0].Id);
+            Assert.Equal(weapon.Subs[0].Value, gotWeapon.Subs[0].Value);
+            Assert.Equal(weapon.Subs[0].Elem, gotWeapon.Subs[0].Elem);
+            Assert.Equal(weapon.Subs[1].Id, gotWeapon.Subs[1].Id);
+            Assert.Equal(weapon.Subs[1].Value, gotWeapon.Subs[1].Value);
+            Assert.Equal(weapon.Subs[1].Elem, gotWeapon.Subs[1].Elem);
+
+            ItemView gotPill = gotInvFull.Items[1];
+            Assert.Equal(pill.Uid, gotPill.Uid);
+            Assert.Equal(pill.ItemId, gotPill.ItemId);
+            Assert.Equal(pill.Qty, gotPill.Qty);
+            Assert.Equal(pill.Loc, gotPill.Loc);
+            Assert.Equal(pill.Slot, gotPill.Slot);
+            Assert.Equal(pill.Locked, gotPill.Locked);
+            Assert.Equal(pill.EqSlot, gotPill.EqSlot);
+            Assert.Equal(pill.Bac, gotPill.Bac);
+            Assert.Equal(pill.Pham, gotPill.Pham);
+            Assert.Equal(pill.Quality, gotPill.Quality);
+            Assert.Equal(pill.Enhance, gotPill.Enhance);
+            Assert.Equal(pill.EnhanceAccumBp, gotPill.EnhanceAccumBp);
+            Assert.NotNull(gotPill.Subs);
+            Assert.Empty(gotPill.Subs);
+
+            var invDelta = new InvDelta
+            {
+                Changes = new[]
+                {
+                    new InvChange
+                    {
+                        Uid = weapon.Uid,
+                        Removed = false,
+                        Item = weapon
+                    },
+                    new InvChange
+                    {
+                        Uid = pill.Uid,
+                        Removed = true,
+                        Item = null
+                    }
+                }
+            };
+            InvDelta gotDelta = DecodeRoundTrip(Op.InvDelta, invDelta);
+            Assert.Equal(2, gotDelta.Changes.Length);
+            Assert.Equal(weapon.Uid, gotDelta.Changes[0].Uid);
+            Assert.False(gotDelta.Changes[0].Removed);
+            Assert.NotNull(gotDelta.Changes[0].Item);
+            Assert.Equal(weapon.Uid, gotDelta.Changes[0].Item.Uid);
+            Assert.Equal(weapon.ItemId, gotDelta.Changes[0].Item.ItemId);
+            Assert.Equal(weapon.Qty, gotDelta.Changes[0].Item.Qty);
+            Assert.Equal(weapon.Loc, gotDelta.Changes[0].Item.Loc);
+            Assert.Equal(weapon.Slot, gotDelta.Changes[0].Item.Slot);
+            Assert.Equal(weapon.Locked, gotDelta.Changes[0].Item.Locked);
+            Assert.Equal(weapon.EqSlot, gotDelta.Changes[0].Item.EqSlot);
+            Assert.Equal(weapon.Bac, gotDelta.Changes[0].Item.Bac);
+            Assert.Equal(weapon.Pham, gotDelta.Changes[0].Item.Pham);
+            Assert.Equal(weapon.Quality, gotDelta.Changes[0].Item.Quality);
+            Assert.Equal(weapon.Enhance, gotDelta.Changes[0].Item.Enhance);
+            Assert.Equal(weapon.EnhanceAccumBp, gotDelta.Changes[0].Item.EnhanceAccumBp);
+            Assert.Equal(2, gotDelta.Changes[0].Item.Subs.Length);
+            Assert.Equal(pill.Uid, gotDelta.Changes[1].Uid);
+            Assert.True(gotDelta.Changes[1].Removed);
+            Assert.NotNull(gotDelta.Changes[1].Item);
+            Assert.Equal(0L, gotDelta.Changes[1].Item.Uid);
+            Assert.Null(gotDelta.Changes[1].Item.ItemId);
+            Assert.Equal(0, gotDelta.Changes[1].Item.Qty);
+            Assert.Empty(gotDelta.Changes[1].Item.Subs);
+
+            var useReq = new ItemUseReq
+            {
+                Uid = 5_000_000_002L,
+                Qty = 3
+            };
+            ItemUseReq gotUseReq = DecodeRoundTrip(Op.ItemUse, useReq);
+            Assert.Equal(useReq.Uid, gotUseReq.Uid);
+            Assert.Equal(useReq.Qty, gotUseReq.Qty);
+
+            var useOk = new ItemUseOk
+            {
+                Uid = 5_000_000_002L,
+                ItemId = "PIL_HP_1",
+                CdMs = 10_000,
+                Text = "Hồi 300 HP"
+            };
+            ItemUseOk gotUseOk = DecodeRoundTrip(Op.Ok(Op.ItemUse), useOk);
+            Assert.Equal(useOk.Uid, gotUseOk.Uid);
+            Assert.Equal(useOk.ItemId, gotUseOk.ItemId);
+            Assert.Equal(useOk.CdMs, gotUseOk.CdMs);
+            Assert.Equal(useOk.Text, gotUseOk.Text);
+
+            var equipReq = new ItemEquipReq
+            {
+                Uid = 5_000_000_001L
+            };
+            ItemEquipReq gotEquipReq = DecodeRoundTrip(Op.ItemEquip, equipReq);
+            Assert.Equal(equipReq.Uid, gotEquipReq.Uid);
+
+            var unequipReq = new ItemUnequipReq
+            {
+                Slot = "VK"
+            };
+            ItemUnequipReq gotUnequipReq = DecodeRoundTrip(Op.ItemUnequip, unequipReq);
+            Assert.Equal(unequipReq.Slot, gotUnequipReq.Slot);
+
+            var enhanceReq = new EnhanceReq
+            {
+                Uid = 5_000_000_001L,
+                Charms = new[] { "ITM_BUA_MAYMAN", "ITM_BUA_BAOHO" }
+            };
+            EnhanceReq gotEnhanceReq = DecodeRoundTrip(Op.Enhance, enhanceReq);
+            Assert.Equal(enhanceReq.Uid, gotEnhanceReq.Uid);
+            Assert.Equal(2, gotEnhanceReq.Charms.Length);
+            Assert.Equal(enhanceReq.Charms[0], gotEnhanceReq.Charms[0]);
+            Assert.Equal(enhanceReq.Charms[1], gotEnhanceReq.Charms[1]);
+
+            var enhanceNullCharms = new EnhanceReq
+            {
+                Uid = 5_000_000_001L,
+                Charms = null
+            };
+            EnhanceReq gotEnhanceNull = DecodeRoundTrip(Op.Enhance, enhanceNullCharms);
+            Assert.Equal(enhanceNullCharms.Uid, gotEnhanceNull.Uid);
+            Assert.NotNull(gotEnhanceNull.Charms);
+            Assert.Empty(gotEnhanceNull.Charms);
+
+            var enhanceOk = new EnhanceOk
+            {
+                Uid = 5_000_000_001L,
+                Success = true,
+                Level = 10,
+                AccumBp = 0,
+                RateBp = 4300,
+                FeePaid = 9_000L
+            };
+            EnhanceOk gotEnhanceOk = DecodeRoundTrip(Op.Ok(Op.Enhance), enhanceOk);
+            Assert.Equal(enhanceOk.Uid, gotEnhanceOk.Uid);
+            Assert.Equal(enhanceOk.Success, gotEnhanceOk.Success);
+            Assert.Equal(enhanceOk.Level, gotEnhanceOk.Level);
+            Assert.Equal(enhanceOk.AccumBp, gotEnhanceOk.AccumBp);
+            Assert.Equal(enhanceOk.RateBp, gotEnhanceOk.RateBp);
+            Assert.Equal(enhanceOk.FeePaid, gotEnhanceOk.FeePaid);
+
+            var lootSpawn = new LootSpawn
+            {
+                SourceId = 8_000_000_099L,
+                FromX = 14.5f,
+                FromY = 22.25f,
+                Items = new[]
+                {
+                    new GroundItem
+                    {
+                        GroundId = 6_000_000_001L,
+                        ItemId = "STN_CH_02",
+                        Qty = 2,
+                        Pham = 1,
+                        Quality = 0,
+                        X = 15.0f,
+                        Y = 22.75f,
+                        OwnerId = 9_000_000_007L,
+                        OwnerRemainMs = 15_000
+                    },
+                    new GroundItem
+                    {
+                        GroundId = 6_000_000_002L,
+                        ItemId = "EQ_T2_PHAM4",
+                        Qty = 1,
+                        Pham = 4,
+                        Quality = 100,
+                        X = 14.25f,
+                        Y = 21.5f,
+                        OwnerId = 0L,
+                        OwnerRemainMs = 0
+                    }
+                }
+            };
+            LootSpawn gotLootSpawn = DecodeRoundTrip(Op.LootSpawn, lootSpawn);
+            Assert.Equal(lootSpawn.SourceId, gotLootSpawn.SourceId);
+            Assert.Equal(lootSpawn.FromX, gotLootSpawn.FromX);
+            Assert.Equal(lootSpawn.FromY, gotLootSpawn.FromY);
+            Assert.Equal(2, gotLootSpawn.Items.Length);
+            Assert.Equal(lootSpawn.Items[0].GroundId, gotLootSpawn.Items[0].GroundId);
+            Assert.Equal(lootSpawn.Items[0].ItemId, gotLootSpawn.Items[0].ItemId);
+            Assert.Equal(lootSpawn.Items[0].Qty, gotLootSpawn.Items[0].Qty);
+            Assert.Equal(lootSpawn.Items[0].Pham, gotLootSpawn.Items[0].Pham);
+            Assert.Equal(lootSpawn.Items[0].Quality, gotLootSpawn.Items[0].Quality);
+            Assert.Equal(lootSpawn.Items[0].X, gotLootSpawn.Items[0].X);
+            Assert.Equal(lootSpawn.Items[0].Y, gotLootSpawn.Items[0].Y);
+            Assert.Equal(lootSpawn.Items[0].OwnerId, gotLootSpawn.Items[0].OwnerId);
+            Assert.Equal(lootSpawn.Items[0].OwnerRemainMs, gotLootSpawn.Items[0].OwnerRemainMs);
+            Assert.Equal(lootSpawn.Items[1].GroundId, gotLootSpawn.Items[1].GroundId);
+            Assert.Equal(lootSpawn.Items[1].ItemId, gotLootSpawn.Items[1].ItemId);
+            Assert.Equal(lootSpawn.Items[1].Qty, gotLootSpawn.Items[1].Qty);
+            Assert.Equal(lootSpawn.Items[1].Pham, gotLootSpawn.Items[1].Pham);
+            Assert.Equal(lootSpawn.Items[1].Quality, gotLootSpawn.Items[1].Quality);
+            Assert.Equal(lootSpawn.Items[1].X, gotLootSpawn.Items[1].X);
+            Assert.Equal(lootSpawn.Items[1].Y, gotLootSpawn.Items[1].Y);
+            Assert.Equal(lootSpawn.Items[1].OwnerId, gotLootSpawn.Items[1].OwnerId);
+            Assert.Equal(lootSpawn.Items[1].OwnerRemainMs, gotLootSpawn.Items[1].OwnerRemainMs);
+
+            var lootDespawn = new LootDespawn
+            {
+                GroundIds = new[] { 6_000_000_001L, 6_000_000_002L },
+                PickerId = 9_000_000_007L
+            };
+            LootDespawn gotLootDespawn = DecodeRoundTrip(Op.LootDespawn, lootDespawn);
+            Assert.Equal(2, gotLootDespawn.GroundIds.Length);
+            Assert.Equal(lootDespawn.GroundIds[0], gotLootDespawn.GroundIds[0]);
+            Assert.Equal(lootDespawn.GroundIds[1], gotLootDespawn.GroundIds[1]);
+            Assert.Equal(lootDespawn.PickerId, gotLootDespawn.PickerId);
+
+            var lootPickReq = new LootPickReq
+            {
+                GroundId = 6_000_000_001L
+            };
+            LootPickReq gotLootPick = DecodeRoundTrip(Op.LootPick, lootPickReq);
+            Assert.Equal(lootPickReq.GroundId, gotLootPick.GroundId);
+
+            var shopOpenReq = new ShopOpenReq
+            {
+                ShopId = "SHOP_TAPHOA"
+            };
+            ShopOpenReq gotShopOpen = DecodeRoundTrip(Op.ShopOpen, shopOpenReq);
+            Assert.Equal(shopOpenReq.ShopId, gotShopOpen.ShopId);
+
+            var shopList = new ShopList
+            {
+                ShopId = "SHOP_TAPHOA",
+                Entries = new[]
+                {
+                    new ShopEntry
+                    {
+                        ItemId = "PIL_HP_1",
+                        Price = 20L,
+                        Currency = "CUR_LT",
+                        RealmReq = 0,
+                        Remain = -1
+                    },
+                    new ShopEntry
+                    {
+                        ItemId = "STN_CH_01",
+                        Price = 150L,
+                        Currency = "CUR_LT",
+                        RealmReq = 1,
+                        Remain = 18
+                    }
+                }
+            };
+            ShopList gotShopList = DecodeRoundTrip(Op.Ok(Op.ShopOpen), shopList);
+            Assert.Equal(shopList.ShopId, gotShopList.ShopId);
+            Assert.Equal(2, gotShopList.Entries.Length);
+            Assert.Equal(shopList.Entries[0].ItemId, gotShopList.Entries[0].ItemId);
+            Assert.Equal(shopList.Entries[0].Price, gotShopList.Entries[0].Price);
+            Assert.Equal(shopList.Entries[0].Currency, gotShopList.Entries[0].Currency);
+            Assert.Equal(shopList.Entries[0].RealmReq, gotShopList.Entries[0].RealmReq);
+            Assert.Equal(shopList.Entries[0].Remain, gotShopList.Entries[0].Remain);
+            Assert.Equal(shopList.Entries[1].ItemId, gotShopList.Entries[1].ItemId);
+            Assert.Equal(shopList.Entries[1].Price, gotShopList.Entries[1].Price);
+            Assert.Equal(shopList.Entries[1].Currency, gotShopList.Entries[1].Currency);
+            Assert.Equal(shopList.Entries[1].RealmReq, gotShopList.Entries[1].RealmReq);
+            Assert.Equal(shopList.Entries[1].Remain, gotShopList.Entries[1].Remain);
+
+            var shopBuyReq = new ShopBuyReq
+            {
+                ShopId = "SHOP_TAPHOA",
+                ItemId = "STN_CH_01",
+                Qty = 5,
+                ExpectedPrice = 150L
+            };
+            ShopBuyReq gotShopBuyReq = DecodeRoundTrip(Op.ShopBuy, shopBuyReq);
+            Assert.Equal(shopBuyReq.ShopId, gotShopBuyReq.ShopId);
+            Assert.Equal(shopBuyReq.ItemId, gotShopBuyReq.ItemId);
+            Assert.Equal(shopBuyReq.Qty, gotShopBuyReq.Qty);
+            Assert.Equal(shopBuyReq.ExpectedPrice, gotShopBuyReq.ExpectedPrice);
+
+            var shopBuyOk = new ShopBuyOk
+            {
+                ItemId = "STN_CH_01",
+                Qty = 5,
+                Paid = 750L,
+                Remain = 13
+            };
+            ShopBuyOk gotShopBuyOk = DecodeRoundTrip(Op.Ok(Op.ShopBuy), shopBuyOk);
+            Assert.Equal(shopBuyOk.ItemId, gotShopBuyOk.ItemId);
+            Assert.Equal(shopBuyOk.Qty, gotShopBuyOk.Qty);
+            Assert.Equal(shopBuyOk.Paid, gotShopBuyOk.Paid);
+            Assert.Equal(shopBuyOk.Remain, gotShopBuyOk.Remain);
+
+            var npcSellReq = new NpcSellReq
+            {
+                Uids = new[] { 5_000_000_010L, 5_000_000_011L, 5_000_000_012L }
+            };
+            NpcSellReq gotNpcSellReq = DecodeRoundTrip(Op.NpcSell, npcSellReq);
+            Assert.Equal(3, gotNpcSellReq.Uids.Length);
+            Assert.Equal(npcSellReq.Uids[0], gotNpcSellReq.Uids[0]);
+            Assert.Equal(npcSellReq.Uids[1], gotNpcSellReq.Uids[1]);
+            Assert.Equal(npcSellReq.Uids[2], gotNpcSellReq.Uids[2]);
+
+            var npcSellOk = new NpcSellOk
+            {
+                Count = 3,
+                Gained = 1_850L
+            };
+            NpcSellOk gotNpcSellOk = DecodeRoundTrip(Op.Ok(Op.NpcSell), npcSellOk);
+            Assert.Equal(npcSellOk.Count, gotNpcSellOk.Count);
+            Assert.Equal(npcSellOk.Gained, gotNpcSellOk.Gained);
+
+            var currencyUpdate = new CurrencyUpdate
+            {
+                Lt = 1_234_567_890L,
+                LtKhoa = 987_654_321L
+            };
+            CurrencyUpdate gotCurrency = DecodeRoundTrip(Op.CurrencyUpdate, currencyUpdate);
+            Assert.Equal(currencyUpdate.Lt, gotCurrency.Lt);
+            Assert.Equal(currencyUpdate.LtKhoa, gotCurrency.LtKhoa);
+
+            var entityView = new EntityView
+            {
+                Id = 9_000_000_007L,
+                Kind = EntityKind.Player,
+                TemplateId = "SECT_KIEM",
+                Name = "Hàn Lập",
+                X = 18.25f,
+                Y = 30.5f,
+                Dir = 2,
+                Hp = 4_800L,
+                HpMax = 5_000L,
+                Level = 23,
+                Elem = 1,
+                Flags = 0x001F,
+                WeaponEnhance = 12,
+                WeaponPham = 4
+            };
+            EntityView gotEntity = DecodeRoundTrip(Op.EntitySpawn, entityView);
+            Assert.Equal(entityView.Id, gotEntity.Id);
+            Assert.Equal(entityView.Kind, gotEntity.Kind);
+            Assert.Equal(entityView.TemplateId, gotEntity.TemplateId);
+            Assert.Equal(entityView.Name, gotEntity.Name);
+            Assert.Equal(entityView.X, gotEntity.X);
+            Assert.Equal(entityView.Y, gotEntity.Y);
+            Assert.Equal(entityView.Dir, gotEntity.Dir);
+            Assert.Equal(entityView.Hp, gotEntity.Hp);
+            Assert.Equal(entityView.HpMax, gotEntity.HpMax);
+            Assert.Equal(entityView.Level, gotEntity.Level);
+            Assert.Equal(entityView.Elem, gotEntity.Elem);
+            Assert.Equal(entityView.Flags, gotEntity.Flags);
+            Assert.Equal(entityView.WeaponEnhance, gotEntity.WeaponEnhance);
+            Assert.Equal(entityView.WeaponPham, gotEntity.WeaponPham);
+        }
+
+        [Fact]
         public void RoundTrip_HelloReq_PreservesAllFields()
         {
             var sent = new HelloReq

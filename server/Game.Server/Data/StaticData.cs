@@ -21,6 +21,7 @@ namespace Game.Server.Data
         // Điểm hồi sinh của map: NPC có chức năng RESPAWN_POINT (tọa độ CSV).
         private readonly Dictionary<string, (int X, int Y)> _respawnPoints = new Dictionary<string, (int X, int Y)>();
         private readonly Dictionary<int, LevelStats> _levels = new Dictionary<int, LevelStats>();
+        private readonly Dictionary<string, string> _realmDanDotPha = new Dictionary<string, string>(StringComparer.Ordinal);
         private readonly Dictionary<string, MobDef> _mobs = new Dictionary<string, MobDef>();
         private readonly Dictionary<string, List<SpawnDef>> _spawnsByMap = new Dictionary<string, List<SpawnDef>>();
 
@@ -32,6 +33,9 @@ namespace Game.Server.Data
 
         /// <summary>Kỹ năng, hiệu ứng, buff và tập nội dung lớp 1.</summary>
         public SkillData Skills { get; } = new SkillData();
+
+        /// <summary>Vật phẩm, bảng trang bị, rơi đồ, shop NPC, trần linh thạch và danh sách NPC.</summary>
+        public ItemData Items { get; } = new ItemData();
 
         public int MapCount => _maps.Count;
         public int MobCount => _mobs.Count;
@@ -123,13 +127,24 @@ namespace Game.Server.Data
                 }
             }
 
-            const string kiepSql = "SELECT realm_id FROM realm WHERE kiep IS NOT NULL AND kiep <> ''";
-            await using (var cmd = new MySqlCommand(kiepSql, connection))
+            const string realmSql = "SELECT realm_id, kiep, dan_dot_pha FROM realm";
+            await using (var cmd = new MySqlCommand(realmSql, connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {
                 while (await reader.ReadAsync())
                 {
-                    data.Cultivation.AddKiepRealm(reader.GetString(0));
+                    string realmId = ReadStringOrEmpty(reader, 0);
+                    string kiep = ReadStringOrEmpty(reader, 1);
+                    string danDotPha = ReadStringOrEmpty(reader, 2);
+                    if (!string.IsNullOrEmpty(kiep))
+                    {
+                        data.Cultivation.AddKiepRealm(realmId);
+                    }
+
+                    if (!string.IsNullOrEmpty(danDotPha))
+                    {
+                        data.AddRealmDanDotPha(realmId, danDotPha);
+                    }
                 }
             }
 
@@ -146,8 +161,9 @@ namespace Game.Server.Data
 
             await data.Kiep.LoadAsync(connection);
             await data.Skills.LoadAsync(connection);
+            await data.Items.LoadAsync(connection);
 
-            const string mobSql = "SELECT mob_id, map_id, level, he, ai_profile, hp, cong, thu, tu_vi, kich_thuoc_bp, _ten FROM mob";
+            const string mobSql = "SELECT mob_id, map_id, level, he, ai_profile, hp, cong, thu, tu_vi, kich_thuoc_bp, _ten, lt_tb FROM mob";
             await using (var cmd = new MySqlCommand(mobSql, connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {
@@ -164,7 +180,8 @@ namespace Game.Server.Data
                         ReadIntOrZero(reader, 7),
                         ReadLongOrZero(reader, 8),
                         ReadIntOrZero(reader, 9),
-                        ReadStringOrEmpty(reader, 10));
+                        ReadStringOrEmpty(reader, 10),
+                        ReadLongOrZero(reader, 11));
                     data.AddMob(def);
                 }
             }
@@ -201,6 +218,14 @@ namespace Game.Server.Data
 
         public void AddLevel(LevelStats stats) => _levels[stats.Level] = stats;
 
+        public void AddRealmDanDotPha(string realmId, string danId)
+        {
+            if (!string.IsNullOrEmpty(realmId) && !string.IsNullOrEmpty(danId))
+            {
+                _realmDanDotPha[realmId] = danId;
+            }
+        }
+
         public void AddMob(MobDef def) => _mobs[def.Id] = def;
 
         /// <summary>Map có nhiều NPC hồi sinh thì lấy NPC đầu tiên.</summary>
@@ -226,6 +251,9 @@ namespace Game.Server.Data
         public bool TryGetMap(string mapId, out MapDef map) => _maps.TryGetValue(mapId ?? "", out map);
 
         public bool TryGetLevel(int level, out LevelStats stats) => _levels.TryGetValue(level, out stats);
+
+        public bool TryGetRealmDanDotPha(string realmId, out string danId)
+            => _realmDanDotPha.TryGetValue(realmId ?? "", out danId);
 
         public bool TryGetMob(string id, out MobDef mob) => _mobs.TryGetValue(id ?? "", out mob);
 

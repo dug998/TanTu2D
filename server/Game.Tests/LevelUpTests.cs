@@ -6,6 +6,7 @@ using Game.Server.Rng;
 using Game.Server.World;
 using Game.Shared.Combat;
 using Game.Shared.Cultivation;
+using Game.Shared.Item;
 using Game.Shared.Net;
 using Game.Shared.Random;
 using Xunit;
@@ -179,6 +180,7 @@ namespace Game.Tests
             player.Record.Level = 3;
             player.Record.TuVi = 5870;
             player.Record.Cultivation.PhaChuongTichLuyBp = 4000;
+            Assert.True(PlayerItems.GiveItem(data, player, "PIL_PHACHUONG_1", 1, "TEST"));
             Assert.Null(PlayerProgress.PreviewPhaChuong(data, player, out var preview));
             Assert.Equal(9500, preview.TiLeGocBp);
             Assert.Equal(10000, preview.TiLeCuoiBp);
@@ -187,6 +189,7 @@ namespace Game.Tests
             Assert.True(result.ThanhCong);
             Assert.Equal(4, result.Level);
             Assert.Equal(4, player.Level);
+            Assert.Equal(0, player.Bag.CountOf("PIL_PHACHUONG_1"));
         }
 
         private static CultivationTable CreateTable() => CreateData().Cultivation;
@@ -203,8 +206,11 @@ namespace Game.Tests
             }
 
             data.Cultivation.AddKiepRealm("REALM_02");
+            data.AddRealmDanDotPha("REALM_02", "PIL_TRUCCO");
             data.Cultivation.AddPhaChuong(new PhaChuongRow("REALM_01", "PIL_PHACHUONG_1", 9500, 9000, 800, 4000, 9000));
             data.Cultivation.AddPhaChuong(new PhaChuongRow("REALM_02", "PIL_PHACHUONG_2", 9000, 8500, 800, 4000, 9000));
+            data.Items.AddItem(new ItemRow { Id = "PIL_PHACHUONG_1", Ten = "Phá Chướng Đan cấp 1", Loai = "DAN", StackMax = 99 });
+            data.Items.AddItem(new ItemRow { Id = "PIL_TRUCCO", Ten = "Trúc Cơ Đan", Loai = "DAN", StackMax = 99 });
             data.AddAiProfile(new AiProfileDef { Id = "AI_T", DetectRange = 4f, AttackRange = 1.5f, SpeedBp = 9000, AttackCycleMs = 1500, PatrolRadius = 6f, IdleMinMs = 3000, IdleMaxMs = 8000, Leash = 10f, GiveUpMs = 8000, SwitchTargetBp = 11000, ReturnSpeedBp = 15000 });
             data.AddMob(new MobDef("MOB_T", MapId, 0, "", "AI_T", 120, 30, 5, 10, 10000, "Quái thử"));
             data.AddSpawn(new SpawnDef(MapId, "A", 20, 15, 5, "MOB_T", 1, 10, 0));

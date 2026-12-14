@@ -32,6 +32,8 @@ namespace Game.Client.Skill
         private static readonly int BaseColorPropId = Shader.PropertyToID("_BaseColor");
         private static readonly Color IceMainColor = new Color(0.384f, 0.776f, 1f, 1f);
         private static readonly Color IceSubColor = new Color(0.902f, 0.984f, 1f, 1f);
+        private static readonly Color MobDeathMainColor = new Color(1f, 0.98f, 0.86f, 1f);
+        private static readonly Color MobDeathSubColor = new Color(1f, 0.86f, 0.36f, 1f);
 
         private enum ActiveMode
         {
@@ -263,6 +265,65 @@ namespace Game.Client.Skill
 
             _mode = ActiveMode.SectJoinGlow;
             _totalDuration = 1.25f;
+            _playing = true;
+        }
+
+        /// <summary>Phát chùm 16–24 hạt sáng trắng-vàng bay lên tản ra trong 0,6 giây khi quái chết (A7).</summary>
+        public void PlayMobDeathBurst(Vector2 worldPos, int sortingOrder, Action<SkillVfxInstance> onCompleted)
+        {
+            EnsureSetup();
+            ResetState();
+            _onCompleted = onCompleted;
+
+            _mainColor = MobDeathMainColor;
+            _subColor = MobDeathSubColor;
+
+            Material mat = SkillVfxMaterials.GetAdditiveMaterial();
+            _mainRenderer.sharedMaterial = mat;
+            _subRenderer.sharedMaterial = mat;
+            _mainRenderer.sortingOrder = sortingOrder + ParticleSortingOffset;
+            _subRenderer.sortingOrder = sortingOrder + ParticleSortingOffset + 1;
+
+            ResetParticleGravity(-0.25f);
+            transform.position = new Vector3(worldPos.x, worldPos.y + BodyLiftY, 0f);
+
+            int totalCount = UnityEngine.Random.Range(16, 25);
+            int mainCount = totalCount * 6 / 10;
+            int subCount = totalCount - mainCount;
+            var ep = new ParticleSystem.EmitParams();
+
+            for (int i = 0; i < mainCount; i++)
+            {
+                float rad = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
+                float spread = UnityEngine.Random.Range(0.25f, 1.15f);
+                ep.position = new Vector3(
+                    worldPos.x + UnityEngine.Random.Range(-0.22f, 0.22f),
+                    worldPos.y + BodyLiftY + UnityEngine.Random.Range(-0.15f, 0.25f),
+                    0f);
+                ep.velocity = new Vector3(Mathf.Cos(rad) * spread, UnityEngine.Random.Range(0.65f, 1.55f), 0f);
+                ep.startSize = PixelSize * UnityEngine.Random.Range(2f, 3.5f);
+                ep.startLifetime = UnityEngine.Random.Range(0.42f, 0.60f);
+                ep.startColor = _mainColor;
+                _mainParticles.Emit(ep, 1);
+            }
+
+            for (int i = 0; i < subCount; i++)
+            {
+                float rad = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
+                float spread = UnityEngine.Random.Range(0.35f, 1.35f);
+                ep.position = new Vector3(
+                    worldPos.x + UnityEngine.Random.Range(-0.20f, 0.20f),
+                    worldPos.y + BodyLiftY + UnityEngine.Random.Range(-0.10f, 0.22f),
+                    0f);
+                ep.velocity = new Vector3(Mathf.Cos(rad) * spread, UnityEngine.Random.Range(0.55f, 1.40f), 0f);
+                ep.startSize = PixelSize * UnityEngine.Random.Range(1.5f, 2.8f);
+                ep.startLifetime = UnityEngine.Random.Range(0.38f, 0.58f);
+                ep.startColor = _subColor;
+                _subParticles.Emit(ep, 1);
+            }
+
+            _mode = ActiveMode.StaticBurst;
+            _totalDuration = 0.62f;
             _playing = true;
         }
 

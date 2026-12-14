@@ -1,5 +1,6 @@
 using System;
 using Game.Client.Data;
+using Game.Client.Item;
 using Game.Client.Skill;
 using Game.Client.World;
 using UnityEngine;
@@ -33,6 +34,13 @@ namespace Game.Client.Ui
         private const float NoticeTopY = 112f;
         private const float NoticePadY = 3f;
 
+        private const float WorldBannerWidth = 820f;
+        private const float WorldBannerHeight = 28f;
+        private const float WorldBannerY = 36f;
+
+        private const string HpPotionPrefix = "PIL_HP_";
+        private const string MpPotionPrefix = "PIL_MP_";
+
         private static readonly string[] KeyLabels = { "1", "2", "3", "4" };
 
         private static readonly Color SlotBackColor = new Color(0.11f, 0.14f, 0.15f, 0.90f);
@@ -51,6 +59,9 @@ namespace Game.Client.Ui
         private static readonly Color ErrorTextColor = new Color(1f, 0.46f, 0.34f, 1f);
         private static readonly Color NoticeBackColor = new Color(0.06f, 0.08f, 0.10f, 0.78f);
         private static readonly Color NoticeTextColor = new Color(1f, 0.92f, 0.55f, 1f);
+        private static readonly Color WorldBannerBackColor = new Color(0.10f, 0.08f, 0.04f, 0.88f);
+        private static readonly Color HpPotionBorderColor = new Color(0.90f, 0.36f, 0.34f, 1f);
+        private static readonly Color MpPotionBorderColor = new Color(0.36f, 0.68f, 0.98f, 1f);
 
         private readonly string[] _slotSkillIds = { "", "", "", "" };
         private readonly string[] _slotShortNames = { "", "", "", "" };
@@ -61,6 +72,15 @@ namespace Game.Client.Ui
 
         private int _cachedVersion = -1;
         private string _mpText = "";
+        private int _cachedInvVersion = -1;
+        private int _hpPotionCount;
+        private int _mpPotionCount;
+        private string _hpPotionCountText = "0";
+        private string _mpPotionCountText = "0";
+        private int _cachedHpCdTenths = -1;
+        private string _cachedHpCdText = "";
+        private int _cachedMpCdTenths = -1;
+        private string _cachedMpCdText = "";
 
         private GUIStyle _slotNameStyle;
         private GUIStyle _slotLockStyle;
@@ -69,6 +89,8 @@ namespace Game.Client.Ui
         private GUIStyle _mpLabelStyle;
         private GUIStyle _errorStyle;
         private GUIStyle _noticeStyle;
+        private GUIStyle _worldBannerStyle;
+        private GUIStyle _qtyStyle;
 
         /// <summary>Vẽ thông báo NOTICE giữa-trên màn và thanh chiêu + linh lực góc dưới giữa (khi đã có phái).</summary>
         public void Draw(WorldView world)
@@ -83,6 +105,7 @@ namespace Game.Client.Ui
             if (!world.Kiep.Active)
             {
                 DrawNotices(world.Notices);
+                DrawPotionSlots(world);
             }
 
             SkillState skills = world.Skills;
@@ -134,6 +157,16 @@ namespace Game.Client.Ui
                 return;
             }
 
+            string worldBanner = notices.GetActiveWorldBanner();
+            if (worldBanner.Length > 0)
+            {
+                float bx = (RefWidth - WorldBannerWidth) * 0.5f;
+                var bannerRect = new Rect(bx, WorldBannerY, WorldBannerWidth, WorldBannerHeight);
+                DrawRect(bannerRect, WorldBannerBackColor);
+                DrawBorder(bannerRect, 1f, ItemColors.HoanMyGold);
+                DrawColoredLabel(bannerRect, worldBanner, _worldBannerStyle, ItemColors.HoanMyGold);
+            }
+
             notices.PruneExpired();
             int count = notices.Count;
             if (count == 0)
@@ -150,6 +183,90 @@ namespace Game.Client.Ui
                 var lineRect = new Rect(x + 8f, NoticeTopY + i * NoticeLineHeight, NoticeWidth - 16f, NoticeLineHeight);
                 DrawColoredLabel(lineRect, notices.GetText(i), _noticeStyle, NoticeTextColor);
             }
+        }
+
+        private void DrawPotionSlots(WorldView world)
+        {
+            InventoryState inv = world.Inventory;
+            if (inv != null && _cachedInvVersion != inv.Version)
+            {
+                _cachedInvVersion = inv.Version;
+                _hpPotionCount = inv.CountByPrefix(HpPotionPrefix);
+                _mpPotionCount = inv.CountByPrefix(MpPotionPrefix);
+                _hpPotionCountText = _hpPotionCount > 0 ? $"{_hpPotionCount}" : "0";
+                _mpPotionCountText = _mpPotionCount > 0 ? $"{_mpPotionCount}" : "0";
+            }
+
+            float totalWidth = SkillState.BarSlotCount * SlotSize + (SkillState.BarSlotCount - 1) * SlotGap;
+            float skillEndX = (RefWidth + totalWidth) * 0.5f;
+            float y = RefHeight - BottomMargin - SlotSize;
+
+            var hpRect = new Rect(skillEndX + 12f, y, SlotSize, SlotSize);
+            DrawSinglePotionSlot(hpRect, world, true, "5", "Hồi\nHuyết", _hpPotionCount, _hpPotionCountText, HpPotionBorderColor);
+
+            var mpRect = new Rect(hpRect.xMax + SlotGap, y, SlotSize, SlotSize);
+            DrawSinglePotionSlot(mpRect, world, false, "6", "Hồi\nLinh", _mpPotionCount, _mpPotionCountText, MpPotionBorderColor);
+        }
+
+        private void DrawSinglePotionSlot(
+            Rect rect,
+            WorldView world,
+            bool isHp,
+            string keyLabel,
+            string title,
+            int count,
+            string countText,
+            Color activeBorder)
+        {
+            bool hasAny = count > 0;
+            DrawRect(rect, hasAny ? SlotBackColor : SlotLockedBackColor);
+
+            if (GUI.Button(rect, GUIContent.none, GUIStyle.none))
+            {
+                world.TryUseQuickPotion(isHp);
+            }
+
+            DrawColoredLabel(
+                new Rect(rect.x + 2f, rect.y + 8f, rect.width - 4f, rect.height - 16f),
+                title,
+                _slotNameStyle,
+                hasAny ? TextLightColor : TextDimColor);
+
+            float cdRemain = world.GetQuickPotionCooldown(isHp);
+            if (cdRemain > 0f)
+            {
+                float ratio = world.GetQuickPotionCooldownRatio(isHp);
+                float coverH = rect.height * ratio;
+                DrawRect(new Rect(rect.x, rect.y + (rect.height - coverH), rect.width, coverH), CooldownOverlayColor);
+                DrawColoredLabel(rect, FormatPotionCooldownCached(isHp, cdRemain), _cdStyle, TextLightColor);
+            }
+
+            DrawColoredLabel(new Rect(rect.x + 3f, rect.y + 1f, 16f, 16f), keyLabel, _keyStyle, hasAny ? KeyColor : TextDimColor);
+            DrawColoredLabel(new Rect(rect.x + 2f, rect.yMax - 17f, rect.width - 5f, 16f), countText, _qtyStyle, hasAny ? TextLightColor : TextDimColor);
+            DrawBorder(rect, BorderWidth, hasAny ? activeBorder : SlotLockedBorderColor);
+        }
+
+        private string FormatPotionCooldownCached(bool isHp, float remainSeconds)
+        {
+            int tenths = Mathf.CeilToInt(remainSeconds * 10f);
+            if (isHp)
+            {
+                if (tenths != _cachedHpCdTenths)
+                {
+                    _cachedHpCdTenths = tenths;
+                    _cachedHpCdText = remainSeconds >= 10f ? $"{Mathf.CeilToInt(remainSeconds)}" : $"{tenths / 10f:0.0}";
+                }
+
+                return _cachedHpCdText;
+            }
+
+            if (tenths != _cachedMpCdTenths)
+            {
+                _cachedMpCdTenths = tenths;
+                _cachedMpCdText = remainSeconds >= 10f ? $"{Mathf.CeilToInt(remainSeconds)}" : $"{tenths / 10f:0.0}";
+            }
+
+            return _cachedMpCdText;
         }
 
         private void DrawCastError(SkillState skills)
@@ -305,6 +422,20 @@ namespace Game.Client.Ui
             {
                 alignment = TextAnchor.MiddleCenter,
                 fontSize = 17,
+                fontStyle = FontStyle.Bold
+            };
+
+            _worldBannerStyle = new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                fontSize = 16,
+                fontStyle = FontStyle.Bold
+            };
+
+            _qtyStyle = new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.LowerRight,
+                fontSize = 11,
                 fontStyle = FontStyle.Bold
             };
         }

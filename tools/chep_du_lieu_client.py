@@ -4,7 +4,12 @@ import os, shutil
 GOC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 NGUON = os.path.join(GOC, 'docs', 'gdd', 'data')
 DICH = os.path.join(GOC, 'Assets', '_MainProject', 'Resources', 'Data')
-DANH_SACH = ['map.csv', 'error_code.csv', 'text.csv', 'realm.csv', 'thien_kiep_the.csv', 'effect.csv', 'skill.csv', 'sect.csv', 'buff.csv', 'vfx_spec.csv']   # thêm file khi client cần hiển thị thêm
+DANH_SACH = [
+    'map.csv', 'error_code.csv', 'text.csv', 'realm.csv', 'thien_kiep_the.csv',
+    'effect.csv', 'skill.csv', 'sect.csv', 'buff.csv', 'vfx_spec.csv',
+    'item.csv', 'dong_phu.csv', 'dong_phu_luat.csv', 'equip_base.csv',
+    'cuong_hoa.csv', 'cuong_hoa_bac.csv', 'do_tinh_luat.csv', 'npc.csv',
+]   # thêm file khi client cần hiển thị thêm
 os.makedirs(DICH, exist_ok=True)
 for ten in DANH_SACH:
     shutil.copyfile(os.path.join(NGUON, ten), os.path.join(DICH, ten))

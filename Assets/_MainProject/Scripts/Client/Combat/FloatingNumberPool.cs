@@ -95,6 +95,38 @@ namespace Game.Client.Combat
             instance.Play(spawnPos, text, color, isCrit, OnNumberCompleted);
         }
 
+        /// <summary>Hiện chữ bay tùy chỉnh (nhận đồ, linh thạch, kết quả cường hóa) trên đầu thực thể.</summary>
+        public void ShowText(Vector2 entityPos, string text, Color color, float scale = 0.65f, float duration = 1.0f)
+        {
+            if (string.IsNullOrEmpty(text))
+            {
+                return;
+            }
+
+            if (_template == null)
+            {
+                Init();
+            }
+
+            if (_active.Count >= MaxActiveCount)
+            {
+                RecycleOldest();
+            }
+
+            float offsetX = HorizontalStagger[_staggerIndex];
+            _staggerIndex = (_staggerIndex + 1) % HorizontalStagger.Length;
+            Vector3 spawnPos = new Vector3(entityPos.x + offsetX, entityPos.y + SpawnHeightOffset, 0f);
+
+            FloatingNumber instance = GUPool.Spawn(_template, spawnPos, Quaternion.identity, transform);
+            if (instance == null)
+            {
+                return;
+            }
+
+            _active.Add(instance);
+            instance.Play(spawnPos, text, color, false, OnNumberCompleted, scale, duration);
+        }
+
         /// <summary>Trả toàn bộ số đang bay về pool (khi đổi map hoặc dọn cảnh).</summary>
         public void ClearAll()
         {

@@ -1,15 +1,19 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.Client.Ui
 {
     /// <summary>
-    /// Hàng đợi thông báo ngắn (gói NOTICE), hiển thị tối đa 3 dòng xếp chồng trong 2,5 giây.
+    /// Hàng đợi thông báo ngắn (gói NOTICE): tối đa 3 dòng xếp chồng 2,5 giây
+    /// và băng chữ vàng kênh Thế giới (NoticeKind.TheGioi) trên đầu màn hình 5 giây (D7).
     /// </summary>
     public sealed class NoticeQueue
     {
         public const int MaxVisible = 3;
         private const float DefaultDurationSeconds = 2.5f;
+        private const float WorldBannerDurationSeconds = 5f;
+        private const string WorldPrefix = "[Thế giới]";
 
         private struct Entry
         {
@@ -18,6 +22,8 @@ namespace Game.Client.Ui
         }
 
         private readonly List<Entry> _entries = new List<Entry>(MaxVisible);
+        private string _worldText = "";
+        private float _worldExpireAt;
 
         public int Count => _entries.Count;
 
@@ -40,6 +46,38 @@ namespace Game.Client.Ui
                 Text = text.Trim(),
                 ExpireAt = Time.unscaledTime + Mathf.Max(0.1f, durationSeconds)
             });
+        }
+
+        /// <summary>Hiện băng chữ vàng trên đầu màn hình 5 giây với tiền tố "[Thế giới]" (D7).</summary>
+        public void PushWorld(string text, float durationSeconds = WorldBannerDurationSeconds)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return;
+            }
+
+            string trimmed = text.Trim();
+            _worldText = trimmed.StartsWith(WorldPrefix, StringComparison.Ordinal)
+                ? trimmed
+                : $"{WorldPrefix} {trimmed}";
+            _worldExpireAt = Time.unscaledTime + Mathf.Max(0.1f, durationSeconds);
+        }
+
+        /// <summary>Lấy nội dung băng Thế giới đang hoạt động; trả chuỗi rỗng nếu đã hết hạn.</summary>
+        public string GetActiveWorldBanner()
+        {
+            if (_worldText.Length == 0)
+            {
+                return "";
+            }
+
+            if (Time.unscaledTime >= _worldExpireAt)
+            {
+                _worldText = "";
+                return "";
+            }
+
+            return _worldText;
         }
 
         /// <summary>Gỡ các dòng đã hết hạn hiển thị.</summary>
@@ -65,6 +103,8 @@ namespace Game.Client.Ui
         public void Clear()
         {
             _entries.Clear();
+            _worldText = "";
+            _worldExpireAt = 0f;
         }
     }
 }

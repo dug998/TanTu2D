@@ -25,6 +25,8 @@ namespace Game.Server.World
         private const string Tag = "THE_GIOI";
         private const byte DefaultChannel = 1;
         private const string CombatRngSystem = "CHIEN_DAU";
+        private const string ItemRngSystem = "VAT_PHAM";
+        private const string EnhanceRngSystem = "CUONG_HOA";
         private const string SectChooseMapId = "MAP_002";
 
         private readonly ConcurrentQueue<Action> _inbox = new ConcurrentQueue<Action>();
@@ -38,17 +40,19 @@ namespace Game.Server.World
         private readonly PlayerStore _store;
         private readonly int _saveIntervalMs;
 
-        public GameWorld(StaticData data, PlayerStore store, RngService rng, int saveIntervalSeconds)
+        public GameWorld(StaticData data, PlayerStore store, RngService rng, int saveIntervalSeconds, ItemUidSource itemUids = null)
         {
             _data = data;
             _store = store;
             Rng = rng;
             _saveIntervalMs = saveIntervalSeconds * 1000;
+            ItemUids = itemUids ?? ItemUidSource.Shared;
         }
 
         public RngService Rng { get; }
         public StaticData Data => _data;
         public PlayerStore Store => _store;
+        public ItemUidSource ItemUids { get; }
         public int OnlineCount => _players.Count;
         public IEnumerable<PlayerEntity> Players => _players.Values;
 
@@ -133,6 +137,8 @@ namespace Game.Server.World
                 record.Cultivation.TichTru = last.TichTru;
                 record.Cultivation.PhaChuongTichLuyBp = last.PhaChuongTichLuyBp;
                 record.Cultivation.KiepThatBai = last.KiepThatBai;
+                record.Hp = last.Hp;
+                record.Mp = last.Mp;
                 if (last.ClearSkills)
                 {
                     record.Skills.Clear();
@@ -143,6 +149,30 @@ namespace Game.Server.World
                     foreach (KeyValuePair<string, int> pair in last.Skills)
                     {
                         record.Skills[pair.Key] = pair.Value;
+                    }
+                }
+
+                if (last.SaveItems)
+                {
+                    record.BagCapacity = last.BagCapacity;
+                    record.Lt = last.Lt;
+                    record.LtKhoa = last.LtKhoa;
+                    record.Items.Clear();
+                    if (last.Items != null)
+                    {
+                        for (int i = 0; i < last.Items.Count; i++)
+                        {
+                            record.Items.Add(last.Items[i].Clone());
+                        }
+                    }
+
+                    record.ShopBought.Clear();
+                    if (last.ShopBought != null)
+                    {
+                        foreach (KeyValuePair<string, (long ky, int daMua)> pair in last.ShopBought)
+                        {
+                            record.ShopBought[pair.Key] = pair.Value;
+                        }
                     }
                 }
             }
@@ -156,6 +186,7 @@ namespace Game.Server.World
             }
 
             PlayerEntity player = CreatePlayer(session, record);
+            player.World = this;
             _players[player.Id] = player;
             session.PlayerId = player.Id;
             session.State = SessionState.InWorld;
@@ -164,6 +195,7 @@ namespace Game.Server.World
             session.Send(Op.EnterOk, seq, BuildEnterOk(player, map));
             map.Add(player);
             PlayerProgress.SendCultivation(_data, player, 0);
+            PlayerItems.SendInvFull(player);
             ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) vào {def.Id} ({player.X:0.#},{player.Y:0.#}) · online {_players.Count}");
         }
 
@@ -177,9 +209,11 @@ namespace Game.Server.World
 
             KiepFlow.FinishNow(_data, player, ClientSession.NowMs());
             _players.Remove(player.Id);
+            player.World = null;
             PlayerSave save = player.ToSave();
             player.SaveDirty = false;
             player.SkillsDirty = false;
+            player.ItemsDirty = false;
             player.Map?.Remove(player, DespawnReason.Leave);
             session.PlayerId = 0;
             _recentLeaves[save.PlayerId] = save;
@@ -294,6 +328,7 @@ namespace Game.Server.World
             PlayerSave save = player.ToSave();
             player.SaveDirty = false;
             player.SkillsDirty = false;
+            player.ItemsDirty = false;
             SaveAsync(new List<PlayerSave> { save });
             session.SendOk(Op.PhaChuongDo, seq, result);
         }
@@ -440,6 +475,7 @@ namespace Game.Server.World
                 PlayerSave save = player.ToSave(clearSkills: true);
                 player.SaveDirty = false;
                 player.SkillsDirty = false;
+                player.ItemsDirty = false;
                 SaveAsync(new List<PlayerSave> { save });
             }
 
@@ -466,6 +502,236 @@ namespace Game.Server.World
             }
 
             return null;
+        }
+
+        /// <summary>Gói ITEM_EQUIP: mặc trang bị trong túi.</summary>
+        public void ItemEquip(ClientSession session, int seq, ItemEquipReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            if (req == null)
+            {
+                session.SendError(seq, ErrorCode.KhongHopLe);
+                return;
+            }
+
+            string error = PlayerItems.Equip(_data, player, req.Uid, ClientSession.NowMs());
+            if (error == null)
+            {
+                session.SendOk(Op.ItemEquip, seq, null);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói ITEM_UNEQUIP: tháo trang bị đang mặc về túi.</summary>
+        public void ItemUnequip(ClientSession session, int seq, ItemUnequipReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            if (req == null)
+            {
+                session.SendError(seq, ErrorCode.KhongHopLe);
+                return;
+            }
+
+            string error = PlayerItems.Unequip(_data, player, req.Slot, ClientSession.NowMs());
+            if (error == null)
+            {
+                session.SendOk(Op.ItemUnequip, seq, null);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói ITEM_USE: dùng đan dược hoặc vật phẩm chức năng.</summary>
+        public void ItemUse(ClientSession session, int seq, ItemUseReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            if (req == null)
+            {
+                session.SendError(seq, ErrorCode.KhongHopLe);
+                return;
+            }
+
+            string error = PlayerItems.UseItem(_data, player, req.Uid, req.Qty, ClientSession.NowMs(), out ItemUseOk ok);
+            if (error == null)
+            {
+                session.SendOk(Op.ItemUse, seq, ok);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói SHOP_OPEN: mở danh sách mặt hàng của cửa hàng NPC.</summary>
+        public void ShopOpen(ClientSession session, int seq, ShopOpenReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            if (req == null)
+            {
+                session.SendError(seq, ErrorCode.KhongHopLe);
+                return;
+            }
+
+            string error = PlayerItems.OpenShop(_data, player, req.ShopId, ClientSession.NowMs(), out ShopList list);
+            if (error == null)
+            {
+                session.SendOk(Op.ShopOpen, seq, list);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói SHOP_BUY: mua hàng tại cửa hàng NPC; ghi DB giới hạn ngay nếu có giới hạn.</summary>
+        public void ShopBuy(ClientSession session, int seq, ShopBuyReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            string error = PlayerItems.BuyFromShop(
+                _data,
+                player,
+                req,
+                ClientSession.NowMs(),
+                Rng.StreamFor(ItemRngSystem),
+                ItemUids,
+                out ShopBuyOk ok,
+                out bool limitUpdated,
+                out long limitKy,
+                out int limitBought);
+            if (error != null)
+            {
+                session.SendError(seq, error);
+                return;
+            }
+
+            if (limitUpdated && _store != null)
+            {
+                UpsertShopLimitAsync(player.Id, req.ShopId, req.ItemId, limitKy, limitBought);
+            }
+
+            session.SendOk(Op.ShopBuy, seq, ok);
+        }
+
+        /// <summary>Gói NPC_SELL: bán vật phẩm trong túi cho NPC.</summary>
+        public void NpcSell(ClientSession session, int seq, NpcSellReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            if (req == null)
+            {
+                session.SendError(seq, ErrorCode.KhongHopLe);
+                return;
+            }
+
+            string error = PlayerItems.SellToNpc(_data, player, req.Uids, out NpcSellOk ok);
+            if (error == null)
+            {
+                session.SendOk(Op.NpcSell, seq, ok);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói LOOT_PICK: nhặt một vật phẩm rơi trên mặt đất.</summary>
+        public void LootPick(ClientSession session, int seq, LootPickReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player) || player.Map == null)
+            {
+                return;
+            }
+
+            if (req == null)
+            {
+                session.SendError(seq, ErrorCode.KhongHopLe);
+                return;
+            }
+
+            string error = LootFlow.Pick(player.Map, _data, player, req.GroundId, ClientSession.NowMs(), ItemUids);
+            if (error == null)
+            {
+                session.SendOk(Op.LootPick, seq, null);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Gói ENHANCE: cường hóa trang bị tại NPC có chức năng UPGRADE.</summary>
+        public void Enhance(ClientSession session, int seq, EnhanceReq req)
+        {
+            if (!_players.TryGetValue(session.PlayerId, out PlayerEntity player))
+            {
+                return;
+            }
+
+            if (req == null)
+            {
+                session.SendError(seq, ErrorCode.KhongHopLe);
+                return;
+            }
+
+            string error = EnhanceFlow.Enhance(
+                _data,
+                player,
+                req.Uid,
+                req.Charms,
+                Rng.StreamFor(EnhanceRngSystem),
+                ClientSession.NowMs(),
+                out EnhanceOk ok);
+            if (error == null)
+            {
+                session.SendOk(Op.Enhance, seq, ok);
+            }
+            else
+            {
+                session.SendError(seq, error);
+            }
+        }
+
+        /// <summary>Phát thông báo NOTICE tới toàn bộ người chơi đang online.</summary>
+        public void BroadcastNotice(NoticeMsg notice, long nowMs)
+        {
+            if (notice == null)
+            {
+                return;
+            }
+
+            byte[] frame = PacketCodec.Encode(Op.Notice, 0, nowMs, notice);
+            foreach (PlayerEntity player in _players.Values)
+            {
+                player.Session?.Send(frame);
+            }
         }
 
         public bool TryFindPlayer(string name, out PlayerEntity found)
@@ -521,6 +787,7 @@ namespace Game.Server.World
                     _kiepDone.Add(player.ToSave());
                     player.SaveDirty = false;
                     player.SkillsDirty = false;
+                    player.ItemsDirty = false;
                 }
             }
 
@@ -541,7 +808,7 @@ namespace Game.Server.World
             player.Mp = record.Mp;
             PlayerProgress.ApplyLevelStats(_data, player);
 
-            // HP/MP chưa lưu DB (lưu cùng túi đồ ở M3); vào game với HP/MP hỏng/0 thì cho đầy.
+            // Vào game nếu HP/MP ≤ 0 thì hồi đầy.
             if (player.Hp <= 0)
             {
                 player.Hp = player.HpMax;
@@ -627,11 +894,12 @@ namespace Game.Server.World
             var saves = new List<PlayerSave>();
             foreach (PlayerEntity player in _players.Values)
             {
-                if (player.SaveDirty || player.SkillsDirty)
+                if (player.SaveDirty || player.SkillsDirty || player.ItemsDirty)
                 {
                     saves.Add(player.ToSave());
                     player.SaveDirty = false;
                     player.SkillsDirty = false;
+                    player.ItemsDirty = false;
                 }
             }
 
@@ -662,6 +930,7 @@ namespace Game.Server.World
                 saves.Add(player.ToSave());
                 player.SaveDirty = false;
                 player.SkillsDirty = false;
+                player.ItemsDirty = false;
             }
 
             try
@@ -692,6 +961,21 @@ namespace Game.Server.World
                 catch (Exception ex)
                 {
                     ServerLog.Error(Tag, $"lưu vị trí {saves.Count} nhân vật lỗi", ex);
+                }
+            });
+        }
+
+        private void UpsertShopLimitAsync(long playerId, string shopId, string itemId, long ky, int daMua)
+        {
+            Task.Run(async () =>
+            {
+                try
+                {
+                    await _store.UpsertShopLimitAsync(playerId, shopId, itemId, ky, daMua);
+                }
+                catch (Exception ex)
+                {
+                    ServerLog.Error(Tag, $"lưu giới hạn shop {shopId}/{itemId} của #{playerId} lỗi", ex);
                 }
             });
         }

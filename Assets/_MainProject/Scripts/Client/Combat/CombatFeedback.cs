@@ -178,6 +178,12 @@ namespace Game.Client.Combat
             _screenShake.TriggerCrit();
         }
 
+        /// <summary>Hiện chữ bay ngắn trên đầu một vị trí thế giới (nhận đồ, linh thạch, kết quả cường hóa).</summary>
+        public void ShowFloatingText(Vector2 worldPos, string text, Color color, float scale = 0.65f, float duration = 1.0f)
+        {
+            _floatingNumbers?.ShowText(worldPos, text, color, scale, duration);
+        }
+
         /// <summary>Lấy độ lệch rung camera (đã làm tròn 1/64 ô) cho WorldView.LateUpdate.</summary>
         public Vector2 EvaluateShakeOffset(float dt)
         {

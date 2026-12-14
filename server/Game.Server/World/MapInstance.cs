@@ -33,11 +33,14 @@ namespace Game.Server.World
         private const int ReviveHpBp = 5000;
 
         private static readonly ReviveMode[] PlayerReviveOptions = { ReviveMode.DiemHoiSinh };
+        private static readonly ReviveMode[] PlayerReviveOptionsWithInPlace = { ReviveMode.DiemHoiSinh, ReviveMode.TaiCho };
 
         private readonly List<PlayerEntity> _players = new List<PlayerEntity>();
         private readonly Dictionary<long, PlayerEntity> _playersById = new Dictionary<long, PlayerEntity>();
         private readonly List<MobEntity> _mobs = new List<MobEntity>();
         private readonly Dictionary<long, MobEntity> _mobsById = new Dictionary<long, MobEntity>();
+        private readonly List<LootDrop> _loots = new List<LootDrop>();
+        private readonly Dictionary<long, LootDrop> _lootsById = new Dictionary<long, LootDrop>();
         private readonly List<BuffInstance> _dueBuffs = new List<BuffInstance>();
         private readonly List<BuffInstance> _expiredBuffs = new List<BuffInstance>();
         private readonly List<SkillZone> _zones = new List<SkillZone>();
@@ -48,6 +51,7 @@ namespace Game.Server.World
         private readonly StaticData _data;
         private long[] _idBuffer = new long[16];
         private long _nextRegenMs;
+        private long _nextGroundId;
 
         public MapInstance(MapDef def, byte channel, StaticData data, IRandom random)
         {
@@ -64,6 +68,7 @@ namespace Game.Server.World
         public IReadOnlyList<PlayerEntity> Players => _players;
         public IReadOnlyList<MobEntity> Mobs => _mobs;
         public IReadOnlyList<SkillZone> Zones => _zones;
+        public IReadOnlyList<LootDrop> Loots => _loots;
 
         internal List<MobEntity> AreaTargetBuffer => _areaTargets;
         internal List<float> AreaDistSqBuffer => _areaDistSq;
@@ -94,6 +99,7 @@ namespace Game.Server.World
 
             // Gửi cả hình của chính mình để client biết HP / HP tối đa (ENTER_OK không có).
             player.Session.Send(spawnOfNew);
+            LootFlow.SendExistingLoots(this, player, ClientSession.NowMs());
             _players.Add(player);
             _playersById[player.Id] = player;
         }
@@ -114,6 +120,33 @@ namespace Game.Server.World
         public bool TryGetPlayer(long id, out PlayerEntity player) => _playersById.TryGetValue(id, out player);
 
         public bool TryGetMob(long id, out MobEntity mob) => _mobsById.TryGetValue(id, out mob);
+
+        /// <summary>Cấp mã ground_id tăng dần trong bản đồ cho một vật phẩm rơi mới.</summary>
+        public long NextGroundId() => ++_nextGroundId;
+
+        /// <summary>Thêm một vật phẩm rơi lên mặt đất của bản đồ.</summary>
+        public void AddLoot(LootDrop drop)
+        {
+            if (drop != null)
+            {
+                _loots.Add(drop);
+                _lootsById[drop.GroundId] = drop;
+            }
+        }
+
+        public bool TryGetLoot(long groundId, out LootDrop drop) => _lootsById.TryGetValue(groundId, out drop);
+
+        /// <summary>Gỡ vật phẩm rơi theo groundId khỏi bản đồ.</summary>
+        public bool RemoveLoot(long groundId)
+        {
+            if (!_lootsById.Remove(groundId, out LootDrop drop))
+            {
+                return false;
+            }
+
+            _loots.Remove(drop);
+            return true;
+        }
 
         /// <summary>Thêm vùng kỹ năng mới vào bản đồ để chạy theo nhịp.</summary>
         public void AddZone(SkillZone zone)
@@ -186,6 +219,7 @@ namespace Game.Server.World
             }
 
             SkillFlow.TickZones(this, _data, nowMs);
+            LootFlow.TickLoots(this, nowMs);
 
             foreach (PlayerEntity player in _players)
             {
@@ -351,7 +385,7 @@ namespace Game.Server.World
             }
         }
 
-        /// <summary>Hồi sinh người chơi tại điểm hồi sinh của map (gói REVIVE). Trả mã lỗi, null = được.</summary>
+        /// <summary>Hồi sinh người chơi tại điểm hồi sinh của map hoặc tại chỗ bằng Hoàn Hồn Phù (gói REVIVE). Trả mã lỗi, null = được.</summary>
         public string Revive(PlayerEntity player, ReviveMode mode)
         {
             if (!player.IsDead)
@@ -359,7 +393,17 @@ namespace Game.Server.World
                 return ErrorCode.KhongHopLe;
             }
 
-            // Hồi sinh tại chỗ cần Hoàn Hồn Phù (ITM_HOISINH) – mở khi có túi đồ (M3).
+            if (mode == ReviveMode.TaiCho)
+            {
+                if (!PlayerItems.TakeItem(_data, player, PlayerItems.ReviveTalismanId, 1, "HOI_SINH_TAI_CHO"))
+                {
+                    return ErrorCode.KhongCoVatPham;
+                }
+
+                PlayerItems.RevivePlayerInPlace(player, ClientSession.NowMs());
+                return null;
+            }
+
             if (mode != ReviveMode.DiemHoiSinh)
             {
                 return ErrorCode.KhongHopLe;
@@ -481,6 +525,7 @@ namespace Game.Server.World
                 {
                     // Người ra đòn cuối nhận đủ tu vi của quái (chia tổ đội theo file 19 làm ở lớp sau).
                     PlayerProgress.GainTuVi(_data, hunter, mob.Def.TuVi, mob.Def.Id);
+                    LootFlow.DropOnMobKilled(this, _data, mob, hunter, nowMs);
                 }
 
                 return;
@@ -500,7 +545,7 @@ namespace Game.Server.World
 
                 ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) chết bởi {killer.Name} ở {Def.Id}, mất {loss} tu vi");
                 Broadcast(PacketCodec.Encode(Op.Death, 0, nowMs,
-                    new DeathMsg { EntityId = player.Id, KillerId = killer.Id, ReviveOptions = PlayerReviveOptions }));
+                    new DeathMsg { EntityId = player.Id, KillerId = killer.Id, ReviveOptions = GetReviveOptions(player) }));
             }
         }
 
@@ -513,8 +558,13 @@ namespace Game.Server.World
             player.MoveDirty = true;
             ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) bị Thiên Kiếp đánh chết ở {Def.Id}");
             Broadcast(PacketCodec.Encode(Op.Death, 0, nowMs,
-                new DeathMsg { EntityId = player.Id, KillerId = player.Id, ReviveOptions = PlayerReviveOptions }));
+                new DeathMsg { EntityId = player.Id, KillerId = player.Id, ReviveOptions = GetReviveOptions(player) }));
         }
+
+        private static ReviveMode[] GetReviveOptions(PlayerEntity player)
+            => player.Bag.CountOf(PlayerItems.ReviveTalismanId) > 0
+                ? PlayerReviveOptionsWithInPlace
+                : PlayerReviveOptions;
 
         private void Heal(Combatant target, long amount)
         {

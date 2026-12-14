@@ -3,14 +3,14 @@
 > Người nhận: đọc file này sau `CLAUDE.md`. Làm tiếp đúng mục 4, không hỏi khách hàng.
 
 ## 1. Thời điểm và phiên bản
-- Cập nhật 14/12/2026: M1d, M1e, M2 xong (xem mục 3 và CHANGELOG).
+- Cập nhật 14/12/2026: M1d, M1e, M2, M3 xong phần code (xem mục 3 và CHANGELOG).
 - Bàn giao lúc: 13/12/2026 ~23:10
 - Bản tài liệu đang dùng: v12.0 – 13/12/2026 19:00 (Q108)
 - Quyết định mới nhất đã áp dụng: Q108 (+ tự quyết trong `docs/TU_QUYET.md`)
 - Unity 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
 
 ## 2. Mốc
-- Mốc hiện tại: **M2 xong phần code, chờ thử 2 client**. M0, A0 xong. M1 (M1a–M1e) xong phần code. Bản build Windows mới (có M1 + M2) đã có ở `D:\_build\TanTu_win`; còn thử 2 client và quay clip D4 cho M1, D2 cho M2.
+- Mốc hiện tại: **M3 xong phần code, chờ thử 2 client** (M1, M2, M3 cùng chờ thử bằng bản build). M0, A0 xong. M1 (M1a–M1e) xong phần code. Bản build Windows mới (có M1 + M2) đã có ở `D:\_build\TanTu_win`; còn thử 2 client và quay clip D4 cho M1, D2 cho M2.
 - Tiêu chí M1 (`NHIEM_VU_LOP1.md`): A1–A5, A8, A9 đã có trong game; D4 (độ kiếp Trúc Cơ) đã chạy trong Play Mode, có ảnh; clip quay khi thử bản build.
 - Checklist `CAM_GIAC_LOP1.md` đã qua khi thử Play Mode (13/12):
   - A1: vung tay trễ 0,2 ms.
@@ -44,17 +44,20 @@
 4. Thử 2 client bằng bản build đã có (`server\chay_server.cmd` rồi `server\chay_2_client.cmd`): đánh quái + tung chiêu trên `MAP_101` (client kia thấy VFX, buff), độ kiếp ở `MAP_001` (client kia đứng xem). Quay clip D4 (độ kiếp) và D2 (chọn phái có chiêu mẫu) 10–20 giây. Xong thì đánh dấu M1, M2 trong CHANGELOG và mục này. Sau đó làm M3 (vật phẩm, `NHIEM_VU_LOP1.md`).
    - Lưu ý: ô lệnh GM tạm đè lên góc trái khung thẻ kiếp (cả hai là IMGUI tạm, thay ở M5).
    - VFX chiêu đang nhỏ và mảnh (hạt vuông dựng bằng code); làm đậm khi có ảnh `VFX_HAT_*` từ Gemini.
+4b. ~~M3~~ xong phần code 14/12 (CHANGELOG). Thử: `gm`, `/give <tên> EQ_T1_PHAM3_VK 1`, `/give <tên> STN_CH_01 4` (đá cấp 1–5: STN_CH_01..05), `/lt <tên> 200000`; phím B mở túi, bấm món để mặc; cường hóa ở Âu Lão `/tp MAP_002 9.5 11.5`; cửa hàng Chưởng quỹ Hồ `/tp MAP_002 9.5 17.5`; rơi đồ `/tp MAP_101 14 8`, đánh quái, phím F nhặt. Gửi lệnh GM cách nhau ≥0,5 giây (chặn "Thao tác quá nhanh"). `/tp` nhận tọa độ thế giới (y = cao map − y_csv − 0,5).
+   - Thử 2 client cùng lúc: đồ rơi người khác thấy, khóa chủ 15 giây; vũ khí +8 phát sáng nhìn từ client kia; thông báo Hoàn Mỹ hiện ở client kia. Clip D7.
 5. Ảnh bộ áo (không chặn): khách hàng gửi `docs/gdd/gemini/lop1/1_nhan_vat/lan_01.md` cho Gemini, đính kèm `ref/khuon/khuon_nv_bo_phan.png` và `docs/gdd/mau_chuan/phong_cach_kim.png`. Ảnh về thì chạy "Cập nhật asset", rồi `python tools/cat_bo_phan.py <ảnh> --khuon tools/khuon_nv.json`.
 
 ## 5. Việc dở dang
-- Không dở. Bước kế: thử 2 client bằng bản build mới (mục 4.4).
+- Không dở. Bước kế: build Windows mới, thử 2 client (mục 4.4, 4b), rồi M4 (map).
 - Phần làm tạm, sẽ thay ở mốc sau:
   - Màn đăng nhập, nút hồi sinh, ô GM đang là IMGUI; thay ở M5.
   - Quái đang mượn rig người tô nâu đỏ; đổi khi có khuôn và tờ bộ phận quái.
   - Âm thanh đang sinh bằng code; thay ở M5.
   - Quái đi thẳng, chưa tìm đường A*; làm ở M4.
-  - HP chưa lưu DB; làm ở M3.
-  - Hồi sinh tại chỗ chưa dùng được (cần túi đồ, M3).
+  - Túi đồ, cửa hàng, cường hóa là IMGUI tạm; thay ở M5. Đồ rơi, cột sáng, vũ khí phát sáng dùng ảnh tạm.
+  - Nguyên liệu `MAT_*` chưa có trong `item.csv` nên chưa rơi (TU_QUYET 14/12 M3).
+  - Vị trí đồ rơi chỉ kẹp trong biên map, chưa tránh ô Solid (M4). Mọi quái là hạng thường (tinh anh / thủ lĩnh ở M4).
   - Chưa có cổng nối các map (M4), nên thử M1 phải dùng `/tp`.
 
 ## 6. Lỗi đang biết
@@ -64,8 +67,8 @@
 - Chưa thử bằng mắt cảnh mình bị quái đánh chết rồi bấm hồi sinh trong game, vì quái cấp 0 chỉ gây 1 máu mỗi đòn. Phía server đã có test.
 
 ## 7. Kết quả test lúc bàn giao
-- Unit test server: **150/150** (`D:\dotnet8\dotnet.exe test server/Game.Tests`).
-- Unity: biên dịch 0 lỗi. Play Mode với server và MySQL thật: 48 quái ở `MAP_101`, đánh trúng, quái chết rồi hồi sinh, quái đánh trả, console 0 lỗi. M1e: độ kiếp Trúc Cơ 6 đợt chạy hết, cả thất bại lẫn thành công. M2: chọn phái ở Hằng Nhạc Trấn, tung chiêu Kiếm Tông trúng quái, DB lưu phái + chiêu.
+- Unit test server: **194/194** (`D:\dotnet8\dotnet.exe test server/Game.Tests`).
+- Unity: biên dịch 0 lỗi. Play Mode với server và MySQL thật: 48 quái ở `MAP_101`, đánh trúng, quái chết rồi hồi sinh, quái đánh trả, console 0 lỗi. M1e: độ kiếp Trúc Cơ 6 đợt chạy hết, cả thất bại lẫn thành công. M2: chọn phái ở Hằng Nhạc Trấn, tung chiêu Kiếm Tông trúng quái, DB lưu phái + chiêu. M3: cường hóa +0→+8 (có lần trượt, tích lũy +2%), vũ khí phát sáng, rơi linh thạch + đồ, cửa hàng mua / bán, băng Thế giới, túi đồ lưu DB qua đăng xuất.
 - `validate_data`: không đổi CSV trong phiên này (lần chạy gần nhất 0 lỗi, xem `docs/NHAT_KY.md`).
 
 ## 8. Cách chạy

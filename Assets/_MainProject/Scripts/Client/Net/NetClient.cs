@@ -41,7 +41,13 @@ namespace Game.Client.Net
         public event Action<string> Disconnected;
 
         /// <summary>Gói server tự đẩy (ENTITY_*, NOTICE…) hoặc phản hồi không ai chờ.</summary>
-        public event Action<PacketHeader, ByteBuffer> PacketReceived;
+        public event Action<PacketHeader, ByteBuffer> PacketReceived
+        {
+            add => _packetListeners.Add(value);
+            remove => _packetListeners.Remove(value);
+        }
+
+        private readonly List<Action<PacketHeader, ByteBuffer>> _packetListeners = new List<Action<PacketHeader, ByteBuffer>>();
 
         public void Connect(string host, int port)
         {
@@ -78,7 +84,7 @@ namespace Game.Client.Net
         /// <summary>Gửi lệnh; onReply (có thể null) nhận phản hồi cùng seq trên luồng chính. Trả seq.</summary>
         public int Request(string op, IMessage body, Action<PacketHeader, ByteBuffer> onReply)
         {
-            if (State != NetState.Connected)
+            if (State != NetState.Connected || _sendQueue == null)
             {
                 return 0;
             }
@@ -163,7 +169,19 @@ namespace Game.Client.Net
                 return;
             }
 
-            PacketReceived?.Invoke(header, body);
+            // Nhiều nơi nghe cùng một gói (vd ERROR: GameSession + WorldView): đưa con trỏ đọc về đầu cho từng nơi.
+            // Duyệt ngược để nơi nghe tự gỡ mình trong lúc xử lý không làm lệch chỉ số.
+            int bodyStart = body.Position;
+            for (int i = _packetListeners.Count - 1; i >= 0; i--)
+            {
+                if (i >= _packetListeners.Count)
+                {
+                    continue;
+                }
+
+                body.SeekRead(bodyStart);
+                _packetListeners[i](header, body);
+            }
         }
 
         private void OnPong(PacketHeader header, ByteBuffer body)

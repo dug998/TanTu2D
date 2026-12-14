@@ -91,6 +91,18 @@ namespace Game.Client.Skill
             instance.PlaySectJoinGlow(target, elementColor, sortingOrder, HandleInstanceCompleted);
         }
 
+        /// <summary>Phát chùm 16–24 hạt sáng trắng-vàng tan lên trời khi quái chết (A7).</summary>
+        public void PlayMobDeathBurst(Vector2 worldPos, int sortingOrder)
+        {
+            SkillVfxInstance instance = AcquireInstance();
+            if (instance == null)
+            {
+                return;
+            }
+
+            instance.PlayMobDeathBurst(worldPos, sortingOrder, HandleInstanceCompleted);
+        }
+
         /// <summary>Trả toàn bộ VFX đang chạy về pool khi đổi map hoặc rời thế giới.</summary>
         public void ClearAll()
         {

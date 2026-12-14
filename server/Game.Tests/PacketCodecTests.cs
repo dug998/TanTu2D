@@ -74,6 +74,23 @@ namespace Game.Tests
         }
 
         [Fact]
+        public void ErrorMsg_CanBeReadTwice_FromBodyStart()
+        {
+            // Hai nơi nghe cùng gói ERROR (GameSession + WorldView): mỗi nơi đọc lại từ đầu phần thân, không phải từ byte 0.
+            var sent = new ErrorMsg { RequestSeq = 9, Code = ErrorCode.TuiDay };
+            ByteBuffer body = RoundTrip(Op.Error, 9, 0, sent, out _);
+            int bodyStart = body.Position;
+            Assert.True(bodyStart > 0);
+
+            ErrorMsg first = PacketCodec.ReadBody<ErrorMsg>(body);
+            body.SeekRead(bodyStart);
+            ErrorMsg second = PacketCodec.ReadBody<ErrorMsg>(body);
+
+            Assert.Equal(first.Code, second.Code);
+            Assert.Equal(9, second.RequestSeq);
+        }
+
+        [Fact]
         public void EntityViewAndMove_RoundTrip()
         {
             var view = new EntityView { Id = 3, Kind = EntityKind.Player, TemplateId = "CHR_ALL_M_T0", Name = "B", X = 1.5f, Y = 2.5f, Dir = 4, Hp = 263, HpMax = 300, Level = 1, Flags = -1 };

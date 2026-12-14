@@ -6,6 +6,7 @@ namespace Game.Shared.Net
         Chay = 0,
         Toast = 1,
         Popup = 2,
-        HeThong = 3
+        HeThong = 3,
+        TheGioi = 4
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Game.Client.Combat;
 using Game.Client.Data;
 using Game.Client.Input;
+using Game.Client.Item;
 using Game.Client.Net;
 using Game.Client.Rig;
 using Game.Client.Session;
@@ -13,6 +14,7 @@ using Game.Shared.Net.Messages;
 using Game.Shared.Serialization;
 using GameUp.Core;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
 namespace Game.Client.World
@@ -33,10 +35,22 @@ namespace Game.Client.World
         private const int LevelUpFlashFrames = 6;
         private const float PreviewTargetDistanceTiles = 2f;
         private const string DashShapeName = "VET_LUOT";
+        private const string HpPotionPrefix = "PIL_HP_";
+        private const string MpPotionPrefix = "PIL_MP_";
+        private const float ErrorThrottleSeconds = 1.5f;
         private const string OpCastOk = Op.Cast + Op.OkSuffix;
         private const string OpSectChooseOk = Op.SectChoose + Op.OkSuffix;
+        private const string OpItemUseOk = Op.ItemUse + Op.OkSuffix;
+        private const string OpItemEquipOk = Op.ItemEquip + Op.OkSuffix;
+        private const string OpItemUnequipOk = Op.ItemUnequip + Op.OkSuffix;
+        private const string OpEnhanceOk = Op.Enhance + Op.OkSuffix;
+        private const string OpShopOpenOk = Op.ShopOpen + Op.OkSuffix;
+        private const string OpShopBuyOk = Op.ShopBuy + Op.OkSuffix;
+        private const string OpNpcSellOk = Op.NpcSell + Op.OkSuffix;
+        private const string OpLootPickOk = Op.LootPick + Op.OkSuffix;
 
         private static readonly Color GroundColor = new Color(0.42f, 0.56f, 0.31f);
+        private static readonly Color EnhanceFailTextColor = new Color(0.75f, 0.76f, 0.80f, 1f);
 
         private readonly Dictionary<long, EntityAvatar> _entities = new Dictionary<long, EntityAvatar>();
         private Transform _entityRoot;
@@ -48,17 +62,27 @@ namespace Game.Client.World
         private SkillInput _skillInput;
         private SkillVfx _skillVfx;
         private CombatFeedback _combatFeedback;
+        private LootView _lootView;
         private Vector2 _mapSize;
         private float _selfSpeed;
         private byte _sentDir = MoveDir.Stop;
         private bool _revivePending;
         private bool _typingGm;
         private Camera _camera;
+        private float _hpPotionReadyAt;
+        private float _hpPotionCdTotal;
+        private float _mpPotionReadyAt;
+        private float _mpPotionCdTotal;
+        private string _lastErrorNotice = "";
+        private float _lastErrorNoticeAt;
 
         public string MapId { get; private set; }
         public int EntityCount => _entities.Count;
         public bool IsSelfDead => _self != null && _self.IsDead;
         public bool RevivePending => _revivePending;
+        public bool HasSelf => _self != null;
+        public Vector2 SelfPosition => _self != null ? _self.Position : Vector2.zero;
+        public bool IsTypingGm => _typingGm;
 
         /// <summary>Gói CULTIVATION_UPDATE mới nhất của nhân vật chính (null trước khi server gửi).</summary>
         public CultivationUpdate Cultivation { get; private set; }
@@ -69,8 +93,16 @@ namespace Game.Client.World
         /// <summary>Trạng thái tông phái, linh lực và 4 ô chiêu thức (A01–A04) phía client.</summary>
         public SkillState Skills { get; } = new SkillState();
 
-        /// <summary>Hàng đợi dòng thông báo ngắn từ gói NOTICE (tối đa 3 dòng).</summary>
+        /// <summary>Trạng thái hành trang, trang bị đang mặc và linh thạch phía client.</summary>
+        public InventoryState Inventory { get; } = new InventoryState();
+
+        /// <summary>Hàng đợi dòng thông báo ngắn từ gói NOTICE (tối đa 3 dòng + băng Thế giới).</summary>
         public NoticeQueue Notices { get; } = new NoticeQueue();
+
+        public event Action<ShopList> ShopOpened;
+        public event Action<ShopBuyOk> ShopBought;
+        public event Action<EnhanceOk> Enhanced;
+        public event Action<string> ErrorReceived;
 
         private void Start()
         {
@@ -98,6 +130,11 @@ namespace Game.Client.World
             vfxGo.transform.SetParent(transform, false);
             _skillVfx = vfxGo.AddComponent<SkillVfx>();
             _skillVfx.Init();
+
+            var lootGo = new GameObject("DoRoi");
+            lootGo.transform.SetParent(transform, false);
+            _lootView = lootGo.AddComponent<LootView>();
+            _lootView.Init();
 
             _session = GameSession.Instance;
             _net = NetClient.Instance;
@@ -155,8 +192,15 @@ namespace Game.Client.World
             }
 
             _self.PredictLocal(dir, _selfSpeed, Time.deltaTime);
+            bool inputBlocked = _typingGm || Kiep.Active;
             _attackInput.Tick(_self, _entities);
-            _skillInput.Tick(_self, _entities, _typingGm || Kiep.Active);
+            _skillInput.Tick(_self, _entities, inputBlocked);
+            _lootView?.Tick(_self, inputBlocked);
+
+            if (!inputBlocked)
+            {
+                ReadPotionHotkeys();
+            }
         }
 
         private void LateUpdate()
@@ -197,6 +241,44 @@ namespace Game.Client.World
         public void TryCastSkillSlot(int slotIndex)
         {
             _skillInput?.TryCastSlot(slotIndex);
+        }
+
+        /// <summary>Dùng nhanh Hồi Huyết Đan (phím 5) hoặc Hồi Linh Đan (phím 6) cấp cao nhất đang có trong túi.</summary>
+        public void TryUseQuickPotion(bool isHp)
+        {
+            if (_self == null || _self.IsDead || Kiep.Active)
+            {
+                return;
+            }
+
+            if (GetQuickPotionCooldown(isHp) > 0f)
+            {
+                return;
+            }
+
+            ItemView potion = Inventory.FindHighestTierItem(isHp ? HpPotionPrefix : MpPotionPrefix);
+            if (potion == null)
+            {
+                Notices.Push(ClientData.Error(ErrorCode.ThieuDan));
+                return;
+            }
+
+            NetClient.Instance.Request(Op.ItemUse, new ItemUseReq { Uid = potion.Uid, Qty = 1 }, null);
+        }
+
+        /// <summary>Thời gian hồi còn lại (giây) của nhóm Hồi Huyết Đan hoặc Hồi Linh Đan.</summary>
+        public float GetQuickPotionCooldown(bool isHp)
+        {
+            float readyAt = isHp ? _hpPotionReadyAt : _mpPotionReadyAt;
+            return Mathf.Max(0f, readyAt - Time.time);
+        }
+
+        /// <summary>Tỉ lệ hồi còn lại (0..1) để vẽ lớp phủ hồi chiêu trên ô phím 5/6.</summary>
+        public float GetQuickPotionCooldownRatio(bool isHp)
+        {
+            float remain = GetQuickPotionCooldown(isHp);
+            float total = isHp ? _hpPotionCdTotal : _mpPotionCdTotal;
+            return remain > 0f && total > 0f ? Mathf.Clamp01(remain / total) : 0f;
         }
 
         /// <summary>Cập nhật phái và phát vòng sáng màu hệ quanh chân khi bái nhập thành công.</summary>
@@ -261,7 +343,12 @@ namespace Game.Client.World
             Cultivation = null;
             Kiep.Reset();
             Skills.ApplyEnter(enter.Player);
+            Inventory.Reset();
             Notices.Clear();
+            _hpPotionReadyAt = 0f;
+            _hpPotionCdTotal = 0f;
+            _mpPotionReadyAt = 0f;
+            _mpPotionCdTotal = 0f;
             _selfSpeed = enter.Player.SpeedTilesPerSec;
             var selfView = new EntityView { Id = enter.Player.Id, Kind = EntityKind.Player, Name = enter.Player.Name, X = enter.Map.X, Y = enter.Map.Y, Dir = MoveDir.Stop };
             LoadMap(enter.Map.MapId);
@@ -399,6 +486,43 @@ namespace Game.Client.World
                 case OpCastOk:
                     Skills.ApplyCastOk(PacketCodec.ReadBody<CastOk>(body));
                     break;
+                case Op.InvFull:
+                    Inventory.ApplyFull(PacketCodec.ReadBody<InvFull>(body));
+                    break;
+                case Op.InvDelta:
+                    Inventory.ApplyDelta(PacketCodec.ReadBody<InvDelta>(body), ShowSelfGainPopup);
+                    break;
+                case Op.CurrencyUpdate:
+                    Inventory.ApplyCurrency(PacketCodec.ReadBody<CurrencyUpdate>(body), ShowSelfGainPopup);
+                    break;
+                case Op.LootSpawn:
+                    _lootView?.HandleSpawn(PacketCodec.ReadBody<LootSpawn>(body), _self != null ? _self.Id : 0L);
+                    break;
+                case Op.LootDespawn:
+                    _lootView?.HandleDespawn(PacketCodec.ReadBody<LootDespawn>(body), _self);
+                    break;
+                case OpItemUseOk:
+                    HandleItemUseOk(PacketCodec.ReadBody<ItemUseOk>(body));
+                    break;
+                case OpEnhanceOk:
+                    HandleEnhanceOk(PacketCodec.ReadBody<EnhanceOk>(body));
+                    break;
+                case OpShopOpenOk:
+                    ShopOpened?.Invoke(PacketCodec.ReadBody<ShopList>(body));
+                    break;
+                case OpShopBuyOk:
+                    ShopBought?.Invoke(PacketCodec.ReadBody<ShopBuyOk>(body));
+                    break;
+                case OpNpcSellOk:
+                    HandleNpcSellOk(PacketCodec.ReadBody<NpcSellOk>(body));
+                    break;
+                case OpItemEquipOk:
+                case OpItemUnequipOk:
+                case OpLootPickOk:
+                    break;
+                case Op.Error:
+                    HandleServerError(PacketCodec.ReadBody<ErrorMsg>(body));
+                    break;
             }
         }
 
@@ -450,7 +574,131 @@ namespace Game.Client.World
         private void HandleNotice(NoticeMsg msg)
         {
             string text = ClientData.TextOrRaw(msg.TextId, msg.Args);
-            Notices.Push(text);
+            if (msg.Kind == NoticeKind.TheGioi)
+            {
+                Notices.PushWorld(text);
+            }
+            else
+            {
+                Notices.Push(text);
+            }
+        }
+
+        private void ReadPotionHotkeys()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard == null)
+            {
+                return;
+            }
+
+            if (keyboard.digit5Key.wasPressedThisFrame)
+            {
+                TryUseQuickPotion(true);
+            }
+            else if (keyboard.digit6Key.wasPressedThisFrame)
+            {
+                TryUseQuickPotion(false);
+            }
+        }
+
+        private void ShowSelfGainPopup(string text, Color color)
+        {
+            if (_self == null || string.IsNullOrEmpty(text))
+            {
+                return;
+            }
+
+            _combatFeedback?.ShowFloatingText(_self.Position, text, color, 0.62f, 1.1f);
+        }
+
+        private void HandleItemUseOk(ItemUseOk ok)
+        {
+            if (ok == null)
+            {
+                return;
+            }
+
+            if (ok.CdMs > 0 && !string.IsNullOrEmpty(ok.ItemId))
+            {
+                float cdSec = ok.CdMs / 1000f;
+                if (ok.ItemId.StartsWith(HpPotionPrefix, StringComparison.Ordinal))
+                {
+                    _hpPotionCdTotal = cdSec;
+                    _hpPotionReadyAt = Time.time + cdSec;
+                }
+                else if (ok.ItemId.StartsWith(MpPotionPrefix, StringComparison.Ordinal))
+                {
+                    _mpPotionCdTotal = cdSec;
+                    _mpPotionReadyAt = Time.time + cdSec;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(ok.Text))
+            {
+                Notices.Push(ok.Text);
+            }
+        }
+
+        private void HandleNpcSellOk(NpcSellOk ok)
+        {
+            if (ok == null || ok.Count <= 0)
+            {
+                return;
+            }
+
+            Notices.Push($"Đã bán {ok.Count} món (+{ItemColors.FormatNumber(ok.Gained)} linh thạch)");
+        }
+
+        private void HandleEnhanceOk(EnhanceOk ok)
+        {
+            if (ok == null)
+            {
+                return;
+            }
+
+            Enhanced?.Invoke(ok);
+            if (_self == null)
+            {
+                return;
+            }
+
+            if (ok.Success)
+            {
+                _combatFeedback?.ShowFloatingText(_self.Position, $"+{ok.Level} thành công", ItemColors.HoanMyGold, 1.25f, 1.3f);
+                _self.TriggerFlash(LevelUpFlashFrames);
+                _skillVfx?.PlaySectJoinGlow(_self.transform, ItemColors.HoanMyGold, _self.SortingOrder);
+            }
+            else
+            {
+                _combatFeedback?.ShowFloatingText(_self.Position, "Thất bại", EnhanceFailTextColor, 0.95f, 1.0f);
+            }
+        }
+
+        private void HandleServerError(ErrorMsg error)
+        {
+            if (error == null || string.IsNullOrEmpty(error.Code))
+            {
+                return;
+            }
+
+            ErrorReceived?.Invoke(error.Code);
+            if (string.Equals(error.Code, ErrorCode.KhongCoVatPham, StringComparison.Ordinal)
+                || string.Equals(error.Code, ErrorCode.XaVatPham, StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            if (string.Equals(_lastErrorNotice, error.Code, StringComparison.Ordinal)
+                && now - _lastErrorNoticeAt < ErrorThrottleSeconds)
+            {
+                return;
+            }
+
+            _lastErrorNotice = error.Code;
+            _lastErrorNoticeAt = now;
+            Notices.Push(ClientData.Error(error.Code));
         }
 
         private void Spawn(EntityView view)
@@ -458,6 +706,7 @@ namespace Game.Client.World
             if (_self != null && view.Id == _self.Id)
             {
                 _self.UpdateHealth(view.Hp, view.HpMax);
+                _self.UpdateWeaponVisual(view.WeaponEnhance, view.WeaponPham, view.Elem);
                 if (view.HpMax > 0 && view.Hp <= 0 && !_self.IsDead)
                 {
                     _self.MarkDead();
@@ -468,6 +717,18 @@ namespace Game.Client.World
                     _self.Revive(view.Hp);
                 }
 
+                return;
+            }
+
+            if (_entities.TryGetValue(view.Id, out EntityAvatar existing)
+                && existing != null
+                && existing.Kind == EntityKind.Player
+                && view.Kind == EntityKind.Player
+                && !existing.IsDead
+                && !existing.IsDespawning)
+            {
+                existing.UpdateHealth(view.Hp, view.HpMax);
+                existing.UpdateWeaponVisual(view.WeaponEnhance, view.WeaponPham, view.Elem);
                 return;
             }
 
@@ -507,6 +768,10 @@ namespace Game.Client.World
                     _sentDir = MoveDir.Stop;
                     NetClient.Instance.Request(Op.MoveInput, new MoveInputReq { Dir = MoveDir.Stop }, null);
                 }
+            }
+            else if (_entities.TryGetValue(death.EntityId, out EntityAvatar victim) && victim.Kind == EntityKind.Mob)
+            {
+                _skillVfx?.PlayMobDeathBurst(victim.Position, victim.SortingOrder);
             }
 
             _combatFeedback.HandleDeath(death, _self, _entities);
@@ -564,6 +829,7 @@ namespace Game.Client.World
             _attackInput?.ClearTarget();
             _combatFeedback?.ResetForMapChange();
             _skillVfx?.ClearAll();
+            _lootView?.ClearAll();
         }
     }
 }

@@ -4,7 +4,8 @@ namespace Game.Server.Data
     public sealed class MobDef
     {
         public MobDef(string id, string mapId, int level, string he, string aiProfile,
-            long hp, int cong, int thu, long tuVi, int kichThuocBp, string ten)
+            long hp, int cong, int thu, long tuVi, int kichThuocBp, string ten,
+            long ltTb = 0, string rank = "THUONG")
         {
             Id = id;
             MapId = mapId;
@@ -17,6 +18,8 @@ namespace Game.Server.Data
             TuVi = tuVi;
             KichThuocBp = kichThuocBp;
             Ten = ten;
+            LtTb = ltTb;
+            Rank = string.IsNullOrWhiteSpace(rank) ? "THUONG" : rank;
         }
 
         public string Id { get; }
@@ -30,5 +33,7 @@ namespace Game.Server.Data
         public long TuVi { get; }
         public int KichThuocBp { get; }
         public string Ten { get; }
+        public long LtTb { get; }
+        public string Rank { get; }
     }
 }

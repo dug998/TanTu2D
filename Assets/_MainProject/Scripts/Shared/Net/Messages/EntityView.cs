@@ -17,6 +17,8 @@ namespace Game.Shared.Net.Messages
         public byte Level;
         public byte Elem;
         public int Flags;
+        public byte WeaponEnhance;
+        public byte WeaponPham;
 
         public void Write(IByteWriter writer)
         {
@@ -32,6 +34,8 @@ namespace Game.Shared.Net.Messages
             writer.WriteByte(Level);
             writer.WriteByte(Elem);
             writer.WriteInt32(Flags);
+            writer.WriteByte(WeaponEnhance);
+            writer.WriteByte(WeaponPham);
         }
 
         public void Read(IByteReader reader)
@@ -48,6 +52,8 @@ namespace Game.Shared.Net.Messages
             Level = reader.ReadByte();
             Elem = reader.ReadByte();
             Flags = reader.ReadInt32();
+            WeaponEnhance = reader.ReadByte();
+            WeaponPham = reader.ReadByte();
         }
     }
 }

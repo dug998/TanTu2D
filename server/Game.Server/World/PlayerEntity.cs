@@ -3,6 +3,7 @@ using Game.Server.Db;
 using Game.Server.Net;
 using Game.Shared.Combat;
 using Game.Shared.Cultivation;
+using Game.Shared.Item;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 
@@ -27,10 +28,21 @@ namespace Game.Server.World
             {
                 SkillLevels[pair.Key] = pair.Value;
             }
+
+            Bag = PlayerItems.BuildInventory(record.BagCapacity, record.Items);
+            Lt = record.Lt;
+            LtKhoa = record.LtKhoa;
+            foreach (KeyValuePair<string, (long ky, int daMua)> pair in record.ShopBought)
+            {
+                ShopBought[pair.Key] = pair.Value;
+            }
         }
 
         public ClientSession Session { get; }
         public PlayerRecord Record { get; }
+
+        /// <summary>Thế giới đang chứa người chơi (dùng để phát thông báo kênh Thế giới).</summary>
+        public GameWorld World { get; set; }
         public override EntityKind Kind => EntityKind.Player;
         public override string Name => Record.Name;
 
@@ -41,6 +53,9 @@ namespace Game.Server.World
         public int NormalAttackBp { get; set; } = StatBlock.BaseBp;
 
         public long NextAttackMs { get; set; }
+
+        /// <summary>Mốc sớm nhất được cường hóa lần tiếp theo (khóa 500 ms, file 04 §3.7).</summary>
+        public long NextEnhanceMs { get; set; } = long.MinValue;
 
         /// <summary>Cảnh giới của cấp hiện tại (level_exp.realm_id), đặt ở <see cref="PlayerProgress.ApplyLevelStats"/>.</summary>
         public string RealmId { get; set; } = "REALM_00";
@@ -63,11 +78,30 @@ namespace Game.Server.World
         /// <summary>Phiên độ Thiên Kiếp đang chạy, null = không độ kiếp.</summary>
         public KiepSession Kiep { get; set; }
 
+        /// <summary>Hành trang và 10 ô trang bị đang mặc.</summary>
+        public Inventory Bag { get; set; }
+
+        public long Lt { get; set; }
+        public long LtKhoa { get; set; }
+
+        /// <summary>Có đổi túi đồ, tiền tệ hoặc giới hạn mua shop cần lưu DB.</summary>
+        public bool ItemsDirty { get; set; }
+
+        /// <summary>Mốc hết hồi chiêu nhóm vật phẩm (ms Unix), ví dụ THUOC_HP / THUOC_MP.</summary>
+        public Dictionary<string, long> ItemGroupReadyMs { get; } = new Dictionary<string, long>();
+
+        /// <summary>Số lượng đã mua theo kỳ cho mặt hàng có giới hạn (khóa shopId|itemId).</summary>
+        public Dictionary<string, (long ky, int daMua)> ShopBought { get; } = new Dictionary<string, (long ky, int daMua)>();
+
+        /// <summary>Tổng chỉ số cộng thêm từ toàn bộ trang bị đang mặc.</summary>
+        public EquipBonus Equip { get; set; } = new EquipBonus();
+
         /// <summary>Quái không nhắm tới: đã chết hoặc đang độ kiếp (miễn mọi sát thương ngoài sét, file 33 §4.4).</summary>
         public bool Untargetable => IsDead || Kiep != null;
 
         public override EntityView ToView()
         {
+            ItemInstance weapon = Bag.EquippedAt("VK");
             return new EntityView
             {
                 Id = Id,
@@ -80,7 +114,9 @@ namespace Game.Server.World
                 Hp = Hp,
                 HpMax = HpMax,
                 Level = (byte)Record.Level,
-                Elem = (byte)Element
+                Elem = (byte)Element,
+                WeaponEnhance = weapon != null ? (byte)weapon.Enhance : (byte)0,
+                WeaponPham = weapon != null ? (byte)weapon.Pham : (byte)0
             };
         }
 
@@ -90,8 +126,44 @@ namespace Game.Server.World
             IReadOnlyDictionary<string, int> skills = SkillsDirty
                 ? new Dictionary<string, int>(SkillLevels)
                 : null;
-            return new PlayerSave(Id, Map?.Def.Id ?? Record.MapId, (int)System.MathF.Round(X), (int)System.MathF.Round(Y),
-                c.Level, RealmId, c.TuVi, c.TichTru, c.PhaChuongTichLuyBp, c.KiepThatBai, Record.SectId, skills, clearSkills);
+            List<ItemInstance> itemsSnapshot = null;
+            Dictionary<string, (long ky, int daMua)> shopSnapshot = null;
+            if (ItemsDirty)
+            {
+                itemsSnapshot = new List<ItemInstance>(Bag.Items.Count);
+                for (int i = 0; i < Bag.Items.Count; i++)
+                {
+                    itemsSnapshot.Add(Bag.Items[i].Clone());
+                }
+
+                if (ShopBought.Count > 0)
+                {
+                    shopSnapshot = new Dictionary<string, (long ky, int daMua)>(ShopBought);
+                }
+            }
+
+            return new PlayerSave(
+                Id,
+                Map?.Def.Id ?? Record.MapId,
+                (int)System.MathF.Round(X),
+                (int)System.MathF.Round(Y),
+                c.Level,
+                RealmId,
+                c.TuVi,
+                c.TichTru,
+                c.PhaChuongTichLuyBp,
+                c.KiepThatBai,
+                Record.SectId,
+                skills,
+                clearSkills,
+                Hp,
+                Mp,
+                ItemsDirty,
+                Bag.Capacity,
+                Lt,
+                LtKhoa,
+                itemsSnapshot,
+                shopSnapshot);
         }
     }
 }

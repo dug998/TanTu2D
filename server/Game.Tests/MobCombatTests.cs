@@ -157,7 +157,7 @@ namespace Game.Tests
             Assert.False(MapInstance.SetInput(player, 0));
             Assert.Equal(ErrorCode.DangChet, map.PlayerAttack(player, mob.Id, now));
 
-            Assert.Equal(ErrorCode.KhongHopLe, map.Revive(player, ReviveMode.TaiCho));
+            Assert.Equal(ErrorCode.KhongCoVatPham, map.Revive(player, ReviveMode.TaiCho));
             Assert.Null(map.Revive(player, ReviveMode.DiemHoiSinh));
             Assert.Equal(player.HpMax / 2, player.Hp);
             Assert.Equal(3.5f, player.X);

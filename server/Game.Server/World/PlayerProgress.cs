@@ -6,6 +6,7 @@ using Game.Server.Net;
 using Game.Server.Rng;
 using Game.Shared.Combat;
 using Game.Shared.Cultivation;
+using Game.Shared.Item;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
 using Game.Shared.Skill;
@@ -27,6 +28,8 @@ namespace Game.Server.World
             int level = player.Record.Level;
             StatBlock stats = StatCalculator.CalculateBaseStats(level);
             int mpRegenBonusBp = ApplyPassiveSkills(data, player, stats);
+            player.Equip = EquipStats.Sum(data.Items.Tables, player.Bag.Equipped());
+            EquipStats.ApplyTo(player.Equip, stats);
 
             player.Stats = stats;
             player.Level = level;
@@ -121,7 +124,17 @@ namespace Game.Server.World
                 return player.IsDead ? ErrorCode.DangChet : ErrorCode.KhongHopLe;
             }
 
-            // Chưa có túi đồ (M3): chưa trừ Phá Chướng Đan, chưa cộng Ngưng Khí Đan / linh mạch (TU_QUYET 14/12).
+            if (data.Cultivation.TryGetPhaChuong(state.Level, out PhaChuongRow phaRow, out _)
+                && !string.IsNullOrEmpty(phaRow.Dan))
+            {
+                if (player.Bag.CountOf(phaRow.Dan) < 1)
+                {
+                    return ErrorCode.ThieuDan;
+                }
+
+                PlayerItems.TakeItem(data, player, phaRow.Dan, 1, "PHA_CHUONG");
+            }
+
             PhaChuongChance chance = CultivationRules.GetPhaChuongChance(data.Cultivation, state, 0);
             int before = state.Level;
             bool success = rng.Roll(RngSystem, chance.FinalBp, $"{player.Id}:{before}");

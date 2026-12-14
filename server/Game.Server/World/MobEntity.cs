@@ -27,11 +27,15 @@ namespace Game.Server.World
             Hp = def.Hp;
             BaseSpeed = MoveRules.SpeedFromBp(profile.SpeedBp);
             Speed = BaseSpeed;
+            Rank = string.IsNullOrWhiteSpace(def.Rank) ? "THUONG" : def.Rank;
         }
 
         public MobDef Def { get; }
         public AiProfileDef Profile { get; }
         public SpawnDef Spawn { get; }
+
+        /// <summary>Hạng quái tra bảng drop_map (mặc định "THUONG").</summary>
+        public string Rank { get; set; }
 
         /// <summary>Tâm khu (tọa độ thế giới) – chỗ quay về và tâm đi tuần.</summary>
         public float HomeX { get; }

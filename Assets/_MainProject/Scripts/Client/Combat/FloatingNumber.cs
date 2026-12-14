@@ -27,6 +27,8 @@ namespace Game.Client.Combat
         private Vector3 _startPos;
         private Color _baseColor;
         private float _elapsed;
+        private float _duration = Duration;
+        private float _baseScale = 1f;
         private bool _isCrit;
         private bool _playing;
         private Action<FloatingNumber> _onCompleted;
@@ -55,19 +57,28 @@ namespace Game.Client.Combat
         }
 
         /// <summary>Bắt đầu hiệu ứng bay lên và mờ dần tại vị trí cho trước.</summary>
-        public void Play(Vector3 startPos, string text, Color color, bool isCrit, Action<FloatingNumber> onCompleted)
+        public void Play(
+            Vector3 startPos,
+            string text,
+            Color color,
+            bool isCrit,
+            Action<FloatingNumber> onCompleted,
+            float scaleMultiplier = 1f,
+            float durationOverride = 0f)
         {
             CacheComponents();
 
             _startPos = startPos;
             _baseColor = color;
             _isCrit = isCrit;
+            _baseScale = scaleMultiplier > 0f ? scaleMultiplier : 1f;
+            _duration = durationOverride > 0f ? durationOverride : Duration;
             _elapsed = 0f;
             _playing = true;
             _onCompleted = onCompleted;
 
             transform.position = startPos;
-            transform.localScale = Vector3.one * (isCrit ? CritBouncePeakScale : 1f);
+            transform.localScale = Vector3.one * (isCrit ? CritBouncePeakScale : _baseScale);
 
             _mainText.text = text;
             _mainText.color = color;
@@ -87,6 +98,8 @@ namespace Game.Client.Combat
         {
             CacheComponents();
             _elapsed = 0f;
+            _duration = Duration;
+            _baseScale = 1f;
             _playing = false;
             _isCrit = false;
             _onCompleted = null;
@@ -115,7 +128,7 @@ namespace Game.Client.Combat
             }
 
             _elapsed += Time.deltaTime;
-            float progress = Mathf.Clamp01(_elapsed / Duration);
+            float progress = Mathf.Clamp01(_elapsed / _duration);
 
             // Ease-out nhẹ để số bật lên nhanh rồi chậm dần trước khi tan.
             float eased = 1f - (1f - progress) * (1f - progress);
@@ -133,7 +146,7 @@ namespace Game.Client.Combat
                 : 1f - (progress - FadeStartNormalized) / (1f - FadeStartNormalized);
             ApplyAlpha(alpha);
 
-            if (_elapsed >= Duration)
+            if (_elapsed >= _duration)
             {
                 _playing = false;
                 Action<FloatingNumber> callback = _onCompleted;

@@ -30,6 +30,20 @@ namespace Game.Shared.Net
         public const string MpUpdate = "MP_UPDATE";
         public const string SectChoose = "SECT_CHOOSE";
 
+        public const string InvFull = "INV_FULL";
+        public const string InvDelta = "INV_DELTA";
+        public const string ItemUse = "ITEM_USE";
+        public const string ItemEquip = "ITEM_EQUIP";
+        public const string ItemUnequip = "ITEM_UNEQUIP";
+        public const string Enhance = "ENHANCE";
+        public const string LootSpawn = "LOOT_SPAWN";
+        public const string LootDespawn = "LOOT_DESPAWN";
+        public const string LootPick = "LOOT_PICK";
+        public const string ShopOpen = "SHOP_OPEN";
+        public const string ShopBuy = "SHOP_BUY";
+        public const string NpcSell = "NPC_SELL";
+        public const string CurrencyUpdate = "CURRENCY_UPDATE";
+
         public const string CultivationUpdate = "CULTIVATION_UPDATE";
         public const string PhaChuongPreview = "PHACHUONG_PREVIEW";
         public const string PhaChuongDo = "PHACHUONG_DO";

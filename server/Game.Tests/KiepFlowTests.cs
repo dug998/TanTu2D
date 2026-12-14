@@ -134,6 +134,7 @@ namespace Game.Tests
         {
             PlayerEntity player = LevelUpTests.AddPlayer(data, map, Tang9);
             player.Record.Cultivation.TuVi = data.Cultivation.NeedToNext(Tang9);
+            PlayerItems.GiveItem(data, player, "PIL_TRUCCO", 1, "TEST");
             return player;
         }
     }

@@ -1,6 +1,14 @@
 # CHANGELOG
 
 ## 14/12/2026
+- M3 Vật phẩm (Gemini viết 5 phần theo đề `tools/de_bai/m3_g1..g5`; Claude thiết kế đề, soát, sửa, thử):
+  - `Shared/Item/`: túi đồ, ô trang bị (10 ô), sinh trang bị T0–T2 (dòng phụ theo phẩm, độ tinh 90–100, Hoàn Mỹ), chỉ số chính theo bậc / phẩm / độ tinh / cường hóa, luật cường hóa tới +8 theo `cuong_hoa.csv` (tỉ lệ, đá, phí, tích lũy +2% mỗi lần trượt, giữ / tụt cấp, mốc mở khóa theo cảnh giới), rơi đồ theo `drop_map` + `drop_pool`, linh thạch thường / khóa, tên trang bị theo bậc.
+  - Gói `INV_FULL`, `INV_DELTA`, `ITEM_USE`, `ITEM_EQUIP`, `ITEM_UNEQUIP`, `ENHANCE`, `LOOT_SPAWN`, `LOOT_DESPAWN`, `LOOT_PICK`, `SHOP_OPEN`, `SHOP_BUY`, `NPC_SELL`, `CURRENCY_UPDATE`; `EntityView` thêm mức cường hóa và phẩm vũ khí; `NoticeKind.TheGioi`.
+  - Server: lưu túi / trang bị / tiền / HP / MP (`server/sql/04_player_vat_pham.sql`); dùng đan hồi máu / linh lực (hồi chiêu theo nhóm), mở rộng túi; mặc / tháo tính lại chỉ số; cửa hàng NPC (giới hạn mua lưu DB), bán cho NPC; quái chết rơi linh thạch + đồ trên đất (khóa chủ 15 giây, mất sau 60 giây, nhặt trong 2 ô); cường hóa ở NPC Âu Lão; phá chướng / độ kiếp trừ đan; Hoàn Hồn Phù hồi sinh tại chỗ; đồ Hoàn Mỹ báo kênh Thế giới; GM `/give`, `/lt`.
+  - Client: túi đồ + trang bị (phím B), cửa hàng, cường hóa, đồ rơi nảy lên + cột sáng theo phẩm, tự nhặt (phím F), chùm hạt sáng khi quái chết, vũ khí +8 phát sáng nhấp nháy theo màu phẩm / hệ, băng chữ vàng kênh Thế giới, phím 5 / 6 uống đan.
+  - Sửa khi thử: `drop_pool` có 27 mã chưa có trong `item.csv` (`MAT_001`–`MAT_025`, `CUR_*`) làm rơi đồ không nhặt được và báo nhầm "túi đầy" → server bỏ qua lúc nạp + cảnh báo; client đọc gói `ERROR` lỗi khi nhiều nơi cùng nghe (con trỏ đọc không về đầu) → `NetClient` đưa con trỏ về đầu cho từng nơi nghe; nới nút cửa hàng / NPC bị cắt chữ; vũ khí +8 sáng rõ hơn.
+  - Test: 194/194 (thêm `ItemTests`, `ItemServerTests`, `LootEnhanceTests`, round-trip gói vật phẩm, đọc lại gói ERROR từ đầu phần thân).
+
 - M2 3 phái, 6 chiêu mỗi phái (Gemini viết 5 phần theo đề `tools/de_bai/m2_g1..g5`; Claude thiết kế đề, soát, sửa, thử):
   - `Shared/Skill/`: kiểu dòng `skill`, `effect`, `buff`; `SkillMath` (nội suy cấp 1→10, trần cấp theo cảnh giới, linh lực theo % MP tối đa); `SkillGeometry` (thẳng, nón, tròn, lướt dừng trước tường); `BuffSet` (luật gắn lại LAM_MOI / LAY_LON / CONG_TANG, giới hạn tổng, nhịp tick, chặn đi / đánh / chiêu); `BuffRules` (khống chế lên boss thành chậm 50%); `SkillConditions` (TARGET_HAS_BUFF, FIRST_HIT, BONUS_VS_BUFF).
   - Gói `CAST`, `CAST_OK`, `CAST_START`, `BUFF_UPDATE`, `MP_UPDATE`, `SECT_CHOOSE`; `PlayerInfo` thêm linh lực và danh sách chiêu.

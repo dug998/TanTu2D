@@ -46,13 +46,14 @@ namespace Game.Server.World
             }
 
             var sim = new XorShiftRandom((uint)rng.Range(RngSystem, 1, int.MaxValue));
+            string danId = ResolveDanId(data, row);
+            bool duDan = string.IsNullOrEmpty(danId) || player.Bag.CountOf(danId) >= 1;
             preview = new KiepPreviewOk
             {
-                // Chưa có túi đồ (M3): coi như đủ đan, chưa có vật phẩm hỗ trợ (TU_QUYET 14/12).
-                DuDan = true,
+                DuDan = duDan,
                 KhaNangBp = KiepSimulator.EstimateSuccessBp(BuildSetup(data, player, row), PreviewRuns, sim),
                 HoTro = Array.Empty<string>(),
-                DanId = row.DanId,
+                DanId = danId,
                 SoDot = (byte)row.SoDot,
                 KhangLoiBp = CultivationRules.GetKiepKinhNghiemBp(player.Record.Cultivation)
             };
@@ -68,13 +69,24 @@ namespace Game.Server.World
                 return error;
             }
 
+            string danId = ResolveDanId(data, row);
+            if (!string.IsNullOrEmpty(danId))
+            {
+                if (player.Bag.CountOf(danId) < 1)
+                {
+                    return ErrorCode.ThieuDan;
+                }
+
+                PlayerItems.TakeItem(data, player, danId, 1, "DO_KIEP");
+            }
+
             player.Dir = MoveDir.Stop;
             player.MoveDirty = true;
             uint seed = (uint)rng.Range(RngSystem, 1, int.MaxValue);
             var run = new KiepRun(BuildSetup(data, player, row), new XorShiftRandom(seed));
             player.Kiep = new KiepSession(run, row, seed);
             ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) bắt đầu độ kiếp → {row.DenRealm} ở {player.Map?.Def.Id}: " +
-                                $"HP {player.Hp}/{player.HpMax}, kháng lôi {CultivationRules.GetKiepKinhNghiemBp(player.Record.Cultivation)}bp, seed {seed}");
+                                $"đan {(string.IsNullOrEmpty(danId) ? "-" : danId)}, HP {player.Hp}/{player.HpMax}, kháng lôi {CultivationRules.GetKiepKinhNghiemBp(player.Record.Cultivation)}bp, seed {seed}");
             SendWave(player, nowMs);
             return null;
         }
@@ -174,6 +186,16 @@ namespace Game.Server.World
 
             // Chưa có mã SAI_NOI trong error_code.csv: dùng KHONG_HOP_LE, client ghi rõ nơi được độ kiếp (TU_QUYET 14/12).
             return player.Map != null && SafeMapKinds.Contains(player.Map.Def.Loai) ? null : ErrorCode.KhongHopLe;
+        }
+
+        private static string ResolveDanId(StaticData data, KiepRow row)
+        {
+            if (data.TryGetRealmDanDotPha(row.DenRealm, out string realmDan) && !string.IsNullOrEmpty(realmDan))
+            {
+                return realmDan;
+            }
+
+            return row.DanId ?? "";
         }
 
         private static KiepSetup BuildSetup(StaticData data, PlayerEntity player, KiepRow row)
