@@ -209,7 +209,12 @@ namespace Game.Client.Ui
                 _kiep.Draw(_world);
             }
 
-            _gm.Draw(gmRect);
+            // Khung chọn thẻ chiếm cả phần dưới bên trái trong Thiên Kiếp.
+            if (_world == null || !_world.Kiep.Active)
+            {
+                _gm.Draw(gmRect);
+            }
+
             if (_world != null)
             {
                 _world.SetTypingGm(GUIUtility.keyboardControl != 0);

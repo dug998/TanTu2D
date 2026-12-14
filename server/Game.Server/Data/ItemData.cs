@@ -10,12 +10,6 @@ namespace Game.Server.Data
     /// <summary>Dữ liệu tĩnh vật phẩm, trang bị, rơi đồ, shop NPC, tiền tệ và danh sách NPC đọc từ MySQL.</summary>
     public sealed class ItemData
     {
-        // Nguyên liệu map (ton_tai.csv: "viền phẩm Pháp", "bán NPC 2 LT"); item.csv chưa có dòng, stack theo nguyên liệu khác.
-        private const string MaterialLoai = "NGUYEN_LIEU";
-        private const int MaterialPham = 1;
-        private const int MaterialStackMax = 999;
-        private const long MaterialBanNpc = 2;
-
         private readonly Dictionary<string, ItemRow> _items = new Dictionary<string, ItemRow>(StringComparer.Ordinal);
         private readonly Dictionary<string, ItemEffectRow> _itemEffects = new Dictionary<string, ItemEffectRow>(StringComparer.Ordinal);
         private readonly Dictionary<string, List<ShopRow>> _shops = new Dictionary<string, List<ShopRow>>(StringComparer.Ordinal);
@@ -471,25 +465,8 @@ namespace Game.Server.Data
         private static string MakeDropMapKey(string mapId, string loaiQuai)
             => $"{mapId}|{loaiQuai}";
 
-        /// <summary>Dòng item cho nguyên liệu map: phẩm Pháp, bán NPC 2 LT, cộng dồn, giao dịch được (ton_tai.csv mục MAT_*).</summary>
         public static ItemRow MaterialItem(string matId, string ten)
-        {
-            return new ItemRow
-            {
-                Id = matId,
-                Ten = ten,
-                Loai = MaterialLoai,
-                Pham = MaterialPham,
-                CanhGioiYc = 0,
-                PhaiYc = "",
-                StackMax = MaterialStackMax,
-                Khoa = "KHONG",
-                BanNpc = MaterialBanNpc,
-                VutDuoc = true,
-                KieuHan = "VINH_VIEN",
-                Icon = $"ICO_{matId}"
-            };
-        }
+            => ItemRow.CreateMaterial<ItemRow>(matId, ten);
 
         private static string ReadString(MySqlDataReader reader, int ordinal)
             => reader.IsDBNull(ordinal) ? "" : Convert.ToString(reader.GetValue(ordinal)) ?? "";

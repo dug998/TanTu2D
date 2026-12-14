@@ -326,7 +326,7 @@ namespace Game.Client.Data
             }
         }
 
-        /// <summary>Tra một dòng vật phẩm thường từ item.csv.</summary>
+        /// <summary>Tra vật phẩm từ item.csv hoặc nguyên liệu từ material.csv.</summary>
         public static bool TryGetItem(string id, out ClientItemRow row)
         {
             EnsureItemsLoaded();
@@ -847,6 +847,22 @@ namespace Game.Client.Data
             }
 
             _items = new Dictionary<string, ClientItemRow>(StringComparer.Ordinal);
+            // Nạp nguyên liệu trước để dòng item chính thức luôn được ưu tiên.
+            List<List<string>> materials = ReadRows("material");
+            if (materials.Count > 0)
+            {
+                int matIdCol = materials[0].IndexOf("mat_id");
+                int matNameCol = materials[0].IndexOf("ten");
+                for (int i = 1; i < materials.Count; i++)
+                {
+                    string id = ReadCell(materials[i], matIdCol);
+                    if (!string.IsNullOrEmpty(id))
+                    {
+                        _items[id] = ItemRow.CreateMaterial<ClientItemRow>(id, ReadCell(materials[i], matNameCol));
+                    }
+                }
+            }
+
             List<List<string>> rows = ReadRows("item");
             if (rows.Count == 0)
             {

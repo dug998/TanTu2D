@@ -83,3 +83,4 @@
 | 14/12/2026 | M3 – mã rơi đồ thiếu | `drop_pool` có 27 mã không có trong `item.csv` (`MAT_001`–`MAT_025` nguyên liệu map, `CUR_LT_KHOA`, `CUR_LN_KHOA` trong rương / sự kiện): server bỏ qua lúc nạp và ghi cảnh báo `DU_LIEU` | Không có dòng vật phẩm thì không nhặt / lưu được (trước đó báo nhầm "túi đầy"); thêm dòng `item.csv` cho nguyên liệu khi làm nghề / nhiệm vụ thu thập, rương làm sau | `Data/ItemData.cs` |
 
 | 14/12/2026 | M4 – nguyên liệu và tiền rơi | Giữ phần phiên trước dùng material khi thiếu item, phẩm Pháp, cộng dồn 999, bán 2 LT. CUR_LT_KHOA cộng thẳng, CUR_LN_KHOA ghi log và bỏ qua | 25 mã MAT chưa có trong item, chưa có ví linh ngọc khóa | ItemData.cs, LootFlow.cs |
+| 15/12/2026 | M3 – hiển thị nguyên liệu | Chép material.csv cho client, dùng chung ItemRow.CreateMaterial và ưu tiên item.csv | Đồ rơi hiện MAT_001 thay vì Cỏ Thỏ Tai, giá bán cần khớp server | ClientData.cs, ItemRow.cs, tools/chep_du_lieu_client.py |

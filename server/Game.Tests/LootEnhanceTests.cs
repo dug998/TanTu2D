@@ -185,7 +185,7 @@ namespace Game.Tests
 
             Assert.Equal(ErrorCode.TuiDay, err);
             Assert.Single(map.Loots);
-            Assert.Equal(1, killer.Bag.Items.Count);
+            Assert.Single(killer.Bag.Items);
         }
 
         [Fact]
@@ -410,6 +410,43 @@ namespace Game.Tests
             Assert.Null(KiepFlow.Start(data, player, rng, nowMs: 2000));
             Assert.NotNull(player.Kiep);
             Assert.Equal(0, player.Bag.CountOf("PIL_TRUCCO"));
+        }
+
+        [Fact]
+        public void MaterialItem_UsesMapNameAndNpcSalePrice()
+        {
+            ItemRow item = ItemData.MaterialItem("MAT_001", "Cỏ Thỏ Tai");
+            Assert.Equal("MAT_001", item.Id);
+            Assert.Equal("Cỏ Thỏ Tai", item.Ten);
+            Assert.Equal("NGUYEN_LIEU", item.Loai);
+            Assert.Equal(2L, item.BanNpc);
+            Assert.Equal(999, item.StackMax);
+        }
+
+        [Fact]
+        public void Kiep_FirstStrike_UpdatesSpectatorWithoutChangingTheirHealth()
+        {
+            StaticData data = CreateFullData(mobLtTb: 0);
+            MapInstance map = CreateMap(data, SecondMapId);
+            PlayerEntity actor = AddPlayer(data, map, 10, "Lam", 9);
+            PlayerEntity spectator = AddPlayer(data, map, 11, "An", 9);
+            long spectatorHp = spectator.Hp;
+            long actorHp = actor.Hp;
+            actor.Record.TuVi = data.Cultivation.NeedToNext(9);
+            Assert.True(PlayerItems.GiveItem(data, actor, "PIL_TRUCCO", 1, "TEST"));
+            DrainOutbox(spectator.Session);
+
+            Assert.Null(KiepFlow.Start(data, actor, new RngService(5), 1000));
+            Assert.True(KiepFlow.Pick(actor, 1, 0, 1500));
+
+            DamageMsg hit = Assert.Single(ReadMessages<DamageMsg>(spectator.Session, Op.Damage));
+            Assert.Equal(actor.Id, hit.SrcId);
+            Assert.Equal(actor.Id, hit.DstId);
+            Assert.Equal(actor.Hp, hit.HpAfter);
+            Assert.Equal(actorHp - actor.Hp, hit.Value);
+            Assert.True(hit.Value > 0);
+            Assert.Equal(spectatorHp, spectator.Hp);
+            Assert.Null(spectator.Kiep);
         }
 
         [Fact]

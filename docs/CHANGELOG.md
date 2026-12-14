@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 15/12/2026
+- Kiểm thử M1–M3 với hai client Unity Windows và MySQL riêng. Clip trong docs/video/20261214_*.mp4, không ghi âm.
+- M1 D4 đạt. Lam vượt 6 đợt còn 177/983 HP rồi lên Trúc Cơ cấp 10. An nhận thay đổi máu. Ẩn ô GM khi độ kiếp. Thêm test máu người xem.
+- M2 D2 đạt. Nới thanh diễn chiêu để tên không bị cắt. Kiếm Tông bái nhập thành công. Đã thấy đòn thường, chiêu và buff ở MAP_101. A6 còn so sánh đủ ba phái.
+- M3 D7 đạt. Cấp trang bị bằng GM theo seed 1234, món thứ 9 bậc 1 phẩm 2 là Hoàn Mỹ. Cả hai nhận thông báo. Dùng vũ khí +8 có sẵn trong DB thử để quan sát phát sáng. An bị chặn nhặt 3 lần rồi nhặt thành công sau 19,15 giây, cả hai nhận LOOT_DESPAWN. A7 chưa xác nhận cột sáng đồ phẩm cao.
+- Đồng bộ tên, phẩm và giá nguyên liệu với server qua ItemRow.CreateMaterial, ưu tiên item.csv khi có cùng mã. Xác minh MAT_001 hiển thị Cỏ Thỏ Tai và lưu 2 đơn vị sau khi cấp 1, nhặt 1.
+
 ## 14/12/2026
 - Bàn giao M4 đang làm. Sinh 12 bố cục map lớp 1, kiểm tra đủ tệp và kích thước theo map.csv. Server đọc nguyên liệu từ material và xử lý linh thạch khóa. Thêm migration 04 vào hướng dẫn khôi phục, xuất đủ 14 bảng test gồm player_shop_limit.
 - M3 Vật phẩm (Gemini viết 5 phần theo đề `tools/de_bai/m3_g1..g5`; Claude thiết kế đề, soát, sửa, thử):

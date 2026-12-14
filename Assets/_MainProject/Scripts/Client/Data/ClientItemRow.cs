@@ -1,19 +1,9 @@
+using Game.Shared.Item;
+
 namespace Game.Client.Data
 {
-    /// <summary>Một dòng vật phẩm đọc từ item.csv dùng để hiển thị phía client.</summary>
-    public sealed class ClientItemRow
+    /// <summary>Dữ liệu hiển thị của vật phẩm và nguyên liệu bản đồ.</summary>
+    public sealed class ClientItemRow : ItemRow
     {
-        public string Id;
-        public string Ten;
-        public string Loai;
-        public int Pham;
-        public int CanhGioiYc;
-        public string PhaiYc;
-        public int StackMax;
-        public string Khoa;
-        public long BanNpc;
-        public bool VutDuoc;
-        public string KieuHan;
-        public string Icon;
     }
 }

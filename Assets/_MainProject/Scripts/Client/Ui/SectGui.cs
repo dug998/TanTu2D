@@ -43,9 +43,9 @@ namespace Game.Client.Ui
         private const float ConfirmWidth = 420f;
         private const float ConfirmHeight = 164f;
 
-        private const float PreviewBarWidth = 520f;
+        private const float PreviewBarWidth = 820f;
         private const float PreviewBarHeight = 42f;
-        private const float PreviewBarY = 54f;
+        private const float PreviewBarY = 146f;
 
         private static readonly Color KimColor = new Color(0.910f, 0.894f, 0.816f, 1f);   // #E8E4D0
         private static readonly Color HoaColor = new Color(1.000f, 0.416f, 0.165f, 1f);   // #FF6A2A
