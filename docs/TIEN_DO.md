@@ -37,7 +37,9 @@
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
 
-TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hòm thư M nhận gửi xu, đồ và tiền đấu giá. Bang chiến hai đại diện, ThuBangChien.cmd tập riêng trên bản đồ 160. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
+TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hồi sinh đồng đội, thi triển, giải hiệu ứng, kỹ năng bị động, né và chí mạng khi đánh quái. ThuHoiSinh.cmd dùng hai hồ sơ tập 92 và 93. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_THU_NHIEM_VU.csv và KIEM_KE_NHIEM_VU.csv để tìm vị trí NPC và quái cho 24 mã chưa đạt, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
+
+Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hòm thư M nhận gửi xu, đồ và tiền đấu giá. Bang chiến hai đại diện, ThuBangChien.cmd tập riêng trên bản đồ 160. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
 
 Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm sư đồ và đấu giá theo giá cố định tại N. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
 
