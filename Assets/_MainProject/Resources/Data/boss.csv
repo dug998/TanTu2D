@@ -1,0 +1,27 @@
+boss_id,loai_boss,level,he,map_id,hp_bp,cong_bp,thu_bp,cuong_no_sau_ms,cuong_no_bp_moi_phut,reset_khong_ai_ms,ai_profile,trang_thai,_ten,_ngoai_hinh
+BOSS_001,THE_GIOI,27,THO,MAP_302,6000000,315800,15000,,,30000,AI_BOSS,DUYET,Thạch Giáp Hùng Vương,"Gấu khổng lồ giáp đá, cao gấp 3 nhân vật"
+BOSS_002,THE_GIOI,36,MOC,MAP_404,6000000,258600,15000,,,30000,AI_BOSS,DUYET,Huyết Văn Mãng Hoàng,"Trăn khổng lồ vằn đỏ, mào vàng"
+BOSS_003,THE_GIOI,45,HOA,MAP_503,6000000,219000,15000,,,30000,AI_BOSS,DUYET,Cửu Vĩ Yêu Hồ,Hồ ly chín đuôi lửa
+BOSS_004,THE_GIOI,54,KIM,MAP_603,6000000,188700,15000,,,30000,AI_BOSS,DUYET,Lôi Dực Bằng Điểu,Chim bằng cánh sét xanh trắng
+BOSS_005,THE_GIOI,63,THO,MAP_703,6000000,149300,15000,,,30000,AI_BOSS,DUYET,Thái Cổ Ma Viên,"Vượn ma khổng lồ lông đen, mắt đỏ"
+BOSS_006,VUOT_GIOI,63,NONE,MAP_703,10000000,149300,15000,,,60000,AI_BOSS,DUYET,Thiên Khiển Sứ Giả,"Thiên binh áo giáp trắng vàng, mặt nạ không mặt, cánh ánh sáng"
+BOSS_007,MAP_VIP,36,THO,MAP_V01,1500000,258600,15000,,,30000,AI_BOSS,DUYET,Cổ Thôn Thi Vương,Xác ướp vua đội mũ miện gỉ
+BOSS_008,MAP_VIP,63,THUY,MAP_V02,1500000,149300,15000,,,30000,AI_BOSS,DUYET,U Minh Quỷ Vương,"Quỷ vương lửa xanh, áo choàng rách, lưỡi hái"
+BOSS_009,BI_CANH,0,NONE,MAP_903,1500000,384600,15000,600000,5000,,AI_BOSS,DUYET,Linh Huyệt Thủ Hộ,Linh thú đá phát sáng màu theo bậc
+BOSS_010,PHO_BAN,0,NONE,MAP_907,1500000,384600,15000,600000,5000,,AI_BOSS,DUYET,Ngũ Hành Yêu Tướng,"Tướng yêu 5 đầu, mỗi đầu một màu hệ"
+BOSS_B101,PHO_BAN,6,HOA,MAP_910,400000,150000,15000,300000,500,30000,AI_BOSS,DUYET,Sư huynh ký danh tham đan,"Đệ tử áo nâu bạc màu, mặt gian, đeo hồ lô thuốc lớn bên hông (KHUON_NV)"
+BOSS_B102,THE_GIOI,9,MOC,MAP_102,2000000,100000,15000,,,30000,AI_BOSS,DUYET,Yêu lang Hậu Sơn,"Sói xám to gấp 2, bờm gió xanh (KHUON_4_CHAN phóng to)"
+BOSS_B103,KHIEU_CHIEN,9,KIM,MAP_104,120000,120000,15000,180000,1000,10000,AI_BOSS,DUYET,Đệ tử Huyền Đạo Tông,"Đệ tử áo lam đậm viền trắng, kiếm dài, cờ Huyền Đạo sau lưng (KHUON_NV)"
+BOSS_B201,PHO_BAN,15,HOA,MAP_911,900000,250000,15000,480000,500,30000,AI_BOSS,DUYET,Đằng Lệ (đích tôn Đằng gia),"Công tử áo gấm đỏ thêu kim, quạt sắt, kiêu ngạo (KHUON_NV)"
+BOSS_B202,PHO_BAN,17,THUY,MAP_912,1500000,384600,15000,600000,500,30000,AI_BOSS,DUYET,Thi vương Thi Âm Tông,"Xác vương khô quấn vải đen, mũ miện xương, móng dài tím (KHUON_HON_THUONG)"
+BOSS_B203,BI_CANH,18,THUY,MAP_802,3000000,300000,15000,,,30000,AI_BOSS,DUYET,Du Hồn Vương,"Hồn ma khổng lồ tím đen, thân là trăm du hồn quấn vào nhau (KHUON_KHOI phóng to)"
+BOSS_B204,BI_CANH,18,NONE,MAP_802,2000000,300000,15000,,,60000,AI_BOSS,DUYET,Tướng quân Hỏa Phần / Tuyên Vũ,"Tướng giáp nặng; Hỏa Phần giáp đỏ cam lửa, Tuyên Vũ giáp lam bạc mây (KHUON_NGUOI_LON, 2 bộ màu)"
+BOSS_B205,THE_GIOI,18,HOA,MAP_920,6000000,315800,15000,,,30000,AI_BOSS,DUYET,Hỏa Thú lão tổ,"Thú lửa bốn chân to như nhà, lưng nứt dung nham, bờm lửa (KHUON_THU_LON)"
+BOSS_B206,SONG_SOT,18,THO,MAP_202,200000,0,15000,,,0,AI_BOSS,DUYET,Mắt trận Tỏa Quốc Đại Trận,"Cột trận đá vàng nâu khắc trận văn, quả cầu sáng xoay ở đỉnh (vật thể, không di chuyển)"
+BOSS_B207,SONG_SOT,16,NONE,MAP_201,99999999,500000,15000,,,0,AI_BOSS,DUYET,Bóng lão tổ truy sát,"Bóng người khổng lồ màu khói đen, mắt đỏ, nửa trong suốt (KHUON_NGUOI_LON, shader bóng)"
+BOSS_B301,PHO_BAN,21,HOA,MAP_913,1500000,384600,15000,600000,500,30000,AI_BOSS,DUYET,Chưởng môn Đấu Tà Phái,"Lão ma áo đen huyết văn, tay phải đỏ máu, áo choàng xương (KHUON_NGUOI_THUONG)"
+BOSS_B302,PHO_BAN,24,KIM,MAP_914,1500000,384600,15000,600000,500,30000,AI_BOSS,DUYET,Ma hồn kiếm linh,Hồn ma đầu to mặt hề trên thanh kiếm gãy lơ lửng (KHUON_HON_THUONG)
+BOSS_B303,THE_GIOI,27,THUY,MAP_304,6000000,315800,15000,,,30000,AI_BOSS,DUYET,Đảo chủ hải yêu,"Người cá khổng lồ đuôi rắn biển, cầm đinh ba san hô, vương miện vỏ sò (KHUON_THU_LON)"
+BOSS_B304,TRUY_THUONG,24,NONE,MAP_304,99999999,800000,15000,,,0,AI_BOSS,DUYET,Bát Cực Ma Quân (hình chiếu truy sát),"Ma tu khổng lồ tám tay hư ảnh, áo choàng đen, chỉ hiện nửa người trên (KHUON_NGUOI_LON)"
+BOSS_B305,BI_CANH,26,THO,MAP_921,1500000,384600,15000,600000,500,30000,AI_BOSS,DUYET,Khôi lỗi Thổ Hành,"Khôi lỗi đất đá cao 3 ô, khớp nối trận văn vàng (KHUON_KHOI_LOI_THUONG)"
+BOSS_B306,BI_CANH,27,KIM,MAP_922,1500000,384600,15000,900000,500,30000,AI_BOSS,DUYET,Trận linh Cấm Chế Sơn,"Linh thể trong suốt hình người ngồi thiền, quanh thân 8 trận kỳ xoay (KHUON_KHOI_LOI_THUONG)"

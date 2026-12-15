@@ -1,0 +1,130 @@
+npc_id,ten,cau_1,cau_2,cau_3
+NPC_001,Lão Lâm (trưởng thôn),"Trẻ con trong thôn ai cũng mơ được tu tiên, con thì sao?","Đường tu tiên dài lắm, đi từng bước thôi con.","Có việc gì cứ nói, lão còn khỏe chán."
+NPC_002,Thiết Ngưu (thợ rèn),"Kiếm sắt gỉ thôi, nhưng chém thỏ thì đủ!","Đồ tốt phải rèn bằng mồ hôi, à, và linh thạch nữa.",Nghe tiếng búa chưa? Đó là tiếng của tiền đấy!
+NPC_003,Bà Tư Dược,"Đánh nhau xong nhớ uống thuốc, đừng cậy khỏe.","Thuốc đắng dã tật, mua vài lọ phòng thân đi.","Cỏ Thỏ Tai ngoài đồng mang về đây, bà đổi cho."
+NPC_004,Tiểu Mao,"Anh chị ơi, bấm vào em để em chỉ cho!",Em mà lớn là em cũng đi tu tiên!,"Bấm vào khung nhiệm vụ là tự đi tới đó, dễ lắm!"
+NPC_010,Truyền Tống Sứ,"Trận pháp đã sẵn, ngươi muốn đi đâu?","Truyền tống nhanh hơn đi bộ, chỉ tốn chút linh thạch.","Đứng vững, đừng để lạc giữa hư không."
+NPC_011,Chưởng quỹ Hồ,"Hàng tốt giá mềm, khách quan xem thử!","Thuốc men, phù lục, cần gì có nấy.","Mua nhiều có... cười thêm, haha!"
+NPC_012,Âu Lão (Luyện Khí Sư),"Một tay vẫn rèn được thần binh, ngươi tin không?","Cường hóa là canh bạc, nhưng thợ giỏi giúp ngươi thắng nhiều hơn.","Đá không đủ thì đem 4 viên nhỏ lại đây, ta luyện cho."
+NPC_013,Thủ Kho Lục,"Đồ gửi ở đây, mất một món lão đền mười.",Kho rộng hay hẹp tùy túi tiền của ngươi.,"Sổ sách rõ ràng, ngươi cứ yên tâm."
+NPC_014,Vạn Bảo Lâu (chi nhánh),"Vạn Bảo Lâu, trên trời dưới đất có đủ.","Muốn bán đồ? Bày lên đây, người mua tự đến.","Giá cả do người chơi định, ta chỉ thu chút thuế."
+NPC_015,Bảng Truy Nã,"(Bảng gỗ dán đầy lệnh truy nã, giấy vàng bay phần phật.)",(Một lệnh mới vừa được dán lên.),"(Có ai đó đã viết thêm: ""Cẩn thận con sói đầu đàn!"")"
+NPC_016,Hàn Đội Trưởng (Hội Săn Yêu),"Săn yêu một mình chán lắm, lập đội đi!",Đội đủ năm hệ thì đến ma vương cũng phải sợ.,Cần người? Ta tìm đội cho.
+NPC_017,Linh Huyệt Dẫn Lộ,"Linh Huyệt sâu thẳm, linh khí dồi dào, cũng đầy nguy hiểm.","A Di Đà Phật, đi đông thì an toàn hơn.","Mỗi ngày chỉ mở vài khung giờ, đừng lỡ."
+NPC_018,Tháp Thủ,"Thông Thiên Tháp trăm tầng, ngươi dám leo?","Tầng càng cao, quái càng mạnh, thưởng càng lớn.","Thua thì xuống, mai lại leo tiếp."
+NPC_019,Thiên Cơ Sứ,Thiên cơ bất khả lộ… nhưng quà thì có.,"Sự kiện mới đã đến, ghé xem nhé!","Đổi quà ở đây, nhớ đừng để xu sự kiện hết hạn."
+NPC_020,Tiếp dẫn 5 tông,Năm tông chào đón người có duyên.,Muốn về tông? Ta đưa đi ngay.,"Mỗi tông một con đường, chọn rồi thì đi tới cùng."
+NPC_021,Trân Bảo Các,"Bảo vật hiếm có, người có duyên mới gặp.","Thời trang mới về, xem thử trên người cho đẹp.",Nhìn kính lúp này? Ta soi được giá trị mọi món.
+NPC_040,Truyền Tống Sứ,"Lạc Hà rộng lớn, truyền tống cho nhanh.",Đi Thiên Đô? Đợi ngươi đủ Hóa Thần đã.,Trận pháp đã khởi động.
+NPC_041,Gia Tộc Điện Quản Sự,"Lập gia tộc là việc lớn, phải có Gia Tộc Lệnh.",Gia tộc mạnh thì cả quốc gia cũng nể.,Đăng ký gia tộc chiến trước 20h thứ Bảy nhé.
+NPC_042,Luận Kiếm Đài Quản Sự,"Luận Kiếm Đài không phân sang hèn, chỉ phân mạnh yếu.",Mùa này ngươi định leo tới bậc nào?,"Thua không mất gì, chỉ mất mặt thôi, haha."
+NPC_043,Tạp hóa,Tạp hóa xin chào.,Cần gì cứ nói.,Chúc đạo hữu thuận lợi.
+NPC_044,Luyện Khí Sư,Luyện Khí Sư xin chào.,Cần gì cứ nói.,Chúc đạo hữu thuận lợi.
+NPC_045,Thủ Kho,Thủ Kho xin chào.,Cần gì cứ nói.,Chúc đạo hữu thuận lợi.
+NPC_046,Vạn Bảo Lâu,Vạn Bảo Lâu xin chào.,Cần gì cứ nói.,Chúc đạo hữu thuận lợi.
+NPC_047,Bảng Truy Nã,Bảng Truy Nã xin chào.,Cần gì cứ nói.,Chúc đạo hữu thuận lợi.
+NPC_048,Ngũ Hành Huyễn Cảnh Sứ,"Năm phòng năm hệ, đội đủ hệ mới dễ qua.","Ngũ Hành Yêu Tướng đổi hệ liên tục, chuẩn bị kỹ vào.","Mỗi ngày một lần, đừng phí."
+NPC_049,Dược Sư Lạc Hà,Đan dược quyết định con đường đột phá.,"Luyện đan cần kiên nhẫn, hỏng một lò là chuyện thường.",Thiếu nguyên liệu phụ thì mua của ta.
+NPC_060,Truyền Tống Sứ,Truyền Tống Sứ xin chào.,Cần gì cứ nói.,Chúc đạo hữu thuận lợi.
+NPC_061,Thừa Tướng Triều Đình,Triều đình ghi nhận công lao của các gia tộc.,"Vân Châu muốn lên cấp bốn, cần người tọa trấn.",Quốc khố luôn mở cửa cho người có lòng.
+NPC_062,Vạn Bảo Lâu Tổng Đà,"Tổng đà Vạn Bảo Lâu, giao dịch lớn đều qua đây.","Đấu giá mở cửa, ai trả cao thì được.",Hàng quý không chờ người do dự.
+NPC_063,Thiên Cơ Các Chủ,Thiên cơ… ngày Thiên Khiển giáng xuống đang tới gần.,Xếp hạng không nói dối.,Ngươi có tin trời có mắt không?
+NPC_064,Chiến Vực Tướng Quân,"Chiến Vực không có luật, chỉ có kẻ sống sót.",Giữ được cứ điểm thì cả gia tộc được nhờ.,"Đừng vào nếu chưa sẵn sàng đổ máu… à, đổ linh thạch."
+NPC_065,Âm Dương Sư,"Âm dương cách biệt, cổ thôn và quỷ vực chờ người can đảm.",Vé đâu? Không vé không vào.,Ra khỏi đó trước khi hết giờ nhé.
+NPC_066,Tông Chiến Lệnh Sứ,"Tông chiến sắp mở, tông nào sẽ đứng đầu tuần này?","Đăng ký đi, vinh quang của tông trên vai các ngươi.","Năm lá cờ, một ngôi sao, đi chiếm đi!"
+NPC_080,MAP_304,Ra đảo không? Mười linh thạch một chuyến.,"Hồ này có rùa lớn lắm, cẩn thận.","Ngồi yên, thuyền nhỏ dễ lật."
+NPC_KIM_CHUONGMON,Chưởng môn (Thiên Phong Kiếm Tông),"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông.","Con đường phía trước còn dài, tông môn luôn ở sau lưng con.",Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+NPC_KIM_TRUYENCONG,Truyền Công Trưởng Lão (Thiên Phong Kiếm Tông),Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn.","Điểm kỹ năng có hạn, chọn cho khéo."
+NPC_KIM_DANPHONG,Đan Phòng Chấp Sự (Thiên Phong Kiếm Tông),Cống hiến đủ thì đổi gì cũng có.,"Phá Chướng Đan mỗi tuần có hạn, đến sớm.",Đan tốt cho đệ tử chăm chỉ.
+NPC_KIM_NHIEMVUDUONG,Nhiệm Vụ Đường Chấp Sự (Thiên Phong Kiếm Tông),Hôm nay có việc cho sư đệ đây.,"Mười lượt mỗi ngày, xong lượt mười có quà.",Không thích việc này? Ta đổi việc khác.
+NPC_KIM_TANGKINH,Tàng Kinh Các (Thiên Phong Kiếm Tông),"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được.",Đọc nhiều hiểu nhiều.,Có những trang sách… tự mờ đi khi ta nhìn.
+NPC_THO_CHUONGMON,Chưởng môn (Hậu Thổ Tông),"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông.","Con đường phía trước còn dài, tông môn luôn ở sau lưng con.",Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+NPC_THO_TRUYENCONG,Truyền Công Trưởng Lão (Hậu Thổ Tông),Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn.","Điểm kỹ năng có hạn, chọn cho khéo."
+NPC_THO_DANPHONG,Đan Phòng Chấp Sự (Hậu Thổ Tông),Cống hiến đủ thì đổi gì cũng có.,"Phá Chướng Đan mỗi tuần có hạn, đến sớm.",Đan tốt cho đệ tử chăm chỉ.
+NPC_THO_NHIEMVUDUONG,Nhiệm Vụ Đường Chấp Sự (Hậu Thổ Tông),Hôm nay có việc cho sư đệ đây.,"Mười lượt mỗi ngày, xong lượt mười có quà.",Không thích việc này? Ta đổi việc khác.
+NPC_THO_TANGKINH,Tàng Kinh Các (Hậu Thổ Tông),"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được.",Đọc nhiều hiểu nhiều.,Có những trang sách… tự mờ đi khi ta nhìn.
+NPC_HOA_CHUONGMON,Chưởng môn (Xích Viêm Môn),"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông.","Con đường phía trước còn dài, tông môn luôn ở sau lưng con.",Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+NPC_HOA_TRUYENCONG,Truyền Công Trưởng Lão (Xích Viêm Môn),Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn.","Điểm kỹ năng có hạn, chọn cho khéo."
+NPC_HOA_DANPHONG,Đan Phòng Chấp Sự (Xích Viêm Môn),Cống hiến đủ thì đổi gì cũng có.,"Phá Chướng Đan mỗi tuần có hạn, đến sớm.",Đan tốt cho đệ tử chăm chỉ.
+NPC_HOA_NHIEMVUDUONG,Nhiệm Vụ Đường Chấp Sự (Xích Viêm Môn),Hôm nay có việc cho sư đệ đây.,"Mười lượt mỗi ngày, xong lượt mười có quà.",Không thích việc này? Ta đổi việc khác.
+NPC_HOA_TANGKINH,Tàng Kinh Các (Xích Viêm Môn),"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được.",Đọc nhiều hiểu nhiều.,Có những trang sách… tự mờ đi khi ta nhìn.
+NPC_THUY_CHUONGMON,Chưởng môn (Huyền Băng Cung),"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông.","Con đường phía trước còn dài, tông môn luôn ở sau lưng con.",Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+NPC_THUY_TRUYENCONG,Truyền Công Trưởng Lão (Huyền Băng Cung),Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn.","Điểm kỹ năng có hạn, chọn cho khéo."
+NPC_THUY_DANPHONG,Đan Phòng Chấp Sự (Huyền Băng Cung),Cống hiến đủ thì đổi gì cũng có.,"Phá Chướng Đan mỗi tuần có hạn, đến sớm.",Đan tốt cho đệ tử chăm chỉ.
+NPC_THUY_NHIEMVUDUONG,Nhiệm Vụ Đường Chấp Sự (Huyền Băng Cung),Hôm nay có việc cho sư đệ đây.,"Mười lượt mỗi ngày, xong lượt mười có quà.",Không thích việc này? Ta đổi việc khác.
+NPC_THUY_TANGKINH,Tàng Kinh Các (Huyền Băng Cung),"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được.",Đọc nhiều hiểu nhiều.,Có những trang sách… tự mờ đi khi ta nhìn.
+NPC_MOC_CHUONGMON,Chưởng môn (Thanh Mộc Cốc),"Đệ tử hãy chuyên tâm tu luyện, đừng phụ kỳ vọng của tông.","Con đường phía trước còn dài, tông môn luôn ở sau lưng con.",Thiên Kiếp sắp đến? Chuẩn bị cho kỹ.
+NPC_MOC_TRUYENCONG,Truyền Công Trưởng Lão (Thanh Mộc Cốc),Muốn học chiêu mới? Đủ cảnh giới và bí tịch là được.,"Chiêu thức không cốt nhiều, cốt luyện tới nơi tới chốn.","Điểm kỹ năng có hạn, chọn cho khéo."
+NPC_MOC_DANPHONG,Đan Phòng Chấp Sự (Thanh Mộc Cốc),Cống hiến đủ thì đổi gì cũng có.,"Phá Chướng Đan mỗi tuần có hạn, đến sớm.",Đan tốt cho đệ tử chăm chỉ.
+NPC_MOC_NHIEMVUDUONG,Nhiệm Vụ Đường Chấp Sự (Thanh Mộc Cốc),Hôm nay có việc cho sư đệ đây.,"Mười lượt mỗi ngày, xong lượt mười có quà.",Không thích việc này? Ta đổi việc khác.
+NPC_MOC_TANGKINH,Tàng Kinh Các (Thanh Mộc Cốc),"Sách quý không cho mang ra, nhưng tàn quyển thì đổi được.",Đọc nhiều hiểu nhiều.,Có những trang sách… tự mờ đi khi ta nhìn.
+NPC_006,Sứ giả 5 tông,"Năm tông năm con đường, chọn một và đi tới cùng.","Không phái nào mạnh nhất, chỉ có người mạnh nhất.","Nghe kỹ giới thiệu rồi hẵng chọn, không đổi được đâu."
+NPC_081,Người lang thang trong bãi,"Ở đây quái nhiều, cẩn thận.",Ta bán thuốc giá rẻ hơn trong trấn một chút.,Nghe nói góc kia có thứ lấp lánh…
+NPC_KIM_THUSON,Thủ Sơn Đệ Tử (Thiên Phong Kiếm Tông),Người ngoài muốn lên núi thì trình Khách Khanh Lệnh.,"Đệ tử về núi thì cứ đi, màn sáng tự mở.","Kẻ mang sát khí, đứng lại!"
+NPC_KIM_HINHNHAN,Hình Nhân Luyện Công (Thiên Phong Kiếm Tông),(Hình nhân gỗ khẽ rung khi bị đánh),"(Phù văn sáng lên, hiện số sát thương 60 giây)",(Bảng kỷ lục tông treo bên cạnh)
+NPC_KIM_DAODIA,Thủ Đạo Trưởng Lão (Thiên Phong Kiếm Tông),"Đạo không ở sách, đạo ở chỗ con ngồi yên được bao lâu.","Ngồi đi. Mười phút một điểm ngộ, đừng tham.",Tổ sư ngộ ra ở đây. Con cũng sẽ.
+NPC_KIM_TOSU,Từ Đường Lão Bộc (Thiên Phong Kiếm Tông),"Năm linh vị, năm đời chưởng môn. Lão quét bụi cho họ đã sáu mươi năm.","Tổ sư có để lại một câu, chỉ chân truyền mới được nghe.",Đừng chạm vào linh vị thứ năm.
+NPC_KIM_HOSON,Trận Nhãn Linh Thú (Thiên Phong Kiếm Tông),(Linh thú đá mở mắt khi trận nhãn sáng),"(Thứ Tư 21h, đất rung: yêu thú công sơn 20 đợt)",(Vết nứt trên thân đá nhiều hơn tuần trước)
+NPC_KIM_TRUONGLAO,Đại Trưởng Lão (Thiên Phong Kiếm Tông),"Đệ tử dưới Kết Đan, lại đây lão chỉ điểm vài chiêu.",Hàng ở viện này chỉ bán cho người đã cống hiến đủ.,Tông môn còn đứng được là nhờ trận nhãn kia.
+NPC_THO_THUSON,Thủ Sơn Đệ Tử (Hậu Thổ Tông),Người ngoài muốn lên núi thì trình Khách Khanh Lệnh.,"Đệ tử về núi thì cứ đi, màn sáng tự mở.","Kẻ mang sát khí, đứng lại!"
+NPC_THO_HINHNHAN,Hình Nhân Luyện Công (Hậu Thổ Tông),(Hình nhân gỗ khẽ rung khi bị đánh),"(Phù văn sáng lên, hiện số sát thương 60 giây)",(Bảng kỷ lục tông treo bên cạnh)
+NPC_THO_DAODIA,Thủ Đạo Trưởng Lão (Hậu Thổ Tông),"Đạo không ở sách, đạo ở chỗ con ngồi yên được bao lâu.","Ngồi đi. Mười phút một điểm ngộ, đừng tham.",Tổ sư ngộ ra ở đây. Con cũng sẽ.
+NPC_THO_TOSU,Từ Đường Lão Bộc (Hậu Thổ Tông),"Năm linh vị, năm đời chưởng môn. Lão quét bụi cho họ đã sáu mươi năm.","Tổ sư có để lại một câu, chỉ chân truyền mới được nghe.",Đừng chạm vào linh vị thứ năm.
+NPC_THO_HOSON,Trận Nhãn Linh Thú (Hậu Thổ Tông),(Linh thú đá mở mắt khi trận nhãn sáng),"(Thứ Tư 21h, đất rung: yêu thú công sơn 20 đợt)",(Vết nứt trên thân đá nhiều hơn tuần trước)
+NPC_THO_TRUONGLAO,Đại Trưởng Lão (Hậu Thổ Tông),"Đệ tử dưới Kết Đan, lại đây lão chỉ điểm vài chiêu.",Hàng ở viện này chỉ bán cho người đã cống hiến đủ.,Tông môn còn đứng được là nhờ trận nhãn kia.
+NPC_HOA_THUSON,Thủ Sơn Đệ Tử (Xích Viêm Môn),Người ngoài muốn lên núi thì trình Khách Khanh Lệnh.,"Đệ tử về núi thì cứ đi, màn sáng tự mở.","Kẻ mang sát khí, đứng lại!"
+NPC_HOA_HINHNHAN,Hình Nhân Luyện Công (Xích Viêm Môn),(Hình nhân gỗ khẽ rung khi bị đánh),"(Phù văn sáng lên, hiện số sát thương 60 giây)",(Bảng kỷ lục tông treo bên cạnh)
+NPC_HOA_DAODIA,Thủ Đạo Trưởng Lão (Xích Viêm Môn),"Đạo không ở sách, đạo ở chỗ con ngồi yên được bao lâu.","Ngồi đi. Mười phút một điểm ngộ, đừng tham.",Tổ sư ngộ ra ở đây. Con cũng sẽ.
+NPC_HOA_TOSU,Từ Đường Lão Bộc (Xích Viêm Môn),"Năm linh vị, năm đời chưởng môn. Lão quét bụi cho họ đã sáu mươi năm.","Tổ sư có để lại một câu, chỉ chân truyền mới được nghe.",Đừng chạm vào linh vị thứ năm.
+NPC_HOA_HOSON,Trận Nhãn Linh Thú (Xích Viêm Môn),(Linh thú đá mở mắt khi trận nhãn sáng),"(Thứ Tư 21h, đất rung: yêu thú công sơn 20 đợt)",(Vết nứt trên thân đá nhiều hơn tuần trước)
+NPC_HOA_TRUONGLAO,Đại Trưởng Lão (Xích Viêm Môn),"Đệ tử dưới Kết Đan, lại đây lão chỉ điểm vài chiêu.",Hàng ở viện này chỉ bán cho người đã cống hiến đủ.,Tông môn còn đứng được là nhờ trận nhãn kia.
+NPC_THUY_THUSON,Thủ Sơn Đệ Tử (Huyền Băng Cung),Người ngoài muốn lên núi thì trình Khách Khanh Lệnh.,"Đệ tử về núi thì cứ đi, màn sáng tự mở.","Kẻ mang sát khí, đứng lại!"
+NPC_THUY_HINHNHAN,Hình Nhân Luyện Công (Huyền Băng Cung),(Hình nhân gỗ khẽ rung khi bị đánh),"(Phù văn sáng lên, hiện số sát thương 60 giây)",(Bảng kỷ lục tông treo bên cạnh)
+NPC_THUY_DAODIA,Thủ Đạo Trưởng Lão (Huyền Băng Cung),"Đạo không ở sách, đạo ở chỗ con ngồi yên được bao lâu.","Ngồi đi. Mười phút một điểm ngộ, đừng tham.",Tổ sư ngộ ra ở đây. Con cũng sẽ.
+NPC_THUY_TOSU,Từ Đường Lão Bộc (Huyền Băng Cung),"Năm linh vị, năm đời chưởng môn. Lão quét bụi cho họ đã sáu mươi năm.","Tổ sư có để lại một câu, chỉ chân truyền mới được nghe.",Đừng chạm vào linh vị thứ năm.
+NPC_THUY_HOSON,Trận Nhãn Linh Thú (Huyền Băng Cung),(Linh thú đá mở mắt khi trận nhãn sáng),"(Thứ Tư 21h, đất rung: yêu thú công sơn 20 đợt)",(Vết nứt trên thân đá nhiều hơn tuần trước)
+NPC_THUY_TRUONGLAO,Đại Trưởng Lão (Huyền Băng Cung),"Đệ tử dưới Kết Đan, lại đây lão chỉ điểm vài chiêu.",Hàng ở viện này chỉ bán cho người đã cống hiến đủ.,Tông môn còn đứng được là nhờ trận nhãn kia.
+NPC_MOC_THUSON,Thủ Sơn Đệ Tử (Thanh Mộc Cốc),Người ngoài muốn lên núi thì trình Khách Khanh Lệnh.,"Đệ tử về núi thì cứ đi, màn sáng tự mở.","Kẻ mang sát khí, đứng lại!"
+NPC_MOC_HINHNHAN,Hình Nhân Luyện Công (Thanh Mộc Cốc),(Hình nhân gỗ khẽ rung khi bị đánh),"(Phù văn sáng lên, hiện số sát thương 60 giây)",(Bảng kỷ lục tông treo bên cạnh)
+NPC_MOC_DAODIA,Thủ Đạo Trưởng Lão (Thanh Mộc Cốc),"Đạo không ở sách, đạo ở chỗ con ngồi yên được bao lâu.","Ngồi đi. Mười phút một điểm ngộ, đừng tham.",Tổ sư ngộ ra ở đây. Con cũng sẽ.
+NPC_MOC_TOSU,Từ Đường Lão Bộc (Thanh Mộc Cốc),"Năm linh vị, năm đời chưởng môn. Lão quét bụi cho họ đã sáu mươi năm.","Tổ sư có để lại một câu, chỉ chân truyền mới được nghe.",Đừng chạm vào linh vị thứ năm.
+NPC_MOC_HOSON,Trận Nhãn Linh Thú (Thanh Mộc Cốc),(Linh thú đá mở mắt khi trận nhãn sáng),"(Thứ Tư 21h, đất rung: yêu thú công sơn 20 đợt)",(Vết nứt trên thân đá nhiều hơn tuần trước)
+NPC_MOC_TRUONGLAO,Đại Trưởng Lão (Thanh Mộc Cốc),"Đệ tử dưới Kết Đan, lại đây lão chỉ điểm vài chiêu.",Hàng ở viện này chỉ bán cho người đã cống hiến đủ.,Tông môn còn đứng được là nhờ trận nhãn kia.
+NPC_TRAM_101,Lão Tiều Phu Vương (trạm Ngoại Ô Vương Gia),"Đánh thỏ thì đánh, đừng chặt cây của lão.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_102,Trúc Nương (trạm Hằng Nhạc Hậu Sơn),"Lá trúc đổi thuốc đây, rẻ hơn lên trấn một đoạn đường.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_103,Mù Tiên Sinh (trạm Mê Vụ Lâm),"Sương dày thế này, mắt sáng cũng như lão thôi.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_104,Hắc Phong Tiêu Sư (trạm Hắc Phong Cốc),"Gió ở hẻm này cuốn bay cả xe tiêu, cẩn thận.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_201,Cầu Lão Nhân (trạm Quyết Minh Cốc),"Cầu này lão vá ba mươi năm, đi nhẹ chân.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_202,Thạch Đồng (trạm Thiên Thủy Cương),"Trong hang có hầu đá, ông nó to lắm!","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_203,Sa Mạc Lạc Đà Khách (trạm Đằng Gia Hoang Nguyên),Nước ở đây quý hơn linh thạch.,"Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_204,Thu Cốt Bà (trạm Thi Âm Lĩnh),"Xương khô cũng có ích, đừng vứt.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_301,Độc Y Tán Nhân (trạm Vạn Độc Đầm),"Bị độc thì quay lại đây, đừng cố.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_302,Xà Mẫu Đệ Tử Phản Bội (trạm Thiên Xà Cốc),"Ta từng ở trong tộc rắn kia, giờ thì không.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_303,Nham Thạch Lão Hán (trạm Lưu Hỏa Nguyên),"Đá lửa nóng, lão nóng hơn.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_304,Ngư Ông Long Hồ (trạm Tu Ma Ngoại Hải),Rùa già giữa hồ sống còn lâu hơn tông môn.,"Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_401,Tuyết Sơn Hành Giả (trạm Hàn Băng Nguyên),"Đứng lâu thì lạnh, đánh nhanh thì ấm.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_402,Thủ Mộ Nhân (trạm U Lâm Cổ Mộ),"Đêm nay mộ mở, đừng đứng một mình.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_403,Lôi Sơn Đạo Sĩ (trạm Lôi Minh Sơn),"Sét đánh chỗ cao, khôn thì đứng thấp.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_404,Thiên Trì Tiên Cô (trạm Thiên Trì Cảnh),"Hồ trong, lòng phải trong mới thấy đáy.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_501,Tử Vụ Hồ Ly Nữ (trạm Tử Vụ Sâm Lâm),Đừng hỏi ta là người hay yêu.,"Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_502,Tinh Thạch Thương Nhân (trạm Toái Tinh Hạp),"Mảnh sao vỡ, giá không vỡ.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_503,Viêm Ma Hàng Tướng (trạm Viêm Ma Hỏa Vực),"Ta từng đánh cho Viêm Ma, giờ đánh chúng.","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_601,Thiên Thạch Khổ Tu (trạm Thiên Thạch Hải),Đá rơi từ trời. Trời rơi thì sao?,"Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_602,Hàn Uyên Long Nữ (trạm Cửu U Hàn Uyên),Dưới đáy vực có thứ còn lạnh hơn băng.,"Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_603,Cổ Thần Thủ Vệ Hậu Duệ (trạm Cổ Thần Phế Tích),Tổ tiên ta canh đền này. Ta canh các ngươi.,"Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_701,Vân Du Tán Tiên (trạm Vân Đỉnh Thiên Lộ),"Lên tới đây rồi, còn sợ gì độ cao?","Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_702,Hư Không Lữ Khách (trạm Hư Không Liệt Cốc),Ta đến từ chỗ mà các ngươi gọi là sao.,"Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_TRAM_703,Chiến Trường Thu Thi Nhân (trạm Thái Cổ Chiến Trường),Mỗi thanh kiếm cắm đây là một người không về.,"Thuốc ở đây đắt hơn trên thành một chút, bù công ta khuân lên.","Chết thì về chỗ ta, gần hơn chạy từ thành ra."
+NPC_NGUYETLAO,Nguyệt Lão (Lạc Hà Thành),Chỉ đỏ không buộc người vô tâm.,"Hai người cùng đứng trước lão, cùng gật đầu, thế là thành.","Đặt tiệc ở đây thì bạn bè được kẹo, các con được phúc."
+NPC_KHENUT_201,Khe Nứt Không Gian,(Khe nứt rung lên. Bên kia là gió đen và tiếng gào.),(Chạm vào sẽ bị hút sang Vực Ngoại Chiến Trường.),(Chỉ người từ Trúc Cơ 6 trở lên chịu nổi hắc phong.)
+NPC_VUCNGOAI_002,Sứ Giả Chiến Trường,"Hỏa Phần hay Tuyên Vũ? Chọn một, đừng hối hận trong tuần này.",Du hồn tinh đổi được đồ ở chỗ ta.,"Chủ nhật 8 giờ tối, hai tướng quân ra trận. Đừng vắng mặt."
+NPC_PB_911,Thôn dân chạy nạn,Đằng gia… chúng đốt cả kho thóc của thôn.,Đoàn xe của cậu chủ Đằng Lệ hay đi qua rừng đá phía Đông.,"Ngài nấp kỹ nhé, bọn hộ vệ tinh mắt lắm."
+NPC_PB_912,Cửa Cổ Mộ Thi Âm,(Mùi tử khí bốc ra từ khe đá.),(Có bốn bóng quan tài lờ mờ phía trong.),(Cần ít nhất 2 người để vào.)
+NPC_PB_913,Ma tu canh cửa,Muốn vào ma điện? Để lại máu của ngươi.,"Chưởng môn đang luyện công, đừng làm phiền… à mà phiền cũng được.",Bốn cột huyết trận kia đẹp không? Toàn máu người cả đấy.
+NPC_PB_914,Thanh kiếm gãy biết nói,Nhìn cái gì? Chưa thấy kiếm đẹp trai bao giờ à?,"Thả ta ra! À không, đừng thả, ta tự ra được!",Ngươi mà thắng được ta thì ta… ta theo hầu ngươi. Nói chơi thôi!
+NPC_HOAPHAN_002,Hỏa Phần Sứ,Hỏa Thú lão tổ tỉnh dậy vào 12 giờ trưa và 8 giờ tối.,"Học nhịp núi lửa, đừng đứng trong vòng đỏ.",May mắn thì nhặt được trứng Thú Hỏa Phần.
+NPC_HOAPHAN_008,Hỏa Phần Sứ,Hỏa Thú lão tổ tỉnh dậy vào 12 giờ trưa và 8 giờ tối.,"Học nhịp núi lửa, đừng đứng trong vòng đỏ.",May mắn thì nhặt được trứng Thú Hỏa Phần.
+NPC_COTHAN_304,Lão Quái Nội Hải,"Tiểu tử, dẫn đường cho lão phu. Không đi cũng phải đi.",Trong xác Cổ Thần có thứ lão phu cần. Ngươi chỉ cần… đi trước.,"Đừng sợ, lão phu sẽ ""bảo vệ"" ngươi."
+NPC_GIATOC_002,Gia Tộc Điện Phân Đường,"Trúc Cơ 5 trở lên là lập được gia tộc, cần Gia Tộc Lệnh và 50.000 linh thạch.",Chưa đủ người thì xin vào gia tộc có sẵn.,Gia tộc mạnh thì Thứ Bảy được tranh Chiến Vực.
+NPC_PB_910,Đan Phòng Quản Sự,Lại mất đan! Chắc chắn là tên ký danh đó.,"Hắn trốn ở hậu viện, ngươi đi bắt giúp ta.","Nhớ né bình đan hắn ném, nổ đau lắm."
+NPC_TANHON_802,Tướng hồn Vực Ngoại,Ta đã chết ba trăm năm… vẫn chưa được về.,Thân xác ta chôn ở bờ Tây Tu Ma Hải. Tìm giúp ta.,Du hồn quanh đây là binh lính của ta năm xưa.

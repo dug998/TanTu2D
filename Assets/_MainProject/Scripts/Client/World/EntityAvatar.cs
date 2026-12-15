@@ -5,6 +5,7 @@ using Game.Client.Data;
 using Game.Client.Item;
 using Game.Client.Rig;
 using Game.Client.Skill;
+using Game.Shared.Map;
 using Game.Shared.Model;
 using Game.Shared.Net;
 using Game.Shared.Net.Messages;
@@ -410,7 +411,7 @@ namespace Game.Client.World
         }
 
         /// <summary>Chính mình chạy theo phím; cùng công thức với server (MoveDir × tốc × dt, kẹp biên map).</summary>
-        public void PredictLocal(byte dir, float speed, float dt)
+        public void PredictLocal(byte dir, float speed, float dt, CollisionGrid grid)
         {
             if (IsDead || IsDespawning)
             {
@@ -426,7 +427,8 @@ namespace Game.Client.World
                 next = Vector2.MoveTowards(Position, _serverPos, CorrectionPerSecond * dt * 0.25f);
             }
 
-            SetPosition(next);
+            Vec2 result = MoveCollision.Slide(grid, Position.x, Position.y, next.x - Position.x, next.y - Position.y);
+            SetPosition(new Vector2(result.X, result.Y));
         }
 
         private void Update()
@@ -527,13 +529,15 @@ namespace Game.Client.World
             }
         }
 
+        internal static int SortOrder(float y) => -Mathf.RoundToInt(y * SortingScale);
+
         private void SetPosition(Vector2 pos)
         {
             pos.x = Mathf.Clamp(pos.x, 0f, _mapSize.x);
             pos.y = Mathf.Clamp(pos.y, 0f, _mapSize.y);
             Position = pos;
             transform.localPosition = new Vector3(pos.x, pos.y, 0f);
-            int order = -Mathf.RoundToInt(pos.y * SortingScale);
+            int order = SortOrder(pos.y);
             if (order == _sortingOrder)
             {
                 return;

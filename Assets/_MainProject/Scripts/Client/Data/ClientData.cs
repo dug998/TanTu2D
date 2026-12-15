@@ -14,7 +14,7 @@ namespace Game.Client.Data
     /// Dữ liệu client cần để hiển thị, đọc từ Resources/Data/*.csv (chép từ docs/gdd/data bằng tools/chep_du_lieu_client.py).
     /// Client không quyết định kết quả nên chỉ cần phần hiển thị (file 21 §3.1).
     /// </summary>
-    public static class ClientData
+    public static partial class ClientData
     {
         private static readonly Regex StudioNoteParen = new Regex(@"\s*\(v\d+.*\)", RegexOptions.Compiled);
         private static readonly Regex StudioNoteLine = new Regex(@"^\s*v\d+\b", RegexOptions.Compiled);
@@ -1197,6 +1197,8 @@ namespace Game.Client.Data
             int mapCol = header.IndexOf("map_id");
             int xCol = header.IndexOf("x");
             int yCol = header.IndexOf("y");
+            int facingCol = header.IndexOf("huong");
+            int questCol = header.IndexOf("hien_khi_quest");
             int funcCol = header.IndexOf("chuc_nang");
             int refCol = header.IndexOf("tham_chieu");
             int nameCol = header.IndexOf("_ten");
@@ -1227,6 +1229,8 @@ namespace Game.Client.Data
                     Ten = string.IsNullOrEmpty(npcName) ? npcId : npcName,
                     WorldX = csvX + 0.5f,
                     WorldY = mapSize.y - csvY - 0.5f,
+                    Huong = ReadCell(row, facingCol),
+                    VisibleQuest = ReadCell(row, questCol),
                     ChucNang = ReadCell(row, funcCol),
                     ShopId = ReadCell(row, refCol)
                 };

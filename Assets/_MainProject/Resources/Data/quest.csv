@@ -1,0 +1,79 @@
+quest_id,chuoi,thu_tu,level_yc,quest_truoc,npc_nhan,npc_tra,tu_dong_nhan_tiep,_ten,_mo_ta
+QST_TT_01,TAN_THU,1,0,,,NPC_004,1,Tỉnh giấc,"Tỉnh dậy ở Vương Gia Thôn, nói chuyện với Tiểu Mao"
+QST_TT_02,TAN_THU,2,0,QST_TT_01,,NPC_001,1,Trưởng thôn,Gặp trưởng thôn Lão Lâm
+QST_TT_03,TAN_THU,3,0,QST_TT_02,,,1,Áo vải dép cỏ,Mở túi và mặc 2 món đồ vừa nhận
+QST_TT_04,TAN_THU,4,0,QST_TT_03,,NPC_002,1,Kiếm gỗ,Tới thợ rèn Thiết Ngưu lấy kiếm gỗ (miễn phí lần này)
+QST_TT_05,TAN_THU,5,0,QST_TT_04,,NPC_001,1,Thỏ phá vườn,Hạ 5 Thỏ hoang ở Ngoại Ô Vương Gia
+QST_TT_06,TAN_THU,6,0,QST_TT_05,,NPC_003,1,Cỏ Thỏ Tai,Nhặt 5 Cỏ Thỏ Tai (rơi từ quái ở Ngoại Ô khi đang làm nhiệm vụ)
+QST_TT_07,TAN_THU,7,0,QST_TT_06,NPC_003,,1,Thử thuốc,Bà Tư Dược nhờ thử Hồi Huyết Đan
+QST_TT_08,TAN_THU,8,0,QST_TT_07,,NPC_001,1,Sói quấy thôn,Hạ 8 Sói xám con
+QST_TT_09,TAN_THU,9,0,QST_TT_08,NPC_001,,1,Sứ giả năm tông,Nghe sứ giả 5 tông giới thiệu và chọn 1 phái
+QST_TT_10,TAN_THU,10,0,QST_TT_09,,NPC_001,1,Mảnh gương cổ,Lão Lâm trao Mảnh gương cổ
+QST_TT_11,TAN_THU,11,0,QST_TT_10,,,1,Dẫn khí nhập thể,Ngồi thiền 10 giây cạnh giếng cổ
+QST_TT_12,TAN_THU,12,0,QST_TT_11,,,1,Bước vào tiên đồ,Đột phá vào Ngưng Khí (100%) rồi truyền tống về tông
+QST_MAIN_101,CHINH,1,1,QST_TT_12,NPCR_CHUONGMON,NPCR_CHUONGMON,0,Bái kiến chưởng môn,"Bái kiến chưởng môn, nhận áo đệ tử"
+QST_MAIN_102,CHINH,2,3,QST_MAIN_101,NPCR_CHUONGMON,NPCR_NHIEMVUDUONG,0,Lệnh bài đệ tử,"Nhận lệnh bài, gặp Nhiệm Vụ Đường"
+QST_MAIN_103,CHINH,3,5,QST_MAIN_102,NPCR_TRUYENCONG,NPC_020,0,Thần thông thứ ba,Học thần thông thứ 3 rồi ra Hằng Nhạc Trấn nhận lừa
+QST_MAIN_104,CHINH,4,7,QST_L1_01,NPC_017,NPC_017,0,Linh Huyệt,Lập đội vào bí cảnh Linh Huyệt lần đầu
+QST_MAIN_105,CHINH,5,9,QST_L1_02,NPCR_CHUONGMON,NPCR_DANPHONG,0,Trúc Cơ Đan,"Thu thập nguyên liệu, nhờ Đan Phòng luyện Trúc Cơ Đan"
+QST_MAIN_201,CHINH,6,10,QST_MAIN_105,NPCR_CHUONGMON,NPCR_CHUONGMON,0,Phi kiếm,"Nhận phi kiếm gỗ, bay qua cầu treo Quyết Minh Cốc"
+QST_MAIN_202,CHINH,7,12,QST_L2_00,NPC_016,NPC_016,0,Linh thú đầu tiên,Bắt linh thú đầu tiên bằng Ngự Thú Phù
+QST_MAIN_203,CHINH,63,14,QST_MAIN_302,NPC_018,NPC_018,0,Thông Thiên Tháp,Qua tầng 10 Thông Thiên Tháp
+QST_MAIN_204,CHINH,77,18,QST_L2_07,NPCR_CHUONGMON,NPCR_TANGKINH,0,Tàng Kinh Các,Mang Mảnh gương cổ tới Tàng Kinh Các
+QST_MAIN_301,CHINH,81,19,QST_L2_09,NPCR_CHUONGMON,NPCR_CHUONGMON,0,Khảo hạch Chân Truyền,Đánh bại phân thân của trưởng lão rồi chọn hướng Chân Truyền
+QST_MAIN_302,CHINH,62,14,QST_L2_01,NPC_GIATOC_002,NPC_GIATOC_002,0,Gia tộc,Lập hoặc gia nhập một gia tộc
+QST_MAIN_303,CHINH,84,20,QST_L2_11,NPC_049,NPC_049,0,Lò đan đầu tiên,Luyện viên đan đầu tiên trong động phủ
+QST_MAIN_304,CHINH,86,23,QST_L2_12,NPC_019,NPC_019,0,Boss thế giới,Tham gia boss thế giới lần đầu
+QST_MAIN_305,CHINH,90,27,QST_L2_15,NPCR_CHUONGMON,NPCR_DANPHONG,0,Hóa Anh Đan,Chuẩn bị Hóa Anh Đan
+QST_MAIN_401,CHINH,15,28,QST_MAIN_305,NPC_066,NPC_066,0,Tông chiến,Đăng ký tông chiến
+QST_MAIN_402,CHINH,16,31,QST_MAIN_401,NPC_048,NPC_048,0,Ngũ Hành Huyễn Cảnh,Qua phó bản tổ đội lần đầu
+QST_MAIN_403,CHINH,17,36,QST_MAIN_402,NPCR_CHUONGMON,NPCR_CHUONGMON,0,Bóng người trong gương,"Đêm giông, gương chiếu ra bóng một người lạ"
+QST_MAIN_501,CHINH,18,37,QST_MAIN_403,NPC_061,NPC_061,0,Thiên Đô,Bái kiến triều đình Thiên Đô
+QST_MAIN_502,CHINH,19,39,QST_MAIN_501,NPC_064,NPC_064,0,Chiến Vực,Giữ cứ điểm ở Chiến Vực 5 phút
+QST_MAIN_503,CHINH,20,41,QST_MAIN_502,NPC_065,NPC_065,0,U Minh Quỷ Vực,Vào U Minh Quỷ Vực lần đầu
+QST_MAIN_601,CHINH,21,46,QST_MAIN_503,NPC_044,NPC_044,0,Lỗ khảm thứ ba,Đục lỗ khảm thứ 3
+QST_MAIN_602,CHINH,22,54,QST_MAIN_601,NPCR_CHUONGMON,NPCR_CHUONGMON,0,Chữ Thiên,"Gương nứt thêm một đường, hiện một chữ ""Thiên"" rồi vỡ mất phần sau"
+QST_MAIN_701,CHINH,23,55,QST_MAIN_602,NPC_063,NPC_063,0,Thiên Khiển,Chuẩn bị đón Thiên Khiển
+QST_MAIN_709,CHINH,24,63,QST_MAIN_701,NPC_063,NPC_063,0,Chưa đến lúc,"Gương lơ lửng, nói ""Chưa đến lúc"""
+QST_SECT_KIM_1,NHANH,1,10,QST_MAIN_201,NPC_KIM_DAODIA,NPC_KIM_DAODIA,0,Nhập Kiếm Trủng,Lần đầu được vào Kiếm Trủng khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Kiếm Ý Sơ Ngộ: +3% sát thương thần thông A01; vệt kiếm ý mờ sau mỗi đòn A01
+QST_SECT_KIM_2,NHANH,2,19,QST_SECT_KIM_1,NPC_KIM_TOSU,NPC_KIM_TOSU,0,Bí mật tổ sư,Từ Đường Lão Bộc kể về Phong Vô Trần; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Tổ sư từng chém đôi một đạo Thiên Kiếp rồi mất tích; Kiếm Trủng giữ nửa thanh kiếm gãy còn vết sét chưa tắt
+QST_SECT_KIM_3,NHANH,3,37,QST_SECT_KIM_2,NPC_KIM_TOSU,NPCR_CHUONGMON,0,Di nguyện tổ sư,"Ngộ đạo dưới Kiếm Trủng khi đã mở DAO_YCANH, nhận di nguyện tổ sư. Mở mạch 'trời có thể bị chém' – người chơi Kim được dẫn tới Thiên Khiển sớm nhất (QST_SECT_KIM_3)"
+QST_SECT_THO_1,NHANH,1,10,QST_MAIN_201,NPC_THO_DAODIA,NPC_THO_DAODIA,0,Nhập Trận Đài Cửu Cung,"Lần đầu được vào Trận Đài Cửu Cung khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Trận Văn Sơ Thức: mở được rương cấm chế cấp 1 trong bí cảnh Linh Huyệt (rương phụ, +1 rương mỗi lượt)"
+QST_SECT_THO_2,NHANH,2,19,QST_SECT_THO_1,NPC_THO_TOSU,NPC_THO_TOSU,0,Bí mật tổ sư,Từ Đường Lão Bộc kể về Thạch Kiên; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Tông giữ một góc Địa Mạch Đại Trận phong ấn cả Vân Châu; trong sổ tổ sư ghi: 'không rõ trận phong thứ bên ngoài hay giam thứ bên trong'
+QST_SECT_THO_3,NHANH,3,46,QST_SECT_THO_2,NPC_THO_TOSU,NPCR_CHUONGMON,0,Di nguyện tổ sư,"Ngộ đạo dưới Trận Đài Cửu Cung khi đã mở DAO_CAMCHE, nhận di nguyện tổ sư. Gieo nghi vấn 'thế giới là cái lồng' (GĐ3) – lời giải nằm ở Cấm chế cấp 10"
+QST_SECT_HOA_1,NHANH,1,10,QST_MAIN_201,NPC_HOA_DAODIA,NPC_HOA_DAODIA,0,Nhập Địa Hỏa Lô,Lần đầu được vào Địa Hỏa Lô khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Hỏa Luyện Sơ Pháp: cường hóa vũ khí mức +1 tới +6 giảm 10% phí linh thạch
+QST_SECT_HOA_2,NHANH,2,19,QST_SECT_HOA_1,NPC_HOA_TOSU,NPC_HOA_TOSU,0,Bí mật tổ sư,Từ Đường Lão Bộc kể về Viêm Liệt Tử; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Lõi Địa Hỏa Lô là mảnh giáp trắng rơi từ trời 900 năm trước – cùng chất liệu với giáp Thiên Khiển Sứ Giả
+QST_SECT_HOA_3,NHANH,3,37,QST_SECT_HOA_2,NPC_HOA_TOSU,NPCR_CHUONGMON,0,Di nguyện tổ sư,"Ngộ đạo dưới Địa Hỏa Lô khi đã mở DAO_PHAPBAO, nhận di nguyện tổ sư. Cho người chơi bằng chứng vật chất đầu tiên rằng Thiên Khiển là 'người', không phải thiên tai"
+QST_SECT_THUY_1,NHANH,1,10,QST_MAIN_201,NPC_THUY_DAODIA,NPC_THUY_DAODIA,0,Nhập Băng Kính Hồ,Lần đầu được vào Băng Kính Hồ khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Băng Tâm Sơ Thức: +2 ô bán kính nhặt đồ tự động và thấy cấp của quái tinh anh từ xa 10 ô
+QST_SECT_THUY_2,NHANH,2,19,QST_SECT_THUY_1,NPC_THUY_TOSU,NPC_THUY_TOSU,0,Bí mật tổ sư,Từ Đường Lão Bộc kể về Băng Tâm Tiên Tử; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Mặt Băng Kính Hồ hiện bóng người áo trắng vào đêm giông – cùng bóng trong Mảnh gương cổ (ITM_MANH_GUONG)
+QST_SECT_THUY_3,NHANH,3,37,QST_SECT_THUY_2,NPC_THUY_TOSU,NPCR_CHUONGMON,0,Di nguyện tổ sư,"Ngộ đạo dưới Băng Kính Hồ khi đã mở DAO_THANTHUC, nhận di nguyện tổ sư. Nối trực tiếp mạch Mảnh gương cổ: đệ tử Thủy là người đầu tiên thấy chủ cũ của gương"
+QST_SECT_MOC_1,NHANH,1,10,QST_MAIN_201,NPC_MOC_DAODIA,NPC_MOC_DAODIA,0,Nhập Vạn Mộc Linh Thụ,"Lần đầu được vào Vạn Mộc Linh Thụ khi lên Nội môn; ngồi ngộ đạo để nhận Nhập Môn: Mộc Linh Sơ Hóa: triệu 1 Mộc Khôi 60 giây (HP 20% chủ, khiêu khích quái quanh 3 ô), hồi 5 phút"
+QST_SECT_MOC_2,NHANH,2,19,QST_SECT_MOC_1,NPC_MOC_TOSU,NPC_MOC_TOSU,0,Bí mật tổ sư,Từ Đường Lão Bộc kể về Mộc Linh Bà Bà; tìm trang di cảo trong bãi Kết Đan. Hé lộ: Vạn Mộc Linh Thụ giữ hồn mọi đệ tử đã khuất; chi Độc Tôn từng bị cấm vì muốn luyện những hồn ấy
+QST_SECT_MOC_3,NHANH,3,55,QST_SECT_MOC_2,NPC_MOC_TOSU,NPCR_CHUONGMON,0,Di nguyện tổ sư,"Ngộ đạo dưới Vạn Mộc Linh Thụ khi đã mở DAO_PHANTHAN, nhận di nguyện tổ sư. Đặt câu hỏi đạo đức cho hệ Luyện Hồn (Phiên Đạo hay Độ Đạo) và mở đường Phân Thân"
+QST_DAO_1,NHANH,0,10,QST_MAIN_201,NPCR_TANGKINH,NPCR_TANGKINH,0,Thần thức sơ khai,Mở hệ Thần Thức. Mảnh gương cổ phản ứng với thần thức: trong gương còn một sợi thần thức của chủ cũ
+QST_DAO_2,NHANH,0,19,QST_MAIN_301,NPCR_DANPHONG,NPCR_DANPHONG,0,Bản mệnh phôi,Mở hệ Luyện Hóa Pháp Bảo. Lõi lò Địa Hỏa của Xích Viêm Môn là giáp trời rơi xuống: pháp bảo luyện từ đó 'nhớ' chủ cũ của nó
+QST_DAO_3,NHANH,0,28,QST_MAIN_401,NPCR_TOSU,NPCR_TOSU,0,Hồn phiên,Mở hệ Luyện Hồn. Hồn phách boss thì thầm cùng một câu: 'chúng ta bị thu hoạch' – manh mối đầu tiên về Thiên Khiển
+QST_DAO_4,NHANH,0,37,QST_MAIN_501,NPCR_DAODIA,NPCR_DAODIA,0,Ý cảnh,Mở hệ Ý Cảnh. Kiếm ý của tổ sư Thiên Phong vẫn chém được sét: trời không phải bất khả xâm phạm
+QST_DAO_5,NHANH,0,46,QST_MAIN_601,NPCR_TRUONGLAO,NPCR_TRUONGLAO,0,Trận nhãn,"Mở hệ Cấm Chế & Trận Pháp. Học tới cấm chế cấp 10, người chơi nhận ra bầu trời Vân Châu có vân cấm chế: thế giới là một cái lồng (mở GĐ3)"
+QST_DAO_6,NHANH,0,55,QST_MAIN_701,NPCR_TRUONGLAO,NPCR_TRUONGLAO,0,Thân ngoại hóa thân,Mở hệ Phân Thân. Gương nói 'Chưa đến lúc' – phân thân là thứ duy nhất đi được nửa bước vào Tinh Hải (mở GĐ2)
+QST_TAYDAN,NHANH,0,28,,NPCR_TRUYENCONG,NPCR_TRUYENCONG,0,Tẩy Đan,"Độ lại phẩm Kết Đan một lần: đan cũ tan, vào tâm cảnh độ đợt 4–6 của kiếp Kết Đan"
+QST_L1_01,CHINH,31,6,QST_MAIN_103,NPC_PB_910,NPC_PB_910,1,Đan phòng mất trộm,Quản sự đan phòng nhờ bắt sư huynh ký danh trộm đan ở hậu viện (truyện ch.1–71: đệ tử ký danh bị chèn ép)
+QST_L1_02,CHINH,41,9,QST_MAIN_104,NPCR_CHUONGMON,NPCR_CHUONGMON,1,Trận danh dự,Đệ tử Huyền Đạo Tông tới ép tông nhỏ sáp nhập; đấu 1:1 giữ danh dự ở sân đá Hắc Phong Cốc (truyện ch.58–68)
+QST_L2_01,CHINH,61,13,QST_MAIN_202,NPC_TRAM_202,NPC_TRAM_202,1,Tin dữ trên đường Thiên Thủy,"Trên đường tới Thiên Thủy Thành, nghe tin Hằng Nhạc bị Huyền Đạo Tông thôn tính; dọn khỉ đá chặn đường (ch.73)"
+QST_L2_02,CHINH,71,15,QST_MAIN_203,NPC_TRAM_203,NPC_PB_911,1,Đằng gia,Tới Đằng Gia Hoang Nguyên; gặp thôn dân Vương gia chạy nạn kể Đằng gia ức hiếp (ch.78)
+QST_L2_03,CHINH,72,15,QST_L2_02,NPC_PB_911,NPC_PB_911,1,Phục kích,"Nấp trong rừng đá chờ đoàn xe Đằng Lệ, ra tay trước (ch.103)"
+QST_L2_04,CHINH,73,16,QST_L2_03,NPC_PB_911,NPCR_CHUONGMON,1,Huyết thù,"Đằng Hóa Nguyên trả thù, Vương gia thôn gặp nạn; người chơi bị truy, phải rời Triệu Quốc (ch.103–104)"
+QST_L2_05,CHINH,74,16,QST_L2_04,NPCR_CHUONGMON,NPC_KHENUT_201,1,Thoát Quyết Minh,"Chạy qua hẻm Quyết Minh Cốc dưới bóng lão tổ truy sát, tới khe nứt không gian (B207)"
+QST_L2_06,CHINH,75,16,QST_L2_05,NPC_KHENUT_201,NPC_TANHON_802,1,Vực Ngoại Chiến Trường,"Rơi vào Vực Ngoại; chọn phe Hỏa Phần hoặc Tuyên Vũ; diệt du hồn; gặp tướng hồn (ch.118, tàn hồn 2)"
+QST_L2_07,CHINH,76,17,QST_L2_06,NPC_TRAM_204,NPC_TRAM_204,1,Thi Âm cổ mộ,"Thu Cốt Bà chỉ đường vào cổ mộ Thi Âm Tông; đốt quan tài, hạ thi vương (ch.92–94)"
+QST_L2_08,CHINH,78,18,QST_MAIN_204,NPC_HOAPHAN_002,NPC_HOAPHAN_002,1,Hỏa Phần Hỏa Sơn,"Theo sứ Hỏa Phần tới núi lửa, cùng cả server đánh Hỏa Thú lão tổ (ch.127–133)"
+QST_L2_09,CHINH,79,18,QST_L2_08,NPCR_CHUONGMON,NPCR_CHUONGMON,1,Tỏa Quốc,Đằng Hóa Nguyên dựng Tỏa Quốc Đại Trận khóa cả vùng; phải kết Đan để đủ sức qua truyền tống cổ (ch.137–140)
+QST_L2_10,CHINH,82,19,QST_MAIN_301,NPCR_CHUONGMON,NPC_COTRAN_008,1,Bờ Tu Ma Hải,"Qua đèo Lạc Hà tới thành ven biển, nhận tin Tu Ma Hải đang loạn (ch.140–141)"
+QST_L2_11,CHINH,83,20,QST_L2_10,NPC_TRAM_301,NPC_PB_913,1,Đấu Tà Phái,Độc Y Tán Nhân nhờ diệt chưởng môn Đấu Tà Phái hút máu tu sĩ qua đường (ch.141)
+QST_L2_12,CHINH,85,23,QST_MAIN_303,NPC_TRAM_302,NPC_PB_914,1,Kiếm linh lắm mồm,"Thanh kiếm gãy ở Thiên Xà Cốc biết nói; hạ rồi thu phục kiếm linh làm khí linh (kiểu Hứa Lập Quốc, ~ch.160 ⚠)"
+QST_L2_13,CHINH,87,24,QST_MAIN_304,NPC_TRAM_304,NPC_TRAM_304,1,Vạn Ma truy sát lệnh,Ra Tu Ma Ngoại Hải (vùng PK tự do); nghe về lệnh truy sát trăm ngày; dọn thủy quái quanh bến (ch.151)
+QST_L2_14,CHINH,88,25,QST_L2_13,NPC_TRAM_304,NPC_COTHAN_304,1,Cổ Thần Chi Địa,Lão quái Nội Hải ép người chơi dẫn đường vào xác Cổ Thần; qua tầng Thổ Hành (ch.168–172)
+QST_L2_15,CHINH,89,26,QST_L2_14,NPC_COTHAN_304,NPC_COTHAN_304,1,Cấm Chế Sơn,"Phá mê cung cấm chế, nhận Cấm Chế Tàn Thiên (ch.178–179). Lão quái nhìn người chơi bằng ánh mắt lạ…"
+QST_TH_2,NHANH,1,19,QST_L2_06,NPC_TANHON_802,NPC_TANHON_802,0,Thân xác tướng hồn,Tướng hồn Vực Ngoại nhờ tìm thân xác chôn ở bờ Tu Ma Hải (tan_hon_loi THL_13)
+QST_L2_00,CHINH,60,11,QST_MAIN_201,NPCR_TRUYENCONG,NPCR_TRUYENCONG,1,Đạo tâm,"Truyền Công trưởng lão hỏi: thuận trời mà đi, hay nghịch thiên cầu đạo? Chọn Thuận Tu hoặc Nghịch Tu (đổi được 1 lần)"
+QST_NGHICH_1,NHANH,1,12,QST_L2_00,NPCR_TRUYENCONG,NPCR_TRUYENCONG,0,Đoạt Cơ,"Chỉ Nghịch Tu: lấy Trúc Cơ của thú hoang làm thuốc dẫn, cảm ngộ con đường nghịch thiên (truyện ch.81–85, Q34)"

@@ -4,6 +4,7 @@ using Game.Client.Combat;
 using Game.Client.Data;
 using Game.Client.Input;
 using Game.Client.Item;
+using Game.Client.Map;
 using Game.Client.Net;
 using Game.Client.Rig;
 using Game.Client.Session;
@@ -49,14 +50,14 @@ namespace Game.Client.World
         private const string OpNpcSellOk = Op.NpcSell + Op.OkSuffix;
         private const string OpLootPickOk = Op.LootPick + Op.OkSuffix;
 
-        private static readonly Color GroundColor = new Color(0.42f, 0.56f, 0.31f);
         private static readonly Color EnhanceFailTextColor = new Color(0.75f, 0.76f, 0.80f, 1f);
 
         private readonly Dictionary<long, EntityAvatar> _entities = new Dictionary<long, EntityAvatar>();
         private Transform _entityRoot;
         private GameSession _session;
         private NetClient _net;
-        private SpriteRenderer _ground;
+        private byte _enterLevel;
+        public MapView MapView { get; private set; }
         private EntityAvatar _self;
         private AttackInput _attackInput;
         private SkillInput _skillInput;
@@ -109,13 +110,8 @@ namespace Game.Client.World
             _entityRoot = new GameObject("ThucThe").transform;
             _entityRoot.SetParent(transform, false);
 
-            _ground = new GameObject("NenMapTam").AddComponent<SpriteRenderer>();
-            _ground.transform.SetParent(transform, false);
-            _ground.sprite = PlaceholderSprites.Tile;
-            _ground.drawMode = SpriteDrawMode.Tiled;
-            _ground.color = GroundColor;
-            _ground.sortingOrder = short.MinValue;
-            _ground.gameObject.SetActive(false);
+            MapView = new GameObject("BanDo").AddComponent<MapView>();
+            MapView.transform.SetParent(transform, false);
 
             var combatGo = new GameObject("ChienDau");
             combatGo.transform.SetParent(transform, false);
@@ -191,7 +187,7 @@ namespace Game.Client.World
                 NetClient.Instance.Request(Op.MoveInput, new MoveInputReq { Dir = dir }, null);
             }
 
-            _self.PredictLocal(dir, _selfSpeed, Time.deltaTime);
+            _self.PredictLocal(dir, _selfSpeed, Time.deltaTime, MapView.Grid);
             bool inputBlocked = _typingGm || Kiep.Active;
             _attackInput.Tick(_self, _entities);
             _skillInput.Tick(_self, _entities, inputBlocked);
@@ -213,10 +209,11 @@ namespace Game.Client.World
             float halfH = _camera.orthographicSize;
             float halfW = halfH * _camera.aspect;
             Vector2 p = _self.Position;
-            float x = _mapSize.x > halfW * 2f ? Mathf.Clamp(p.x, halfW, _mapSize.x - halfW) : _mapSize.x / 2f;
-            float y = _mapSize.y > halfH * 2f ? Mathf.Clamp(p.y, halfH, _mapSize.y - halfH) : _mapSize.y / 2f;
             Vector2 shake = _combatFeedback != null ? _combatFeedback.EvaluateShakeOffset(Time.deltaTime) : Vector2.zero;
-            _camera.transform.position = new Vector3(x + shake.x, y + shake.y, -10f);
+            float x = _mapSize.x > halfW * 2f ? Mathf.Clamp(p.x + shake.x, halfW, _mapSize.x - halfW) : _mapSize.x / 2f;
+            float y = _mapSize.y > halfH * 2f ? Mathf.Clamp(p.y + shake.y, halfH, _mapSize.y - halfH) : _mapSize.y / 2f;
+            _camera.transform.position = new Vector3(x, y, -10f);
+            MapView.Tick(_camera, p, Cultivation?.Level ?? _enterLevel, Time.deltaTime);
         }
 
         /// <summary>Gửi yêu cầu hồi sinh về điểm hồi sinh khi nhân vật chính đang tử vong.</summary>
@@ -350,6 +347,7 @@ namespace Game.Client.World
             _mpPotionReadyAt = 0f;
             _mpPotionCdTotal = 0f;
             _selfSpeed = enter.Player.SpeedTilesPerSec;
+            _enterLevel = enter.Player.Level;
             var selfView = new EntityView { Id = enter.Player.Id, Kind = EntityKind.Player, Name = enter.Player.Name, X = enter.Map.X, Y = enter.Map.Y, Dir = MoveDir.Stop };
             LoadMap(enter.Map.MapId);
             _self = EntityAvatar.Create(_entityRoot, selfView, true, _mapSize);
@@ -409,8 +407,7 @@ namespace Game.Client.World
             MapId = mapId;
             Vector2Int size = ClientData.MapSize(mapId);
             _mapSize = size;
-            _ground.size = new Vector2(size.x, size.y);
-            _ground.gameObject.SetActive(true);
+            MapView.Load(mapId);
         }
 
         private void OnPacket(PacketHeader header, ByteBuffer body)

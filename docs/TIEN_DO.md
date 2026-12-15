@@ -3,14 +3,14 @@
 > Người nhận: đọc file này sau `CLAUDE.md`. Làm tiếp đúng mục 4, không hỏi khách hàng.
 
 ## 1. Thời điểm và phiên bản
-- Cập nhật 15/12/2026 sau khi kiểm thử server M4-G4.
+- Cập nhật 15/12/2026 sau khi hoàn thành mã client M4-G5 và kiểm tra ngoại tuyến.
 - Bàn giao lúc 14/12/2026 23:26 (UTC+7)
 - Bản tài liệu đang dùng: v12.0 – 13/12/2026 19:00 (Q108)
 - Quyết định mới nhất đã áp dụng: Q108 (+ tự quyết trong `docs/TU_QUYET.md`)
 - Unity 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
 
 ## 2. Mốc
-- M0, A0 xong. M1–M3 đã thử hai client, có clip D4, D2, D7. Còn kiểm tra đủ A6 và A7 trước khi chốt toàn bộ checklist. M4-G1 đến G4 xong phía server. Server đã nạp 12 bố cục.
+- M0, A0 xong. M1–M3 đã thử hai client, có clip D4, D2, D7. Còn kiểm tra đủ A6 và A7 trước khi chốt toàn bộ checklist. M4-G1 đến G4 xong phía server. Server đã nạp 12 bố cục. G5 đã có mã và ảnh xem trước, chờ thử Unity.
 - Tiêu chí M1 (`NHIEM_VU_LOP1.md`): A1–A5, A8, A9 đã có trong game; D4 (độ kiếp Trúc Cơ) đã qua 6 đợt trên Windows, có clip.
 - Checklist `CAM_GIAC_LOP1.md` đã qua khi thử Play Mode (13/12):
   - A1: vung tay trễ 0,2 ms.
@@ -31,7 +31,8 @@
 - Bốn clip 1280×720, 15 fps, không tiếng tại docs/video/20261214_*.mp4. D4, D2, D7 và góc nhìn An. Bản thử riêng dùng hai tài khoản trên DB tạm, điều khiển qua GameSession và NetClient.
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
-1. M4-G5 theo tools/de_bai/m4_g5_client_ve_map.md. Đọc Client/World/WorldView.cs, EntityAvatar.cs, PlaceholderSprites.cs và Client/Data/ClientData.cs. Vẽ bản đồ nhiều tầng, trang trí và NPC, nối MoveCollision.Slide vào dự đoán di chuyển. Dùng tài nguyên tạm theo đề. Không sửa scene, prefab hoặc .meta bằng tay.
+1. M4-G6 phía client. Nối hội thoại, nhận/trả nhiệm vụ và danh sách tiến độ vào gói G3. Dùng WorldView.MapView.Npcs, FindNearest, SetNpcVisible và SetQuestMark. Chưa có đề G6 riêng trong tools/de_bai, đối chiếu docs/gdd/GOI_LOP1/NHIEM_VU_LOP1.md, tài liệu 07 và các gói NPC/Quest của Shared. Giữ server quyết định thưởng và điều kiện.
+   - Kiểm tay G5 khi chạy được Unity theo §10. Theo đề G5, Claude thực hiện lượt /tp qua 12 map. Kiểm che khuất, nhãn, va chạm, camera, sương, nước và Profiler khi đổi map. Xem docs/map_anh/README.md. M3 còn 6 map có ít hơn 3 LANDMARK cao ≥ 3 ô. Chưa xác nhận M5 và M9 trong game.
 2. Khi kiểm lại trải nghiệm, so sánh hình 6 chiêu mỗi phái (A6) và quay đồ phẩm cao rơi có cột sáng (A7). Phiên này đã thử chiêu mẫu Kiếm Tông và đồ thường rơi.
 
 ### Cách thử lại M1–M3
@@ -46,7 +47,7 @@
 5. Ảnh bộ áo (không chặn): khách hàng gửi `docs/gdd/gemini/lop1/1_nhan_vat/lan_01.md` cho Gemini, đính kèm `ref/khuon/khuon_nv_bo_phan.png` và `docs/gdd/mau_chuan/phong_cach_kim.png`. Ảnh về thì chạy "Cập nhật asset", rồi `python tools/cat_bo_phan.py <ảnh> --khuon tools/khuon_nv.json`.
 
 ## 5. Việc dở dang
-- Đã hoàn thành lượt kiểm tra hai client. Còn M4-G5 và giao diện nhiệm vụ, cảnh báo chiêu, hiển thị boss. Chưa kiểm tra hình ảnh và nhịp né chiêu M4 bằng Unity.
+- Đã hoàn thành lượt kiểm tra hai client. Còn kiểm tay M4-G5 và giao diện nhiệm vụ, cảnh báo chiêu, hiển thị boss. Chưa kiểm tra hình ảnh và nhịp né chiêu M4 bằng Unity.
 - Phần làm tạm, sẽ thay ở mốc sau:
   - Màn đăng nhập, nút hồi sinh, ô GM đang là IMGUI; thay ở M5.
   - Quái đang mượn rig người tô nâu đỏ; đổi khi có khuôn và tờ bộ phận quái.
@@ -61,6 +62,7 @@
 
 ## 7. Kết quả test lúc bàn giao
 - Unit test server: **251/251** (`D:\dotnet8\dotnet.exe test server/Game.Tests`).
+- M4-G5 biên dịch Client + Shared bằng Roslyn với DLL Unity của bản Windows, không mở Unity. 12 map, 24.688 ô khớp trục va chạm, 1.844 vật thể, 67 NPC hiện sẵn và 21 đầu cổng. Xem 36 ảnh tĩnh trong docs/map_anh. M1–M2 có vách, bóng, lưới. M3 còn thiếu chiều cao ở một số map. M4 đủ 4 biến thể, chưa thử mờ. M5 cần duyệt đường. M6 đã đọc chủ đề, chưa thử hạt. M7 có BIMAT ở 5 map bãi. M8 có 0/17 tâm bãi trên đường chính, chưa đo quái di chuyển. M9 cần thử cuộn camera.
 - M4-G4 thử 2 client TCP và MySQL riêng với cấp, vị trí, nhiệm vụ và sát thương dựng sẵn. Đã kiểm tra GM, cảnh báo trước 30 giây, chia thưởng, phó bản riêng, khiên pha 2, trở về sau 10 giây và đọc lại 2 nhiệm vụ XONG. Trích log docs/video/20261215_M4_G4_TCP.txt.
 - M4-G3 dùng 2 client TCP với MySQL riêng. Lượt đầu giữ TT_05 ở mức 1/5. Lượt mở rộng dùng sự kiện thử, dịch chuyển, cấp nguyên liệu và cấp nhân vật, rút ngắn thiền. Đọc lại được 15 nhiệm vụ đã trả và MNT_001 đang cưỡi. Xem docs/video/20261215_M4_G3_TCP.txt. Chưa đo 3 phút đầu hoặc chơi hết 26 nhiệm vụ bằng Unity.
 - Build server 0 lỗi, 0 cảnh báo. Hai client TCP và MySQL riêng qua cổng MAP_001 → MAP_101, NPC_010 → MAP_102, nhận 3 tinh anh và thông báo Hầu Vương Trúc Lâm, vào hai MAP_910 riêng rồi về MAP_002. Log ở docs/video/20261215_M4_G2_TCP.txt. Cân bằng map đạt, sinh 12/12 qua K1–K8.

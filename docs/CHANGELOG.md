@@ -1,6 +1,8 @@
 # CHANGELOG
 
 ## 15/12/2026
+- M4-G5 thay nền tạm bằng Tilemap nhiều tầng, vách, bóng, nước, trang trí, sương và hạt nền. Đọc 12 bố cục và dùng chung MoveCollision.Slide khi dự đoán di chuyển. Giữ nền phẳng cho map chưa có bố cục.
+- Thêm cổng theo cấp, NPC và API hiển thị dấu nhiệm vụ. Đồng bộ thêm 10 CSV sang client. Có 36 ảnh xem trước từ mã vẽ, chưa chạy Unity.
 - M4-G4 tích hợp chiêu quái theo mob_skill. Chốt vùng khi cảnh báo, xét vị trí lúc nổ. Thêm ngắt uống đan, khiên hấp thụ sát thương, lướt có va chạm, chuyển pha, cuồng nộ và đặt lại trận.
 - B101 giữ đan khi thua và trả lại khi thắng. B102 báo trước 30 giây, chia thưởng từ 0,5% sát thương. B103 đấu riêng, giới hạn 8 ô, thua còn 1 HP. B101 và B103 nối tiến độ nhiệm vụ và trả người chơi về sau 10 giây.
 - Thêm 4 gói sự kiện, GM /boss và /mobskill. Gemini đề xuất 6 tình huống biên. Thêm 16 ca kiểm thử, tổng 251/251. Kiểm tra 2 client TCP trên MySQL riêng, chưa thử hình ảnh Unity.

@@ -10,6 +10,8 @@ namespace Game.Client.Data
         public string Ten;
         public float WorldX;
         public float WorldY;
+        public string Huong;
+        public string VisibleQuest;
         public string ChucNang;
         public string ShopId;
 

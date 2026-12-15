@@ -1,0 +1,63 @@
+using Game.Client.Data;
+using Game.Client.Map;
+using UnityEngine;
+
+namespace Game.Client.World
+{
+    public sealed class NpcView : MonoBehaviour
+    {
+        private Transform _body;
+        private TextMesh _mark;
+        public ClientNpcRow Row { get; private set; }
+        public Vector2 Position => new Vector2(Row.WorldX, Row.WorldY);
+
+        internal void Init(ClientNpcRow row, MapSprites sprites)
+        {
+            Row = row;
+            transform.localPosition = Position;
+            var body = new GameObject("Than").AddComponent<SpriteRenderer>();
+            _body = body.transform;
+            _body.SetParent(transform, false);
+            body.sprite = sprites.Person(row.HasFunction("SHOP"));
+            body.flipX = row.Huong == "TRAI";
+            body.sortingOrder = EntityAvatar.SortOrder(row.WorldY);
+            MapView.Label(transform, row.Ten, Vector2.up * 2f, 0.057f, MapPixels.Rgb(0xFFF2B3));
+            MapView.Label(transform, Caption(row.ChucNang), Vector2.up * 1.7f, 0.045f, MapPixels.Rgb(0xD8DEE6));
+            _mark = MapView.Label(transform, "", Vector2.up * 2.4f, 0.09f, Color.white);
+            gameObject.SetActive(string.IsNullOrEmpty(row.VisibleQuest));
+        }
+
+        private static string Caption(string functions)
+        {
+            string[] list = functions.Split(';');
+            for (int i = 0; i < list.Length; i++)
+            {
+                list[i] = list[i].Trim() switch
+                {
+                    "SHOP" => "Cửa hàng", "QUEST" => "Nhiệm vụ", "TELEPORT" => "Truyền tống",
+                    "SECT_GUIDE" => "Dẫn đường", "SECT_SELECT" => "Chọn phái", "TUTORIAL" => "Hướng dẫn",
+                    "STORAGE" => "Kho đồ", "UPGRADE" => "Cường hóa", "ALCHEMY" => "Luyện đan",
+                    "GUILD" => "Bang hội", "ARENA" => "Đấu trường", "DUNGEON_ENTRY" => "Phó bản",
+                    "BOUNTY" => "Treo thưởng", "MARKET" => "Chợ", "AUCTION" => "Đấu giá",
+                    "PARTY_FINDER" => "Tìm đội", "RANKING" => "Xếp hạng", "EVENT" => "Sự kiện",
+                    "FERRY" => "Đò", "RESPAWN_POINT" => "Hồi sinh", "STATE" => "Quốc gia",
+                    "SECT_WAR" => "Tông chiến", "WARZONE_ENTRY" => "Chiến trường",
+                    "TOWER_ENTRY" => "Tháp", "ANCIENT_ARRAY" => "Cổ trận", "VIP_MAP_ENTRY" => "Khu VIP",
+                    _ => "Trò chuyện"
+                };
+            }
+            return string.Join(" · ", list);
+        }
+
+        internal void SetMark(byte mark)
+        {
+            _mark.text = mark == 1 ? "!" : mark == 2 || mark == 3 ? "?" : "";
+            _mark.color = mark == 3 ? MapPixels.Rgb(0x9A948A) : MapPixels.Rgb(0xE8C547);
+        }
+
+        private void Update()
+        {
+            _body.localScale = new Vector3(1, 1 + 0.02f * Mathf.Sin(Time.time * 2 + Row.WorldX), 1);
+        }
+    }
+}

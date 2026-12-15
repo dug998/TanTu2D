@@ -1,0 +1,55 @@
+mob_id,map_id,level,he,ai_profile,hp,cong,thu,tu_vi,lt_tb,da_cap,ky_nang,kich_thuoc_bp,_ten,_ngoai_hinh
+MOB_001,MAP_101,0,NONE,AI_CAN_BD,196,1,10,1,1,1,,10000,Thỏ hoang,"Thỏ nâu tai dài, nhảy lóc cóc"
+MOB_002,MAP_101,0,NONE,AI_CAN_CD,196,1,10,1,1,1,,10000,Sói xám con,"Sói nhỏ lông xám, đuôi cụp"
+MOB_003,MAP_102,2,MOC,AI_CAN_CD,323,2,16,3,1,1,,10000,Linh Hầu,Khỉ lông vàng cầm cành trúc
+MOB_004,MAP_102,2,MOC,AI_CAN_BD,323,2,16,3,1,1,,10000,Thanh Xà,Rắn xanh lá dài khoảng 1 ô
+MOB_005,MAP_103,5,MOC,AI_CAN_BD,554,4,28,3,1,1,,10000,Mộc Tinh,"Gốc cây nhỏ biết đi, mắt vàng"
+MOB_006,MAP_103,5,KIM,AI_BAY_CAN_CD,554,4,28,3,1,1,,10000,Vụ Phong,"Ong độc to bằng nắm tay, cánh mờ sương"
+MOB_007,MAP_104,8,KIM,AI_CAN_CD,832,6,43,4,1,1,,10000,Phong Lang,"Sói đen mắt xanh, lông bay như gió"
+MOB_008,MAP_104,8,THO,AI_CAN_BD,832,6,43,4,1,1,,10000,Thạch Quỷ,"Quỷ đá thấp lùn, tay to"
+MOB_009,MAP_201,11,THUY,AI_XA_CD,1156,9,61,9,1,2,,10000,U Hồn,Hồn ma trắng mờ trôi lơ lửng
+MOB_010,MAP_201,11,KIM,AI_BAY_CAN_CD,1156,9,61,9,1,2,,10000,Cốt Ưng,Chim ưng xương trắng
+MOB_011,MAP_202,13,THO,AI_CAN_BD,1398,12,74,9,1,2,,10000,Thanh Thạch Hầu,Khỉ đá xanh lớn
+MOB_012,MAP_202,14,THO,AI_CAN_CD,1526,13,81,10,1,2,,10000,Nham Thử,"Chuột đá to như chó, răng sắc"
+MOB_013,MAP_203,15,HOA,AI_CAN_BD,1659,14,88,10,1,2,,10000,Huyết Nha Ngưu,"Trâu đỏ sừng cong, mắt đỏ"
+MOB_014,MAP_203,16,HOA,AI_CAN_CD,1797,15,96,10,1,2,,10000,Sa Mạc Yêu,"Bọ cạp cát lớn, đuôi phát sáng đỏ"
+MOB_015,MAP_204,17,KIM,AI_CAN_CD,1940,17,104,11,1,2,,10000,Khô Lâu Binh,Bộ xương cầm giáo gỉ
+MOB_016,MAP_204,18,THUY,AI_BAY_CAN_CD,2087,18,112,11,1,2,,10000,Thi Nha,"Quạ đen to, mắt đỏ, bay thấp"
+MOB_017,MAP_301,20,THUY,AI_CAN_BD,2396,23,130,22,2,3,,10000,Độc Giải,Cua độc tím mai gai
+MOB_018,MAP_301,21,MOC,AI_CAN_CD,2558,25,139,22,2,3,,10000,Yêu Xà,Rắn hai đầu xanh tím
+MOB_019,MAP_302,22,THUY,AI_CAN_CD,2724,27,148,23,2,3,,10000,Xà Nhân,Người nửa rắn cầm đinh ba
+MOB_020,MAP_302,23,THO,AI_CAN_BD,2895,29,158,24,2,3,,10000,Thạch Mãng,Trăn đá to cuộn tròn
+MOB_021,MAP_303,24,HOA,AI_BAY_XA_CD,3070,31,168,25,2,3,,10000,Hỏa Linh,"Đốm lửa có mặt, bay lượn"
+MOB_022,MAP_303,25,HOA,AI_CAN_BD,3250,33,178,26,2,3,,10000,Nham Tương Thú,"Thú dung nham bốn chân, lưng nứt sáng"
+MOB_023,MAP_304,26,THUY,AI_CAN_CD,3434,35,189,27,2,3,,10000,Thủy Quái,Quái cá đứng hai chân cầm giáo
+MOB_024,MAP_304,27,THUY,AI_CAN_BD,3623,37,200,28,2,3,,10000,Long Quy,Rùa lớn mai có vằn rồng
+MOB_025,MAP_401,29,THUY,AI_CAN_CD,4013,51,223,58,6,5,,10000,Tuyết Lang,"Sói trắng to, hơi lạnh tỏa ra"
+MOB_026,MAP_401,30,THUY,AI_CAN_BD,4215,54,235,60,6,5,,10000,Băng Tinh Nhân,"Người băng tinh thể, tay như lưỡi đao"
+MOB_027,MAP_402,31,THO,AI_CAN_BD,4421,57,247,62,6,5,,10000,Cổ Mộ Thi,Xác ướp quấn vải vàng ố
+MOB_028,MAP_402,32,MOC,AI_XA_CD,4631,61,259,64,6,5,,10000,U Linh Hồ,"Cáo ma xanh lam, đuôi mờ"
+MOB_029,MAP_403,33,KIM,AI_BAY_CAN_CD,4846,64,272,67,6,5,,10000,Lôi Ưng,"Chim ưng lông bạc, tia sét quanh cánh"
+MOB_030,MAP_403,34,KIM,AI_CAN_BD,5065,67,285,69,6,5,,10000,Lôi Thú,Thú bốn chân có sừng phóng điện
+MOB_031,MAP_404,35,KIM,AI_BAY_CAN_CD,5288,71,298,71,6,5,,10000,Vân Hạc,"Hạc trắng to, mỏ dài"
+MOB_032,MAP_404,36,THUY,AI_CAN_BD,5515,74,312,73,6,5,,10000,Thiên Trì Ngư Yêu,"Cá chép yêu đứng hai chân, vảy vàng"
+MOB_033,MAP_501,38,MOC,AI_XA_CD,5981,97,340,144,13,6,,10000,Tử Vụ Hồ Ly,Hồ ly tím ba đuôi
+MOB_034,MAP_501,39,MOC,AI_CAN_BD,6220,102,355,150,13,6,,10000,Huỳnh Quang Thụ Yêu,"Cây yêu phát sáng tím, rễ quất"
+MOB_035,MAP_502,41,THO,AI_CAN_BD,6710,112,385,161,13,6,,10000,Tinh Thể Ma Tượng,Tượng đá gắn tinh thể tím
+MOB_036,MAP_502,42,KIM,AI_BAY_CAN_CD,6962,117,400,167,13,6,,10000,Toái Tinh Bức,"Dơi tinh thể, cánh lấp lánh"
+MOB_037,MAP_503,44,HOA,AI_CAN_BD,7476,127,432,178,13,6,,10000,Viêm Ma,"Quỷ lửa sừng cong, cầm chùy"
+MOB_038,MAP_503,45,HOA,AI_BAY_XA_CD,7738,133,448,183,13,6,,10000,Hỏa Phượng Non,Chim lửa nhỏ đuôi dài
+MOB_039,MAP_601,47,THO,AI_CAN_BD,8275,167,482,361,33,8,,10000,Thiên Thạch Cự Nhân,"Người khổng lồ đá đen, mắt sao"
+MOB_040,MAP_601,48,THO,AI_CAN_CD,8549,174,499,375,33,8,,10000,Hắc Sa Trùng,Sâu cát đen khổng lồ chui lên từ đất
+MOB_041,MAP_602,50,THUY,AI_CAN_CD,9109,188,535,403,33,8,,10000,Hàn Uyên Ma Long Non,Rồng băng nhỏ không cánh
+MOB_042,MAP_602,51,THUY,AI_XA_BD,9394,196,553,417,33,8,,10000,Cửu U Băng Hồn,Hồn băng cầm đèn lồng xanh
+MOB_043,MAP_603,53,KIM,AI_CAN_BD,9975,211,590,444,33,8,,10000,Cổ Thần Vệ,"Tượng hộ vệ đền cổ, cầm kích"
+MOB_044,MAP_603,54,HOA,AI_XA_CD,10272,219,609,458,33,8,,10000,Phế Tích Ma Linh,Linh hồn quỷ bám vào tượng vỡ
+MOB_045,MAP_701,56,KIM,AI_BAY_CAN_CD,10874,298,648,867,78,10,,10000,Vân Đỉnh Kim Bằng,Chim bằng vàng sải cánh rộng
+MOB_046,MAP_701,57,KIM,AI_CAN_BD,11181,308,668,900,78,10,,10000,Thiên Lộ Thủ Vệ,Kỵ sĩ giáp mây cầm thương
+MOB_047,MAP_702,59,THUY,AI_XA_CD,11805,330,709,967,78,10,,10000,Hư Không Ảnh Ma,"Bóng đen hình người, mắt sao"
+MOB_048,MAP_702,60,THO,AI_CAN_BD,12122,342,730,1000,78,10,,10000,Liệt Cốc Cự Thú,Thú khổng lồ lưng nứt lộ sao trời
+MOB_049,MAP_703,62,KIM,AI_CAN_CD,12767,365,772,1067,78,10,,10000,Thái Cổ Chiến Hồn,"Hồn chiến binh cổ, giáp rách, kiếm gãy"
+MOB_050,MAP_703,63,HOA,AI_CAN_BD,13094,377,794,1100,78,10,,10000,Cự Cốt Ma,Bộ xương khổng lồ bò bốn chân
+MOB_DUHON,MAP_802,17,THUY,AI_XA_CD,1940,17,104,13,1,2,,10000,Du Hồn,"Hồn ma tím mờ có đuôi khói, mắt trắng (biến thể đổi màu U Hồn MOB_009)"
+MOB_HACPHONG,MAP_802,18,KIM,AI_BAY_CAN_CD,2087,18,112,13,1,2,,10000,Hắc Phong Linh,"Xoáy gió đen có lõi sáng tím, bay thấp (khuôn KHUON_KHOI)"
+MOB_V01_A,MAP_V01,14,THO,AI_CAN_CD,1526,13,81,10,1,2,,10000,Quỷ Thôn Dân,"Dân làng quỷ hóa, da xám, mắt lửa xanh (KHUON_NV, đồ rách)"
+MOB_V01_B,MAP_V01,14,MOC,AI_CAN_BD,1526,13,81,10,1,2,,10000,Quỷ Khuyển,"Chó làng quỷ hóa, lông xơ, mắt xanh (KHUON_4_CHAN)"
