@@ -7,6 +7,7 @@ namespace Game.Shared.Net
         Toast = 1,
         Popup = 2,
         HeThong = 3,
-        TheGioi = 4
+        TheGioi = 4,
+        TanHon = 5
     }
 }

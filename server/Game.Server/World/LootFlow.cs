@@ -173,6 +173,47 @@ namespace Game.Server.World
             ServerLog.Info(Tag, $"{mob.Def.Id} ở {map.Def.Id} rơi {spawned.Count} món cho {killer.Name} (#{killer.Id})");
         }
 
+        // Bãi đá phía tây chân cầu, tọa độ CSV của bố cục MAP_001.
+        private const int PendantX = 10;
+        private const int PendantY = 27;
+
+        public static void DropPrivate(PlayerEntity owner, MobEntity mob, string item, long now)
+        {
+            MapInstance map = owner.Map;
+            var zone = owner.World.Data.NewbieZone;
+            float x = mob.X, y = mob.Y;
+            if (item == QuestFlow.Pendant && zone?.MapId == map.Def.Id)
+            {
+                var point = map.Standable(map.Def.CsvToWorldX(PendantX), map.Def.CsvToWorldY(PendantY));
+                x = point.X;
+                y = point.Y;
+            }
+            var drop = new LootDrop
+            {
+                GroundId = map.NextGroundId(), ItemId = item, Qty = 1, X = x, Y = y, OwnerId = owner.Id,
+                Private = true, OwnerUntilMs = now + GroundExpireMs, ExpireMs = now + GroundExpireMs
+            };
+            map.AddLoot(drop);
+            owner.Session.Send(Op.LootSpawn, 0, new LootSpawn
+            {
+                SourceId = mob.Id, FromX = mob.X, FromY = mob.Y, Items = new[] { drop.ToGroundItem(now) }
+            });
+        }
+
+        private static void Despawn(MapInstance map, LootDrop drop, long picker, long now)
+        {
+            map.RemoveLoot(drop.GroundId);
+            var msg = new LootDespawn { GroundIds = new[] { drop.GroundId }, PickerId = picker };
+            if (!drop.Private)
+            {
+                map.Broadcast(PacketCodec.Encode(Op.LootDespawn, 0, now, msg));
+            }
+            else if (map.TryGetPlayer(drop.OwnerId, out var owner))
+            {
+                owner.Session.Send(Op.LootDespawn, 0, msg);
+            }
+        }
+
         /// <summary>Gửi toàn bộ vật phẩm đang nằm trên đất (SourceId = 0) cho người chơi vừa vào bản đồ.</summary>
         public static void SendExistingLoots(MapInstance map, PlayerEntity player, long nowMs)
         {
@@ -185,7 +226,7 @@ namespace Game.Server.World
             for (int i = 0; i < map.Loots.Count; i++)
             {
                 LootDrop drop = map.Loots[i];
-                if (drop.ExpireMs > nowMs)
+                if (drop.ExpireMs > nowMs && (!drop.Private || drop.OwnerId == player.Id))
                 {
                     items.Add(drop.ToGroundItem(nowMs));
                 }
@@ -219,6 +260,11 @@ namespace Game.Server.World
                 LootDrop drop = map.Loots[i];
                 if (nowMs >= drop.ExpireMs)
                 {
+                    if (drop.Private)
+                    {
+                        Despawn(map, drop, 0, nowMs);
+                        continue;
+                    }
                     if (expiredIds == null)
                     {
                         expiredIds = new List<long>();
@@ -264,19 +310,14 @@ namespace Game.Server.World
                 return ErrorCode.KiepDangDien;
             }
 
-            if (!map.TryGetLoot(groundId, out LootDrop drop))
+            if (!map.TryGetLoot(groundId, out LootDrop drop) || drop.Private && drop.OwnerId != player.Id)
             {
                 return ErrorCode.KhongCoVatPham;
             }
 
             if (nowMs >= drop.ExpireMs)
             {
-                map.RemoveLoot(drop.GroundId);
-                map.Broadcast(PacketCodec.Encode(Op.LootDespawn, 0, nowMs, new LootDespawn
-                {
-                    GroundIds = new[] { drop.GroundId },
-                    PickerId = 0L
-                }));
+                Despawn(map, drop, 0L, nowMs);
                 return ErrorCode.KhongCoVatPham;
             }
 
@@ -291,6 +332,12 @@ namespace Game.Server.World
             }
 
             bool added;
+            if (drop.Private && drop.ItemId == QuestFlow.Pendant)
+            {
+                QuestFlow.Unlock(player, QuestFlow.Pendant);
+                Despawn(map, drop, player.Id, nowMs);
+                return null;
+            }
             if (drop.EquipInstance != null)
             {
                 added = PlayerItems.GiveItemInstance(player, drop.EquipInstance, "NHAT", uidSource);
@@ -305,12 +352,7 @@ namespace Game.Server.World
                 return ErrorCode.TuiDay;
             }
 
-            map.RemoveLoot(drop.GroundId);
-            map.Broadcast(PacketCodec.Encode(Op.LootDespawn, 0, nowMs, new LootDespawn
-            {
-                GroundIds = new[] { drop.GroundId },
-                PickerId = player.Id
-            }));
+            Despawn(map, drop, player.Id, nowMs);
             return null;
         }
 

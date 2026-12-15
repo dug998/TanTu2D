@@ -4,7 +4,7 @@ namespace Game.Shared.Net
     public static class ProtocolInfo
     {
         /// <summary>Phiên bản giao thức. Client khác số này nhận PHIEN_BAN_CU.</summary>
-        public const string Version = "0.2.0";
+        public const string Version = "0.3.0";
 
         public const int DefaultPort = 7777;
 

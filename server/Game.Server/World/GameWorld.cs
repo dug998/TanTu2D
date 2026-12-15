@@ -125,6 +125,7 @@ namespace Game.Server.World
 
             if (_recentLeaves.Remove(record.PlayerId, out PlayerSave last))
             {
+                record.Quests = last.Quests?.Snapshot() ?? record.Quests;
                 record.SectId = last.SectId;
                 record.MapId = last.MapId;
                 record.X = last.X;
@@ -194,6 +195,7 @@ namespace Game.Server.World
             map.Add(player);
             PlayerProgress.SendCultivation(_data, player, 0);
             PlayerItems.SendInvFull(player);
+            QuestFlow.Enter(player);
             ServerLog.Info(Tag, $"{player.Name} (#{player.Id}) vào {def.Id} ({player.X:0.#},{player.Y:0.#}) · online {_players.Count}");
         }
 
@@ -209,9 +211,7 @@ namespace Game.Server.World
             _players.Remove(player.Id);
             player.World = null;
             PlayerSave save = player.ToSave();
-            player.SaveDirty = false;
-            player.SkillsDirty = false;
-            player.ItemsDirty = false;
+            player.ClearSaveFlags();
             player.Map?.Remove(player, DespawnReason.Leave);
             session.PlayerId = 0;
             _recentLeaves[save.PlayerId] = save;
@@ -324,9 +324,7 @@ namespace Game.Server.World
             }
 
             PlayerSave save = player.ToSave();
-            player.SaveDirty = false;
-            player.SkillsDirty = false;
-            player.ItemsDirty = false;
+            player.ClearSaveFlags();
             SaveAsync(new List<PlayerSave> { save });
             session.SendOk(Op.PhaChuongDo, seq, result);
         }
@@ -427,7 +425,7 @@ namespace Game.Server.World
                     return ErrorCode.PhaiChuaMo;
                 }
 
-                if (player.Map == null || !string.Equals(player.Map.Def.Id, SectChooseMapId, StringComparison.Ordinal))
+                if (player.Map == null || (player.Map.Def.Id != SectChooseMapId && QuestFlow.Nearby(player, "NPC_006") == null))
                 {
                     return ErrorCode.XaBanTuyen;
                 }
@@ -459,6 +457,7 @@ namespace Game.Server.World
                 player.Record.SectId = sectId;
             }
 
+            player.Quests.Refresh = true;
             ApplySect(player, player.Record.SectId);
             if (!string.IsNullOrEmpty(player.Record.SectId))
             {
@@ -471,9 +470,7 @@ namespace Game.Server.World
             if (clearSkillsInDb)
             {
                 PlayerSave save = player.ToSave(clearSkills: true);
-                player.SaveDirty = false;
-                player.SkillsDirty = false;
-                player.ItemsDirty = false;
+                player.ClearSaveFlags();
                 SaveAsync(new List<PlayerSave> { save });
             }
 
@@ -569,6 +566,7 @@ namespace Game.Server.World
             string error = PlayerItems.UseItem(_data, player, req.Uid, req.Qty, ClientSession.NowMs(), out ItemUseOk ok);
             if (error == null)
             {
+                QuestFlow.OnUse(player, ok.ItemId);
                 session.SendOk(Op.ItemUse, seq, ok);
             }
             else
@@ -764,9 +762,7 @@ namespace Game.Server.World
                 {
                     finished = true;
                     _kiepDone.Add(player.ToSave());
-                    player.SaveDirty = false;
-                    player.SkillsDirty = false;
-                    player.ItemsDirty = false;
+                    player.ClearSaveFlags();
                 }
             }
 
@@ -845,7 +841,7 @@ namespace Game.Server.World
                     Sect = r.SectId,
                     Level = (byte)r.Level,
                     TuVi = r.TuVi,
-                    SpeedTilesPerSec = player.Speed,
+                    SpeedTilesPerSec = MountFlow.Speed(player),
                     Mp = player.Mp,
                     MpMax = player.MpMax,
                     Skills = PlayerSkills.BuildSlots(_data, player, ClientSession.NowMs())
@@ -877,9 +873,7 @@ namespace Game.Server.World
                 if (player.SaveDirty || player.SkillsDirty || player.ItemsDirty)
                 {
                     saves.Add(player.ToSave());
-                    player.SaveDirty = false;
-                    player.SkillsDirty = false;
-                    player.ItemsDirty = false;
+                    player.ClearSaveFlags();
                 }
             }
 
@@ -908,9 +902,7 @@ namespace Game.Server.World
             foreach (PlayerEntity player in _players.Values)
             {
                 saves.Add(player.ToSave());
-                player.SaveDirty = false;
-                player.SkillsDirty = false;
-                player.ItemsDirty = false;
+                player.ClearSaveFlags();
             }
 
             try

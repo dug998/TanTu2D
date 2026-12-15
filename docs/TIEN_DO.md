@@ -3,14 +3,14 @@
 > Người nhận: đọc file này sau `CLAUDE.md`. Làm tiếp đúng mục 4, không hỏi khách hàng.
 
 ## 1. Thời điểm và phiên bản
-- Cập nhật 15/12/2026 sau khi kiểm thử server M4-G2.
+- Cập nhật 15/12/2026 sau khi kiểm thử server M4-G3.
 - Bàn giao lúc 14/12/2026 23:26 (UTC+7)
 - Bản tài liệu đang dùng: v12.0 – 13/12/2026 19:00 (Q108)
 - Quyết định mới nhất đã áp dụng: Q108 (+ tự quyết trong `docs/TU_QUYET.md`)
 - Unity 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
 
 ## 2. Mốc
-- M0, A0 xong. M1–M3 đã thử hai client, có clip D4, D2, D7. Còn kiểm tra đủ A6 và A7 trước khi chốt toàn bộ checklist. M4-G1 và G2 xong. Server đã nạp 12 bố cục.
+- M0, A0 xong. M1–M3 đã thử hai client, có clip D4, D2, D7. Còn kiểm tra đủ A6 và A7 trước khi chốt toàn bộ checklist. M4-G1, G2, G3 xong phía server. Server đã nạp 12 bố cục.
 - Tiêu chí M1 (`NHIEM_VU_LOP1.md`): A1–A5, A8, A9 đã có trong game; D4 (độ kiếp Trúc Cơ) đã qua 6 đợt trên Windows, có clip.
 - Checklist `CAM_GIAC_LOP1.md` đã qua khi thử Play Mode (13/12):
   - A1: vung tay trễ 0,2 ms.
@@ -23,17 +23,18 @@
 - M1d–e tu vi, phá chướng, Thiên Kiếp. M2 chọn phái và chiêu. M3 túi, trang bị, cường hóa, rơi đồ và cửa hàng. Chi tiết ở CHANGELOG và ảnh trong docs/video/.
 - M4-G1 có MapLayout.Parse, ToCollisionGrid, 12 tệp Resources/Maps và bộ sinh tools/v12/gen_map_bo_cuc.py. Test bắt buộc đọc đủ 12 map. Chưa chấm hình M1–M9.
 - M4-G2 đã có va chạm, A*, cổng, NPC_TELEPORT, phó bản riêng, tinh anh và thủ lĩnh. ServerConfig.MapsDir để trống sẽ dò Assets/_MainProject/Resources/Maps từ thư mục chạy. Nếu thiếu bố cục thì chỉ kẹp biên.
+- M4-G3 nạp 26 nhiệm vụ lớp 1, hội thoại NPC, kỳ ngộ ngọc bội và tọa kỵ. Nhân vật chưa có chuỗi nhận QST_TT_01. NPC_006 chỉ có khi làm TT_09. Cấu hình NewbieSpawnX/Y và NewbieMob* ở server/appsettings.json.
 - ItemData nạp thêm 25 nguyên liệu từ material. LootFlow cộng CUR_LT_KHOA trực tiếp, CUR_LN_KHOA chỉ ghi log. Đã nhặt MAT_001 bằng client và kiểm tra tên Cỏ Thỏ Tai, giá bán 2 LT.
 - Cấu hình giao Gemini tại tools/gemini/giao_viec.sh và LUAT.md. Đã kết nối agy, chế độ plan để soát test. Cấu hình MySQL riêng ở server/appsettings.Local.json, không commit.
 
 - Bốn clip 1280×720, 15 fps, không tiếng tại docs/video/20261214_*.mp4. D4, D2, D7 và góc nhìn An. Bản thử riêng dùng hai tài khoản trên DB tạm, điều khiển qua GameSession và NetClient.
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
-1. M4-G3 theo tools/de_bai/m4_g3_server_nhiem_vu.md. Nạp quest, quest_objective, quest_reward, npc_dialogue và lưu tiến độ player_quest qua Db/PlayerStore.cs. Làm 26 nhiệm vụ lớp 1, hội thoại, kỳ ngộ và Lừa xám. G4–G5 đã có đề trong tools/de_bai/.
+1. M4-G4 theo tools/de_bai/m4_g4_server_boss.md. Bắt đầu từ chiêu quái có cảnh báo trong World/MobBrain.cs, SkillFlow.cs và dữ liệu mob_skill. Làm boss B101–B103, nối GameWorld.CanEnterInstance, LeaveInstance và QuestFlow.OnActivityCleared. Tiếp theo là G5 vẽ map.
 2. Khi kiểm lại trải nghiệm, so sánh hình 6 chiêu mỗi phái (A6) và quay đồ phẩm cao rơi có cột sáng (A7). Phiên này đã thử chiêu mẫu Kiếm Tông và đồ thường rơi.
 
 ### Cách thử lại M1–M3
-0. Build lại client Windows từ mã hiện tại trước khi chạy hai client. Server M4-G2 dùng giao thức 0.2.0, bản 0.1.0 sẽ gặp PHIEN_BAN_CU. Xem mục 8.
+0. Build lại client Windows từ mã hiện tại trước khi chạy hai client. Server M4-G3 dùng giao thức 0.3.0, bản 0.1.0 và 0.2.0 sẽ gặp PHIEN_BAN_CU. Xem mục 8.
 1. ~~M1d~~ xong 14/12 (CHANGELOG). Thử: tài khoản `gm`, `/setlevel <tên> 0`, `/tuvi <tên> 30000` → nút "Phá bình cảnh" ở khung tu vi góc trên trái.
 2. ~~M1e~~ xong 14/12 (CHANGELOG). Thử: `gm`, `/tp MAP_001 20 15` (độ kiếp chỉ ở thôn / thành / tông môn), `/setlevel <tên> 9`, `/tuvi <tên> 27000`, `/hoi <tên>` → nút "Độ Thiên Kiếp" dưới khung tu vi. Cân bằng lệch mục tiêu, xem TU_QUYET "đo cân bằng".
 3. ~~M2~~ xong phần code 14/12 (CHANGELOG). Thử: `gm`, `/phai <tên> NONE`, `/tp MAP_002 24 18` → nút "Bàn tuyển đệ tử" góc phải trên → chọn phái; `/tp MAP_101 14 8`, phím 1–4 tung chiêu; `/mp <tên>` hồi linh lực.
@@ -44,7 +45,7 @@
 5. Ảnh bộ áo (không chặn): khách hàng gửi `docs/gdd/gemini/lop1/1_nhan_vat/lan_01.md` cho Gemini, đính kèm `ref/khuon/khuon_nv_bo_phan.png` và `docs/gdd/mau_chuan/phong_cach_kim.png`. Ảnh về thì chạy "Cập nhật asset", rồi `python tools/cat_bo_phan.py <ảnh> --khuon tools/khuon_nv.json`.
 
 ## 5. Việc dở dang
-- Đã hoàn thành lượt kiểm tra hai client. Còn M4-G3–G5. Chưa kiểm tra hình ảnh M4 bằng Unity. Điều kiện nhiệm vụ vào phó bản và chiêu riêng thủ lĩnh làm sau.
+- Đã hoàn thành lượt kiểm tra hai client. Còn M4-G4, G5 và giao diện nhiệm vụ. Chưa kiểm tra hình ảnh M4 bằng Unity. Điều kiện nhiệm vụ vào phó bản và chiêu riêng thủ lĩnh làm sau.
 - Phần làm tạm, sẽ thay ở mốc sau:
   - Màn đăng nhập, nút hồi sinh, ô GM đang là IMGUI; thay ở M5.
   - Quái đang mượn rig người tô nâu đỏ; đổi khi có khuôn và tờ bộ phận quái.
@@ -58,15 +59,17 @@
 - Chưa thử bằng mắt cảnh mình bị quái đánh chết rồi bấm hồi sinh trong game, vì quái cấp 0 chỉ gây 1 máu mỗi đòn. Phía server đã có test.
 
 ## 7. Kết quả test lúc bàn giao
-- Unit test server: **218/218** (`D:\dotnet8\dotnet.exe test server/Game.Tests`).
+- Unit test server: **235/235** (`D:\dotnet8\dotnet.exe test server/Game.Tests`).
+- M4-G3 dùng 2 client TCP với MySQL riêng. Lượt đầu giữ TT_05 ở mức 1/5. Lượt mở rộng dùng sự kiện thử, dịch chuyển, cấp nguyên liệu và cấp nhân vật, rút ngắn thiền. Đọc lại được 15 nhiệm vụ đã trả và MNT_001 đang cưỡi. Xem docs/video/20261215_M4_G3_TCP.txt. Chưa đo 3 phút đầu hoặc chơi hết 26 nhiệm vụ bằng Unity.
 - Build server 0 lỗi, 0 cảnh báo. Hai client TCP và MySQL riêng qua cổng MAP_001 → MAP_101, NPC_010 → MAP_102, nhận 3 tinh anh và thông báo Hầu Vương Trúc Lâm, vào hai MAP_910 riêng rồi về MAP_002. Log ở docs/video/20261215_M4_G2_TCP.txt. Cân bằng map đạt, sinh 12/12 qua K1–K8.
 - Khôi phục thử DB riêng thành công, 172 bảng, 9 tài khoản, 11 nhân vật, 25 dòng player_item. Bản xuất hiện có 0 dòng player_skill, chọn lại phái để thử M2.
 - Unity phiên trước: biên dịch 0 lỗi. Play Mode với server và MySQL thật: 48 quái ở `MAP_101`, đánh trúng, quái chết rồi hồi sinh, quái đánh trả, console 0 lỗi. M1e: độ kiếp Trúc Cơ 6 đợt chạy hết, cả thất bại lẫn thành công. M2: chọn phái ở Hằng Nhạc Trấn, tung chiêu Kiếm Tông trúng quái, DB lưu phái + chiêu. M3: cường hóa +0→+8 (có lần trượt, tích lũy +2%), vũ khí phát sáng, rơi linh thạch + đồ, cửa hàng mua / bán, băng Thế giới, túi đồ lưu DB qua đăng xuất.
-- `validate_data`: 0 lỗi, 19 cảnh báo. Đã thêm CHUA_CO_PHAI vào error_code.csv, đồng bộ client và DB máy chính.
+- `validate_data`: 0 lỗi, 19 cảnh báo. Đã thêm các lỗi nhiệm vụ và DANG_CHIEN_DAU vào error_code.csv, đồng bộ client và DB máy chính.
 
 ## 8. Cách chạy
 1. MySQL: `D:\mysql8\bin\mysqld.exe --defaults-file=D:\mysql8\my.ini --console`. Mật khẩu root ở `server/appsettings.Local.json` (không lên git).
-   - Chỉ với DB mới, nạp theo thứ tự: `docs/gdd/sql/schema.sql`, rồi `python tools/load_sql.py --password <...>`, rồi `docs/gdd/sql/player_schema.sql`, rồi `server/sql/*.sql` theo số thứ tự (01, 02, 03, 04), rồi `sql/dump_nguoi_choi.sql` (dữ liệu người chơi test).
+   - Chỉ với DB mới, nạp theo thứ tự: `docs/gdd/sql/schema.sql`, rồi `python tools/load_sql.py --password <...>`, rồi `docs/gdd/sql/player_schema.sql`, rồi `server/sql/*.sql` theo số thứ tự (01, 02, 03, 04, 05), rồi `sql/dump_nguoi_choi.sql` (dữ liệu người chơi test).
+   - DB đã có M3 cần chạy thêm server/sql/05_player_nhiem_vu.sql trước khi đăng nhập. Máy chính đã áp dụng và bổ sung 4 mã lỗi.
 2. Server: `server\chay_server.cmd` (tự bật MySQL nếu chưa chạy).
 3. Client:
    - Unity: Play, đăng nhập. Thử M1: tài khoản `gm`, ô "Lệnh GM" góc dưới trái gõ `/tp MAP_101 14 8`, đánh bằng J hoặc Space.

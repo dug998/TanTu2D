@@ -17,6 +17,7 @@ namespace Game.Server.World
 
         public float X { get; set; }
         public float Y { get; set; }
+        public bool Private { get; set; }
         public long OwnerId { get; set; }
         public long OwnerUntilMs { get; set; }
         public long ExpireMs { get; set; }

@@ -1,0 +1,26 @@
+M4-G3 · 15/12/2026 · Trích log hai client TCP và MySQL riêng · giờ log UTC
+Lượt mở rộng điều khiển qua TCP, đặt vị trí gần NPC, gọi sự kiện hạ quái,
+cấp MAT_001 và cấp 5, mô phỏng 10 giây thiền. Kiểm tra lưu bằng PlayerStore sau khi thoát.
+Máy chủ đã nạp 26 nhiệm vụ lớp 1. Lượt này đi tới MAIN_103.
+
+CHECK 26 quests + QUEST_LIST
+CHECK spawn 14,6 and 3 mobs
+CHECK pendant private
+CHECK pendant west bank
+CHECK THL_01
+CHECK NPC_004 QST_TT_01 TALK
+CHECK NPC_001 QST_TT_02 TALK
+01:00:27.758 INFO [VAT_PHAM] Lam080026 (#9) nhận trang bị EQ_T0_PHAM1_AO x1 từ QST_TT_02
+01:00:27.758 INFO [VAT_PHAM] Lam080026 (#9) nhận trang bị EQ_T0_PHAM1_GI x1 từ QST_TT_02
+CHECK 2 rewards
+CHECK NPC_002 QST_TT_04 TALK
+01:00:28.308 INFO [VAT_PHAM] Lam080026 (#9) nhận trang bị EQ_T0_PHAM1_VK x1 từ QST_TT_04
+01:00:28.749 INFO [THE_GIOI] Lam080026 (#9) gia nhập SECT_KIM · 0 chiêu
+CHECK NPC_001 QST_TT_10 TALK
+CHECK TT_11 meditation
+CHECK TT_12 home
+CHECK NPC_KIM_CHUONGMON QST_MAIN_101 TALK
+CHECK NPC_KIM_NHIEMVUDUONG QST_MAIN_102 TALK
+CHECK NPC_020 QST_MAIN_103 TALK
+01:00:29.748 INFO [VAT_PHAM] Lam080026 (#9) nhận ITM_THUCAN_TK x5 từ QST_MAIN_103
+CHECK MySQL reload 15 TRA + MNT_001

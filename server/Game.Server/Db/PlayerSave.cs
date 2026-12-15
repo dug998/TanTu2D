@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Server.World;
 using Game.Shared.Item;
 
 namespace Game.Server.Db
@@ -25,5 +26,6 @@ namespace Game.Server.Db
         long Lt = 0,
         long LtKhoa = 0,
         IReadOnlyList<ItemInstance> Items = null,
-        IReadOnlyDictionary<string, (long ky, int daMua)> ShopBought = null);
+        IReadOnlyDictionary<string, (long ky, int daMua)> ShopBought = null,
+        PlayerQuests Quests = null);
 }

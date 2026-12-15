@@ -20,8 +20,12 @@ namespace Game.Server.Config
         public bool AutoRegister { get; set; } = true;
         public List<string> GmAccounts { get; set; } = new List<string>();
         public string SpawnMap { get; set; } = "MAP_001";
-        public int SpawnX { get; set; } = 20;
-        public int SpawnY { get; set; } = 8;
+        // Tọa độ thế giới, cạnh cầu bờ suối tầng 0 gần ô CSV (14,24).
+        public int NewbieSpawnX { get; set; } = 14;
+        public int NewbieSpawnY { get; set; } = 6;
+        public string NewbieMobId { get; set; } = "MOB_001";
+        public int NewbieMobCount { get; set; } = 3;
+        public int NewbieMobRespawnSec { get; set; } = 10;
         public int MaxCharsPerAccount { get; set; } = 3;
         public int SavePositionSeconds { get; set; } = 30;
         public string MapsDir { get; set; } = "";

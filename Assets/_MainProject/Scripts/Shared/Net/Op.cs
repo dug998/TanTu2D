@@ -17,6 +17,12 @@ namespace Game.Shared.Net
         public const string EntityMove = "ENTITY_MOVE";
         public const string EntitySpawn = "ENTITY_SPAWN";
         public const string EntityDespawn = "ENTITY_DESPAWN";
+        public const string NpcTalk = "NPC_TALK";
+        public const string QuestAccept = "QUEST_ACCEPT";
+        public const string QuestSubmit = "QUEST_SUBMIT";
+        public const string QuestUpdate = "QUEST_UPDATE";
+        public const string QuestList = "QUEST_LIST";
+        public const string MountRide = "MOUNT_RIDE";
         public const string NpcTeleport = "NPC_TELEPORT";
         public const string MapChange = "MAP_CHANGE";
 

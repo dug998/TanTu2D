@@ -32,6 +32,7 @@ namespace Game.Server
             {
                 data = await StaticData.LoadAsync(connectionString);
                 data.Layouts.Load(config.MapsDir);
+                data.ConfigureNewbies(config);
             }
             catch (Exception ex)
             {

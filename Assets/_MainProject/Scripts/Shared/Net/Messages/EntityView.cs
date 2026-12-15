@@ -21,6 +21,7 @@ namespace Game.Shared.Net.Messages
         public byte WeaponPham;
         public byte Rank;
         public ushort SizeBp = 10000;
+        public string MountId = "";
 
         public void Write(IByteWriter writer)
         {
@@ -40,6 +41,7 @@ namespace Game.Shared.Net.Messages
             writer.WriteByte(WeaponPham);
             writer.WriteByte(Rank);
             writer.WriteUInt16(SizeBp);
+            writer.WriteString(MountId);
         }
 
         public void Read(IByteReader reader)
@@ -60,6 +62,7 @@ namespace Game.Shared.Net.Messages
             WeaponPham = reader.ReadByte();
             Rank = reader.ReadByte();
             SizeBp = reader.ReadUInt16();
+            MountId = reader.ReadString();
         }
     }
 }

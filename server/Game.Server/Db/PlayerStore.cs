@@ -14,7 +14,7 @@ namespace Game.Server.Db
     /// Đọc/ghi bảng account, player (docs/gdd/sql/player_schema.sql). Server là nơi duy nhất ghi.
     /// Mỗi lệnh mở kết nối từ pool; gọi được từ mọi luồng.
     /// </summary>
-    public sealed class PlayerStore
+    public sealed partial class PlayerStore
     {
         private const int DuplicateKeyError = 1062;
         private const string PlayerColumns = "player_id, account_id, ten, gioi, sect_id, level, tu_vi, map_id, x, y, hp, mp, online_cuoi, toc_mau, tich_tru, pha_chuong_tich_luy_bp, kiep_that_bai, tui_o";
@@ -196,6 +196,7 @@ namespace Game.Server.Db
                 }
             }
 
+            await LoadQuests(connection, playerId, record.Quests);
             return record;
         }
 
@@ -322,6 +323,10 @@ namespace Game.Server.Db
 
             foreach (PlayerSave save in saves)
             {
+                if (save.Quests?.Dirty == true)
+                {
+                    await SaveQuests(connection, tx, save);
+                }
                 sect.Value = string.IsNullOrEmpty(save.SectId) ? (object)DBNull.Value : save.SectId;
                 map.Value = save.MapId;
                 x.Value = save.X;

@@ -188,6 +188,30 @@ namespace Game.Server.Net
                     _world.Post(() => _world.KiepPick(session, seq, pick.Wave, pick.CardIndex));
                     return;
                 }
+                case Op.NpcTalk:
+                {
+                    var req = PacketCodec.ReadBody<NpcTalkReq>(body);
+                    _world.Post(() => _world.QuestRequest(session, header.Seq, Op.NpcTalk, req.NpcId));
+                    return;
+                }
+                case Op.QuestAccept:
+                {
+                    var req = PacketCodec.ReadBody<QuestAcceptReq>(body);
+                    _world.Post(() => _world.QuestRequest(session, header.Seq, Op.QuestAccept, req.QuestId));
+                    return;
+                }
+                case Op.QuestSubmit:
+                {
+                    var req = PacketCodec.ReadBody<QuestSubmitReq>(body);
+                    _world.Post(() => _world.QuestRequest(session, header.Seq, Op.QuestSubmit, req.QuestId));
+                    return;
+                }
+                case Op.MountRide:
+                {
+                    var req = PacketCodec.ReadBody<MountRideReq>(body);
+                    _world.Post(() => _world.QuestRequest(session, header.Seq, Op.MountRide, req.MountId));
+                    return;
+                }
                 case Op.NpcTeleport:
                 {
                     NpcTeleportReq req = PacketCodec.ReadBody<NpcTeleportReq>(body);
@@ -405,8 +429,8 @@ namespace Game.Server.Net
                 HairColor = req.HairColor,
                 Level = startLevel,
                 MapId = _config.SpawnMap,
-                X = _config.SpawnX,
-                Y = _config.SpawnY,
+                X = _config.NewbieSpawnX,
+                Y = _config.NewbieSpawnY,
                 Hp = stats.Hp,
                 Mp = stats.LinhLuc
             };
@@ -437,7 +461,7 @@ namespace Game.Server.Net
             }
 
             session.State = SessionState.Entering;
-            _world.Post(() => _world.Join(session, record, seq, _config.SpawnMap, _config.SpawnX, _config.SpawnY));
+            _world.Post(() => _world.Join(session, record, seq, _config.SpawnMap, _config.NewbieSpawnX, _config.NewbieSpawnY));
         }
 
         private static CharBrief ToBrief(PlayerRecord player)

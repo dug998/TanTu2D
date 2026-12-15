@@ -34,6 +34,21 @@ namespace Game.Server.Data
         /// <summary>Kỹ năng, hiệu ứng, buff và tập nội dung lớp 1.</summary>
         public SkillData Skills { get; } = new SkillData();
 
+        /// <summary>Bãi quái mở đầu ở bờ suối, nằm ngoài bảng spawn.</summary>
+        public SpawnDef NewbieZone { get; private set; }
+
+        public void ConfigureNewbies(Game.Server.Config.ServerConfig config)
+        {
+            if (TryGetMap(config.SpawnMap, out MapDef map))
+            {
+                NewbieZone = new SpawnDef(map.Id, "TAN_THU", config.NewbieSpawnX, map.Height - config.NewbieSpawnY,
+                    3, config.NewbieMobId, config.NewbieMobCount, config.NewbieMobRespawnSec, 0);
+                AddSpawn(NewbieZone);
+            }
+        }
+
+        public QuestData Quests { get; } = new();
+
         /// <summary>Vật phẩm, bảng trang bị, rơi đồ, shop NPC, trần linh thạch và danh sách NPC.</summary>
         public ItemData Items { get; } = new ItemData();
 
@@ -163,6 +178,7 @@ namespace Game.Server.Data
             await data.Skills.LoadAsync(connection);
             await data.Items.LoadAsync(connection);
             await data.LoadWorldAsync(connection);
+            await data.Quests.LoadAsync(connection);
 
             const string mobSql = "SELECT mob_id, map_id, level, he, ai_profile, hp, cong, thu, tu_vi, kich_thuoc_bp, _ten, lt_tb FROM mob";
             await using (var cmd = new MySqlCommand(mobSql, connection))

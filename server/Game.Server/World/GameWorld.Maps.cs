@@ -74,6 +74,7 @@ namespace Game.Server.World
                 MapId = def.Id, Channel = map.Channel, X = player.X, Y = player.Y
             });
             map.Add(player);
+            QuestFlow.Refresh(player);
         }
 
         public bool LeaveInstance(PlayerEntity player)

@@ -138,6 +138,15 @@ namespace Game.Server.World
                 return;
             }
 
+            // Ngọc chưa nhặt có thể rơi lại ở map khác, không để tồn tại hai bản cùng lúc.
+            for (int i = _loots.Count - 1; i >= 0; i--)
+            {
+                LootDrop drop = _loots[i];
+                if (drop.Private && drop.OwnerId == player.Id && drop.ItemId == QuestFlow.Pendant)
+                {
+                    RemoveLoot(drop.GroundId);
+                }
+            }
             _playersById.Remove(player.Id);
             player.Map = null;
             RemoveZonesOfOwner(player.Id);
@@ -254,7 +263,7 @@ namespace Game.Server.World
                     continue;
                 }
 
-                float speed = ComputeEffectiveSpeed(player.Speed, player.Buffs);
+                float speed = ComputeEffectiveSpeed(MountFlow.Speed(player), player.Buffs);
                 Vec2 step = MoveDir.ToVector(player.Dir) * (speed * dt);
                 Vec2 next = Slide(player.X, player.Y, step.X, step.Y);
                 float x = next.X;
@@ -271,6 +280,7 @@ namespace Game.Server.World
             // Qua cổng xóa người chơi khỏi danh sách hiện tại.
             for (int i = _players.Count - 1; i >= 0; i--)
             {
+                QuestFlow.Tick(_players[i], nowMs);
                 GateFlow.Tick(_players[i], nowMs);
             }
 
@@ -395,6 +405,10 @@ namespace Game.Server.World
 
             long amount = Math.Min(result.Amount, dst.Hp);
             dst.Hp -= amount;
+            if (dst is PlayerEntity rider && amount > 0)
+            {
+                MountFlow.Ride(rider, "", nowMs);
+            }
             BroadcastDamage(src, dst, result.Amount, KindOf(result));
 
             if (src is MobEntity attackerMob)
@@ -569,6 +583,7 @@ namespace Game.Server.World
                     // Người ra đòn cuối nhận đủ tu vi của quái (chia tổ đội theo file 19 làm ở lớp sau).
                     PlayerProgress.GainTuVi(_data, hunter, mob.TuVi, mob.Def.Id);
                     LootFlow.DropOnMobKilled(this, _data, mob, hunter, nowMs);
+                    QuestFlow.OnKill(hunter, mob, nowMs);
                 }
 
                 return;
@@ -659,6 +674,10 @@ namespace Game.Server.World
                 long damage = Math.Max(1L, rawDamage);
                 long applied = Math.Min(damage, target.Hp);
                 target.Hp -= applied;
+                if (target is PlayerEntity rider && applied > 0)
+                {
+                    MountFlow.Ride(rider, "", nowMs);
+                }
                 target.LastCombatMs = nowMs;
 
                 Combatant killer = FindCombatant(inst.SourceId) ?? target;
@@ -824,7 +843,7 @@ namespace Game.Server.World
             player.Y = position.Y;
         }
 
-        private Vec2 Standable(float x, float y)
+        internal Vec2 Standable(float x, float y)
         {
             var p = new Vec2(ClampX(x), ClampY(y));
             return Grid == null ? p : GridPathFinder.NearestStandable(Grid, p, MoveCollision.BodyHalfExtent);

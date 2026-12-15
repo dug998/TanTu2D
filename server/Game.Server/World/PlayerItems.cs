@@ -168,6 +168,7 @@ namespace Game.Server.World
 
         public static void SendInvDelta(PlayerEntity player, IReadOnlyList<ItemInstance> changed, IReadOnlyList<long> removed)
         {
+            player.Quests.Refresh = true;
             if (player.Session == null)
             {
                 return;

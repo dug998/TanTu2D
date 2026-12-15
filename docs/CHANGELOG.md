@@ -1,6 +1,10 @@
 # CHANGELOG
 
 ## 15/12/2026
+- M4-G3 thêm chuỗi nhiệm vụ tân thủ, hội thoại, 14 loại mục tiêu, thưởng và lưu nhiệm vụ, mở tính năng và tọa kỵ trong cùng giao dịch MySQL. Thêm SQL 05 cho player_unlock. Kiểm tra cả lượt giao vật phẩm và nhận thưởng trước khi trừ đồ.
+- Nhân vật mới xuất hiện cạnh cầu Vương Gia Thôn. Thêm 3 Thỏ hoang, ngọc bội riêng ở bãi đá và lời tàn hồn. Cho chọn phái ở sứ giả khi đang làm TT_09. Lừa xám tăng 20% tốc chạy, trúng đòn tự xuống.
+- Giao thức 0.3.0 thêm NPC_TALK, QUEST_ACCEPT, QUEST_SUBMIT, QUEST_UPDATE, QUEST_LIST, MOUNT_RIDE, MountId ở cuối EntityView và NoticeKind.TanHon. Cần build lại client.
+- Thêm 17 ca, tổng 235/235. Thử 2 client TCP và MySQL riêng qua 12 nhiệm vụ tân thủ và MAIN_101–103 với hỗ trợ trong môi trường thử. Còn kiểm tra trực quan trên Unity.
 - M4-G2 kết nối bố cục với di chuyển, lướt, hồi sinh, dịch chuyển, đường đi A* của quái và vị trí đồ rơi. Thêm cổng hai chiều, truyền tống NPC, phó bản riêng và lưu điểm về.
 - Nạp hạng quái, chỉ số, hồi sinh và thông báo thủ lĩnh. Giao thức 0.2.0 thêm Rank và SizeBp vào EntityView, NPC_TELEPORT và mã CHUA_CO_PHAI. Cần build lại client Windows.
 - 15 ca kiểm thử M4-G2 mới, 218/218 qua. Hai client TCP chạy với MySQL riêng, xem docs/video/20261215_M4_G2_TCP.txt.

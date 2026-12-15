@@ -33,6 +33,7 @@ namespace Game.Server.World
 
             player.Stats = stats;
             player.Level = level;
+            player.Quests.Refresh = true;
             player.HpMax = stats.Hp;
             player.MpMax = stats.Mp;
             player.MpRegenBonusBp = mpRegenBonusBp;

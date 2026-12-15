@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Game.Shared.Cultivation;
+using Game.Server.World;
 using Game.Shared.Item;
 
 namespace Game.Server.Db
@@ -36,6 +37,7 @@ namespace Game.Server.Db
         public long LastLoginUnixMs { get; set; }
 
         /// <summary>Các chiêu đã học từ bảng player_skill (skill_id → cấp).</summary>
+        public PlayerQuests Quests { get; set; } = new();
         public Dictionary<string, int> Skills { get; } = new Dictionary<string, int>();
 
         /// <summary>Số ô hành trang (cột player.tui_o).</summary>

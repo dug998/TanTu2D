@@ -24,6 +24,10 @@ namespace Game.Shared.Net
         public const string ThieuLinhLuc = "THIEU_LINH_LUC";
         public const string BiKhongChe = "BI_KHONG_CHE";
         public const string ChuaHocChieu = "CHUA_HOC_CHIEU";
+        public const string NvChuaDuDieuKien = "NV_CHUA_DU_DIEU_KIEN";
+        public const string NvChuaXong = "NV_CHUA_XONG";
+        public const string NvKhongCo = "NV_KHONG_CO";
+        public const string DangChienDau = "DANG_CHIEN_DAU";
         public const string ChuaCoPhai = "CHUA_CO_PHAI";
         public const string DaCoPhai = "DA_CO_PHAI";
         public const string PhaiChuaMo = "PHAI_CHUA_MO";

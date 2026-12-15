@@ -10,6 +10,7 @@ namespace Game.Server.Data
         public int X { get; set; }
         public int Y { get; set; }
         public string SectId { get; set; } = "";
+        public string VisibleQuest { get; set; } = "";
         public string VaiTro { get; set; } = "";
         public string ChucNang { get; set; } = "";
         public string ShopId { get; set; } = "";

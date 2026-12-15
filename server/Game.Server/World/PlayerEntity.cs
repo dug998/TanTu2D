@@ -39,6 +39,7 @@ namespace Game.Server.World
         }
 
         public ClientSession Session { get; }
+        public PlayerQuests Quests => Record.Quests;
         public PlayerRecord Record { get; }
 
         /// <summary>Thế giới đang chứa người chơi (dùng để phát thông báo kênh Thế giới).</summary>
@@ -111,6 +112,7 @@ namespace Game.Server.World
             return new EntityView
             {
                 Id = Id,
+                MountId = Quests.Riding,
                 Kind = EntityKind.Player,
                 TemplateId = Record.Gender == "F" ? "CHR_ALL_F_T0" : "CHR_ALL_M_T0",
                 Name = Name,
@@ -124,6 +126,14 @@ namespace Game.Server.World
                 WeaponEnhance = weapon != null ? (byte)weapon.Enhance : (byte)0,
                 WeaponPham = weapon != null ? (byte)weapon.Pham : (byte)0
             };
+        }
+
+        internal void ClearSaveFlags()
+        {
+            SaveDirty = false;
+            SkillsDirty = false;
+            ItemsDirty = false;
+            Quests.Dirty = false;
         }
 
         public PlayerSave ToSave(bool clearSkills = false)
@@ -169,7 +179,8 @@ namespace Game.Server.World
                 Lt,
                 LtKhoa,
                 itemsSnapshot,
-                shopSnapshot);
+                shopSnapshot,
+                Quests.Snapshot());
         }
     }
 }
