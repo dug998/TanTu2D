@@ -37,7 +37,9 @@
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
 
-TanTuTienDao/Choi.cmd chạy Unity + Long Tinh Java, DB riêng. Build Windows đạt, vào 416, nhận 1031, lưu qua 1030 và vào lại. QA hội thoại, Balo và đánh Man Hầu 3585 đạt. Chưa xác minh đổi trang bị hay toàn bộ map. Tiếp theo kiểm tra trang bị và cổng, xem ../TanTuTienDao/README.md.
+TanTuTienDao riêng đã chạy Unity 6 + .NET 8 + MySQL 8 qua Choi.cmd, Choi_TuDau.cmd và DangNhap.cmd. Giữ Choi_Java.cmd. Build Windows và .NET 8 đạt, test 21 nhiệm vụ, đăng ký, MySQL, cửa sổ Unity, cổng và đánh quái trên gói không Java đạt. Chưa tương đương toàn bộ Long Tinh. Xem ../TanTuTienDao/README.md. Tiếp theo đối chiếu chiến đấu, trang bị, nhiệm vụ và AI còn khác bản gốc.
+
+Lịch sử trước khi tách Java · TanTuTienDao/Choi.cmd chạy Unity + Long Tinh Java, DB riêng. Build Windows đạt, vào 416, nhận 1031, lưu qua 1030 và vào lại. QA hội thoại, Balo và đánh Man Hầu 3585 đạt. Chưa xác minh đổi trang bị hay toàn bộ map. Tiếp theo kiểm tra trang bị và cổng, xem ../TanTuTienDao/README.md.
 
 Lịch sử bản thử .NET · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game. Xem README.md của dự án mới để làm tiếp phần ANU và tài khoản. Các bước bên dưới áp dụng riêng Tán Tu cũ.
 
