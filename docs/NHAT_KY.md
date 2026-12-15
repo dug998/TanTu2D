@@ -27,3 +27,4 @@
 
 - 15/12/2026 21:06 · Codex · Long Tinh Windows, menu gốc và nội suy, gói 9 tài liệu · Biên dịch Java đạt, vào map hai bản, QA 4 hướng, Smooth --test mã 0. Không đổi Unity/.NET.
 - 15/12/2026 21:36 · Codex · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game. Build Windows và .NET đạt, test server đạt.
+- 15/12/2026 21:54 · Codex chính, Gemini rà giao thức · TanTuTienDao/Choi.cmd chạy Unity + Long Tinh Java, DB riêng. Build Windows đạt, vào 416, nhận 1031, lưu qua 1030 và vào lại. QA hội thoại, Balo và đánh Man Hầu 3585 đạt. Chưa xác minh đổi trang bị hay toàn bộ map.

@@ -98,3 +98,4 @@
 
 - 15/12/2026 · Dùng bản Long Tinh cục bộ làm mốc đo. Chưa thay kiến trúc Tán Tu hay dùng chung dữ liệu.
 - 15/12/2026 · Tách TanTuTienDao theo yêu cầu. Không dùng chung save hay schema. Thử 416 trước vì hồ sơ Java đang ở đây.
+- 15/12/2026 · Dùng Unity làm cửa sổ và điều khiển, giữ Java ME vẽ cùng máy chủ gốc để chơi sớm. Giữ Choi_DotNet.cmd riêng. Chưa chuyển sang Unity thuần.

@@ -74,3 +74,4 @@
 
 - 15/12/2026 · Thêm Choi_Long_Tinh.cmd và hướng dẫn LONG_TINH.md cho hai client cục bộ. Runtime riêng trong _gui/LongTinh.
 - 15/12/2026 · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game.
+- 15/12/2026 · TanTuTienDao/Choi.cmd chạy Unity + Long Tinh Java, DB riêng. Build Windows đạt, vào 416, nhận 1031, lưu qua 1030 và vào lại. QA hội thoại, Balo và đánh Man Hầu 3585 đạt. Chưa xác minh đổi trang bị hay toàn bộ map.

@@ -37,7 +37,9 @@
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
 
-TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game. Xem README.md của dự án mới để làm tiếp phần ANU và tài khoản. Các bước bên dưới áp dụng riêng Tán Tu cũ.
+TanTuTienDao/Choi.cmd chạy Unity + Long Tinh Java, DB riêng. Build Windows đạt, vào 416, nhận 1031, lưu qua 1030 và vào lại. QA hội thoại, Balo và đánh Man Hầu 3585 đạt. Chưa xác minh đổi trang bị hay toàn bộ map. Tiếp theo kiểm tra trang bị và cổng, xem ../TanTuTienDao/README.md.
+
+Lịch sử bản thử .NET · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game. Xem README.md của dự án mới để làm tiếp phần ANU và tài khoản. Các bước bên dưới áp dụng riêng Tán Tu cũ.
 
 Ưu tiên 15/12 tối · Đọc LONG_TINH.md. Đã chạy Long Tinh Java riêng bằng Choi_Long_Tinh.cmd. So sánh hai chế độ, đo phản hồi phím và kiểm tay NPC, chiến đấu, đổi đồ, lưu trước khi mở rộng Unity.
 
