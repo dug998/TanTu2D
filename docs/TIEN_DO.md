@@ -4,7 +4,7 @@
 
 ## 1. Thời điểm và phiên bản
 - Cập nhật 15/12/2026 sau khi hoàn thành mã client M4-G5 và kiểm tra ngoại tuyến.
-- Bàn giao lúc 14/12/2026 23:26 (UTC+7)
+- Bàn giao lúc 15/12/2026 08:40 (UTC+7)
 - Bản tài liệu đang dùng: v12.0 – 13/12/2026 19:00 (Q108)
 - Quyết định mới nhất đã áp dụng: Q108 (+ tự quyết trong `docs/TU_QUYET.md`)
 - Unity 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
@@ -20,8 +20,8 @@
   - Đã thử hai client Windows ngày 14/12. Chưa thử năm người cùng map trong phiên này.
 
 ## 3. Đã xong từ lần bàn giao trước
-- M1d–e tu vi, phá chướng, Thiên Kiếp. M2 chọn phái và chiêu. M3 túi, trang bị, cường hóa, rơi đồ và cửa hàng. Chi tiết ở CHANGELOG và ảnh trong docs/video/.
-- M4-G1 có MapLayout.Parse, ToCollisionGrid, 12 tệp Resources/Maps và bộ sinh tools/v12/gen_map_bo_cuc.py. Test bắt buộc đọc đủ 12 map. Chưa chấm hình M1–M9.
+- Từ bản 964f5b6 (M4-G1), đã thử M1–M3 bằng hai client Windows, sửa HUD và hiển thị nguyên liệu, hoàn thành mã G2–G5. Các commit lần lượt là 42fddb7, b3fc1b6, 0f664b2, f34905f, 931b748.
+- M4-G5 dùng Client/Map/MapView.cs để dựng Tilemap, cổng, sương và vật thể. Client/World/NpcView.cs hiển thị NPC. EntityAvatar.PredictLocal dùng MoveCollision.Slide. Đã chép thêm 10 CSV bằng tools/chep_du_lieu_client.py. Ảnh tại docs/map_anh là bản dựng ngoại tuyến.
 - M4-G2 đã có va chạm, A*, cổng, NPC_TELEPORT, phó bản riêng, tinh anh và thủ lĩnh. ServerConfig.MapsDir để trống sẽ dò Assets/_MainProject/Resources/Maps từ thư mục chạy. Nếu thiếu bố cục thì chỉ kẹp biên.
 - M4-G3 nạp 26 nhiệm vụ lớp 1, hội thoại NPC, kỳ ngộ ngọc bội và tọa kỵ. Nhân vật chưa có chuỗi nhận QST_TT_01. NPC_006 chỉ có khi làm TT_09. Cấu hình NewbieSpawnX/Y và NewbieMob* ở server/appsettings.json.
 - M4-G4 thêm MOB_SKILL_WARN, MOB_SKILL_HIT, BOSS_WARN, BOSS_STATE. Có 3 boss, 6 pha, 3 bảng thưởng. Thử GM ở MAP_102 bằng /boss BOSS_B102 hoặc /mobskill MSK_LAOTOI cạnh quái. BossFirstSpawnSec trong server/appsettings.json mặc định 0 để dùng chu kỳ CSV. Vào MAP_910 qua NPC_PB_910 cần QST_L1_01 bước 2 hoặc đã trả và còn lượt ôn tập. QST_L1_02 bước 2 mở đấu riêng trong bán kính 3 ô quanh điểm CSV (44,10) ở MAP_104.
@@ -31,7 +31,7 @@
 - Bốn clip 1280×720, 15 fps, không tiếng tại docs/video/20261214_*.mp4. D4, D2, D7 và góc nhìn An. Bản thử riêng dùng hai tài khoản trên DB tạm, điều khiển qua GameSession và NetClient.
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
-1. M4-G6 phía client. Nối hội thoại, nhận/trả nhiệm vụ và danh sách tiến độ vào gói G3. Dùng WorldView.MapView.Npcs, FindNearest, SetNpcVisible và SetQuestMark. Chưa có đề G6 riêng trong tools/de_bai, đối chiếu docs/gdd/GOI_LOP1/NHIEM_VU_LOP1.md, tài liệu 07 và các gói NPC/Quest của Shared. Giữ server quyết định thưởng và điều kiện.
+1. M4-G6 phía client. Trong Assets/_MainProject/Scripts/Client/World/WorldView.cs, khởi tạo trạng thái nhiệm vụ tại OnEntered và xử lý QuestList, QuestUpdate trong OnPacket. Nối giao diện Client/Ui với NpcTalkReq, NpcTalkOk, QuestAcceptReq, QuestSubmitReq và NpcTeleportReq trong Shared/Net/Messages. Dùng WorldView.MapView.Npcs, FindNearest, SetNpcVisible và SetQuestMark. Chưa có đề G6 riêng trong tools/de_bai, đối chiếu docs/gdd/GOI_LOP1/NHIEM_VU_LOP1.md, tài liệu 07 và các gói NPC/Quest của Shared. Giữ server quyết định thưởng và điều kiện.
    - Kiểm tay G5 khi chạy được Unity theo §10. Theo đề G5, Claude thực hiện lượt /tp qua 12 map. Kiểm che khuất, nhãn, va chạm, camera, sương, nước và Profiler khi đổi map. Xem docs/map_anh/README.md. M3 còn 6 map có ít hơn 3 LANDMARK cao ≥ 3 ô. Chưa xác nhận M5 và M9 trong game.
 2. Khi kiểm lại trải nghiệm, so sánh hình 6 chiêu mỗi phái (A6) và quay đồ phẩm cao rơi có cột sáng (A7). Phiên này đã thử chiêu mẫu Kiếm Tông và đồ thường rơi.
 
@@ -55,6 +55,7 @@
   - Túi đồ, cửa hàng, cường hóa là IMGUI tạm; thay ở M5. Đồ rơi, cột sáng, vũ khí phát sáng dùng ảnh tạm.
 
 ## 6. Lỗi đang biết
+- Bàn giao giữ nguyên thay đổi sẵn có của Unity trong ProjectSettings/ProjectSettings.asset (preloadedAssets rỗng, trước đây có InputSystem_Actions) và 10 tệp .meta do Unity sinh. Kiểm tra KeyboardMoveInput.ReadDir, phím J và Space khi chạy lại. Chưa thử Unity sau thay đổi.
 - Script Python cần `PYTHONUTF8=1` trên Windows.
 - Ổ C gần đầy. Mọi thứ cài trên D:, nên gọi thẳng `D:\dotnet8\dotnet.exe`. `dotnet` có cảnh báo NU1900 (không đủ chỗ ghi cache NuGet ở C:), không ảnh hưởng build.
 - Unity Game view nhỏ hiện cảnh báo đỏ của Pixel Perfect Camera về độ phân giải. Đây là chuyện riêng của Editor; bản build 1280×720 không bị.
@@ -66,7 +67,7 @@
 - M4-G4 thử 2 client TCP và MySQL riêng với cấp, vị trí, nhiệm vụ và sát thương dựng sẵn. Đã kiểm tra GM, cảnh báo trước 30 giây, chia thưởng, phó bản riêng, khiên pha 2, trở về sau 10 giây và đọc lại 2 nhiệm vụ XONG. Trích log docs/video/20261215_M4_G4_TCP.txt.
 - M4-G3 dùng 2 client TCP với MySQL riêng. Lượt đầu giữ TT_05 ở mức 1/5. Lượt mở rộng dùng sự kiện thử, dịch chuyển, cấp nguyên liệu và cấp nhân vật, rút ngắn thiền. Đọc lại được 15 nhiệm vụ đã trả và MNT_001 đang cưỡi. Xem docs/video/20261215_M4_G3_TCP.txt. Chưa đo 3 phút đầu hoặc chơi hết 26 nhiệm vụ bằng Unity.
 - Build server 0 lỗi, 0 cảnh báo. Hai client TCP và MySQL riêng qua cổng MAP_001 → MAP_101, NPC_010 → MAP_102, nhận 3 tinh anh và thông báo Hầu Vương Trúc Lâm, vào hai MAP_910 riêng rồi về MAP_002. Log ở docs/video/20261215_M4_G2_TCP.txt. Cân bằng map đạt, sinh 12/12 qua K1–K8.
-- Khôi phục thử DB riêng thành công, 172 bảng, 9 tài khoản, 11 nhân vật, 25 dòng player_item. Bản xuất hiện có 0 dòng player_skill, chọn lại phái để thử M2.
+- DB chính có 173 bảng sau SQL 05. Bản bàn giao có 15 bảng dữ liệu thử kể cả player_shop_limit và player_unlock. Đã nạp lại trong bảng tạm, đối chiếu đủ 47 dòng, gồm 9 tài khoản thử, 11 nhân vật, 25 dòng player_item và 2 dòng player_currency. Bản xuất hiện có 0 dòng player_skill, chọn lại phái để thử M2.
 - Unity phiên trước: biên dịch 0 lỗi. Play Mode với server và MySQL thật: 48 quái ở `MAP_101`, đánh trúng, quái chết rồi hồi sinh, quái đánh trả, console 0 lỗi. M1e: độ kiếp Trúc Cơ 6 đợt chạy hết, cả thất bại lẫn thành công. M2: chọn phái ở Hằng Nhạc Trấn, tung chiêu Kiếm Tông trúng quái, DB lưu phái + chiêu. M3: cường hóa +0→+8 (có lần trượt, tích lũy +2%), vũ khí phát sáng, rơi linh thạch + đồ, cửa hàng mua / bán, băng Thế giới, túi đồ lưu DB qua đăng xuất.
 - `validate_data`: 0 lỗi, 19 cảnh báo. Đã thêm các lỗi nhiệm vụ và DANG_CHIEN_DAU vào error_code.csv, đồng bộ client và DB máy chính.
 
