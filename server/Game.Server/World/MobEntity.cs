@@ -40,6 +40,13 @@ namespace Game.Server.World
             Rank = rank?.Id ?? def.Rank;
         }
 
+        public BossFlow Boss { get; internal set; }
+        public MobSkillWarn Warning { get; internal set; }
+        internal long ImpactMs { get; set; }
+        internal int HitsDuringCast { get; set; }
+        internal Dictionary<string, long> Cooldowns { get; set; }
+        public long Shield { get; internal set; }
+        internal string ShieldBuff { get; set; }
         public MobDef Def { get; }
         public AiProfileDef Profile { get; }
         public SpawnDef Spawn { get; internal set; }
@@ -93,6 +100,7 @@ namespace Game.Server.World
                 Hp = Hp,
                 HpMax = HpMax,
                 Level = (byte)Def.Level,
+                Elem = (byte)Element,
                 Rank = Rank switch { "TINH_ANH" => 1, "THU_LINH" => 2, "BOSS" => 3, _ => 0 },
                 SizeBp = RankDef?.SizeBp ?? 10000
             };

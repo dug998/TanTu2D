@@ -177,10 +177,10 @@ namespace Game.Server.World
         private const int PendantX = 10;
         private const int PendantY = 27;
 
-        public static void DropPrivate(PlayerEntity owner, MobEntity mob, string item, long now)
+        public static void DropPrivate(PlayerEntity owner, MobEntity mob, string item, long now, int quantity = 1)
         {
             MapInstance map = owner.Map;
-            var zone = owner.World.Data.NewbieZone;
+            var zone = map.Data.NewbieZone;
             float x = mob.X, y = mob.Y;
             if (item == QuestFlow.Pendant && zone?.MapId == map.Def.Id)
             {
@@ -190,7 +190,7 @@ namespace Game.Server.World
             }
             var drop = new LootDrop
             {
-                GroundId = map.NextGroundId(), ItemId = item, Qty = 1, X = x, Y = y, OwnerId = owner.Id,
+                GroundId = map.NextGroundId(), ItemId = item, Qty = quantity, X = x, Y = y, OwnerId = owner.Id,
                 Private = true, OwnerUntilMs = now + GroundExpireMs, ExpireMs = now + GroundExpireMs
             };
             map.AddLoot(drop);
@@ -354,6 +354,43 @@ namespace Game.Server.World
 
             Despawn(map, drop, player.Id, nowMs);
             return null;
+        }
+
+        internal static List<KeyValuePair<string, int>> RollBoss(MobEntity mob, int bonus)
+        {
+            var rolled = new List<KeyValuePair<string, int>>();
+            var data = mob.Map.Data;
+            if (!data.Items.BossPools.TryGetValue(mob.Def.Id, out string pool))
+            {
+                return rolled;
+            }
+
+            var rows = new List<DropRow>();
+            foreach (var row in data.Items.DropRows(pool))
+            {
+                if (row.DieuKien == $"BOSS={mob.Def.Id}")
+                {
+                    // Đã kiểm điều kiện ở đây. DropRoller chỉ nhận các dòng vô điều kiện.
+                    rows.Add(new DropRow { ItemId = row.ItemId, TiLeBp = row.TiLeBp, SlMin = row.SlMin, SlMax = row.SlMax });
+                }
+            }
+            DropRoller.Roll(mob.Map.Random, rows, bonus, rolled);
+            return rolled;
+        }
+
+        internal static void DropBoss(MobEntity mob, PlayerEntity owner, long now, List<KeyValuePair<string, int>> rolled)
+        {
+            foreach (var (item, count) in rolled)
+            {
+                if (item.StartsWith(CurrencyPrefix, StringComparison.Ordinal))
+                {
+                    GiveDroppedCurrency(mob.Map.Data, owner, item, count, mob.Def.Id);
+                }
+                else
+                {
+                    DropPrivate(owner, mob, item, now, count);
+                }
+            }
         }
 
         private static void GiveDroppedCurrency(StaticData data, PlayerEntity killer, string currencyId, int qty, string sourceId)

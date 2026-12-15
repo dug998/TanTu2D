@@ -116,6 +116,8 @@ namespace Game.Server.Data
             _tablesDirty = false;
         }
 
+        public Dictionary<string, string> BossPools { get; } = new();
+
         public void AddDropRow(DropRow row)
         {
             if (row == null || string.IsNullOrEmpty(row.PoolId))
@@ -123,6 +125,10 @@ namespace Game.Server.Data
                 return;
             }
 
+            if (row.DieuKien?.StartsWith("BOSS=", StringComparison.Ordinal) == true)
+            {
+                BossPools[row.DieuKien[5..]] = row.PoolId;
+            }
             if (!_dropPools.TryGetValue(row.PoolId, out List<DropRow> list))
             {
                 list = new List<DropRow>();

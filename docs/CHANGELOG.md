@@ -1,6 +1,9 @@
 # CHANGELOG
 
 ## 15/12/2026
+- M4-G4 tích hợp chiêu quái theo mob_skill. Chốt vùng khi cảnh báo, xét vị trí lúc nổ. Thêm ngắt uống đan, khiên hấp thụ sát thương, lướt có va chạm, chuyển pha, cuồng nộ và đặt lại trận.
+- B101 giữ đan khi thua và trả lại khi thắng. B102 báo trước 30 giây, chia thưởng từ 0,5% sát thương. B103 đấu riêng, giới hạn 8 ô, thua còn 1 HP. B101 và B103 nối tiến độ nhiệm vụ và trả người chơi về sau 10 giây.
+- Thêm 4 gói sự kiện, GM /boss và /mobskill. Gemini đề xuất 6 tình huống biên. Thêm 16 ca kiểm thử, tổng 251/251. Kiểm tra 2 client TCP trên MySQL riêng, chưa thử hình ảnh Unity.
 - M4-G3 thêm chuỗi nhiệm vụ tân thủ, hội thoại, 14 loại mục tiêu, thưởng và lưu nhiệm vụ, mở tính năng và tọa kỵ trong cùng giao dịch MySQL. Thêm SQL 05 cho player_unlock. Kiểm tra cả lượt giao vật phẩm và nhận thưởng trước khi trừ đồ.
 - Nhân vật mới xuất hiện cạnh cầu Vương Gia Thôn. Thêm 3 Thỏ hoang, ngọc bội riêng ở bãi đá và lời tàn hồn. Cho chọn phái ở sứ giả khi đang làm TT_09. Lừa xám tăng 20% tốc chạy, trúng đòn tự xuống.
 - Giao thức 0.3.0 thêm NPC_TALK, QUEST_ACCEPT, QUEST_SUBMIT, QUEST_UPDATE, QUEST_LIST, MOUNT_RIDE, MountId ở cuối EntityView và NoticeKind.TanHon. Cần build lại client.

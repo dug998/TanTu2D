@@ -54,7 +54,7 @@ namespace Game.Server.World
         private long _nextRegenMs;
         private long _nextGroundId;
 
-        public MapInstance(MapDef def, byte channel, StaticData data, IRandom random)
+        public MapInstance(MapDef def, byte channel, StaticData data, IRandom random, bool duel = false, long? startMs = null)
         {
             Def = def;
             Channel = channel;
@@ -72,12 +72,41 @@ namespace Game.Server.World
                     ServerLog.Error(Tag, $"{def.Id}: kích thước bố cục khác bảng map");
                 }
             }
-            SpawnMobs();
+            IsDuel = duel;
+            if (!duel)
+            {
+                SpawnMobs();
+            }
+            Encounter = BossFlow.Create(this, startMs ?? ClientSession.NowMs());
         }
 
         public CollisionGrid Grid { get; }
         public MapLayout Layout { get; }
         internal long? EmptySinceMs { get; set; }
+        public bool IsDuel { get; }
+        public BossFlow Encounter { get; }
+
+        internal void ReplaceBoss(MobEntity boss, long now)
+        {
+            for (int i = _mobs.Count - 1; i >= 0; i--)
+            {
+                var old = _mobs[i];
+                if (old.Boss != null)
+                {
+                    if (old.Visible)
+                    {
+                        HideDeadMob(old, now);
+                    }
+                    _mobs.RemoveAt(i);
+                    _mobsById.Remove(old.Id);
+                }
+            }
+            _mobs.Add(boss);
+            _mobsById.Add(boss.Id, boss);
+            Broadcast(PacketCodec.Encode(Op.EntitySpawn, 0, now, new EntitySpawn { Entity = boss.ToView() }));
+        }
+
+        internal StaticData Data => _data;
         public MapDef Def { get; }
         public byte Channel { get; }
         public IRandom Random { get; }
@@ -110,6 +139,10 @@ namespace Game.Server.World
                 if (mob.Visible)
                 {
                     player.Session.Send(Op.EntitySpawn, 0, new EntitySpawn { Entity = mob.ToView() });
+                    if (mob.Warning != null)
+                    {
+                        MobSkillFlow.SendRemaining(mob, player, ClientSession.NowMs());
+                    }
                 }
             }
 
@@ -129,6 +162,7 @@ namespace Game.Server.World
             }
             _players.Add(player);
             _playersById[player.Id] = player;
+            Encounter?.OnEnter(player, ClientSession.NowMs());
         }
 
         public void Remove(PlayerEntity player, DespawnReason reason)
@@ -243,6 +277,7 @@ namespace Game.Server.World
 
         public void Tick(float dt, long nowMs)
         {
+            Encounter?.Tick(nowMs);
             for (int i = 0; i < _players.Count; i++)
             {
                 TickBuffs(_players[i], nowMs);
@@ -281,12 +316,19 @@ namespace Game.Server.World
             for (int i = _players.Count - 1; i >= 0; i--)
             {
                 QuestFlow.Tick(_players[i], nowMs);
-                GateFlow.Tick(_players[i], nowMs);
+                if (Encounter?.CheckPlayer(_players[i], nowMs) != true)
+                {
+                    GateFlow.Tick(_players[i], nowMs);
+                }
             }
 
             foreach (MobEntity mob in _mobs)
             {
                 MobBrain.Tick(mob, this, nowMs, dt);
+                if (IsDuel && Encounter is DanhDu duel)
+                {
+                    duel.Limit(mob);
+                }
             }
 
             if (nowMs >= _nextRegenMs)
@@ -377,6 +419,10 @@ namespace Game.Server.World
             bool ignoreDef = false,
             int boQuaThuBp = 0)
         {
+            if (dst.IsDead || src.IsDead)
+            {
+                return;
+            }
             src.LastCombatMs = nowMs;
             if (dst.Immune)
             {
@@ -403,13 +449,14 @@ namespace Game.Server.World
                 return;
             }
 
-            long amount = Math.Min(result.Amount, dst.Hp);
+            long dealt = MobSkillFlow.Absorb(dst, result.Amount, nowMs);
+            long amount = Math.Min(dealt, dst.Hp);
             dst.Hp -= amount;
             if (dst is PlayerEntity rider && amount > 0)
             {
                 MountFlow.Ride(rider, "", nowMs);
             }
-            BroadcastDamage(src, dst, result.Amount, KindOf(result));
+            BroadcastDamage(src, dst, dealt, KindOf(result));
 
             if (src is MobEntity attackerMob)
             {
@@ -573,11 +620,18 @@ namespace Game.Server.World
             dead.Buffs.Clear();
             if (dead is MobEntity mob)
             {
+                MobSkillFlow.Finish(mob, true, nowMs);
+                mob.Cooldowns?.Clear();
                 mob.State = MobState.Dead;
                 mob.StateUntilMs = nowMs + MobBrain.CorpseMs;
                 mob.Aggro.Clear();
                 mob.TargetId = 0;
                 Broadcast(PacketCodec.Encode(Op.Death, 0, nowMs, new DeathMsg { EntityId = mob.Id, KillerId = killer.Id }));
+                if (mob.Boss != null)
+                {
+                    mob.Boss.Defeated(nowMs);
+                    return;
+                }
                 if (killer is PlayerEntity hunter)
                 {
                     // Người ra đòn cuối nhận đủ tu vi của quái (chia tổ đội theo file 19 làm ở lớp sau).
@@ -592,6 +646,10 @@ namespace Game.Server.World
             if (dead is PlayerEntity player)
             {
                 player.MoveDirty = true;
+                if (Encounter?.OnLoss(player, nowMs) == true)
+                {
+                    return;
+                }
                 long loss = 0;
                 if (killer is MobEntity)
                 {
@@ -624,7 +682,7 @@ namespace Game.Server.World
                 ? PlayerReviveOptionsWithInPlace
                 : PlayerReviveOptions;
 
-        private void Heal(Combatant target, long amount)
+        internal void Heal(Combatant target, long amount)
         {
             int healModBp = target.Buffs.StatModBp("HEAL_RECV");
             if (healModBp != 0)
@@ -672,6 +730,7 @@ namespace Game.Server.World
                 int stacks = Math.Max(1, inst.Stacks);
                 long rawDamage = inst.SourceAtk * inst.ValueBp * stacks / StatBlock.BaseBp;
                 long damage = Math.Max(1L, rawDamage);
+                damage = MobSkillFlow.Absorb(target, damage, nowMs);
                 long applied = Math.Min(damage, target.Hp);
                 target.Hp -= applied;
                 if (target is PlayerEntity rider && applied > 0)

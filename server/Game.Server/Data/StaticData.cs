@@ -180,7 +180,7 @@ namespace Game.Server.Data
             await data.LoadWorldAsync(connection);
             await data.Quests.LoadAsync(connection);
 
-            const string mobSql = "SELECT mob_id, map_id, level, he, ai_profile, hp, cong, thu, tu_vi, kich_thuoc_bp, _ten, lt_tb FROM mob";
+            const string mobSql = "SELECT mob_id, map_id, level, he, ai_profile, hp, cong, thu, tu_vi, kich_thuoc_bp, _ten, lt_tb FROM mob ORDER BY mob_id";
             await using (var cmd = new MySqlCommand(mobSql, connection))
             await using (MySqlDataReader reader = await cmd.ExecuteReaderAsync())
             {
@@ -223,6 +223,7 @@ namespace Game.Server.Data
                 }
             }
 
+            await data.LoadBossesAsync(connection);
             return data;
         }
 

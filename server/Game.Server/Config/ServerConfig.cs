@@ -26,6 +26,7 @@ namespace Game.Server.Config
         public string NewbieMobId { get; set; } = "MOB_001";
         public int NewbieMobCount { get; set; } = 3;
         public int NewbieMobRespawnSec { get; set; } = 10;
+        public int BossFirstSpawnSec { get; set; }
         public int MaxCharsPerAccount { get; set; } = 3;
         public int SavePositionSeconds { get; set; } = 30;
         public string MapsDir { get; set; } = "";

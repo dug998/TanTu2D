@@ -20,10 +20,16 @@ namespace Game.Server.World
 
         public static void Tick(MobEntity mob, MapInstance map, long nowMs, float dt)
         {
+            if (mob.Warning != null)
+            {
+                MobSkillFlow.Tick(mob, nowMs);
+                return;
+            }
+
             switch (mob.State)
             {
                 case MobState.Gone:
-                    if (nowMs >= mob.StateUntilMs)
+                    if (mob.Boss == null && nowMs >= mob.StateUntilMs)
                     {
                         map.RespawnMob(mob, nowMs);
                     }
@@ -91,7 +97,16 @@ namespace Game.Server.World
         /// <summary>Quái bị đánh: cộng thù 1 điểm / 1 sát thương, chưa đánh nhau thì vào trạng thái đuổi.</summary>
         public static void OnDamaged(MobEntity mob, Combatant attacker, long amount, long nowMs)
         {
-            if (!(attacker is PlayerEntity) || mob.State == MobState.Return || mob.IsDead)
+            if (attacker is not PlayerEntity source || mob.State == MobState.Return || amount <= 0)
+            {
+                return;
+            }
+            mob.Boss?.OnDamage(source, amount, nowMs);
+            if (mob.Warning != null && nowMs < mob.ImpactMs)
+            {
+                mob.HitsDuringCast++;
+            }
+            if (mob.IsDead)
             {
                 return;
             }
@@ -176,7 +191,14 @@ namespace Game.Server.World
             bool gaveUp = mob.Profile.GiveUpMs > 0 && nowMs - mob.LastDealtMs > mob.Profile.GiveUpMs;
             if (target == null || tooFar || gaveUp)
             {
-                StartReturn(mob);
+                if (mob.Boss != null)
+                {
+                    StartIdle(mob, map.Random, nowMs);
+                }
+                else
+                {
+                    StartReturn(mob);
+                }
                 return;
             }
 
@@ -186,6 +208,18 @@ namespace Game.Server.World
                 mob.TargetId = target.Id;
             }
             float distance = mob.DistanceTo(target);
+            string[] skills = mob.Boss?.Phase.Skills ?? mob.RankDef?.ExtraSkills;
+            if (skills != null)
+            {
+                foreach (string id in skills)
+                {
+                    if (MobSkillFlow.TryCast(mob, target, id, nowMs))
+                    {
+                        Face(mob, target.X - mob.X, target.Y - mob.Y);
+                        return;
+                    }
+                }
+            }
             float range = mob.Profile.AttackRange;
             if (mob.Buffs.BlocksMove)
             {
@@ -328,7 +362,7 @@ namespace Game.Server.World
                     if (!GridPathFinder.TryFindPath(mob.Map.Grid, from, target, MoveCollision.BodyHalfExtent, mob.Path))
                     {
                         Stop(mob);
-                        if (mob.State == MobState.Engaged)
+                        if (mob.State == MobState.Engaged && mob.Boss == null)
                         {
                             StartReturn(mob);
                         }

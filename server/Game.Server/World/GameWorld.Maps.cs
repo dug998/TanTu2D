@@ -20,7 +20,7 @@ namespace Game.Server.World
             foreach (var pair in _maps)
             {
                 MapInstance map = pair.Value;
-                if (map.Def.Loai == "INSTANCE" && map.Players.Count == 0)
+                if ((map.IsDuel || map.Def.Loai == "INSTANCE") && map.Players.Count == 0)
                 {
                     map.EmptySinceMs ??= nowMs;
                     if (nowMs - map.EmptySinceMs.Value >= InstanceTimeoutMs)
@@ -44,16 +44,16 @@ namespace Game.Server.World
             }
         }
 
-        public void ChangeMap(PlayerEntity player, MapDef def, float x, float y, bool reload = false)
+        public void ChangeMap(PlayerEntity player, MapDef def, float x, float y, bool reload = false, bool duel = false)
         {
             MapInstance previous = player.Map;
-            if (!reload && previous?.Def.Id == def.Id)
+            if (!duel && !reload && previous?.Def.Id == def.Id)
             {
                 previous.Teleport(player, x, y);
                 return;
             }
 
-            if (def.Loai == "INSTANCE" && previous != null && previous.Def.Loai != "INSTANCE")
+            if ((duel || def.Loai == "INSTANCE") && previous != null && previous.Def.Loai != "INSTANCE" && !previous.IsDuel)
             {
                 player.ReturnMapId = previous.Def.Id;
                 player.ReturnX = player.X;
@@ -64,7 +64,7 @@ namespace Game.Server.World
                 player.ReturnMapId = null;
             }
 
-            MapInstance map = GetOrCreateMap(def, player.Id);
+            MapInstance map = GetOrCreateMap(def, player.Id, duel);
             previous?.Remove(player, DespawnReason.Leave);
             player.Dir = MoveDir.Stop;
             player.NextGateMs = ClientSession.NowMs() + GateFlow.CooldownMs;
@@ -79,20 +79,31 @@ namespace Game.Server.World
 
         public bool LeaveInstance(PlayerEntity player)
         {
-            if (player.Map?.Def.Loai != "INSTANCE" || !_data.TryGetMap(player.ReturnMapId, out MapDef home))
+            if (player.Map == null || (!player.Map.IsDuel && player.Map.Def.Loai != "INSTANCE") || !_data.TryGetMap(player.ReturnMapId, out MapDef home))
             {
                 return false;
             }
 
-            ChangeMap(player, home, player.ReturnX, player.ReturnY);
+            ChangeMap(player, home, player.ReturnX, player.ReturnY, reload: true);
             return true;
         }
 
         public bool CanEnterInstance(PlayerEntity player, string mapId, out string error)
         {
-            // G3/G4 bổ sung điều kiện nhiệm vụ ở đây.
             bool allowed = _data.TryGetMap(mapId, out MapDef map) && map.Loai == "INSTANCE"
                 && player.Map?.Def.Loai != "INSTANCE" && player.Level >= map.LevelMin;
+            if (allowed)
+            {
+                foreach (var boss in _data.Bosses.Values)
+                {
+                    if (boss.Spot.MapId == mapId && boss.Mechanic.Code == "DANH_DAN"
+                        && !DanhDan.CanEnter(player, ClientSession.NowMs()))
+                    {
+                        error = ErrorCode.NvChuaDuDieuKien;
+                        return false;
+                    }
+                }
+            }
             error = allowed ? null : ErrorCode.KhongHopLe;
             return allowed;
         }

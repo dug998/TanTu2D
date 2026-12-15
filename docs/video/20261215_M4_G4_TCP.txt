@@ -1,0 +1,32 @@
+M4-G4 · 15/12/2026 · Trích log hai client TCP và MySQL riêng · giờ log UTC
+Lượt thử có điều khiển. Hai bot cấp 9, đặt vị trí và bước nhiệm vụ, mô phỏng sát thương,
+dùng GM sinh B102 sau cảnh báo. BossFirstSpawnSec = 40. Thời gian chờ về map là 10 giây thật.
+Sau khi đăng xuất, đọc lại QST_L1_01 và QST_L1_02 từ MySQL.
+
+01:14:31.710 INFO [BOSS] Nạp 3 boss và 55 chiêu quái
+01:14:32.799 INFO [GM] → Thỏ hoang dùng MSK_LAOTOI
+CHECK GM /mobskill MSK_LAOTOI
+CHECK 3 bosses, 6 phases, 3 pools
+CHECK BOSS_B101 HP 22160 ATK 60 DEF 42
+CHECK BOSS_B102 HP 166400 ATK 60 DEF 64
+CHECK BOSS_B103 HP 9984 ATK 72 DEF 64
+CHECK B102 WARN 30s
+01:14:45.050 INFO [GM] → Đã sinh BOSS_B102
+CHECK B102 cast warn and hit
+CHECK rank 3
+01:14:46.655 INFO [VAT_PHAM] Lam081431 (#5) đổi linh thạch (thường 0, khóa +183) từ BOSS_B102 → LT=0, LT khóa=183
+01:14:46.657 INFO [VAT_PHAM] Minh081431 (#6) đổi linh thạch (thường 0, khóa +193) từ BOSS_B102 → LT=0, LT khóa=193
+CHECK B102 both eligible players received locked currency
+CHECK B101 NPC entry
+01:14:46.702 INFO [VAT_PHAM] Lam081431 (#5) đổi linh thạch (thường 0, khóa +276) từ BOSS_B101 → LT=0, LT khóa=459
+CHECK B101 quest + 5 pills
+CHECK B101 exit after 10s
+01:14:57.048 INFO [THE_GIOI] mở map MAP_104 Hắc Phong Cốc 60×45
+01:14:57.050 INFO [THE_GIOI] mở map MAP_104 Hắc Phong Cốc 60×45
+CHECK B103 private duel
+CHECK B103 phase 2 shield
+01:15:01.249 INFO [VAT_PHAM] Lam081431 (#5) đổi linh thạch (thường 0, khóa +399) từ BOSS_B103 → LT=0, LT khóa=858
+CHECK B103 quest
+CHECK B103 return to original map
+CHECK BOSS_STATE phase 2
+CHECK MySQL reload both quests XONG

@@ -762,7 +762,7 @@ namespace Game.Server.World
 
         private static void ApplyDamageToTarget(
             MapInstance map,
-            PlayerEntity caster,
+            Combatant caster,
             Combatant target,
             SkillEffectRow effect,
             int coefBp,
@@ -834,7 +834,7 @@ namespace Game.Server.World
         private static void ApplyBuffToTarget(
             MapInstance map,
             StaticData data,
-            PlayerEntity caster,
+            Combatant caster,
             Combatant target,
             SkillEffectRow effect,
             BuffRow baseRow,
@@ -1147,10 +1147,40 @@ namespace Game.Server.World
             return Math.Max(0L, combatant.Stats.Atk * factorBp / StatBlock.BaseBp);
         }
 
+        internal static bool ApplyMobEffect(MobEntity caster, Combatant target, SkillEffectRow effect, long now)
+        {
+            MapInstance map = caster.Map;
+            int value = effect.GiaTriLv1;
+            switch (effect.Loai)
+            {
+                case "DAMAGE":
+                    ApplyDamageToTarget(map, caster, target, effect, value, true, effect.KieuSt == "TRUE", null, null, now);
+                    return true;
+                case "HEAL_MAXHP":
+                    map.Heal(target, target.HpMax * value / 10000);
+                    return true;
+                case "APPLY_BUFF":
+                case "SHIELD_MAXHP":
+                    if (!map.Data.Skills.TryGetBuff(effect.BuffId, out var row))
+                    {
+                        return false;
+                    }
+                    ApplyBuffToTarget(map, map.Data, caster, target, effect, row, value,
+                        SkillMath.DurationMs(effect, 1), true, now);
+                    if (effect.Loai == "SHIELD_MAXHP" && target is MobEntity mob && mob.Buffs.Has(row.Id))
+                    {
+                        mob.ShieldBuff = row.Id;
+                        mob.Shield = mob.HpMax * value / 10000;
+                    }
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         private static bool CheckIsBoss(Combatant target)
         {
-            // MobDef lớp 1 chưa có cờ boss; giữ móc chuẩn bị cho BuffRules.ResolveForBoss.
-            return false;
+            return target is MobEntity { Rank: "BOSS" or "THU_LINH" };
         }
     }
 }

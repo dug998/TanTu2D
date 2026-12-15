@@ -39,6 +39,10 @@ namespace Game.Server.World
         private readonly StaticData _data;
         private readonly PlayerStore _store;
         private readonly int _saveIntervalMs;
+        private readonly long _startMs = ClientSession.NowMs();
+        // Lớp 1 giữ lượt ôn tập và túi đan theo nhân vật đến khi tắt server.
+        internal Dictionary<long, long> ReplayDays { get; } = new();
+        internal Dictionary<long, int> HeldPills { get; } = new();
 
         public GameWorld(StaticData data, PlayerStore store, RngService rng, int saveIntervalSeconds, ItemUidSource itemUids = null)
         {
@@ -814,12 +818,12 @@ namespace Game.Server.World
             }
         }
 
-        private MapInstance GetOrCreateMap(MapDef def, long playerId)
+        private MapInstance GetOrCreateMap(MapDef def, long playerId, bool duel = false)
         {
-            string key = def.Loai == "INSTANCE" ? $"{def.Id}#{playerId}" : def.Id;
-            if (!_maps.TryGetValue(key, out MapInstance map))
+            string key = duel ? $"{def.Id}#duel#{playerId}" : def.Loai == "INSTANCE" ? $"{def.Id}#{playerId}" : def.Id;
+            if (!_maps.TryGetValue(key, out MapInstance map) || duel || map.Encounter is DanhDan && map.Players.Count == 0)
             {
-                map = new MapInstance(def, DefaultChannel, _data, Rng.StreamFor(CombatRngSystem));
+                map = new MapInstance(def, DefaultChannel, _data, Rng.StreamFor(CombatRngSystem), duel, _startMs);
                 _maps[key] = map;
                 ServerLog.Info(Tag, $"mở map {def.Id} {def.Name} {def.Width}×{def.Height}");
             }

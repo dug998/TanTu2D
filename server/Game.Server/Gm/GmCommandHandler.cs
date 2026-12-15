@@ -21,7 +21,7 @@ namespace Game.Server.Gm
     {
         private const string Tag = "GM";
         private const string ItemRngSystem = "VAT_PHAM";
-        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /tuvi <tên> <số> · /hoi <tên> · /mp <tên> · /phai <tên> <KIM|HOA|THUY|NONE> · /give <tên> <item_id> [sl] · /lt <tên> <số> · /kick <tên> · /seed";
+        private const string Help = "/who · /tp <map> <x> <y> [tên] · /setlevel <tên> <cấp> · /tuvi <tên> <số> · /hoi <tên> · /mp <tên> · /phai <tên> <KIM|HOA|THUY|NONE> · /give <tên> <item_id> [sl] · /lt <tên> <số> · /kick <tên> · /seed · /boss <id> · /mobskill <id>";
 
         private readonly GameWorld _world;
 
@@ -48,6 +48,9 @@ namespace Game.Server.Gm
 
             switch (args[0].ToLowerInvariant())
             {
+                case "/boss":
+                case "/mobskill":
+                    return TestBoss(session, args);
                 case "/who":
                     return Who();
                 case "/tp":
@@ -73,6 +76,35 @@ namespace Game.Server.Gm
                 default:
                     return $"Không rõ lệnh. {Help}";
             }
+        }
+
+        private string TestBoss(ClientSession session, string[] args)
+        {
+            if (args.Length != 2 || session == null || !_world.TryGetPlayer(session.PlayerId, out var gm))
+            {
+                return Help;
+            }
+            long now = ClientSession.NowMs();
+            if (args[0].Equals("/boss", StringComparison.OrdinalIgnoreCase))
+            {
+                BossFlow encounter = gm.Map.Encounter;
+                return encounter?.Def.Id == args[1] && encounter.Spawn(now)
+                    ? $"Đã sinh {args[1]}" : "Sai map hoặc boss đang sống";
+            }
+
+            MobEntity nearest = null;
+            float best = float.MaxValue;
+            foreach (var mob in gm.Map.Mobs)
+            {
+                float distance = gm.DistanceTo(mob);
+                if (mob.Visible && !mob.IsDead && distance < best)
+                {
+                    nearest = mob;
+                    best = distance;
+                }
+            }
+            return nearest != null && MobSkillFlow.TryCast(nearest, gm, args[1], now, true)
+                ? $"{nearest.Name} dùng {args[1]}" : "Không có quái sẵn sàng hoặc sai mã chiêu";
         }
 
         private string Who()

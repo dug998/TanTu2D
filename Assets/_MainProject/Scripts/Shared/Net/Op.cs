@@ -17,6 +17,10 @@ namespace Game.Shared.Net
         public const string EntityMove = "ENTITY_MOVE";
         public const string EntitySpawn = "ENTITY_SPAWN";
         public const string EntityDespawn = "ENTITY_DESPAWN";
+        public const string MobSkillWarn = "MOB_SKILL_WARN";
+        public const string MobSkillHit = "MOB_SKILL_HIT";
+        public const string BossWarn = "BOSS_WARN";
+        public const string BossState = "BOSS_STATE";
         public const string NpcTalk = "NPC_TALK";
         public const string QuestAccept = "QUEST_ACCEPT";
         public const string QuestSubmit = "QUEST_SUBMIT";

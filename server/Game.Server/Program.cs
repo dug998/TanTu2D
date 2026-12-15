@@ -33,6 +33,7 @@ namespace Game.Server
                 data = await StaticData.LoadAsync(connectionString);
                 data.Layouts.Load(config.MapsDir);
                 data.ConfigureNewbies(config);
+                data.BossFirstSpawnSec = config.BossFirstSpawnSec;
             }
             catch (Exception ex)
             {
