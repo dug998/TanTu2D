@@ -37,7 +37,9 @@
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
 
-TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Bản Unity 6 + .NET 8 + MySQL 8 đã thử 42 nhiệm vụ hai phe, tám chiêu của bốn hệ, tổ đội hai cửa sổ, nghề, thú và 25 lối vào phụ bản khó. Có 6 tệp mở game, xem HUONG_DAN.md. Chưa hoàn tất chuyển Long Tinh. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 39 cảnh báo, tiếp tục Skills.cs và chuyển chức. Xem hạn chế ở KY_THUAT.md.
+TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Unity 6 + .NET 8 + MySQL 8 có 8 tệp khởi chạy. Thêm chuyển chức, học 129 kỹ năng, AI quái, tỉ thí, đăng nhập đôi, kết hôn cục bộ, gói quà, cưỡi ngựa và khảm đá. Thử 42 nhiệm vụ theo tuyến và 28 nhiệm vụ bằng dữ liệu mô phỏng. Chưa hoàn tất chuyển Long Tinh. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
+
+Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Bản Unity 6 + .NET 8 + MySQL 8 đã thử 42 nhiệm vụ hai phe, tám chiêu của bốn hệ, tổ đội hai cửa sổ, nghề, thú và 25 lối vào phụ bản khó. Có 6 tệp mở game, xem HUONG_DAN.md. Chưa hoàn tất chuyển Long Tinh. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 39 cảnh báo, tiếp tục Skills.cs và chuyển chức. Xem hạn chế ở KY_THUAT.md.
 
 Lịch sử · TanTuTienDao riêng đã chạy Unity 6 + .NET 8 + MySQL 8 qua Choi.cmd, Choi_TuDau.cmd và DangNhap.cmd. Giữ Choi_Java.cmd. Build Windows và .NET 8 đạt, test 21 nhiệm vụ, đăng ký, MySQL, cửa sổ Unity, cổng và đánh quái trên gói không Java đạt. Chưa tương đương toàn bộ Long Tinh. Xem ../TanTuTienDao/README.md. Tiếp theo đối chiếu chiến đấu, trang bị, nhiệm vụ và AI còn khác bản gốc.
 

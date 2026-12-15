@@ -101,3 +101,4 @@
 - 15/12/2026 · Dùng Unity làm cửa sổ và điều khiển, giữ Java ME vẽ cùng máy chủ gốc để chơi sớm. Giữ Choi_DotNet.cmd riêng. Chưa chuyển sang Unity thuần.
 - 15/12/2026 · Chọn bản Unity thuần với máy chủ .NET riêng cho TanTuTienDao. MySQL 8 dùng 13643, game dùng 17643. Bản Java chỉ làm đối chiếu. Không nhập save Java.
 - 15/12/2026 · TanTuTienDao dùng slot 3 và 4 cho hai cửa sổ cùng máy, 5 cho Ma tộc và 97 cho thử hệ thống. Điểm mua hàng thử chỉ ở 97 khi chơi. Không nhập save Java. Tách thử tự động ở 98 và 99.
+- 15/12/2026 · TanTuTienDao dùng slot 96 để thử chuyển chức, hai tài khoản riêng cho DangNhapHaiNguoi. Chỉ khảm trên một món đã tháo, khóa chuyển đồ đã đục đến khi tách được định danh từng chiếc.

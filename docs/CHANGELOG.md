@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 15/12/2026
+- TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Unity 6 + .NET 8 + MySQL 8 có 8 tệp khởi chạy. Thêm chuyển chức, học 129 kỹ năng, AI quái, tỉ thí, đăng nhập đôi, kết hôn cục bộ, gói quà, cưỡi ngựa và khảm đá. Thử 42 nhiệm vụ theo tuyến và 28 nhiệm vụ bằng dữ liệu mô phỏng. Chưa hoàn tất chuyển Long Tinh.
 - TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Bản Unity 6 + .NET 8 + MySQL 8 đã thử 42 nhiệm vụ hai phe, tám chiêu của bốn hệ, tổ đội hai cửa sổ, nghề, thú và 25 lối vào phụ bản khó. Có 6 tệp mở game, xem HUONG_DAN.md. Chưa hoàn tất chuyển Long Tinh.
 - Vương Gia Thôn có nền ghép chi tiết 16×16 trong ô 64×64, 16 biến thể, mép đường và bờ nước theo ô lân cận, mái ngói, rào, giếng cổ và tán cây. Không đổi dữ liệu va chạm.
 - Hình tạm mới cho người chơi, dân làng và Thỏ hoang. Đổi ngoại hình theo ô áo, giày, đồ cầm tay trên máy nhân vật chính. Thêm ảnh đối chiếu ở docs/map_anh/.
