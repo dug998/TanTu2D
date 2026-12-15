@@ -36,6 +36,9 @@
 - Bốn clip 1280×720, 15 fps, không tiếng tại docs/video/20261214_*.mp4. D4, D2, D7 và góc nhìn An. Bản thử riêng dùng hai tài khoản trên DB tạm, điều khiển qua GameSession và NetClient.
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
+
+Ưu tiên 15/12 tối · Đọc LONG_TINH.md. Đã chạy Long Tinh Java riêng bằng Choi_Long_Tinh.cmd. So sánh hai chế độ, đo phản hồi phím và kiểm tay NPC, chiến đấu, đổi đồ, lưu trước khi mở rộng Unity.
+
 1. Ưu tiên bản chơi Vương Gia Thôn. Đối chiếu docs/map_anh/Thon_*.png với khung hình chạy thật 1280×720. Kiểm tra NPC_004, giếng NPC_005, đi qua cầu tới suối, đánh MOB_001, mặc và tháo áo/giày TT_02 trong khi đi, thử đồ cầm tay TT_04. Tinh chỉnh VillagePixels.cs, VillageCostume.cs, EntityAvatar.Dress và các điểm nối. Chưa nhân rộng bộ nền sang map khác. Chưa có đồng bộ bộ đồ đầy đủ cho người nhìn từ xa, chưa có clip riêng của thỏ.
 2. Sau bản mẫu – cảnh báo chiêu và boss phía client. Trong Assets/_MainProject/Scripts/Client/World/WorldView.cs, xử lý MobSkillWarn, MobSkillHit, BossWarn, BossState ở OnPacket theo Shared/Net/Messages. Vẽ vùng báo trước theo dữ liệu G4, xóa khi trúng hoặc ChangeMap, hiển thị pha boss. Đọc server/Game.Server/World/MobSkillFlow.cs và docs/gdd/GOI_LOP1/NHIEM_VU_LOP1.md trước.
    - Kiểm tay G6 ở 1280×720 khi chạy Unity. Từ thôn bấm Tự đi tới, nói với Tiểu Mao, trả TT_01, gặp Lão Lâm. Thử đi về trả TT_05, chọn phái ở NPC_006 khi TT_09, về tông qua NPC_020, chạm để hiện hết chữ và bấm Esc. Cần kiểm tra vị trí trỏ chuột ở các tỷ lệ màn hình, đi quanh vách và chuyển map. Chưa có ảnh UI G6.

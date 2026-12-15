@@ -24,3 +24,5 @@
 - 15/12/2026 08:40 · Codex · Gửi bàn giao M4-G5, bước tiếp theo M4-G6. Đã kiểm nạp 15 bảng thử với 47 dòng · .NET 8 build 0 lỗi 0 cảnh báo, 251/251 test. Mã client đã qua Roslyn, chưa thử G5 trong Unity.
 - 15/12/2026 20:15 · Codex · Nhận 0bb0140, M4-G6 hội thoại, nhiệm vụ, tự đi và truyền tống. Gemini đề xuất 5 ca biên · Roslyn client đạt, 15/15 ca mô phỏng, .NET 8 build sạch 251/251 test, 2 client TCP có hỗ trợ thử đọc lại 15 nhiệm vụ đã trả và MNT_001 trên DB riêng. Chưa thử Play Mode G5/G6.
 - 15/12/2026 20:47 · Codex · Làng mẫu Vương Gia Thôn theo yêu cầu mới, ghép chi tiết 16×16 trên tile 64×64, ngoại hình, đồ và thỏ. Gemini gợi ý 4 ca thử · Unity Windows build đạt, thử khởi động ẩn 9 giây, Roslyn đạt, .NET 8 sạch 251/251, 64 tổ hợp tờ và 16 biến thể, hai bot TCP trên DB riêng. Chưa chơi trực tiếp sau đăng nhập.
+
+- 15/12/2026 21:06 · Codex · Long Tinh Windows, menu gốc và nội suy, gói 9 tài liệu · Biên dịch Java đạt, vào map hai bản, QA 4 hướng, Smooth --test mã 0. Không đổi Unity/.NET.

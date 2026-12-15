@@ -71,3 +71,5 @@
 - M1a: công thức chiến đấu `Game.Shared.Combat` (chỉ số theo cấp, sát thương 8 bước, DoT, hồi máu, tiềm năng, lực chiến, hệ số PvP) + 41 test.
 - M1b: gói ATTACK/DAMAGE/DEATH/REVIVE; server nạp `mob`, `spawn`, `ai_profile`, phái (hệ, kiểu đánh, hệ số đánh thường), điểm hồi sinh; quái sinh theo khu, AI file 20, đánh thường, chết/hồi sinh, hồi máu mỗi 5 giây; 10 test.
 - M1c: client đánh thường (J/Space), thanh máu, khựng hình, giật lùi, chớp trắng, số bay, rung màn, âm tạm, chết/hồi sinh; ô lệnh GM tạm. Sửa lỗi NullReference khi thoát game.
+
+- 15/12/2026 · Thêm Choi_Long_Tinh.cmd và hướng dẫn LONG_TINH.md cho hai client cục bộ. Runtime riêng trong _gui/LongTinh.
