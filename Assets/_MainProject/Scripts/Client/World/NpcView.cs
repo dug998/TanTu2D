@@ -7,6 +7,15 @@ namespace Game.Client.World
     public sealed class NpcView : MonoBehaviour
     {
         private Transform _body;
+        private SpriteRenderer _image;
+        private float _faceUntil;
+        internal Sprite Portrait => _image.sprite;
+
+        internal void FacePlayer(float x)
+        {
+            _image.flipX = x < Row.WorldX;
+            _faceUntil = Time.time + 5;
+        }
         private TextMesh _mark;
         public ClientNpcRow Row { get; private set; }
         public Vector2 Position => new Vector2(Row.WorldX, Row.WorldY);
@@ -16,6 +25,7 @@ namespace Game.Client.World
             Row = row;
             transform.localPosition = Position;
             var body = new GameObject("Than").AddComponent<SpriteRenderer>();
+            _image = body;
             _body = body.transform;
             _body.SetParent(transform, false);
             body.sprite = sprites.Person(row.HasFunction("SHOP"));
@@ -57,6 +67,11 @@ namespace Game.Client.World
 
         private void Update()
         {
+            if (_faceUntil > 0 && Time.time >= _faceUntil)
+            {
+                _faceUntil = 0;
+                _image.flipX = Row.Huong == "TRAI";
+            }
             _body.localScale = new Vector3(1, 1 + 0.02f * Mathf.Sin(Time.time * 2 + Row.WorldX), 1);
         }
     }

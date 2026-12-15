@@ -77,6 +77,8 @@ namespace Game.Client.World
         private string _lastErrorNotice = "";
         private float _lastErrorNoticeAt;
 
+        internal QuestInteraction Interaction { get; } = new QuestInteraction();
+        internal int Level => Cultivation?.Level ?? _enterLevel;
         public string MapId { get; private set; }
         public int EntityCount => _entities.Count;
         public bool IsSelfDead => _self != null && _self.IsDead;
@@ -169,6 +171,7 @@ namespace Game.Client.World
 
             if (_self.IsDead)
             {
+                Interaction.Close();
                 if (_sentDir != MoveDir.Stop)
                 {
                     _sentDir = MoveDir.Stop;
@@ -180,7 +183,7 @@ namespace Game.Client.World
                 return;
             }
 
-            byte dir = KeyboardMoveInput.ReadDir();
+            byte dir = Interaction.Tick(KeyboardMoveInput.ReadDir());
             if (dir != _sentDir)
             {
                 _sentDir = dir;
@@ -188,7 +191,7 @@ namespace Game.Client.World
             }
 
             _self.PredictLocal(dir, _selfSpeed, Time.deltaTime, MapView.Grid);
-            bool inputBlocked = _typingGm || Kiep.Active;
+            bool inputBlocked = _typingGm || Kiep.Active || Interaction.Speaker != null;
             _attackInput.Tick(_self, _entities);
             _skillInput.Tick(_self, _entities, inputBlocked);
             _lootView?.Tick(_self, inputBlocked);
@@ -337,6 +340,7 @@ namespace Game.Client.World
 
         private void OnEntered(EnterOk enter)
         {
+            Interaction.Enter(this);
             Cultivation = null;
             Kiep.Reset();
             Skills.ApplyEnter(enter.Player);
@@ -407,6 +411,7 @@ namespace Game.Client.World
             MapId = mapId;
             Vector2Int size = ClientData.MapSize(mapId);
             _mapSize = size;
+            Interaction.MapChanged();
             MapView.Load(mapId);
         }
 
@@ -414,6 +419,12 @@ namespace Game.Client.World
         {
             switch (header.Op)
             {
+                case Op.QuestList:
+                    Interaction.Journal.Replace(PacketCodec.ReadBody<QuestList>(body));
+                    break;
+                case Op.QuestUpdate:
+                    Interaction.Journal.Apply(PacketCodec.ReadBody<QuestUpdate>(body));
+                    break;
                 case Op.EntitySpawn:
                     Spawn(PacketCodec.ReadBody<EntitySpawn>(body).Entity);
                     break;

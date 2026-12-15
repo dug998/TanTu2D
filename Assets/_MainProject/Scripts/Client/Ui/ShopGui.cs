@@ -126,11 +126,8 @@ namespace Game.Client.Ui
                     }
                     else if (!string.IsNullOrEmpty(shopId))
                     {
-                        _activeShopId = shopId;
-                        _activeTitle = $"Cửa hàng · {_nearNpc.Ten}";
                         enhance?.Close();
-                        bag?.Open();
-                        NetClient.Instance.Request(Op.ShopOpen, new ShopOpenReq { ShopId = shopId }, null);
+                        OpenNpc(_nearNpc, bag);
                     }
                 }
             }
@@ -231,6 +228,14 @@ namespace Game.Client.Ui
                 _subscribedWorld.ShopOpened += HandleShopOpened;
                 _subscribedWorld.ShopBought += HandleShopBought;
             }
+        }
+
+        internal void OpenNpc(ClientNpcRow npc, BagGui bag)
+        {
+            _activeShopId = npc.GetPrimaryShopId();
+            _activeTitle = $"Cửa hàng · {npc.Ten}";
+            bag?.Open();
+            NetClient.Instance.Request(Op.ShopOpen, new ShopOpenReq { ShopId = _activeShopId }, null);
         }
 
         private void HandleShopOpened(ShopList list)

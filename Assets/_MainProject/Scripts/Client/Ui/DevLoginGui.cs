@@ -31,6 +31,7 @@ namespace Game.Client.Ui
         private readonly CultivationGui _cultivation = new CultivationGui();
         private readonly KiepGui _kiep = new KiepGui();
         private readonly SkillBarGui _skillBar = new SkillBarGui();
+        private readonly QuestGui _quests = new QuestGui();
         private readonly SectGui _sect = new SectGui();
         private readonly BagGui _bag = new BagGui();
         private readonly ShopGui _shop = new ShopGui();
@@ -52,9 +53,11 @@ namespace Game.Client.Ui
                 _bag.Tick(_world);
                 _shop.Tick(_world);
                 _enhance.Tick(_world);
+                _quests.Tick(_world, _bag.IsOpen || _shop.IsOpen || _enhance.IsOpen || _sect.IsOpen);
             }
             else
             {
+                _world?.Interaction.Close();
                 _bag.Close();
                 _shop.Close();
                 _enhance.Close();
@@ -178,7 +181,7 @@ namespace Game.Client.Ui
             string map = _world != null ? ClientData.MapName(_world.MapId) : "";
             int count = _world != null ? _world.EntityCount : 0;
             int ping = NetClient.Instance.PingMs;
-            GUI.Label(new Rect(12f, 8f, 1050f, 28f), $"{map} · {count} thực thể · ping {(ping < 0 ? "-" : ping.ToString())} ms · WASD đi · J/Space đánh · B túi · F nhặt");
+            GUI.Label(new Rect(12f, 8f, 1050f, 28f), $"{map} · {count} thực thể · ping {(ping < 0 ? "-" : ping.ToString())} ms · WASD đi · J/Space đánh · B túi · F nhặt · E nói chuyện");
 
             bool shakeOn = ScreenShake.Enabled.Value;
             if (GUI.Button(new Rect(RefWidth - 190f, 8f, 178f, 32f), shakeOn ? "Rung màn: Bật" : "Rung màn: Tắt"))
@@ -189,6 +192,13 @@ namespace Game.Client.Ui
             if (!string.IsNullOrEmpty(session.Message))
             {
                 GUI.Label(new Rect(12f, 36f, 900f, 28f), session.Message);
+            }
+
+            if (session.Phase == SessionPhase.InWorld && _world != null && _world.Interaction.Speaker != null)
+            {
+                _world.SetTypingGm(false);
+                _quests.Draw(_world, _sect, _bag, _shop);
+                return;
             }
 
             var gmRect = new Rect(12f, RefHeight - 76f, 460f, 68f);
@@ -218,6 +228,9 @@ namespace Game.Client.Ui
             if (_world != null)
             {
                 _world.SetTypingGm(GUIUtility.keyboardControl != 0);
+                if (session.Phase == SessionPhase.InWorld && _world.HasSelf && !_world.IsSelfDead
+                    && !_world.Kiep.Active && !_bag.IsOpen && !_shop.IsOpen && !_enhance.IsOpen && !_sect.IsOpen)
+                    _quests.Draw(_world, _sect, _bag, _shop);
             }
 
             if (_world != null && _world.IsSelfDead)

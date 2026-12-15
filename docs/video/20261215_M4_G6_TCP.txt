@@ -1,0 +1,17 @@
+15/12/2026 · Kiểm tra giao thức G3 khi nối client G6. Hai bot TCP, DB riêng, có hỗ trợ dịch chuyển và tiến độ. Không chạy Unity.
+CHECK 26 quests + QUEST_LIST
+CHECK spawn 14,6 and 3 mobs
+CHECK pendant private
+CHECK pendant west bank
+CHECK THL_01
+CHECK NPC_004 QST_TT_01 TALK
+CHECK NPC_001 QST_TT_02 TALK
+CHECK 2 rewards
+CHECK NPC_002 QST_TT_04 TALK
+CHECK NPC_001 QST_TT_10 TALK
+CHECK TT_11 meditation
+CHECK TT_12 home
+CHECK NPC_KIM_CHUONGMON QST_MAIN_101 TALK
+CHECK NPC_KIM_NHIEMVUDUONG QST_MAIN_102 TALK
+CHECK NPC_020 QST_MAIN_103 TALK
+CHECK MySQL reload 15 TRA + MNT_001

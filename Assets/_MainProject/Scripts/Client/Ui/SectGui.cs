@@ -105,7 +105,7 @@ namespace Game.Client.Ui
                 return;
             }
 
-            if (world == null || world.Skills.HasSect || world.Kiep.Active || world.IsSelfDead || !IsRecruitMap(world.MapId))
+            if (world == null || world.Skills.HasSect || world.Kiep.Active || world.IsSelfDead || !IsRecruitMap(world))
             {
                 StopPreview(false);
                 return;
@@ -157,7 +157,7 @@ namespace Game.Client.Ui
                 return;
             }
 
-            if (!IsRecruitMap(world.MapId))
+            if (!IsRecruitMap(world))
             {
                 CloseAll();
                 var hintRect = new Rect(RefWidth - HintWidth - 12f, OpenButtonY, HintWidth, HintHeight);
@@ -510,9 +510,24 @@ namespace Game.Client.Ui
             };
         }
 
-        private static bool IsRecruitMap(string mapId)
+        internal bool IsOpen => _open;
+
+        internal void Open()
         {
-            return string.Equals(mapId, RecruitMapId, StringComparison.Ordinal);
+            _open = true;
+            _confirmSectId = "";
+            _error = "";
+        }
+
+        private static bool IsRecruitMap(WorldView world)
+        {
+            if (world.MapId == RecruitMapId) return true;
+            if (world.MapId != "MAP_001" || !world.Interaction.Journal.IsActive("QST_TT_09")) return false;
+            var npcs = world.MapView.Npcs;
+            for (int i = 0; i < npcs.Count; i++)
+                if (npcs[i].Row.Id == "NPC_006" && Vector2.Distance(world.SelfPosition, npcs[i].Position) <= 3f)
+                    return true;
+            return false;
         }
 
         private static Color GetSectColor(string sectId)

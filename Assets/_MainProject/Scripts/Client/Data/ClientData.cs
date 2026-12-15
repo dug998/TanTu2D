@@ -1197,6 +1197,8 @@ namespace Game.Client.Data
             int mapCol = header.IndexOf("map_id");
             int xCol = header.IndexOf("x");
             int yCol = header.IndexOf("y");
+            int sectCol = header.IndexOf("sect_id");
+            int roleCol = header.IndexOf("vai_tro");
             int facingCol = header.IndexOf("huong");
             int questCol = header.IndexOf("hien_khi_quest");
             int funcCol = header.IndexOf("chuc_nang");
@@ -1229,6 +1231,8 @@ namespace Game.Client.Data
                     Ten = string.IsNullOrEmpty(npcName) ? npcId : npcName,
                     WorldX = csvX + 0.5f,
                     WorldY = mapSize.y - csvY - 0.5f,
+                    SectId = ReadCell(row, sectCol),
+                    Role = ReadCell(row, roleCol),
                     Huong = ReadCell(row, facingCol),
                     VisibleQuest = ReadCell(row, questCol),
                     ChucNang = ReadCell(row, funcCol),

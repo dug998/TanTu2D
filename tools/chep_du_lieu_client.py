@@ -10,7 +10,7 @@ DANH_SACH = [
     'item.csv', 'material.csv', 'dong_phu.csv', 'dong_phu_luat.csv', 'equip_base.csv',
     'cuong_hoa.csv', 'cuong_hoa_bac.csv', 'do_tinh_luat.csv', 'npc.csv',
     'map_thong_so_lop1.csv', 'map_thong_so_lop2.csv', 'map_gate.csv', 'npc_dialogue.csv',
-    'quest.csv', 'quest_objective.csv', 'tan_hon_loi.csv', 'mob.csv', 'boss.csv', 'mob_skill.csv',
+    'quest.csv', 'quest_objective.csv', 'lop_noi_dung.csv', 'tan_hon_loi.csv', 'mob.csv', 'boss.csv', 'mob_skill.csv',
 ]   # thêm file khi client cần hiển thị thêm
 os.makedirs(DICH, exist_ok=True)
 for ten in DANH_SACH:

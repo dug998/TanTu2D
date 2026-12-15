@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 15/12/2026
+- M4-G6 nối nhiệm vụ và hội thoại NPC vào client. Thêm theo dõi tiến độ, dấu nhiệm vụ, tự đi A*, tương tác bằng E hoặc chạm, mở shop, chọn phái ở thôn và truyền tống. Chặn gửi lặp và bỏ phản hồi thoại cũ sau đổi map.
 - Bàn giao G5 kèm dữ liệu thử 15 bảng sau SQL 05. Đã kiểm nạp 47 dòng trên bảng tạm, giữ tài khoản thử của bản trước.
 - M4-G5 thay nền tạm bằng Tilemap nhiều tầng, vách, bóng, nước, trang trí, sương và hạt nền. Đọc 12 bố cục và dùng chung MoveCollision.Slide khi dự đoán di chuyển. Giữ nền phẳng cho map chưa có bố cục.
 - Thêm cổng theo cấp, NPC và API hiển thị dấu nhiệm vụ. Đồng bộ thêm 10 CSV sang client. Có 36 ảnh xem trước từ mã vẽ, chưa chạy Unity.
