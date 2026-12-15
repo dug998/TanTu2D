@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 16/12/2026
+- TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm sư đồ và đấu giá theo giá cố định tại N. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md.
+
 ## 15/12/2026
 - TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Unity 6 + .NET 8 + MySQL 8 có 8 tệp khởi chạy. Thêm chuyển chức, học 129 kỹ năng, AI quái, tỉ thí, đăng nhập đôi, kết hôn cục bộ, gói quà, cưỡi ngựa và khảm đá. Thử 42 nhiệm vụ theo tuyến và 28 nhiệm vụ bằng dữ liệu mô phỏng. Chưa hoàn tất chuyển Long Tinh.
 - TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Bản Unity 6 + .NET 8 + MySQL 8 đã thử 42 nhiệm vụ hai phe, tám chiêu của bốn hệ, tổ đội hai cửa sổ, nghề, thú và 25 lối vào phụ bản khó. Có 6 tệp mở game, xem HUONG_DAN.md. Chưa hoàn tất chuyển Long Tinh.
