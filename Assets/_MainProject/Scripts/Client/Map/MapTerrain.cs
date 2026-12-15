@@ -29,11 +29,16 @@ namespace Game.Client.Map
                     int i = (map.Height - 1 - y) * map.Width + x;
                     MapCellKind kind = map.GetKind(x, y);
                     int tier = map.GetTier(x, y);
-                    int variant = MapPixels.Variant(x, y);
-                    int key = ((tier * 16 + (int)kind) * 4) + variant;
+                    bool village = map.MapId == "MAP_001";
+                    int variant = village ? MapPixels.VillageVariant(x, y) : MapPixels.Variant(x, y);
+                    int border = village ? MapPixels.Border(map, x, y) : 0;
+                    int key = border * 4096 + ((tier * 16 + (int)kind) * 16) + variant;
                     if (!_tiles.TryGetValue(key, out Tile tile))
                     {
-                        Color32[] pixels = new MapPixels(64, 64).Terrain(kind, tier, variant, palette);
+                        var canvas = new MapPixels(64, 64);
+                        Color32[] pixels = village
+                            ? canvas.VillageTile(kind, tier, variant, border, palette)
+                            : canvas.Terrain(kind, tier, variant, palette);
                         tile = MakeTile(key, sprites.Make($"{kind}_{tier}_{variant}", 64, 64, pixels, true));
                     }
 

@@ -107,7 +107,7 @@ namespace Game.Client.Map
                     _depth.Add((image.transform, pos, 1.15f));
                     break;
                 default:
-                    if (_sprites.IsTemporary(obj.AssetId))
+                    if (_sprites.IsTemporary(obj.AssetId) && !obj.AssetId.StartsWith("OBJ_001_"))
                         Label(_root, obj.AssetId, pos + Vector2.up * (obj.HeightCells / 2f), 0.033f, Color.white)
                             .GetComponent<MeshRenderer>().sortingOrder = image.sortingOrder + 1;
                     break;

@@ -1,5 +1,6 @@
 using Game.Client.Data;
 using Game.Client.Map;
+using Game.Client.Rig;
 using UnityEngine;
 
 namespace Game.Client.World
@@ -8,12 +9,15 @@ namespace Game.Client.World
     {
         private Transform _body;
         private SpriteRenderer _image;
+        private CharacterRig _rig;
         private float _faceUntil;
         internal Sprite Portrait => _image.sprite;
 
         internal void FacePlayer(float x)
         {
-            _image.flipX = x < Row.WorldX;
+            if (Row.Id == "NPC_005") return;
+            if (_rig != null) _rig.SetFacingRight(x >= Row.WorldX);
+            else _image.flipX = x < Row.WorldX;
             _faceUntil = Time.time + 5;
         }
         private TextMesh _mark;
@@ -28,12 +32,27 @@ namespace Game.Client.World
             _image = body;
             _body = body.transform;
             _body.SetParent(transform, false);
-            body.sprite = sprites.Person(row.HasFunction("SHOP"));
+            bool village = row.MapId == "MAP_001";
+            body.sprite = village ? sprites.VillagePortrait(row.Id) : sprites.Person(row.HasFunction("SHOP"));
+            if (village && row.Id != "NPC_005")
+            {
+                var animator = RigBuilder.CreateCharacter(transform, "DanLang", RigBuilder.RigHuman,
+                    RigBuilder.AnimHuman, RigBuilder.SheetGrayHuman);
+                if (animator != null)
+                {
+                    _rig = animator.GetComponent<CharacterRig>();
+                    _rig.SetSheet(PartSheet.Village(row.Id, 0));
+                    _rig.SetSortingBase(EntityAvatar.SortOrder(row.WorldY));
+                    _rig.SetFacingRight(row.Huong != "TRAI");
+                    if (row.Id == "NPC_004") _rig.transform.localScale *= 0.82f;
+                    body.enabled = false;
+                }
+            }
             body.flipX = row.Huong == "TRAI";
             body.sortingOrder = EntityAvatar.SortOrder(row.WorldY);
-            MapView.Label(transform, row.Ten, Vector2.up * 2f, 0.057f, MapPixels.Rgb(0xFFF2B3));
-            MapView.Label(transform, Caption(row.ChucNang), Vector2.up * 1.7f, 0.045f, MapPixels.Rgb(0xD8DEE6));
-            _mark = MapView.Label(transform, "", Vector2.up * 2.4f, 0.09f, Color.white);
+            MapView.Label(transform, row.Ten, Vector2.up * (village ? 1.71f : 2f), 0.057f, MapPixels.Rgb(0xFFF2B3));
+            MapView.Label(transform, Caption(row.ChucNang), Vector2.up * (village ? 1.41f : 1.7f), 0.045f, MapPixels.Rgb(0xD8DEE6));
+            _mark = MapView.Label(transform, "", Vector2.up * (village ? 2.05f : 2.4f), 0.09f, Color.white);
             gameObject.SetActive(string.IsNullOrEmpty(row.VisibleQuest));
         }
 
@@ -70,8 +89,10 @@ namespace Game.Client.World
             if (_faceUntil > 0 && Time.time >= _faceUntil)
             {
                 _faceUntil = 0;
-                _image.flipX = Row.Huong == "TRAI";
+                if (_rig != null) _rig.SetFacingRight(Row.Huong != "TRAI");
+                else _image.flipX = Row.Huong == "TRAI";
             }
+            if (_rig != null || Row.Id == "NPC_005") return;
             _body.localScale = new Vector3(1, 1 + 0.02f * Mathf.Sin(Time.time * 2 + Row.WorldX), 1);
         }
     }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Client.Rig;
 using Game.Shared.Map;
 using UnityEngine;
 
@@ -21,6 +22,15 @@ namespace Game.Client.Map
             _temporary.Add(assetId);
             int w = wCells * 64, h = hCells * 64;
             return Make(assetId, w, h, new MapPixels(w, h).Decoration(assetId, kind, palette));
+        }
+
+        internal Sprite VillagePortrait(string id)
+        {
+            if (_sprites.TryGetValue(id, out var saved)) return saved;
+            var canvas = new MapPixels(96, 96);
+            Color32[] pixels = id == "NPC_005" ? canvas.Well() :
+                canvas.Costume(RigBuilder.GetRigDef(RigBuilder.RigHuman), id, 0, true);
+            return Make(id, 96, 96, pixels);
         }
 
         internal Sprite Person(bool merchant)

@@ -5,7 +5,7 @@ using Game.Shared.Map;
 namespace Game.Client.Map
 {
     // Bộ vẽ ảnh thay thế. Tọa độ pixel tính từ góc dưới trái như Texture2D.
-    internal sealed class MapPixels
+    internal sealed partial class MapPixels
     {
         private readonly int _w;
         private readonly int _h;
@@ -211,6 +211,10 @@ namespace Game.Client.Map
         internal Color32[] Decoration(string id, MapObjectKind kind, Color[] palette)
         {
             int x = _w / 2;
+            if (id == "OBJ_001_CO_THU" || id.StartsWith("DEC_TS_DQ_CAO_"))
+                return Grove(id.EndsWith("_1"), id[id.Length - 1]);
+            if (id == "OBJ_001_NHA_DAN" || id == "OBJ_001_XUONG_MOC" || id == "OBJ_001_CONG_LANG")
+                return Cottage(id == "OBJ_001_XUONG_MOC", id == "OBJ_001_CONG_LANG");
             if (kind == MapObjectKind.NenXa)
             {
                 for (int i = 0; i < _w; i++)

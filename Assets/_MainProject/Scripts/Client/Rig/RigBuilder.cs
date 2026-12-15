@@ -46,7 +46,7 @@ namespace Game.Client.Rig
             return animator;
         }
 
-        private static RigDef GetRigDef(string file)
+        internal static RigDef GetRigDef(string file)
         {
             if (!_rigCache.TryGetValue(file, out RigDef def))
             {

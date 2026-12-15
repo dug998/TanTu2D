@@ -1,6 +1,8 @@
 # CHANGELOG
 
 ## 15/12/2026
+- Vương Gia Thôn có nền ghép chi tiết 16×16 trong ô 64×64, 16 biến thể, mép đường và bờ nước theo ô lân cận, mái ngói, rào, giếng cổ và tán cây. Không đổi dữ liệu va chạm.
+- Hình tạm mới cho người chơi, dân làng và Thỏ hoang. Đổi ngoại hình theo ô áo, giày, đồ cầm tay trên máy nhân vật chính. Thêm ảnh đối chiếu ở docs/map_anh/.
 - M4-G6 nối nhiệm vụ và hội thoại NPC vào client. Thêm theo dõi tiến độ, dấu nhiệm vụ, tự đi A*, tương tác bằng E hoặc chạm, mở shop, chọn phái ở thôn và truyền tống. Chặn gửi lặp và bỏ phản hồi thoại cũ sau đổi map.
 - Bàn giao G5 kèm dữ liệu thử 15 bảng sau SQL 05. Đã kiểm nạp 47 dòng trên bảng tạm, giữ tài khoản thử của bản trước.
 - M4-G5 thay nền tạm bằng Tilemap nhiều tầng, vách, bóng, nước, trang trí, sương và hạt nền. Đọc 12 bố cục và dùng chung MoveCollision.Slide khi dự đoán di chuyển. Giữ nền phẳng cho map chưa có bố cục.

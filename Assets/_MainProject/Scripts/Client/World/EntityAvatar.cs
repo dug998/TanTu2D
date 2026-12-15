@@ -487,14 +487,17 @@ namespace Game.Client.World
                 _rig = _animator.GetComponent<CharacterRig>();
                 if (view.Kind == EntityKind.Mob)
                 {
-                    // Quái tạm dùng rig người tô nâu đỏ và scale 0,85; đổi sang khuôn quái khi có tờ bộ phận.
-                    _rig.transform.localScale = new Vector3(MobScale, MobScale, 1f);
-                    _baseTint = MobTint;
+                    bool hare = view.TemplateId == "MOB_001";
+                    if (hare) _rig.SetSheet(PartSheet.Village("MOB_001", 0));
+                    else _rig.transform.localScale = new Vector3(MobScale, MobScale, 1f);
+                    _baseTint = hare ? Color.white : MobTint;
                     _rig.SetTint(_baseTint);
                 }
                 else
                 {
-                    _baseTint = ColorFor(view.Id, isLocal);
+                    _costume = view.TemplateId == "CHR_ALL_F_T0" ? "CHR_ALL_F_T0" : "CHR_ALL_M_T0";
+                    _rig.SetSheet(PartSheet.Village(_costume, 0));
+                    _baseTint = Color.white;
                     _rig.SetTint(_baseTint);
                 }
             }
@@ -1044,15 +1047,18 @@ namespace Game.Client.World
                 || string.Equals(clip, RigClipNames.Die, StringComparison.Ordinal);
         }
 
-        private static Color ColorFor(long id, bool isLocal)
-        {
-            if (isLocal)
-            {
-                return new Color(0.85f, 0.7f, 0.45f);
-            }
+        private string _costume;
+        private int _gear;
 
-            float hue = (id * 0.618034f) % 1f;
-            return Color.HSVToRGB(hue, 0.45f, 0.85f);
+        internal void Dress(ItemView[] equipped)
+        {
+            if (_rig == null || !IsLocal || _costume == null) return;
+            int next = (equipped[Game.Shared.Item.EquipSlots.IndexOf("AO")] != null ? 1 : 0)
+                | (equipped[Game.Shared.Item.EquipSlots.IndexOf("GI")] != null ? 2 : 0)
+                | (equipped[Game.Shared.Item.EquipSlots.IndexOf("VK")] != null ? 4 : 0);
+            if (_gear == next) return;
+            _gear = next;
+            _rig.SetSheet(PartSheet.Village(_costume, next));
         }
     }
 }

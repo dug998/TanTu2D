@@ -57,6 +57,7 @@ namespace Game.Client.World
         private GameSession _session;
         private NetClient _net;
         private byte _enterLevel;
+        private readonly ItemView[] _worn = new ItemView[Game.Shared.Item.EquipSlots.All.Length];
         public MapView MapView { get; private set; }
         private EntityAvatar _self;
         private AttackInput _attackInput;
@@ -352,7 +353,7 @@ namespace Game.Client.World
             _mpPotionCdTotal = 0f;
             _selfSpeed = enter.Player.SpeedTilesPerSec;
             _enterLevel = enter.Player.Level;
-            var selfView = new EntityView { Id = enter.Player.Id, Kind = EntityKind.Player, Name = enter.Player.Name, X = enter.Map.X, Y = enter.Map.Y, Dir = MoveDir.Stop };
+            var selfView = new EntityView { Id = enter.Player.Id, Kind = EntityKind.Player, TemplateId = enter.Player.Gender == Gender.F ? "CHR_ALL_F_T0" : "CHR_ALL_M_T0", Name = enter.Player.Name, X = enter.Map.X, Y = enter.Map.Y, Dir = MoveDir.Stop };
             LoadMap(enter.Map.MapId);
             _self = EntityAvatar.Create(_entityRoot, selfView, true, _mapSize);
             _entities[_self.Id] = _self;
@@ -413,6 +414,12 @@ namespace Game.Client.World
             _mapSize = size;
             Interaction.MapChanged();
             MapView.Load(mapId);
+        }
+
+        private void RefreshOutfit()
+        {
+            Inventory.FillEquipped(_worn);
+            _self?.Dress(_worn);
         }
 
         private void OnPacket(PacketHeader header, ByteBuffer body)
@@ -496,9 +503,11 @@ namespace Game.Client.World
                     break;
                 case Op.InvFull:
                     Inventory.ApplyFull(PacketCodec.ReadBody<InvFull>(body));
+                    RefreshOutfit();
                     break;
                 case Op.InvDelta:
                     Inventory.ApplyDelta(PacketCodec.ReadBody<InvDelta>(body), ShowSelfGainPopup);
+                    RefreshOutfit();
                     break;
                 case Op.CurrencyUpdate:
                     Inventory.ApplyCurrency(PacketCodec.ReadBody<CurrencyUpdate>(body), ShowSelfGainPopup);

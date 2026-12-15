@@ -1,3 +1,11 @@
+# Vương Gia Thôn · Bản thử 15/12/2026
+
+[Toàn cảnh](Thon_ThonFull.png) · [Đường làng](Thon_Village.png) · [Giếng](Thon_Square.png) · [Suối](Thon_Stream.png) · [Đổi trang bị và thỏ](Thon_Outfit.png)
+
+Ảnh tĩnh kiểm tra mã vẽ, ghép tờ theo tư thế nghỉ. Các mẫu đổi trang bị lần lượt là áo ban đầu, mặc áo, thêm giày và thêm đồ cầm tay. Nhân vật đứng cạnh thỏ để so tỷ lệ. Chưa mô phỏng chuyển động, tỷ lệ riêng của Tiểu Mao, hạt, nhãn và thứ tự che khuất trong Unity.
+
+Mỗi ô vẫn rộng một đơn vị, bốn mảng chi tiết trên mỗi chiều, mỗi mảng rộng 16 pixel. Chỉ MAP_001 dùng cách ghép nền này. Các ảnh G5 bên dưới giữ làm mốc so sánh.
+
 # M4-G5 · Ảnh xem trước ngày 15/12/2026
 
 Ảnh tĩnh từ MapPixels và MapLayout, dựng bằng .NET ngoài Unity với kiểu màu thay thế. Ảnh mô tả địa hình, bóng, vật thể, vị trí NPC và cột cổng. Lượt dựng này chưa mô phỏng thứ tự che khuất của NPC, hướng nhìn, chữ, nền xa, độ trong của tiền cảnh, hạt, sương và chuyển động. Hai phó bản không có dòng map_gate nên dùng góc giữa map.

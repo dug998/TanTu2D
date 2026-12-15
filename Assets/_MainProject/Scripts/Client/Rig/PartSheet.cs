@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Client.Map;
 using GameUp.Core;
 using UnityEngine;
 
@@ -55,6 +56,24 @@ namespace Game.Client.Rig
                 return null;
             }
 
+            return Slice(maTo, rig, texture);
+        }
+
+        internal static PartSheet Village(string role, int gear)
+        {
+            string key = $"Village_{role}_{gear}";
+            if (_cache.TryGetValue(key, out var cached) && cached._texture != null) return cached;
+            RigDef rig = RigBuilder.GetRigDef(RigBuilder.RigHuman);
+            int width = rig.oW * rig.cot;
+            int height = rig.oH * rig.hang;
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { name = key };
+            texture.SetPixels32(new MapPixels(width, height).Costume(rig, role, gear, false));
+            texture.Apply(false, true);
+            return Slice(key, rig, texture);
+        }
+
+        private static PartSheet Slice(string maTo, RigDef rig, Texture2D texture)
+        {
             texture.filterMode = FilterMode.Point;
             texture.wrapMode = TextureWrapMode.Clamp;
 
