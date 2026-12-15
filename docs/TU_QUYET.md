@@ -103,3 +103,4 @@
 - 15/12/2026 · TanTuTienDao dùng slot 3 và 4 cho hai cửa sổ cùng máy, 5 cho Ma tộc và 97 cho thử hệ thống. Điểm mua hàng thử chỉ ở 97 khi chơi. Không nhập save Java. Tách thử tự động ở 98 và 99.
 - 15/12/2026 · TanTuTienDao dùng slot 96 để thử chuyển chức, hai tài khoản riêng cho DangNhapHaiNguoi. Chỉ khảm trên một món đã tháo, khóa chuyển đồ đã đục đến khi tách được định danh từng chiếc.
 - 16/12/2026 · Teaching.cs dùng 3 ngày theo Tip.java vì TeachService so sánh sai đơn vị và chiều. Market.cs mở từ N do XML không có NPC chức năng 6, thanh toán thẳng vào nhân vật và nhận lại tin hết hạn từ bảng. Tách chợ tài khoản và hồ sơ nhanh.
+- 16/12/2026 · TanTuTienDao thay thanh toán trực tiếp bằng thư. Không mua khi hộp người bán đầy. Chỉ cho gửi trang bị đủ độ bền chưa khảm vì chưa có ID riêng từng chiếc. Bang chiến dùng hai đại diện trong phiên cục bộ, tách hồ sơ tập 94, 95 và không cho giao dịch ra ngoài.
