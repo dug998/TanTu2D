@@ -26,3 +26,4 @@
 - 15/12/2026 20:47 · Codex · Làng mẫu Vương Gia Thôn theo yêu cầu mới, ghép chi tiết 16×16 trên tile 64×64, ngoại hình, đồ và thỏ. Gemini gợi ý 4 ca thử · Unity Windows build đạt, thử khởi động ẩn 9 giây, Roslyn đạt, .NET 8 sạch 251/251, 64 tổ hợp tờ và 16 biến thể, hai bot TCP trên DB riêng. Chưa chơi trực tiếp sau đăng nhập.
 
 - 15/12/2026 21:06 · Codex · Long Tinh Windows, menu gốc và nội suy, gói 9 tài liệu · Biên dịch Java đạt, vào map hai bản, QA 4 hướng, Smooth --test mã 0. Không đổi Unity/.NET.
+- 15/12/2026 21:36 · Codex · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game. Build Windows và .NET đạt, test server đạt.

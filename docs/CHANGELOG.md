@@ -73,3 +73,4 @@
 - M1c: client đánh thường (J/Space), thanh máu, khựng hình, giật lùi, chớp trắng, số bay, rung màn, âm tạm, chết/hồi sinh; ô lệnh GM tạm. Sửa lỗi NullReference khi thoát game.
 
 - 15/12/2026 · Thêm Choi_Long_Tinh.cmd và hướng dẫn LONG_TINH.md cho hai client cục bộ. Runtime riêng trong _gui/LongTinh.
+- 15/12/2026 · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game.

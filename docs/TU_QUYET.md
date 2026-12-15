@@ -97,3 +97,4 @@
 | 15/12/2026 | Vương Gia Thôn làm mẫu theo yêu cầu khách hàng | Ưu tiên địa hình, nhân vật, đổi đồ và chiến đấu với thỏ trước khi mở rộng map. Long Tinh chỉ để tham khảo độ hoàn thiện. Tự vẽ 4×4 mảng 16×16 trong tile 64×64, giữ PPU 64. Dùng tờ tạm trên khớp A0, đổi áo, giày, đồ cầm tay của chính mình qua InvFull và InvDelta | Giữ dữ liệu server, không sao chép ảnh hay code dự án cũ. Thỏ tạm dùng các khớp có sẵn, chưa có clip riêng | VillagePixels.cs, VillageCostume.cs, EntityAvatar.cs |
 
 - 15/12/2026 · Dùng bản Long Tinh cục bộ làm mốc đo. Chưa thay kiến trúc Tán Tu hay dùng chung dữ liệu.
+- 15/12/2026 · Tách TanTuTienDao theo yêu cầu. Không dùng chung save hay schema. Thử 416 trước vì hồ sơ Java đang ở đây.

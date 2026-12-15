@@ -37,6 +37,8 @@
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
 
+TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game. Xem README.md của dự án mới để làm tiếp phần ANU và tài khoản. Các bước bên dưới áp dụng riêng Tán Tu cũ.
+
 Ưu tiên 15/12 tối · Đọc LONG_TINH.md. Đã chạy Long Tinh Java riêng bằng Choi_Long_Tinh.cmd. So sánh hai chế độ, đo phản hồi phím và kiểm tay NPC, chiến đấu, đổi đồ, lưu trước khi mở rộng Unity.
 
 1. Ưu tiên bản chơi Vương Gia Thôn. Đối chiếu docs/map_anh/Thon_*.png với khung hình chạy thật 1280×720. Kiểm tra NPC_004, giếng NPC_005, đi qua cầu tới suối, đánh MOB_001, mặc và tháo áo/giày TT_02 trong khi đi, thử đồ cầm tay TT_04. Tinh chỉnh VillagePixels.cs, VillageCostume.cs, EntityAvatar.Dress và các điểm nối. Chưa nhân rộng bộ nền sang map khác. Chưa có đồng bộ bộ đồ đầy đủ cho người nhìn từ xa, chưa có clip riêng của thỏ.
