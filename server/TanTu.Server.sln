@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game.Bot", "Game.Bot\Game.B
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game.Tests", "Game.Tests\Game.Tests.csproj", "{7C75B019-D677-47F0-8695-814BECFD7082}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game.IntegrationTests", "Game.IntegrationTests\Game.IntegrationTests.csproj", "{C7D0129F-0A3D-4E70-AD5E-3BDB1E33C3C1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,5 +38,9 @@ Global
 		{7C75B019-D677-47F0-8695-814BECFD7082}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7C75B019-D677-47F0-8695-814BECFD7082}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7C75B019-D677-47F0-8695-814BECFD7082}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7D0129F-0A3D-4E70-AD5E-3BDB1E33C3C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7D0129F-0A3D-4E70-AD5E-3BDB1E33C3C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7D0129F-0A3D-4E70-AD5E-3BDB1E33C3C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7D0129F-0A3D-4E70-AD5E-3BDB1E33C3C1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
