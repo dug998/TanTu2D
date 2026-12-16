@@ -1,5 +1,7 @@
 # AGENTS.md – dành cho MỌI trợ lý AI (Gemini / Antigravity, Claude, Cursor, Codex…)
 
+> Với công việc Studio trên dug998/TanTu2D, áp dụng PRD-GOV và phạm vi Founder duyệt trước các hướng dẫn cũ bên dưới và trong tệp lệnh. Chỉ sửa tệp được phép trên nhánh được giao. Commit cục bộ, push và merge cần ủy quyền riêng cho từng thao tác. Dừng phần liên quan khi có xung đột hoặc nguy cơ mất dữ liệu.
+
 Dự án: **Tán Tu: Bên Lề Thiên Đạo** – MMORPG tu tiên 2D pixel. Unity (gốc repo) + server .NET 8 (`server/`) + MySQL 8.
 
 ## Đọc trước khi làm bất cứ gì
@@ -30,7 +32,7 @@ Dự án: **Tán Tu: Bên Lề Thiên Đạo** – MMORPG tu tiên 2D pixel. Uni
 - Unity C#: `GULogger` (không `Debug.Log`), một public type một file, không `using` thừa, không sửa file `.meta` bằng tay.
 - Không chép code / ảnh / tên đồ NSO. Dự án cũ `D:\GameGiaitri\nso_clone` chỉ đọc.
 - Sửa CSV trong `docs/gdd/data/` → chạy skill `tt-kiem-du-lieu`.
-- Xong mỗi việc: build + test qua, ghi `docs/CHANGELOG.md` + `docs/NHAT_KY.md`, cập nhật `docs/TIEN_DO.md`, commit `<bước>: <việc>`.
+- Sau mỗi việc, build và test. Chỉ cập nhật nhật ký, tiến độ và changelog trong phạm vi được giao. Khi được phép commit, dùng mẫu `<bước>: <việc>`.
 - Không đọc `Library/ Temp/ Logs/ obj/`.
 
 ## Khi làm thay Claude (Claude hết lượt)

@@ -7,7 +7,7 @@
     <RootNamespace>Game.Server</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MySqlConnector" Version="2.4.0" />
+    <PackageReference Include="MySqlConnector" Version="2.6.1" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" />

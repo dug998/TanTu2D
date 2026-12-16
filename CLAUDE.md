@@ -5,6 +5,8 @@ File gộp (13/12/2026) từ `docs/gdd/GOI_LOP1/CLAUDE.md` (Phần A) và CLAUDE
 - Cách viết C# trong Unity (GULogger, MonoSingleton, GUPool, UIScreen/UIPopup, naming, không `using` thừa…): **Phần B thắng**. Luật B áp cho code Unity; code `server/` (.NET thuần) theo luật C# chung của Phần B §2–3 trừ phần phụ thuộc Unity/GameUp.
 - **Lệnh "Cập nhật tài liệu" lần sau:** `tools/ban_giao.py tailieu` sẽ ghi đè CLAUDE.md bằng bản GDD → sau khi chạy, gộp lại như file này (giữ Phần B).
 
+> Với công việc Studio trên dug998/TanTu2D, áp dụng PRD-GOV và phạm vi Founder duyệt trước các hướng dẫn cũ bên dưới và trong tệp lệnh. Chỉ sửa tệp được phép trên nhánh được giao. Commit cục bộ, push và merge cần ủy quyền riêng cho từng thao tác. Dừng phần liên quan khi có xung đột hoặc nguy cơ mất dữ liệu.
+
 # Phần A – Tán Tu: Bên Lề Thiên Đạo · lớp 1–2 (bản v12, 13/12/2026)
 
 Game MMORPG tu tiên 2D pixel, màn ngang, mobile. Unity (client) + .NET (server) + MySQL 8.
@@ -100,7 +102,7 @@ Khách hàng chỉ gõ một trong 4 câu dưới (hoặc lệnh `/` tương ứ
 
 | Khách hàng gõ | Lệnh | Khách hàng đã làm trước |
 | --- | --- | --- |
-| Gửi bàn giao tiến độ | `/gui-ban-giao` | – (Claude Code commit + push git) |
+| Gửi bàn giao tiến độ | `/gui-ban-giao` | Theo quyền Git đã cấp |
 | Nhận bàn giao tiến độ | `/nhan-ban-giao` | Máy đã có repo: không làm gì. Máy mới: đưa link repo |
 | Cập nhật tài liệu | `/cap-nhat-tai-lieu` | Chép `TanTu_GDD_*.zip` vào thư mục dự án |
 | Cập nhật asset | `/cap-nhat-asset` | Chép zip ảnh (Gemini / PixelLab) vào `ref/` |
@@ -110,7 +112,7 @@ Câu khác của khách hàng (nhận xét, "chơi thấy chán", "nút khó b�
 **Git là cách bàn giao chính** (khách hàng có 2 máy, 2 tài khoản Claude, dùng được git). Lần đầu tạo dự án:
 - Chép `docs/gdd/GOI_LOP1/khung/gitignore.txt` thành `.gitignore`, `gitattributes.txt` thành `.gitattributes`.
 - Chạy `git init`, `git lfs install`, commit đầu.
-- Khách hàng đưa link repo GitHub riêng tư thì `git remote add origin <link>` và `git push -u origin main`.
+- Chỉ cấu hình remote và đẩy mã khi được cấp quyền cụ thể.
 
 Zip trong `tools/ban_giao.py` chỉ là đường dự phòng.
 

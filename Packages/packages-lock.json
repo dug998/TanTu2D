@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.ohze.gameup.core": {
-      "version": "https://github.com/ohze/gameup-unity-template.git?path=Assets/GameUpCore",
+      "version": "https://github.com/ohze/gameup-unity-template.git?path=Assets/GameUpCore#250b1d176413b0703c321e2460fcf92bab6d2670",
       "depth": 0,
       "source": "git",
       "dependencies": {

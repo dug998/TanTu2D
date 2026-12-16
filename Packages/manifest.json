@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.ohze.gameup.core": "https://github.com/ohze/gameup-unity-template.git?path=Assets/GameUpCore",
+    "com.ohze.gameup.core": "https://github.com/ohze/gameup-unity-template.git?path=Assets/GameUpCore#250b1d176413b0703c321e2460fcf92bab6d2670",
     "com.unity.2d.animation": "13.0.5",
     "com.unity.2d.aseprite": "3.0.2",
     "com.unity.2d.psdimporter": "12.0.2",

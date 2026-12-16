@@ -95,6 +95,11 @@
 | 15/12/2026 | M4-G5 – ảnh tạm | Cache theo map, giữ pool SpriteRenderer. Hai hàng đất nền mép Bắc lấy alpha 55% để lộ nền xa. Hệ số parallax tính theo độ trượt trên màn hình. Kim không ghi % nên chỉ có lá vàng, Hỏa và Thủy phủ 15% | Bố cục không có ô trời riêng. Chưa thay đổi va chạm hoặc asset_id | MapView.cs, MapTerrain.cs, ClientMapTheme.cs |
 | 15/12/2026 | M4-G6 – giao diện thử | Tạm dùng IMGUI chung với DevLoginGui theo quyết định M0, xoay từng nhiệm vụ, E trong 3 ô, chạm NPC để tự đi. Thời hạn chờ 10 giây. Đọc lớp từ lop_noi_dung.csv, không tự cấp thưởng | Chưa có đề G6 riêng. Dùng khung hiện có đến khi thay UIScreen ở M5. Tách gói đồng bộ tiến độ khỏi phản hồi hộp thoại | QuestGui.cs, QuestJournal.cs, QuestInteraction.cs |
 | 15/12/2026 | Vương Gia Thôn làm mẫu theo yêu cầu khách hàng | Ưu tiên địa hình, nhân vật, đổi đồ và chiến đấu với thỏ trước khi mở rộng map. Long Tinh chỉ để tham khảo độ hoàn thiện. Tự vẽ 4×4 mảng 16×16 trong tile 64×64, giữ PPU 64. Dùng tờ tạm trên khớp A0, đổi áo, giày, đồ cầm tay của chính mình qua InvFull và InvDelta | Giữ dữ liệu server, không sao chép ảnh hay code dự án cũ. Thỏ tạm dùng các khớp có sẵn, chưa có clip riêng | VillagePixels.cs, VillageCostume.cs, EntityAvatar.cs |
+| 16/12/2026 | PRD-00B | Ghim GameUp theo SHA Git của lock tại ba15338 | Mã cache là fingerprint. Quyền phân phối còn mở cho PRD-IP-A. | Packages/manifest.json, Packages/packages-lock.json |
+
+## Lưu trữ ngoài TanTu2D · Long Tinh và TanTuTienDao
+
+Các ghi chép dưới đây giữ nguyên từ ba15338. Chúng thuộc dự án khác, không dùng làm chỉ dẫn, quyết định hoặc kết quả kiểm thử cho TanTu2D.
 
 - 15/12/2026 · Dùng bản Long Tinh cục bộ làm mốc đo. Chưa thay kiến trúc Tán Tu hay dùng chung dữ liệu.
 - 15/12/2026 · Tách TanTuTienDao theo yêu cầu. Không dùng chung save hay schema. Thử 416 trước vì hồ sơ Java đang ở đây.

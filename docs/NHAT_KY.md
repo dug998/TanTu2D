@@ -25,6 +25,10 @@
 - 15/12/2026 20:15 · Codex · Nhận 0bb0140, M4-G6 hội thoại, nhiệm vụ, tự đi và truyền tống. Gemini đề xuất 5 ca biên · Roslyn client đạt, 15/15 ca mô phỏng, .NET 8 build sạch 251/251 test, 2 client TCP có hỗ trợ thử đọc lại 15 nhiệm vụ đã trả và MNT_001 trên DB riêng. Chưa thử Play Mode G5/G6.
 - 15/12/2026 20:47 · Codex · Làng mẫu Vương Gia Thôn theo yêu cầu mới, ghép chi tiết 16×16 trên tile 64×64, ngoại hình, đồ và thỏ. Gemini gợi ý 4 ca thử · Unity Windows build đạt, thử khởi động ẩn 9 giây, Roslyn đạt, .NET 8 sạch 251/251, 64 tổ hợp tờ và 16 biến thể, hai bot TCP trên DB riêng. Chưa chơi trực tiếp sau đăng nhập.
 
+## Lưu trữ ngoài TanTu2D · Long Tinh và TanTuTienDao
+
+Các ghi chép dưới đây giữ nguyên từ ba15338. Chúng thuộc dự án khác, không dùng làm chỉ dẫn, quyết định hoặc kết quả kiểm thử cho TanTu2D.
+
 - 15/12/2026 21:06 · Codex · Long Tinh Windows, menu gốc và nội suy, gói 9 tài liệu · Biên dịch Java đạt, vào map hai bản, QA 4 hướng, Smooth --test mã 0. Không đổi Unity/.NET.
 - 15/12/2026 21:36 · Codex · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game. Build Windows và .NET đạt, test server đạt.
 - 15/12/2026 21:54 · Codex chính, Gemini rà giao thức · TanTuTienDao/Choi.cmd chạy Unity + Long Tinh Java, DB riêng. Build Windows đạt, vào 416, nhận 1031, lưu qua 1030 và vào lại. QA hội thoại, Balo và đánh Man Hầu 3585 đạt. Chưa xác minh đổi trang bị hay toàn bộ map.
@@ -34,3 +38,7 @@
 - 16/12/2026 00:13 · Codex chính, Gemini rà sư đồ, mốc cấp và EXP · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm sư đồ và đấu giá theo giá cố định tại N. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Build Windows và .NET 8 đạt, 42 nhiệm vụ theo tuyến, thử sư đồ, mua ngoại tuyến và hủy tin. ZIP sạch qua --test, --check-login, --check-pair nhanh và đăng nhập đôi, --check-career, --check-lab, --probe qua cổng và đánh quái. Tài liệu nằm trong dự án riêng và TaiLieuDuAn/TanTuTienDao.md.
 - 16/12/2026 00:32 · Codex chính, Gemini rà quy tắc hòm thư · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hòm thư M nhận gửi xu, đồ và tiền đấu giá. Bang chiến hai đại diện, ThuBangChien.cmd tập riêng trên bản đồ 160. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Build Windows và .NET 8 đạt, 42 nhiệm vụ theo tuyến, thử nhận thư ngoại tuyến, chặn nhận lặp, báo danh và kết thúc bang chiến. ZIP sạch qua --test, --check-login, --check-pair nhanh và đăng nhập đôi, --check-career, --check-lab, --probe qua cổng và đánh quái. Tài liệu nằm trong dự án riêng và TaiLieuDuAn/TanTuTienDao.md.
 - 16/12/2026 00:57 · Codex chính, Gemini rà mã kỹ năng · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hồi sinh đồng đội, thi triển, giải hiệu ứng, kỹ năng bị động, né và chí mạng khi đánh quái. ThuHoiSinh.cmd dùng hai hồ sơ tập 92 và 93. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Build Windows và .NET 8 đạt, 42 nhiệm vụ theo tuyến, mô phỏng 1.631/1.655 mã với 2.077 nhánh thưởng. ZIP sạch qua --test, --check-login, --check-pair nhanh và đăng nhập đôi, --check-rescue, --check-career, --check-lab, --probe qua cổng và đánh quái. Tài liệu nằm trong dự án riêng và TaiLieuDuAn/TanTuTienDao.md.
+
+## TanTu2D · PRD-00B
+
+- 16/12/2026 22:27 · Codex · 00B-1 giữ 24 GUID, ghim GameUp Core, vá MySqlConnector và tách lịch sử. 00B-2 bị chặn vì thiếu server/sql/player_schema.sql · .NET 8 build sạch, 251/251 unit test, audit sạch trên 4 project, Unity batchmode đạt. Chưa chạy fixture MySQL.

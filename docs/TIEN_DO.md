@@ -37,23 +37,9 @@
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
 
-TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hồi sinh đồng đội, thi triển, giải hiệu ứng, kỹ năng bị động, né và chí mạng khi đánh quái. ThuHoiSinh.cmd dùng hai hồ sơ tập 92 và 93. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_THU_NHIEM_VU.csv và KIEM_KE_NHIEM_VU.csv để tìm vị trí NPC và quái cho 24 mã chưa đạt, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
+PRD-00B (16/12/2026) · Bàn giao 00B-1 để rà soát độc lập. 00B-2 bị chặn vì thiếu server/sql/player_schema.sql tại ba15338. Chờ xác nhận nguồn schema và phạm vi dùng cho fixture. Chưa chạy MySQL. Các bước M4 và cách chạy bên dưới là lịch sử, không tự triển khai tiếp.
 
-Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hòm thư M nhận gửi xu, đồ và tiền đấu giá. Bang chiến hai đại diện, ThuBangChien.cmd tập riêng trên bản đồ 160. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
-
-Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm sư đồ và đấu giá theo giá cố định tại N. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
-
-Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Unity 6 + .NET 8 + MySQL 8 có 8 tệp khởi chạy. Thêm chuyển chức, học 129 kỹ năng, AI quái, tỉ thí, đăng nhập đôi, kết hôn cục bộ, gói quà, cưỡi ngựa và khảm đá. Thử 42 nhiệm vụ theo tuyến và 28 nhiệm vụ bằng dữ liệu mô phỏng. Chưa hoàn tất chuyển Long Tinh. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
-
-Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Bản Unity 6 + .NET 8 + MySQL 8 đã thử 42 nhiệm vụ hai phe, tám chiêu của bốn hệ, tổ đội hai cửa sổ, nghề, thú và 25 lối vào phụ bản khó. Có 6 tệp mở game, xem HUONG_DAN.md. Chưa hoàn tất chuyển Long Tinh. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 39 cảnh báo, tiếp tục Skills.cs và chuyển chức. Xem hạn chế ở KY_THUAT.md.
-
-Lịch sử · TanTuTienDao riêng đã chạy Unity 6 + .NET 8 + MySQL 8 qua Choi.cmd, Choi_TuDau.cmd và DangNhap.cmd. Giữ Choi_Java.cmd. Build Windows và .NET 8 đạt, test 21 nhiệm vụ, đăng ký, MySQL, cửa sổ Unity, cổng và đánh quái trên gói không Java đạt. Chưa tương đương toàn bộ Long Tinh. Xem ../TanTuTienDao/README.md. Tiếp theo đối chiếu chiến đấu, trang bị, nhiệm vụ và AI còn khác bản gốc.
-
-Lịch sử trước khi tách Java · TanTuTienDao/Choi.cmd chạy Unity + Long Tinh Java, DB riêng. Build Windows đạt, vào 416, nhận 1031, lưu qua 1030 và vào lại. QA hội thoại, Balo và đánh Man Hầu 3585 đạt. Chưa xác minh đổi trang bị hay toàn bộ map. Tiếp theo kiểm tra trang bị và cổng, xem ../TanTuTienDao/README.md.
-
-Lịch sử bản thử .NET · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game. Xem README.md của dự án mới để làm tiếp phần ANU và tài khoản. Các bước bên dưới áp dụng riêng Tán Tu cũ.
-
-Ưu tiên 15/12 tối · Đọc LONG_TINH.md. Đã chạy Long Tinh Java riêng bằng Choi_Long_Tinh.cmd. So sánh hai chế độ, đo phản hồi phím và kiểm tay NPC, chiến đấu, đổi đồ, lưu trước khi mở rộng Unity.
+### Kế hoạch M4 đã ghi trước PRD-00B
 
 1. Ưu tiên bản chơi Vương Gia Thôn. Đối chiếu docs/map_anh/Thon_*.png với khung hình chạy thật 1280×720. Kiểm tra NPC_004, giếng NPC_005, đi qua cầu tới suối, đánh MOB_001, mặc và tháo áo/giày TT_02 trong khi đi, thử đồ cầm tay TT_04. Tinh chỉnh VillagePixels.cs, VillageCostume.cs, EntityAvatar.Dress và các điểm nối. Chưa nhân rộng bộ nền sang map khác. Chưa có đồng bộ bộ đồ đầy đủ cho người nhìn từ xa, chưa có clip riêng của thỏ.
 2. Sau bản mẫu – cảnh báo chiêu và boss phía client. Trong Assets/_MainProject/Scripts/Client/World/WorldView.cs, xử lý MobSkillWarn, MobSkillHit, BossWarn, BossState ở OnPacket theo Shared/Net/Messages. Vẽ vùng báo trước theo dữ liệu G4, xóa khi trúng hoặc ChangeMap, hiển thị pha boss. Đọc server/Game.Server/World/MobSkillFlow.cs và docs/gdd/GOI_LOP1/NHIEM_VU_LOP1.md trước.
@@ -111,3 +97,25 @@ Lịch sử bản thử .NET · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDa
 4. Tài khoản test (máy tự tạo tài khoản khi đăng nhập lần đầu). `sql/dump_nguoi_choi.sql` không mang mã băm mật khẩu thật: nạp dump xong thì mọi tài khoản trong đó có mật khẩu `kiem123`.
    - GM: `gm` / `kiem123`, nhân vật QuảnTrò.
    - Bot: `bot1`, `bot2` (`server\chay_bot.cmd`).
+
+## Lưu trữ ngoài TanTu2D · Long Tinh và TanTuTienDao
+
+Các ghi chép dưới đây giữ nguyên từ ba15338. Chúng thuộc dự án khác, không dùng làm chỉ dẫn, quyết định hoặc kết quả kiểm thử cho TanTu2D.
+
+TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hồi sinh đồng đội, thi triển, giải hiệu ứng, kỹ năng bị động, né và chí mạng khi đánh quái. ThuHoiSinh.cmd dùng hai hồ sơ tập 92 và 93. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_THU_NHIEM_VU.csv và KIEM_KE_NHIEM_VU.csv để tìm vị trí NPC và quái cho 24 mã chưa đạt, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
+
+Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hòm thư M nhận gửi xu, đồ và tiền đấu giá. Bang chiến hai đại diện, ThuBangChien.cmd tập riêng trên bản đồ 160. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
+
+Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm sư đồ và đấu giá theo giá cố định tại N. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
+
+Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Unity 6 + .NET 8 + MySQL 8 có 8 tệp khởi chạy. Thêm chuyển chức, học 129 kỹ năng, AI quái, tỉ thí, đăng nhập đôi, kết hôn cục bộ, gói quà, cưỡi ngựa và khảm đá. Thử 42 nhiệm vụ theo tuyến và 28 nhiệm vụ bằng dữ liệu mô phỏng. Chưa hoàn tất chuyển Long Tinh. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 35 cảnh báo, kiểm tra hiệu ứng từng chiêu và tuyến cấp cao. Xem hạn chế ở KY_THUAT.md.
+
+Lịch sử · TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Bản Unity 6 + .NET 8 + MySQL 8 đã thử 42 nhiệm vụ hai phe, tám chiêu của bốn hệ, tổ đội hai cửa sổ, nghề, thú và 25 lối vào phụ bản khó. Có 6 tệp mở game, xem HUONG_DAN.md. Chưa hoàn tất chuyển Long Tinh. Tiếp theo xem KIEM_KE_NHIEM_VU.csv và Tools/audit_tasks.py để đối chiếu 39 cảnh báo, tiếp tục Skills.cs và chuyển chức. Xem hạn chế ở KY_THUAT.md.
+
+Lịch sử · TanTuTienDao riêng đã chạy Unity 6 + .NET 8 + MySQL 8 qua Choi.cmd, Choi_TuDau.cmd và DangNhap.cmd. Giữ Choi_Java.cmd. Build Windows và .NET 8 đạt, test 21 nhiệm vụ, đăng ký, MySQL, cửa sổ Unity, cổng và đánh quái trên gói không Java đạt. Chưa tương đương toàn bộ Long Tinh. Xem ../TanTuTienDao/README.md. Tiếp theo đối chiếu chiến đấu, trang bị, nhiệm vụ và AI còn khác bản gốc.
+
+Lịch sử trước khi tách Java · TanTuTienDao/Choi.cmd chạy Unity + Long Tinh Java, DB riêng. Build Windows đạt, vào 416, nhận 1031, lưu qua 1030 và vào lại. QA hội thoại, Balo và đánh Man Hầu 3585 đạt. Chưa xác minh đổi trang bị hay toàn bộ map. Tiếp theo kiểm tra trang bị và cổng, xem ../TanTuTienDao/README.md.
+
+Lịch sử bản thử .NET · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDao, tài liệu tại D:/Ca_Nhan/TaiLieuDuAn. Unity 416 nhận /state, test .NET 8 đi 20 ô và đánh Man Hầu. Chưa chuyển toàn bộ game. Xem README.md của dự án mới để làm tiếp phần ANU và tài khoản. Các bước bên dưới áp dụng riêng Tán Tu cũ.
+
+Ưu tiên 15/12 tối · Đọc LONG_TINH.md. Đã chạy Long Tinh Java riêng bằng Choi_Long_Tinh.cmd. So sánh hai chế độ, đo phản hồi phím và kiểm tay NPC, chiến đấu, đổi đồ, lưu trước khi mở rộng Unity.
