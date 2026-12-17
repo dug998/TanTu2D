@@ -5,6 +5,7 @@ $base='D:\Ca_Nhan\StudioRunner\bridge02'
 $probe=$Mode -in 'BootProbe','DisableBootProbe'
 $name=if($probe){'TanTu-Studio-Bridge-02-BootProbe'}else{'TanTu-Studio-Bridge-02'}
 $runner=Join-Path $PSScriptRoot 'runner.py'
+$supervisor=Join-Path $PSScriptRoot 'supervisor.py'
 $boot=Join-Path $PSScriptRoot 'boot_probe.py'
 $py=(Get-Command python.exe).Source
 $old=Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
@@ -13,8 +14,8 @@ if($Mode -eq 'Status'){
     & $py -E -s -X utf8 $runner status
     return
 }
-$watchArgs='-E -s -X utf8 "'+$runner+'" watch'
-$crashArgs='-E -s -X utf8 "'+$runner+'" crash-test'
+$watchArgs='-E -s -X utf8 "'+$supervisor+'" watch'
+$crashArgs='-E -s -X utf8 "'+$supervisor+'" crash-test'
 $bootArgs='-E -s -X utf8 "'+$boot+'" check'
 if($Mode -in 'Remove','DisableBootProbe'){
     if(!$old){return}
@@ -47,6 +48,6 @@ $who=[Security.Principal.WindowsIdentity]::GetCurrent().Name
 $principal=New-ScheduledTaskPrincipal -UserId $who -LogonType Interactive -RunLevel Limited
 $trigger=New-ScheduledTaskTrigger -AtLogOn -User $who
 $trigger.EndBoundary=$end.ToString('s')
-$settings=New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes $minutes) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -RestartCount 1 -RestartInterval (New-TimeSpan -Minutes 1) -DeleteExpiredTaskAfter (New-TimeSpan -Minutes 5)
+$settings=New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes $minutes) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DeleteExpiredTaskAfter (New-TimeSpan -Minutes 5)
 Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description 'Bounded Studio Bridge 02 smoke. Limited user, one retry.'|Select-Object TaskName,State
 if(!$probe){Start-ScheduledTask -TaskName $name}

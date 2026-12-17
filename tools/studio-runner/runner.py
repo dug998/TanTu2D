@@ -260,7 +260,7 @@ def process(s,h,j,yield_once=False):
             j['returned']=True
             s['tokens']+=j['result']['input']+j['result']['output']
             step(s,j,'reviewers')
-            if yield_once=='crash' and j['kind']=='scene-check':
+            if yield_once=='crash':
                 event('fault_after_checkpoint',issue=j['n'])
                 os._exit(75)  # explicit lab mode only, never triggered by issue payloads
             if yield_once is True:

@@ -77,3 +77,30 @@ class Security(unittest.TestCase):
         with patch.object(w.shutil,'disk_usage') as stats:
             stats.return_value.free=2**34
             w.resources()
+
+    def test_supervisor_single_restart(self):
+        import tempfile,supervisor
+        from pathlib import Path
+        with tempfile.TemporaryDirectory(dir=w.BASE/'tmp') as tmp:
+            root=Path(tmp)
+            with patch.multiple(r,BASE=root,STATE=root/'checkpoint.json',STOP=root/'stop',PAUSE=root/'pause'):
+                r.save(dict(batch=123,until=time.time()+600,calls=1))
+                launches=[]
+                def crash(mode):
+                    launches.append(mode)
+                    return 75
+                self.assertEqual(supervisor.supervise('crash-test',crash,lambda _:None),75)
+                self.assertEqual(launches,['crash-test','watch'])
+                self.assertEqual(r.load()['calls'],1)
+                self.assertEqual(r.load()['restart_used'],123)
+                supervisor.supervise('watch',crash,lambda _:None)
+                self.assertEqual(len(launches),3)
+                r.STOP.touch()
+                supervisor.supervise('watch',crash,lambda _:None)
+                self.assertEqual(len(launches),3)
+
+    def test_supervisor_respects_blocked(self):
+        import supervisor
+        with patch.object(r,'guard'),patch.object(r,'load'),patch.object(r,'locked') as lock:
+            self.assertEqual(supervisor.supervise('watch',lambda _:2),2)
+            lock.assert_not_called()
