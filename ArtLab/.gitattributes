@@ -1,0 +1,16 @@
+# Player and embedded PNG/mask data must be byte-identical on Windows.
+Breeze/** filter=lfs diff=lfs merge=lfs -text
+BreezeLab/Assets/**/*.bytes filter=lfs diff=lfs merge=lfs -text
+BreezeQA/*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.csv -text whitespace=cr-at-eol
+# Unity writes a space after the colon for empty YAML values.
+BreezeLab/**/*.meta whitespace=-blank-at-eol
+BreezeLab/**/*.asset whitespace=-blank-at-eol
+BreezeLab/**/*.unity whitespace=-blank-at-eol
+*.cmd text eol=crlf
+*.cs text eol=lf
+*.shader text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.json text eol=lf
+*.sha256 text eol=lf

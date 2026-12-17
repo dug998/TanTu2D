@@ -1,15 +1,19 @@
 # TIẾN ĐỘ – Tán Tu
 
-> Người nhận: đọc file này sau `CLAUDE.md`. Làm tiếp đúng mục 4, không hỏi khách hàng.
+> Nhánh `task/prd-00b-baseline-hygiene` · [Nhận trên máy mới](../README.md) · [Chơi và chỉnh sửa Gió núi](../ArtLab/README.md)
 
 ## 1. Thời điểm và phiên bản
-- Cập nhật 15/12/2026 sau bản thử mỹ thuật Vương Gia Thôn, tiếp nối M4-G6.
-- Bàn giao lúc 15/12/2026 08:40 (UTC+7)
+- Bàn giao 17/12/2026 lúc 08:35 UTC+7. Nhánh này chứa 00B-1 `e0e37e4`, 00B-2 `cc4bddb` và bản bàn giao Art Lab. Mốc chung `ba15338`. Không merge main.
 - Bản tài liệu đang dùng: v12.0 – 13/12/2026 19:00 (Q108)
 - Quyết định mới nhất đã áp dụng: Q108 (+ tự quyết trong `docs/TU_QUYET.md`)
 - Unity 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
 
 ## 2. Mốc
+- **Đang bàn giao** · Demo làng tân thủ Gió núi chạy ngoại tuyến trên Windows. Nguồn ở `ArtLab/BreezeLab`, tách khỏi Unity ở gốc. Bản sao sạch đã build và chạy QA với 14/14 chặng và 10.000 đích mô phỏng. Chưa tích hợp game online hay nghiệm thu mỹ thuật.
+- **PRD-00B** · REV02B-N01 đã xác minh. Suite A đạt 251/251 unit, 45 kiểm tra offline và 2/2 integration gồm guard cùng hai chu kỳ MySQL. Giữ ngoại lệ 1681 và hai ca mô phỏng. Suite B chưa chạy. Chờ Founder nghiệm thu G3 giới hạn cho e0e37e4 và cc4bddb, bảo lưu bốn phát hiện REV-04. Quyền push nhánh để đổi máy chưa bao gồm tích hợp hoặc thay đổi Quality Gate.
+- **Studio Runner** · [PR #6](https://github.com/dug998/TanTu2D/pull/6) thuộc nhánh `codex/studio-bridge-02`. Xem trạng thái mới của [Issue #5](https://github.com/dug998/TanTu2D/issues/5). Tại lúc bàn giao, lịch Runner đã gỡ, REBOOT_PENDING và DIRECTOR_WAKE_BLOCKED. Không đăng ký lịch hoặc phục hồi checkpoint trên máy mới.
+
+### Lịch sử M1–M4 của dự án chính
 - M0, A0 xong. M1–M3 đã thử hai client, có clip D4, D2, D7. Còn kiểm tra đủ A6 và A7 trước khi chốt toàn bộ checklist. M4-G1 đến G4 xong phía server. Server đã nạp 12 bố cục. G5 đã có mã và ảnh xem trước. G6 đã có giao diện thử. Đã build Windows gồm G5, G6 và làng mẫu, chờ kiểm trực tiếp sau đăng nhập.
 - Tiêu chí M1 (`NHIEM_VU_LOP1.md`): A1–A5, A8, A9 đã có trong game; D4 (độ kiếp Trúc Cơ) đã qua 6 đợt trên Windows, có clip.
 - Checklist `CAM_GIAC_LOP1.md` đã qua khi thử Play Mode (13/12):
@@ -37,7 +41,11 @@
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
 
-PRD-00B (16/12/2026) · Bàn giao 00B-1 để rà soát độc lập. 00B-2 bị chặn vì thiếu server/sql/player_schema.sql tại ba15338. Chờ xác nhận nguồn schema và phạm vi dùng cho fixture. Chưa chạy MySQL. Các bước M4 và cách chạy bên dưới là lịch sử, không tự triển khai tiếp.
+1. Kiểm tra nhánh, Git LFS và chạy `./ArtLab/Check-Breeze.ps1` ở gốc. Mở `ArtLab/LangGioNui.cmd` để thử hoặc mở `Assets/Village.unity` trong dự án `ArtLab/BreezeLab` để chỉnh sửa.
+2. Khi tiếp tục mỹ thuật, đối chiếu chợ, cầu và cối nước trong [BreezeQA](../ArtLab/BreezeQA). Xem `ArtLab/Scripts/breeze_ground.py`, `Village.cs` và `VillageNature.cs` cho bố cục, màu cỏ, độ nổi nhân vật. Giữ chuyển động và camera của `VillageNav.cs`.
+3. Chưa tái sử dụng fixture. Khi được giao bảo trì, kiểm tra `server/Game.IntegrationTests/fixture.py` về đường dẫn cố định và sổ chạy một lần, lọc định danh tại nguồn, dọn khi đổi DB rồi lỗi và cập nhật hồ sơ cũ. PRD-IP-A, PRD-DATA và AUDIT_10 vẫn mở.
+
+**Từ đây là ghi chép cũ của dự án chính.** Lệnh dựng DB và các bước M4 bên dưới không thuộc việc nhận demo.
 
 ### Kế hoạch M4 đã ghi trước PRD-00B
 

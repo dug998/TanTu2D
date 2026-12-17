@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 17/12/2026
+- TanTu2D · Đưa demo Gió núi, mã nguồn Unity độc lập, bản Windows, công cụ dựng bản đồ và bằng chứng QA vào ArtLab. Thêm hướng dẫn clone đúng nhánh, kiểm SHA-256 và tiếp nhận trên máy mới.
+
 ## 16/12/2026
 - TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hồi sinh đồng đội, thi triển, giải hiệu ứng, kỹ năng bị động, né và chí mạng khi đánh quái. ThuHoiSinh.cmd dùng hai hồ sơ tập 92 và 93. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md.
 - TanTuTienDao riêng ở D:/Ca_Nhan/TanTuTienDao. Thêm hòm thư M nhận gửi xu, đồ và tiền đấu giá. Bang chiến hai đại diện, ThuBangChien.cmd tập riêng trên bản đồ 160. Chưa hoàn tất chuyển Long Tinh. Xem HUONG_DAN.md và KY_THUAT.md.

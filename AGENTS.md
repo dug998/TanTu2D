@@ -4,6 +4,10 @@
 
 Dự án: **Tán Tu: Bên Lề Thiên Đạo** – MMORPG tu tiên 2D pixel. Unity (gốc repo) + server .NET 8 (`server/`) + MySQL 8.
 
+## Khi Founder báo sắp ngủ hoặc rời máy
+
+Đọc [quy ước ca đêm](docs/CA_DEM.md) ngay. Xác nhận một lần các lựa chọn còn thiếu về làm liên tục, giờ dừng, xử lý khi kẹt và thông báo. Không hỏi lại điều đã chốt. Ưu tiên đầu ra chơi được trong phạm vi đã duyệt.
+
 ## Đọc trước khi làm bất cứ gì
 1. `CLAUDE.md` – luật dự án. Tên file có chữ Claude nhưng **áp dụng cho mọi trợ lý**. Đặc biệt §1 (tự quyết, không hỏi khách hàng câu kỹ thuật), §2 (kiến trúc), §3 (dữ liệu), §10 (điều không tự làm).
 2. `docs/TIEN_DO.md` – đang ở đâu, **bước tiếp theo**, cách chạy, môi trường máy này.

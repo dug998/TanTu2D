@@ -1,0 +1,28 @@
+size 1280 x 720 mask 622592 spawn True
+Static cliffs 16, shader supported True, shader TanTu/StreamAndWind
+leg 0 (1160.00, 2034.00) -> (1160.00, 1370.00) reached (1160.00, 1370.00) PASS time_ms 1.23 ticks 258
+leg 1 (1160.00, 1370.00) -> (1635.00, 1340.00) reached (1635.00, 1340.00) PASS time_ms 0.00 ticks 185
+leg 2 (1635.00, 1340.00) -> (2050.00, 1380.00) reached (2050.00, 1380.00) PASS time_ms 0.00 ticks 162
+leg 3 (2050.00, 1380.00) -> (2395.00, 1360.00) reached (2395.00, 1360.00) PASS time_ms 0.00 ticks 134
+leg 4 (2395.00, 1360.00) -> (3040.00, 1370.00) reached (3040.00, 1370.00) PASS time_ms 0.00 ticks 250
+leg 5 (3040.00, 1370.00) -> (3320.00, 694.00) reached (3320.00, 694.00) PASS time_ms 1.33 ticks 310
+leg 6 (3320.00, 694.00) -> (2570.00, 657.00) reached (2570.00, 657.00) PASS time_ms 0.00 ticks 291
+leg 7 (2570.00, 657.00) -> (3040.00, 1370.00) reached (3040.00, 1370.00) PASS time_ms 0.90 ticks 509
+leg 8 (3040.00, 1370.00) -> (3480.00, 2030.00) reached (3480.00, 2030.00) PASS time_ms 0.11 ticks 333
+leg 9 (3480.00, 2030.00) -> (2274.00, 2020.00) reached (2274.00, 2020.00) PASS time_ms 0.00 ticks 467
+leg 10 (2274.00, 2020.00) -> (1160.00, 2034.00) reached (1160.00, 2034.00) PASS time_ms 0.00 ticks 432
+leg 11 (1160.00, 2034.00) -> (1635.00, 1340.00) reached (1635.00, 1340.00) PASS time_ms 0.22 ticks 352
+leg 12 (1635.00, 1340.00) -> (1232.00, 593.00) reached (1232.00, 593.00) PASS time_ms 0.14 ticks 350
+leg 13 (1232.00, 593.00) -> (1160.00, 2034.00) reached (1160.00, 2034.00) PASS time_ms 0.01 ticks 559
+W stair key end (1160.00, 1391.03), deviation 0, pass True
+idle cam drift 0.000000
+form 1 distance in 1s 249.3
+form 2 distance in 1s 289.6
+form 3 distance in 1s 223.8
+water landing refused True
+dash distance 129.25
+300 frames p50 16.67 p95 16.67 p99 16.68 max 16.68 ms
+10000 seeded local valid clicks. noPath 0, missed 0, p95_ms 0.249, p99_ms 1.326, max_ms 7.815
+Nearby market NPC horizontal drift in 5s 0.0000
+Static cliff transform changes 0
+Corner 2-frame reversals >1px 0

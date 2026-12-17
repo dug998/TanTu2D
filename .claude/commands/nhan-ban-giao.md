@@ -1,7 +1,17 @@
 ---
 description: Nhận bàn giao tiến độ – lấy tiến độ mới nhất từ git và làm tiếp đúng chỗ dừng
 ---
-Khách hàng vừa gõ "Nhận bàn giao tiến độ". Làm hết, không hỏi:
+## Nhận nhánh Gió núi ngày 17/12/2026
+
+Khi nhận `task/prd-00b-baseline-hygiene` hoặc demo Gió núi, dùng quy trình sau và dừng trước phần lịch sử.
+
+1. Máy mới chưa có repo thì làm theo [README](../../README.md) để clone đúng nhánh. Nếu đã có repo, kiểm tra `git status -sb` và nhánh hiện tại trước. Không đổi nhánh, ghi đè hoặc rebase trên cây có việc dở. Đồng bộ đúng nhánh sạch bằng fast-forward.
+2. Đọc CLAUDE.md, docs/TIEN_DO.md, docs/TU_QUYET.md và 20 dòng cuối docs/NHAT_KY.md. Chạy `git lfs pull`, `git lfs fsck` và `./ArtLab/Check-Breeze.ps1` trên Windows. Đối chiếu 141 tệp và báo rõ nếu còn thiếu.
+3. Báo SHA đã nhận, cách mở `ArtLab/LangGioNui.cmd` và dự án Unity 6000.3.21f1 tại `ArtLab/BreezeLab`. Chỉ tiếp tục công việc theo quyền hiện hành. Không dựng DB, chạy full server hoặc tự bật Studio Runner khi nhận demo.
+
+## Lịch sử nhận dự án chính
+
+Chỉ áp dụng theo phạm vi riêng được Founder duyệt.
 
 1. Lấy bản mới nhất:
    - Thư mục đã là repo git: `git pull`.
