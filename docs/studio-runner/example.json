@@ -1,0 +1,28 @@
+{
+  "repository": "dug998/TanTu2D",
+  "owner_id": 93699708,
+  "queue_label": "studio:ready",
+  "templates": [
+    {
+      "title": "[STUDIO-BRIDGE-02] scene-check",
+      "body": "scene-check"
+    },
+    {
+      "title": "[STUDIO-BRIDGE-02] handoff-check",
+      "body": "handoff-check"
+    }
+  ],
+  "poll_seconds": 60,
+  "lease_seconds": 240,
+  "command_timeout_seconds": 180,
+  "batch_minutes": 30,
+  "max_tasks": 2,
+  "token_stop_before_next_call": 48000,
+  "parent_issue": 5,
+  "review": "MANUAL_PENDING",
+  "min_free_mib": {
+    "C": 768,
+    "D": 2048
+  },
+  "max_job_mib": 6144
+}

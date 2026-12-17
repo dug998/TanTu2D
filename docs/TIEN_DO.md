@@ -111,3 +111,5 @@ Lịch sử bản thử .NET · TanTuTienDao riêng tại D:/Ca_Nhan/TanTuTienDa
 4. Tài khoản test (máy tự tạo tài khoản khi đăng nhập lần đầu). `sql/dump_nguoi_choi.sql` không mang mã băm mật khẩu thật: nạp dump xong thì mọi tài khoản trong đó có mật khẩu `kiem123`.
    - GM: `gm` / `kiem123`, nhân vật QuảnTrò.
    - Bot: `bot1`, `bot2` (`server\chay_bot.cmd`).
+
+- 17/12/2026 · STUDIO-BRIDGE-02 · Xem [Issue 5](https://github.com/dug998/TanTu2D/issues/5) để theo dõi kiểm định hai chiều và tình trạng khởi động lại. Chưa duyệt lịch dài hạn hoặc thay đổi Quality Gate.
