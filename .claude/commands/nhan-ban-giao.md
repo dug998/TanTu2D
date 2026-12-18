@@ -1,6 +1,10 @@
 ---
 description: Nhận bàn giao tiến độ – lấy tiến độ mới nhất từ git và làm tiếp đúng chỗ dừng
 ---
+## Nhận main ngày 18/12/2026
+
+Trên main, kiểm tra git status, đọc README.md, docs/TIEN_DO.md và ArtLab/README.md. Kiểm Git LFS, Check-SonMon.ps1 và Check-Breeze.ps1. Báo mốc HEAD và việc dở. Giữ nguyên Quality Gate, bản Play và dữ liệu máy nhận. Dừng trước hướng dẫn lịch sử bên dưới.
+
 ## Nhận nhánh Gió núi ngày 17/12/2026
 
 Khi nhận `task/prd-00b-baseline-hygiene` hoặc demo Gió núi, dùng quy trình sau và dừng trước phần lịch sử.

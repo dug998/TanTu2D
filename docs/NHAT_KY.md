@@ -44,3 +44,5 @@ Các ghi chép dưới đây giữ nguyên từ ba15338. Chúng thuộc dự án
 - 16/12/2026 22:27 · Codex · 00B-1 giữ 24 GUID, ghim GameUp Core, vá MySqlConnector và tách lịch sử. 00B-2 bị chặn vì thiếu server/sql/player_schema.sql · .NET 8 build sạch, 251/251 unit test, audit sạch trên 4 project, Unity batchmode đạt. Chưa chạy fixture MySQL.
 
 - 17/12/2026 08:35 · Codex · Đã hoàn tất 00B-2 sau khi được duyệt fixture, hai chu kỳ MySQL đạt trong đợt PRD-00B. G3 còn chờ Founder. Bàn giao Git nhánh task/prd-00b-baseline-hygiene kèm Gió núi và hai tệp quy ước ca đêm. Unity 6000.3.21f1 build từ nguồn sạch mã 0, player QA mã 0, 14/14 chặng, 10.000 đích không mất đường, 141 SHA-256 bản Windows khớp. Chưa nghiệm thu mỹ thuật. Không chạy lại DB.
+
+18/12/2026 08:24 · Codex · Bàn giao main Sơn Môn, nguồn Unity, QA và ba thử nghiệm riêng, giữ Gió núi và G3. Unity 6000.3.21f1 build Win64 từ index, 720 ảnh, khớp ba CSV. .NET build đạt, unit 251/251. Chưa thử tay hoặc đo FPS điện thoại.

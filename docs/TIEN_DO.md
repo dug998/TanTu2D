@@ -1,17 +1,17 @@
 # TIẾN ĐỘ – Tán Tu
 
-> Nhánh `task/prd-00b-baseline-hygiene` · [Nhận trên máy mới](../README.md) · [Chơi và chỉnh sửa Gió núi](../ArtLab/README.md)
+> Nhánh `main` · [Nhận trên máy mới](../README.md) · [Sơn Môn và Gió núi](../ArtLab/README.md)
 
 ## 1. Thời điểm và phiên bản
-- Bàn giao 17/12/2026 lúc 08:35 UTC+7. Nhánh này chứa 00B-1 `e0e37e4`, 00B-2 `cc4bddb` và bản bàn giao Art Lab. Mốc chung `ba15338`. Không merge main.
+- Bàn giao 18/12/2026 trên main từ task/prd-00b-baseline-hygiene, gồm 00B-1 `e0e37e4`, 00B-2 `cc4bddb` và Gió núi `8a4e734`. Giữ nguyên G3.
 - Bản tài liệu đang dùng: v12.0 – 13/12/2026 19:00 (Q108)
 - Quyết định mới nhất đã áp dụng: Q108 (+ tự quyết trong `docs/TU_QUYET.md`)
 - Unity 6000.3.21f1 · .NET SDK 8.0.428 ở `D:\dotnet8` · MySQL 8.4.9 bản nén ở `D:\mysql8` · Python 3.12.10 + pymysql
 
 ## 2. Mốc
-- **Đang bàn giao** · Demo làng tân thủ Gió núi chạy ngoại tuyến trên Windows. Nguồn ở `ArtLab/BreezeLab`, tách khỏi Unity ở gốc. Bản sao sạch đã build và chạy QA với 14/14 chặng và 10.000 đích mô phỏng. Chưa tích hợp game online hay nghiệm thu mỹ thuật.
-- **PRD-00B** · REV02B-N01 đã xác minh. Suite A đạt 251/251 unit, 45 kiểm tra offline và 2/2 integration gồm guard cùng hai chu kỳ MySQL. Giữ ngoại lệ 1681 và hai ca mô phỏng. Suite B chưa chạy. Chờ Founder nghiệm thu G3 giới hạn cho e0e37e4 và cc4bddb, bảo lưu bốn phát hiện REV-04. Quyền push nhánh để đổi máy chưa bao gồm tích hợp hoặc thay đổi Quality Gate.
-- **Studio Runner** · [PR #6](https://github.com/dug998/TanTu2D/pull/6) thuộc nhánh `codex/studio-bridge-02`. Xem trạng thái mới của [Issue #5](https://github.com/dug998/TanTu2D/issues/5). Tại lúc bàn giao, lịch Runner đã gỡ, REBOOT_PENDING và DIRECTOR_WAKE_BLOCKED. Không đăng ký lịch hoặc phục hồi checkpoint trên máy mới.
+- **Sơn Môn** · PlayablePack01 đóng băng chờ Founder chơi thử. FirstPlay01, Input01 và EnvLife01 nằm riêng trong ArtLab/SonMon/Variants. - **Bản trước** · Demo làng tân thủ Gió núi chạy ngoại tuyến trên Windows. Nguồn ở `ArtLab/BreezeLab`, tách khỏi Unity ở gốc. Bản sao sạch đã build và chạy QA với 14/14 chặng và 10.000 đích mô phỏng. Chưa tích hợp game online hay nghiệm thu mỹ thuật.
+- **PRD-00B** · REV02B-N01 đã xác minh. Suite A đạt 251/251 unit, 45 kiểm tra offline và 2/2 integration gồm guard cùng hai chu kỳ MySQL. Giữ ngoại lệ 1681 và hai ca mô phỏng. Suite B chưa chạy. Chờ Founder nghiệm thu G3 giới hạn cho e0e37e4 và cc4bddb, bảo lưu bốn phát hiện REV-04. Bàn giao main không thay đổi Quality Gate.
+- **Studio Runner** · [PR #6](https://github.com/dug998/TanTu2D/pull/6) thuộc nhánh `codex/studio-bridge-02`. Xem trạng thái mới của [Issue #5](https://github.com/dug998/TanTu2D/issues/5). Tại lúc bàn giao, lịch Runner đã gỡ, trạng thái trước khi khởi động lại là REBOOT_PENDING và DIRECTOR_WAKE_BLOCKED. Không đăng ký lịch hoặc phục hồi checkpoint trên máy mới.
 
 ### Lịch sử M1–M4 của dự án chính
 - M0, A0 xong. M1–M3 đã thử hai client, có clip D4, D2, D7. Còn kiểm tra đủ A6 và A7 trước khi chốt toàn bộ checklist. M4-G1 đến G4 xong phía server. Server đã nạp 12 bố cục. G5 đã có mã và ảnh xem trước. G6 đã có giao diện thử. Đã build Windows gồm G5, G6 và làng mẫu, chờ kiểm trực tiếp sau đăng nhập.
@@ -41,8 +41,8 @@
 
 ## 4. Bước tiếp theo (cụ thể tới file / hàm)
 
-1. Kiểm tra nhánh, Git LFS và chạy `./ArtLab/Check-Breeze.ps1` ở gốc. Mở `ArtLab/LangGioNui.cmd` để thử hoặc mở `Assets/Village.unity` trong dự án `ArtLab/BreezeLab` để chỉnh sửa.
-2. Khi tiếp tục mỹ thuật, đối chiếu chợ, cầu và cối nước trong [BreezeQA](../ArtLab/BreezeQA). Xem `ArtLab/Scripts/breeze_ground.py`, `Village.cs` và `VillageNature.cs` cho bố cục, màu cỏ, độ nổi nhân vật. Giữ chuyển động và camera của `VillageNav.cs`.
+1. Xác nhận main, git lfs fsck, chạy ./ArtLab/Check-SonMon.ps1 và ./ArtLab/Check-Breeze.ps1. Chơi ArtLab/SonMon.cmd.
+2. Kiểm tra khả năng tự tìm NPC, hướng qua cầu, nhận biết mộc nhân và chữ trên HUD. Chỉ thử thay đổi trong bản sao ART-LAB-01. Chờ Founder nghiệm thu trước khi thay bản đóng băng.
 3. Chưa tái sử dụng fixture. Khi được giao bảo trì, kiểm tra `server/Game.IntegrationTests/fixture.py` về đường dẫn cố định và sổ chạy một lần, lọc định danh tại nguồn, dọn khi đổi DB rồi lỗi và cập nhật hồ sơ cũ. PRD-IP-A, PRD-DATA và AUDIT_10 vẫn mở.
 
 **Từ đây là ghi chép cũ của dự án chính.** Lệnh dựng DB và các bước M4 bên dưới không thuộc việc nhận demo.

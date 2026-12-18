@@ -17,3 +17,14 @@
 !/BreezeQA/Bridge.png
 !/BreezeQA/Wheel.png
 !/BreezeQA/Overview.png
+
+/SonMon/Lab/[Ll]ibrary/
+/SonMon/Lab/[Tt]emp/
+/SonMon/Lab/[Ll]ogs/
+/SonMon/Lab/[Oo]bj/
+/SonMon/Lab/[Uu]ser[Ss]ettings/
+/SonMon/Lab/MemoryCaptures/
+/SonMon/Lab/Build*/
+/SonMon/Lab/*.csproj
+/SonMon/Lab/*.sln*
+/SonMon/tmp/

@@ -14,3 +14,11 @@ BreezeLab/**/*.unity whitespace=-blank-at-eol
 *.ps1 text eol=lf
 *.json text eol=lf
 *.sha256 text eol=lf
+
+# Preserve the frozen Windows player and embedded textures byte for byte.
+SonMon/Play/** filter=lfs diff=lfs merge=lfs -text !eol
+SonMon/Lab/Assets/**/*.bytes filter=lfs diff=lfs merge=lfs -text
+SonMon/QA/*.mp4 filter=lfs diff=lfs merge=lfs -text
+SonMon/Lab/**/*.meta whitespace=-blank-at-eol
+SonMon/Lab/**/*.asset whitespace=-blank-at-eol
+SonMon/Lab/**/*.unity whitespace=-blank-at-eol

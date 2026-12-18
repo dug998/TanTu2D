@@ -1,3 +1,23 @@
+# Sơn Môn · Bàn giao main ngày 18/12/2026
+
+Từ gốc repo chạy `git lfs pull`, `./ArtLab/Check-SonMon.ps1` rồi `./ArtLab/SonMon.cmd` trên Windows x64. Giữ nguyên 141 tệp trong Play. Xem [clip](SonMon/QA/GioiThieu.mp4) và [giới hạn thử nghiệm](SonMon/QA/REPORT.md).
+
+Dùng WASD hoặc nhấp để đi, E tương tác, H qua cầu, Tab đổi HUD mô phỏng điện thoại, R chơi lại. Khi thử lần đầu, ghi nơi mất dấu nhân vật, lúc không rõ mục tiêu và chữ khó đọc. Bản đóng băng PlayablePack01 còn lỗi bấm xuyên gợi ý và thân hội thoại. Esc có thể thoát khi đang xem bản đồ.
+
+## Dựng lại riêng bằng Unity 6000.3.21f1
+
+Sao chép thư mục [Lab](SonMon/Lab) vào thư mục thử trống. Tạo hai thư mục QA và tmp cạnh Lab. Mở Lab trong Unity Hub và chạy Assets/Village.unity hoặc dùng Unity Editor với `-batchmode -quit -nographics -projectPath <đường-dẫn-Lab> -buildTarget Win64 -executeMethod LabBuild.Make`. Lệnh ghi lại scene và tạo Play cạnh Lab. Chỉ trên bản sao, chạy `Play/TanTu.exe -sectQA -screen-width 1280 -screen-height 720 -screen-fullscreen 0`. So sánh Checks.csv, Edges.csv và Samples.csv với [QA gốc](SonMon/QA). SHA256 trong build.sha256 áp dụng cho bản Play đã giao.
+
+## Các thử nghiệm tách riêng
+
+Mỗi lần dùng một bản sao Lab mới. Chép riêng các tệp .cs từ một thư mục [Variants](SonMon/Variants) vào Lab/Assets trước khi build. Unity quản lý .meta. Không chồng các thử nghiệm.
+
+- FirstPlay01 đạt 18/18 theo kịch bản biết trước đích. Chưa chứng minh người mới tự tìm đường.
+- Input01 từ 24/28 lên 34/34 gồm sáu ca bổ sung. Chưa ghép vào Play.
+- EnvLife01 giữ OFF. Gemini Web nghiêng về ON vì HUD vẫn rõ, nhưng khó thấy cây chuyển động và chưa đo được khác biệt tại mộc nhân.
+
+Chưa có nghiệm thu chơi tay, FPS trên thiết bị thật hay thay đổi Quality Gate. Giữ nguyên Motion và camera.
+
 # Làng tân thủ · Gió núi
 
 Mở `LangGioNui.cmd` để chơi ở 1280 × 720. Giữ nguyên cả thư mục `Breeze/`. Nếu máy chỉ có những tệp vài trăm byte, chạy `git lfs pull` ở gốc repo. Kiểm tra tệp bản Windows từ PowerShell ở gốc repo bằng `& .\ArtLab\Check-Breeze.ps1`.
